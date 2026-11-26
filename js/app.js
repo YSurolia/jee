@@ -183,7 +183,7 @@
       '</section>';
     }).join('');
 
-    return '<h1 class="sr-only">JEE Main and Advanced: Physics, Chemistry and Mathematics</h1>' + heroCard() + dailyCard() +
+    return '<h1 class="sr-only">JEE Main and Advanced: Physics, Chemistry and Mathematics</h1>' + heroCard() + (JEE.tests ? JEE.tests.resumeBanner() : '') + dailyCard() +
       '<a class="home-search" href="#/search">' + icon('search') + '<span>Search chapters, topics, formulas and examples</span><kbd>/</kbd></a>' +
       '<div class="subject-columns">' + columns + '</div>' +
       '<h2 class="section-title">Exam at a glance</h2>' +
@@ -253,6 +253,27 @@
       el.onerror = settle;
       document.head.appendChild(el);
     });
+  }
+
+  // Load only the lesson files (practice questions) of several chapters, for mock tests. It does not mark the
+  // chapters as ready, so opening a chapter page still loads its book.
+  var lessonFiles = {};
+  function loadLessonFiles(keys, onProgress, done) {
+    var total = keys.length, left = 0;
+    function report() { if (onProgress) onProgress(total - left, total); }
+    function finish() { left--; report(); if (left === 0) done(); }
+    keys.forEach(function (k) {
+      if (LESSONS[k]) return;
+      left++;
+      if (lessonFiles[k]) { lessonFiles[k].push(finish); return; }
+      lessonFiles[k] = [finish];
+      var el = document.createElement('script');
+      el.src = 'js/lessons/' + k + '.js';
+      el.onload = el.onerror = function () { var w = lessonFiles[k]; delete lessonFiles[k]; w.forEach(function (f) { f(); }); };
+      document.head.appendChild(el);
+    });
+    report();
+    if (left === 0) done();
   }
 
   var LEVELS = { 1: 'Basic', 2: 'JEE Main', 3: 'JEE Advanced' };
@@ -478,7 +499,8 @@
           '<span class="opt-key">' + 'ABCD'[k] + '</span><span>' + o + '</span></button>';
       }).join('') + '</div>';
     } else {
-      body = '<div class="num-row"><input class="num-input" type="text" inputmode="decimal" placeholder="Your answer"' +
+      body = '<div class="num-row"><button type="button" class="btn num-sign" title="Make the answer negative or positive" aria-label="Change sign"' + (tried ? ' disabled' : '') + '>±</button>' +
+        '<input class="num-input" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer"' +
         (tried ? ' value="' + esc(saved.v) + '" disabled' : '') + '>' +
         (q.unit ? '<span class="num-unit">' + q.unit + '</span>' : '') +
         '<button class="btn primary num-check"' + (tried ? ' disabled' : '') + '>Check</button></div>';
@@ -512,6 +534,8 @@
       var order = lesson.practice.map(function (q, qi) { return qi; })
         .sort(function (x, y) { return lesson.practice[x].level - lesson.practice[y].level || x - y; });
       html = '<div id="score">' + scoreBar(practiceScore(s, ch.id, lesson)) + '</div>' +
+        '<a class="card t-chapter-cta" href="#/tests/new/chapter/' + s + '/' + ch.id + '">' + icon('timer') +
+          '<span><b>Take a timed chapter test</b><small>15 questions · 30 minutes · +4 / −1, scored like JEE Main</small></span>' + icon('arrow-right') + '</a>' +
         levelFilter(countLevels(lesson.practice)) +
         '<div class="pq-list">' + order.map(function (qi) { return practiceQuestion(lesson.practice[qi], qi, a[qi]); }).join('') + '</div>';
     }
@@ -888,6 +912,12 @@
       var qi = +card.getAttribute('data-qi'), q = lesson.practice[qi];
       var opt = e.target.closest('.opt');
       if (opt && !opt.disabled) record(qi, +opt.getAttribute('data-opt'), +opt.getAttribute('data-opt') === q.correct, e);
+      var sign = e.target.closest('.num-sign');
+      if (sign && !sign.disabled) {
+        var box = card.querySelector('.num-input'), cur = box.value.trim();
+        box.value = cur.charAt(0) === '-' ? cur.slice(1) : '-' + cur;
+        box.focus();
+      }
       if (e.target.closest('.num-check')) {
         var input = card.querySelector('.num-input'), raw = input.value.trim().replace(/,/g, '');
         var v = parseFloat(raw);
@@ -1189,7 +1219,7 @@
         '<div class="hero-cta">' + (lastF
           ? '<a class="btn primary" href="#/s/' + last.s + '/' + last.id + '/' + (last.tab || 'theory') + '">' + icon('play') + ' Continue: ' + esc(lastF.ch.title) + '</a>'
           : '<a class="btn primary" href="#/s/physics/units-measurement">' + icon('play') + ' Start with Chapter 1</a>') +
-          '<a class="btn" href="#/lab">' + icon('sparkles') + ' Interactive Lab</a></div></div>' +
+          '<a class="btn" href="#/tests">' + icon('timer') + ' Mock tests</a><a class="btn" href="#/lab">' + icon('sparkles') + ' Interactive Lab</a></div></div>' +
       (L ? '<a class="hero-me" href="#/me" title="Your progress">' + '<span class="hm-ring">' + fx.ring(L.pct, 44, 9) + '<span><small>Level</small><b>' + L.level + '</b></span></span>' +
         '<span class="hm-text"><b>' + L.title + '</b><small>' + L.xp.toLocaleString('en-IN') + ' XP · ' + (L.to - L.xp) + ' XP to level ' + (L.level + 1) + '</small>' +
         '<small>' + icon('target') + fx.stats.correct + ' solved · ' + icon('flame') + st + ' day streak</small></span></a>' : '') +
@@ -1259,7 +1289,8 @@
     var S = fx.stats, L = fx.levelInfo(), st = fx.dayStreak(), acc = S.answered ? Math.round(100 * S.correct / S.answered) : 0;
     var nDone = Object.keys(done).length, unlocked = fx.achievements.filter(function (a) { return S.ach[a.id]; }).length;
     var tiles = [['target', S.correct, 'questions answered correctly'], ['activity', acc, '% accuracy', '%'], ['flame', st, 'day streak'],
-      ['zap', S.bestRun, 'best run of correct answers'], ['layers', S.cards, 'flashcards known'], ['circle-check', nDone, 'chapters completed']];
+      ['zap', S.bestRun, 'best run of correct answers'], ['layers', S.cards, 'flashcards known'], ['circle-check', nDone, 'chapters completed'],
+      ['timer', S.tests || 0, 'mock tests taken']];
     // Activity over the last 18 weeks, one square per day (Monday at the top).
     var today = new Date(), start = new Date(today), cells = '', weeks = 18;
     start.setDate(start.getDate() - ((today.getDay() + 6) % 7) - 7 * (weeks - 1));
@@ -1308,6 +1339,7 @@
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     var isChapter = parts[0] === 's' && JEE[parts[1]] && parts[2];
+    if (JEE.tests) JEE.tests.leave();
 
     // Chapter pages need their lesson file first; show a short loading state and come back here.
     if (isChapter && findChapter(parts[1], parts[2]) && !lessonReady(parts[1], parts[2])) {
@@ -1321,6 +1353,7 @@
     else if (parts[0] === 'syllabus') html = syllabusView();
     else if (parts[0] === 'lab') html = labView(parts[1]);
     else if (parts[0] === 'me') html = meView();
+    else if (parts[0] === 'tests' && JEE.tests) html = JEE.tests.view(parts);
     else if (parts[0] === 'search') {
       var q = '';
       try { q = decodeURIComponent(parts.slice(1).join('/')); } catch (e) { q = parts.slice(1).join('/'); }
@@ -1363,6 +1396,7 @@
 
     bindSearch();
     bindViews(parts);
+    if (parts[0] === 'tests' && JEE.tests) JEE.tests.bind(parts);
     // Sliding highlight under the chapter tabs: start at the previous tab and glide to the new one.
     var tabs = app.querySelector('.tabs');
     if (tabs) {
@@ -1458,7 +1492,7 @@
     var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
     // "/" opens search from anywhere; the Revise tab has its own keys.
-    if (e.key === '/') {
+    if (e.key === '/' && !document.getElementById('exam')) {
       e.preventDefault();
       var box = document.getElementById('search');
       if (box) box.focus(); else location.hash = '#/search';
@@ -1490,6 +1524,11 @@
     var f = findChapter(d.getAttribute('data-s'), d.getAttribute('data-id'));
     if (f) { d.insertAdjacentHTML('beforeend', outlineList(d.getAttribute('data-s'), f.ch, 'side-ol')); renderMath(d); }
   }, true);
+
+  // Helpers shared with js/tests.js (mock tests).
+  JEE.app = { icon: icon, esc: esc, renderMath: renderMath, load: load, save: save, findChapter: findChapter, COLORS: COLORS,
+    SUBJECTS: SUBJECTS, SUBJECT_ICONS: SUBJECT_ICONS, LESSONS: LESSONS, loadLessonFiles: loadLessonFiles, levelBadge: levelBadge,
+    route: function () { route(); } };
 
   window.addEventListener('hashchange', route);
   route();

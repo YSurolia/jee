@@ -24,6 +24,20 @@ Each chapter works like a coaching-centre app, with five tabs:
   Shuffle, "Not known yet" (only the cards you haven't marked as known) and Reset are on the bar above the card. Keyboard: Space
   shows the answer, K / R mark it, ← / → move between cards.
 
+**Mock tests** (`#/tests`, "Tests" in the top bar): timed tests in the JEE Main format, built fresh from the practice bank each
+time. A **full JEE Main mock** has 75 questions in 3 hours (for each subject, 20 single-correct and 5 numerical-value questions, 300
+marks), a **subject test** has 25 questions in 1 hour, a **chapter test** has 15 questions in 30 minutes (also started from any
+chapter's Practice tab), and a **custom test** lets you pick subjects, length, difficulty and minutes per question. Marking is +4 for a
+right answer and −1 for a wrong one (both sections); unanswered questions score 0. The exam screen works like the NTA computer-based
+test: a countdown timer, Physics / Chemistry / Maths sections, a question palette in the NTA colours (not visited, not answered,
+answered, marked for review, answered and marked) that becomes a drawer on phones, Save & Next, Mark for Review, Clear Response, and
+keys 1–4, N, P, M. Nothing is marked right or wrong until you submit; the test submits itself when time runs out, and it is saved if
+you close the page (the clock runs only while the test page is open). The result page shows the score, right / wrong / unanswered,
+accuracy, a per-subject and per-chapter breakdown (weakest chapters first, each linked to its Practice and Theory), the time spent on
+each question, and every question with your answer, the correct answer and the full solution. Past attempts and a chart of your scores
+are kept on the Tests page. Questions you have already seen are picked last. Numerical answers have a **±** button, since phone number
+pads have no minus key.
+
 **Interactive Lab** (`#/lab`, "Lab" in the top bar): 15 live simulations you can drag and play with, each also embedded in the
 matching section of its book chapter ("Try it yourself"): a projectile launcher, a pendulum with live energy bars and
 displacement–time graph, superposition and standing waves, a draggable lens ray diagram, Young's double slit, the photoelectric
@@ -185,6 +199,8 @@ single backslashes. Don't use a backtick or `${` inside these strings. A supersc
 - `index.html`: page shell (single-page app with hash routes such as `#/s/physics/kinematics`)
 - `js/app.js`: routing, rendering (including the chapter index sidebar), lesson loading, the practice engine, the Revise tab (flashcards and formula drill), site-wide search, the home page, the Lab and progress pages, dark mode, and progress, practice scores and flashcard progress (saved in the browser's localStorage under `jee-done`, `jee-practice`, `jee-cards` and `jee-last`)
 - `js/fx.js`: animations and rewards: XP, levels, streaks and achievements (saved under `jee-stats`), confetti, toasts, count-up numbers and reveal on scroll
+- `js/tests.js` and `css/tests.css`: mock tests (attempts are saved in localStorage under `jee-tests`; `js/app.js` passes
+  `#/tests…` routes to it and shares its helpers as `JEE.app`)
 - `js/sims.js`: the 15 simulations (loaded only when one is on screen); `SIMS` in `js/app.js` lists them and the book sections they appear in
 - `css/fx.css`: the animation, Lab, progress-page and simulation styles
 - `js/lessons/`: one lesson file per chapter (63 in total)

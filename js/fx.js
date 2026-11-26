@@ -16,7 +16,7 @@
   // ---------- study stats: { xp, correct, answered, cards, run, bestRun, days: {date: actions}, ach: {id: date},
   // got: {question or card key: 1} (XP is given once per item), subj: {subject: answered}, simSeen: {id: 1} } ----------
   var S = load('jee-stats', null) || {};
-  ['xp', 'correct', 'answered', 'cards', 'run', 'bestRun', 'chapters', 'perfect', 'daily'].forEach(function (k) { if (typeof S[k] !== 'number') S[k] = 0; });
+  ['xp', 'correct', 'answered', 'cards', 'run', 'bestRun', 'chapters', 'perfect', 'daily', 'tests'].forEach(function (k) { if (typeof S[k] !== 'number') S[k] = 0; });
   ['days', 'ach', 'got', 'subj', 'simSeen', 'perfectCh'].forEach(function (k) { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
   function persist() { save('jee-stats', S); }
 
@@ -50,7 +50,9 @@
     { id: 'lab5', icon: 'microscope', t: 'Lab rat', d: 'Play with 5 simulations', ok: function () { return Object.keys(S.simSeen).length >= 5; } },
     { id: 'daily', icon: 'lightbulb', t: 'Daily thinker', d: 'Solve a problem of the day', ok: function () { return S.daily >= 1; } },
     { id: 'owl', icon: 'sun', t: 'Night owl', d: 'Study after 11 pm', ok: function () { var h = new Date().getHours(); return h >= 23 || h < 4; } },
-    { id: 'lvl5', icon: 'graduation-cap', t: 'Rising star', d: 'Reach level 5', ok: function () { return levelOf(S.xp) >= 5; } }
+    { id: 'lvl5', icon: 'graduation-cap', t: 'Rising star', d: 'Reach level 5', ok: function () { return levelOf(S.xp) >= 5; } },
+    { id: 'test1', icon: 'timer', t: 'Test taker', d: 'Finish a mock test', ok: function () { return S.tests >= 1; } },
+    { id: 'club200', icon: 'trophy', t: '200 club', d: 'Score 200 or more in a full JEE Main mock', ok: function () { return (S.bestMock || 0) >= 200; } }
   ];
 
   // ---------- rewards ----------
@@ -77,6 +79,11 @@
       if (!S.got['daily:' + today]) { S.got['daily:' + today] = 1; S.daily++; gain = 15; }
     } else if (kind === 'sim') {
       if (!S.simSeen[o.id]) { S.simSeen[o.id] = 1; gain = 5; }
+    } else if (kind === 'test') {
+      S.tests++;
+      gain = 2 * (o.right || 0) + (o.full ? 30 : 0);
+      if (o.full) S.bestMock = Math.max(S.bestMock == null ? -999 : S.bestMock, o.score);
+      toast(icon('timer') + '<b>Test submitted.</b> +' + gain + ' XP: 2 for each right answer' + (o.full ? ', +30 for finishing a full mock' : '') + '.', 'level', 4000);
     } else if (kind === 'perfect') {
       if (!S.perfectCh[o.key]) { S.perfectCh[o.key] = 1; S.perfect++; gain = 100; }
     }
@@ -237,6 +244,7 @@
     var H = innerHeight;
     root.querySelectorAll(REVEAL).forEach(function (el) {
       if (el.matches('.book-sec, .theory, .outline-card, .toc, .ch-hero, .tab-body')) return;   // too tall: reveal what is inside
+      if (el.closest('.exam')) return;   // the exam screen has a fixed drawer; leave it alone
       if (el.parentElement && el.parentElement.closest('.reveal')) return;
       if (el.getBoundingClientRect().top < H - 20) return;   // already on screen: the page-enter animation covers it
       el.classList.add('reveal');
