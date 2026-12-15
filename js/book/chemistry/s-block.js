@@ -134,7 +134,10 @@ JEE.book('chemistry', 's-block', {
       { h3: R`Physical properties and flame colours` },
       R`They are silvery-white, soft (cut with a knife), light metals with low melting and boiling points, because the metallic bond (one electron per atom) is weak. Density generally increases down the group, but K is lighter than Na. They colour a flame: the energy of the flame excites the outer electron, and light of a characteristic wavelength is emitted when it falls back. Because they lose electrons so easily, Cs and K are used in <b>photoelectric cells</b>.`,
       { mistake: R`Saying density increases steadily down group 1. K (0.86) is less dense than Na (0.97), because its atomic size increases more than its mass.` },
-      { check: { q: R`Why do alkali metals show only the +1 oxidation state?`, ans: R`Removing a second electron would break a stable noble-gas core; IE₂ is extremely high.` } }
+      { check: { q: R`Why do alkali metals show only the +1 oxidation state?`, ans: R`Removing a second electron would break a stable noble-gas core; IE₂ is extremely high.` } },
+      { ex: { q: R`Densities rise down group 1, but potassium (0.86 g cm⁻³) is less dense than sodium (0.97 g cm⁻³). Why?`,
+        steps: [R`Density = mass/volume. Usually the increase in atomic mass down the group outweighs the increase in atomic volume.`, R`From Na to K, the atomic volume increases unusually sharply (the extra 3s→4s shell and much larger radius), so the volume effect wins.`],
+        ans: R`K has an unusually large atomic volume compared with its mass` } }
     ] },
 
     { h: R`Group 2: the alkaline earth metals`, t: [0], blocks: [
@@ -159,7 +162,10 @@ JEE.book('chemistry', 's-block', {
       R`Group 2: Be and Mg are kinetically inert to air and water because of a protective oxide film. Powdered Be burns to BeO and Be₃N₂; Mg burns with a dazzling white light (used in flash bulbs). Ca, Sr and Ba react with cold water; Mg reacts with hot water or steam; Be does not react even with steam.`,
       { ex: { q: R`How many litres of O₂ at STP are released when 7.8 g of Na₂O₂ reacts with water?`,
         steps: [R`2Na₂O₂ + 2H₂O → 4NaOH + O₂`, R`7.8/78 = 0.1 mol Na₂O₂, giving 0.05 mol O₂.`, R`0.05 × 22.4 = 1.12 L.`], ans: R`1.12 L` } },
-      { check: { q: R`Which alkali metal forms a nitride directly?`, ans: R`Lithium (Li₃N).` } }
+      { check: { q: R`Which alkali metal forms a nitride directly?`, ans: R`Lithium (Li₃N).` } },
+      { ex: { q: R`Explain why Li forms mainly the oxide, Na the peroxide, and K, Rb, Cs the superoxides when burnt in air.`,
+        steps: [R`The large peroxide (O₂²⁻) and superoxide (O₂⁻) ions are stabilised in a lattice by large cations of low polarising power.`, R`The tiny Li⁺ polarises and destabilises large anions, so it forms the small oxide ion O²⁻. Na⁺ is larger and stabilises O₂²⁻; K⁺ and larger stabilise O₂⁻.`],
+        ans: R`stability of large anions increases with cation size: Li₂O, Na₂O₂, KO₂` } }
     ] },
 
     { h: R`Reactivity towards dihydrogen, halogens and acids`, t: [1], blocks: [
@@ -189,7 +195,13 @@ JEE.book('chemistry', 's-block', {
       R`Alkali metals (and Ca, Sr, Ba) dissolve in liquid ammonia to give deep <b>blue</b> solutions that conduct electricity:`,
       { fig: figAmmonia, cap: R`Both the metal ion and the released electron are surrounded by ammonia molecules.` },
       R`The blue colour comes from the <b>ammoniated electron</b>, which absorbs light in the red region of the visible spectrum. The solutions are paramagnetic (unpaired electrons) and strongly reducing. On standing they slowly liberate hydrogen: M⁺ + e⁻ + NH₃ → MNH₂ + ½H₂ (forming the amide). In concentrated solutions the colour changes to <b>bronze</b> and the solution becomes diamagnetic, because the free electrons pair up and form metal-ion clusters.`,
-      { check: { q: R`What causes the blue colour of sodium in liquid ammonia?`, ans: R`Ammoniated (solvated) electrons, which absorb in the red part of the spectrum.` } }
+      { check: { q: R`What causes the blue colour of sodium in liquid ammonia?`, ans: R`Ammoniated (solvated) electrons, which absorb in the red part of the spectrum.` } },
+      { derive: R`Why sodium in liquid ammonia is blue, conducting and paramagnetic`, steps: [
+        R`Sodium dissolves by losing its outer electron: \(\text{Na} + (x + y)\text{NH}_3 \rightarrow [\text{Na(NH}_3)_x]^+ + [e(\text{NH}_3)_y]^-\). Both the cation and the electron are surrounded (solvated) by ammonia molecules.`,
+        R`The solvated electron absorbs light in the red–orange part of the spectrum, so the solution looks <b>blue</b>.`,
+        R`The ammoniated cations and electrons are mobile charge carriers, so the solution <b>conducts electricity</b>. Each solvated electron is unpaired, so the dilute solution is <b>paramagnetic</b>.`,
+        R`On concentrating (above about 3 M), the electrons pair up, the solution turns bronze-coloured and becomes diamagnetic. On standing, the solution slowly liberates hydrogen and forms sodium amide: \(\text{Na}^+ + e^- + \text{NH}_3 \rightarrow \text{NaNH}_2 + \tfrac12\text{H}_2\).`
+      ], open: true }
     ] },
 
     { h: R`Oxides and hydroxides`, t: [3], blocks: [
@@ -207,7 +219,10 @@ JEE.book('chemistry', 's-block', {
       { fig: figPolar, cap: R`Fajans' rules: a small, highly charged cation and a large anion give more covalent character.` },
       R`Group 2 halides: except for Be, they are ionic. <b>BeCl₂</b> is covalent: polymeric in the solid, a dimer in the vapour, and a linear monomer above about 1200 K. Group 2 fluorides are much less soluble than the chlorides (CaF₂ occurs as the mineral fluorite).`,
       { fig: figBeCl2, cap: R`BeCl₂ has a chain structure in the solid and a bridged dimer in the vapour.` },
-      { check: { q: R`Why is LiCl soluble in ethanol, unlike NaCl?`, ans: R`The small Li⁺ polarises Cl⁻, giving LiCl appreciable covalent character.` } }
+      { check: { q: R`Why is LiCl soluble in ethanol, unlike NaCl?`, ans: R`The small Li⁺ polarises Cl⁻, giving LiCl appreciable covalent character.` } },
+      { ex: { q: R`Arrange LiF, LiCl, LiBr and LiI in order of increasing solubility in water.`,
+        steps: [R`For a fixed small cation, the lattice enthalpy is largest with the smallest anion, F⁻, and falls sharply with larger anions.`, R`The hydration enthalpy changes less, so solubility rises as the anion gets larger. LiF has a very high lattice energy and is almost insoluble.`],
+        ans: R`LiF < LiCl < LiBr < LiI` } }
     ] },
 
     { h: R`Salts of oxoacids: carbonates, sulphates and nitrates`, t: [3], blocks: [
@@ -226,7 +241,10 @@ JEE.book('chemistry', 's-block', {
         [R`Basic strength of hydroxides`, R`increases`, R`M–OH bond becomes more ionic`]] } },
       { ex: { q: R`10 g of CaCO₃ is heated strongly. Find the mass of the residue and the volume of CO₂ at STP.`,
         steps: [R`CaCO₃ → CaO + CO₂`, R`10/100 = 0.1 mol, giving 0.1 × 56 = 5.6 g CaO and 0.1 × 22.4 = 2.24 L CO₂.`], ans: R`5.6 g CaO; 2.24 L CO₂` } },
-      { check: { q: R`Which is more soluble in water: BeSO₄ or BaSO₄? Why?`, ans: R`BeSO₄: the tiny Be²⁺ has a huge hydration enthalpy that beats its lattice enthalpy.` } }
+      { check: { q: R`Which is more soluble in water: BeSO₄ or BaSO₄? Why?`, ans: R`BeSO₄: the tiny Be²⁺ has a huge hydration enthalpy that beats its lattice enthalpy.` } },
+      { ex: { q: R`Arrange in order of increasing thermal stability: BeCO₃, MgCO₃, CaCO₃, BaCO₃.`,
+        steps: [R`A small, highly charged cation polarises the large carbonate ion, distorting it towards CO₂ + O²⁻ and making decomposition easier.`, R`Polarising power falls down the group as the cation gets larger, so the carbonate becomes more stable. Decomposition temperatures: BeCO₃ < 373 K, MgCO₃ about 813 K, CaCO₃ about 1173 K, BaCO₃ about 1633 K.`],
+        ans: R`BeCO₃ < MgCO₃ < CaCO₃ < BaCO₃` } }
     ] },
 
     { h: R`Anomalous behaviour of lithium`, t: [4], blocks: [
@@ -278,7 +296,15 @@ JEE.book('chemistry', 's-block', {
       R`<b>Calcium oxide (quicklime)</b> is made by heating limestone in a rotary kiln at 1070–1270 K: CaCO₃ ⇌ CaO + CO₂. CO₂ is removed to drive the reaction forward. It is a white, basic solid that reacts with water to form slaked lime (slaking, highly exothermic): CaO + H₂O → Ca(OH)₂. As a basic oxide, it combines with acidic oxides: CaO + SiO₂ → CaSiO₃ (slag). It is used in cement, sugar purification and drying of gases.`,
       R`<b>Calcium hydroxide (slaked lime)</b> is a white powder, sparingly soluble in water. A clear solution is <b>lime water</b>, and a suspension is <b>milk of lime</b>. Lime water turns milky with CO₂ (insoluble CaCO₃), and the milkiness disappears with excess CO₂ (soluble Ca(HCO₃)₂). Milk of lime reacts with chlorine to give <b>bleaching powder</b>: 2Ca(OH)₂ + 2Cl₂ → CaCl₂ + Ca(OCl)₂ + 2H₂O. It is used in mortar, whitewash and as a disinfectant.`,
       R`<b>Calcium carbonate</b> occurs as limestone, chalk and marble. It is made by passing CO₂ through slaked lime, or by adding Na₂CO₃ to CaCl₂. It decomposes to CaO and CO₂ at about 1200 K and dissolves in dilute acids with effervescence. It is used in building materials, as a flux in iron extraction, and (precipitated) in toothpaste and as an antacid.`,
-      { check: { q: R`Why does lime water turn milky with CO₂ and then clear again with excess CO₂?`, ans: R`First insoluble CaCO₃ forms; excess CO₂ converts it to soluble Ca(HCO₃)₂.` } }
+      { check: { q: R`Why does lime water turn milky with CO₂ and then clear again with excess CO₂?`, ans: R`First insoluble CaCO₃ forms; excess CO₂ converts it to soluble Ca(HCO₃)₂.` } },
+      { derive: R`Lime: from limestone to quicklime and slaked lime`, steps: [
+        R`Heating limestone in a lime kiln at about 1070–1270 K: \(\text{CaCO}_3 \rightleftharpoons \text{CaO} + \text{CO}_2\). The CO₂ is swept away, so the equilibrium moves to the right (Le Chatelier).`,
+        R`Adding water to quicklime (slaking) is strongly exothermic: \(\text{CaO} + \text{H}_2\text{O} \rightarrow \text{Ca(OH)}_2\).`,
+        R`Lime water (a clear solution of Ca(OH)₂) turns milky with CO₂: \(\text{Ca(OH)}_2 + \text{CO}_2 \rightarrow \text{CaCO}_3\downarrow + \text{H}_2\text{O}\). Excess CO₂ makes it clear again by forming soluble calcium hydrogencarbonate: \(\text{CaCO}_3 + \text{CO}_2 + \text{H}_2\text{O} \rightarrow \text{Ca(HCO}_3)_2\).`
+      ], open: true },
+      { ex: { q: R`How does mortar (lime + sand + water) harden on exposure to air?`,
+        steps: [R`The slaked lime in the mortar slowly absorbs CO₂ from the air.`, R`Ca(OH)₂ + CO₂ → CaCO₃ + H₂O: hard calcium carbonate binds the sand grains together, and the water evaporates.`],
+        ans: R`by conversion of Ca(OH)₂ to CaCO₃ with atmospheric CO₂` } }
     ] },
 
     { h: R`Calcium sulphate and plaster of Paris`, t: [6], blocks: [
@@ -288,7 +314,12 @@ JEE.book('chemistry', 's-block', {
       R`<b>Cement</b> (Portland cement) is also a calcium product: limestone and clay are heated to about 1800 K, giving <b>clinker</b> (mainly dicalcium and tricalcium silicates, and tricalcium aluminate), which is ground with 2–3% gypsum to slow down setting.`,
       { ex: { q: R`What percentage of its mass does gypsum lose when converted to plaster of Paris?`,
         steps: [R`CaSO₄·2H₂O (172) → CaSO₄·½H₂O (145) + 1½H₂O (27)`, R`27/172 × 100 = 15.7%.`], ans: R`≈ 15.7%` } },
-      { check: { q: R`What is dead-burnt plaster and why is it useless for casts?`, ans: R`Anhydrous CaSO₄, formed above 393 K; it does not set when mixed with water.` } }
+      { check: { q: R`What is dead-burnt plaster and why is it useless for casts?`, ans: R`Anhydrous CaSO₄, formed above 393 K; it does not set when mixed with water.` } },
+      { derive: R`Water lost in making plaster of Paris`, steps: [
+        R`Gypsum is CaSO₄·2H₂O. Heating to 393 K removes three-quarters of the water: two formula units of gypsum contain 4H₂O, and the product, CaSO₄·½H₂O, keeps only 1 H₂O for every two CaSO₄.`,
+        R`So \(2\text{CaSO}_4\cdot2\text{H}_2\text{O} \rightarrow 2\text{CaSO}_4\cdot\tfrac12\text{H}_2\text{O} + 3\text{H}_2\text{O}\).`,
+        R`Mixed with water, it takes the water back and sets to a hard mass of interlocking gypsum crystals, expanding slightly as it does so, which is why it fills a mould sharply. Heating above 393 K gives anhydrous CaSO₄ ("dead burnt plaster"), which no longer sets.`
+      ], open: true }
     ] },
 
     { h: R`Uses and biological importance of s-block elements`, t: [5, 6], blocks: [

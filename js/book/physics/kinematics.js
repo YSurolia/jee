@@ -324,7 +324,19 @@ JEE.book('physics', 'kinematics', {
         ans: R`18 m/s²` } },
       { mistake: R`Using the constant-acceleration equations when the acceleration changes (for example a = 3t). Then you must use calculus, as above.` },
       { tip: R`For motion under gravity, fix the sign convention once (say upward positive, a = −g) and use it for every quantity, including the final displacement, which may be negative if the body ends below its starting point.` },
-      { check: { q: R`A stone is dropped from a height of 45 m. How long does it take to reach the ground? (g = 10 m/s²)`, ans: R`\(45 = \frac12\times10\times t^2\), so \(t^2 = 9\) and t = 3 s.` } }
+      { check: { q: R`A stone is dropped from a height of 45 m. How long does it take to reach the ground? (g = 10 m/s²)`, ans: R`\(45 = \frac12\times10\times t^2\), so \(t^2 = 9\) and t = 3 s.` } },
+      { derive: R`Distance covered in the nth second`, steps: [
+        R`The distance in the nth second is the distance covered in n seconds minus that covered in (n − 1) seconds: \(s_n = s(n) - s(n - 1)\).`,
+        R`Using \(s = ut + \tfrac12at^2\): \(s_n = \left[un + \tfrac12an^2\right] - \left[u(n - 1) + \tfrac12a(n - 1)^2\right]\).`,
+        R`Simplifying: \(s_n = u + \tfrac12a\left[n^2 - (n - 1)^2\right] = u + \dfrac a2(2n - 1)\).`,
+        R`Although it looks like a distance equals a speed, the "1 second" interval is hidden in it, so the units do work out. For a body starting from rest, the distances in successive seconds are in the ratio 1 : 3 : 5 : 7 …, Galileo's law of odd numbers.`
+      ], open: true },
+      { derive: R`The equations of motion by calculus`, steps: [
+        R`Start from \(a = \dfrac{dv}{dt}\) with a constant. Integrating from 0 to t: \(v - u = at\), so \(v = u + at\).`,
+        R`Then \(\dfrac{ds}{dt} = u + at\). Integrating again: \(s = ut + \tfrac12at^2\).`,
+        R`Writing \(a = \dfrac{dv}{dt} = \dfrac{dv}{ds}\dfrac{ds}{dt} = v\dfrac{dv}{ds}\) and integrating \(v\,dv = a\,ds\): \(\tfrac12(v^2 - u^2) = as\), so \(v^2 = u^2 + 2as\).`,
+        R`The same method handles non-constant acceleration, where the three equations do not apply: for example, if a depends on v or s, use \(a = v\dfrac{dv}{ds}\) and integrate.`
+      ] }
     ] },
 
     { h: R`Position–time graphs`, t: [4], blocks: [
@@ -359,7 +371,8 @@ JEE.book('physics', 'kinematics', {
       { ex: { q: R`Two trains, each 100 m long, run on parallel tracks at 54 km/h and 36 km/h. How long do they take to pass each other completely if they move (a) in opposite directions (b) in the same direction?`,
         steps: [R`The speeds are 15 m/s and 10 m/s. To pass completely, one train must cover both lengths relative to the other: 100 + 100 = 200 m.`, R`(a) Relative speed = 15 + 10 = 25 m/s, so the time is 200/25 = 8 s.`, R`(b) Relative speed = 15 − 10 = 5 m/s, so the time is 200/5 = 40 s.`],
         ans: R`(a) 8 s (b) 40 s` } },
-      { check: { q: R`Two cars approach each other at 40 km/h and 50 km/h. How fast does one appear to move to the driver of the other?`, ans: R`40 + 50 = 90 km/h.` } }
+      { check: { q: R`Two cars approach each other at 40 km/h and 50 km/h. How fast does one appear to move to the driver of the other?`, ans: R`40 + 50 = 90 km/h.` } },
+      R`A useful way to handle problems with two moving bodies is to imagine sitting on one of them. In that frame it is at rest, and the other moves with the <b>relative</b> velocity and relative acceleration. If both fall freely, their relative acceleration is zero (both have g), so one sees the other move in a straight line at constant speed. This makes "when do two stones thrown at different times meet?" a simple problem: divide the initial separation by the relative velocity.`
     ] },
 
     { h: R`Scalars and vectors`, t: [6], blocks: [
@@ -439,7 +452,15 @@ JEE.book('physics', 'kinematics', {
         steps: [R`Vertical: \(80 = \frac12\times10\times t^2\), so \(t^2 = 16\) and t = 4 s.`, R`Horizontal: x = 15 × 4 = 60 m from the foot of the cliff.`, R`On landing: \(v_x = 15\) m/s and \(v_y = 10\times4 = 40\) m/s, so \(v = \sqrt{225 + 1600} = \sqrt{1825}\).`],
         ans: R`After 4 s, 60 m from the foot of the cliff, at about 42.7 m/s` } },
       { mistake: R`Saying the velocity is zero at the highest point. Only the vertical part is zero; the ball is still moving sideways at \(u\cos\theta\).` },
-      { check: { q: R`For which angle of projection is the range the greatest, and what is that range?`, ans: R`45°, giving \(R_{max} = u^2/g\).` } }
+      { check: { q: R`For which angle of projection is the range the greatest, and what is that range?`, ans: R`45°, giving \(R_{max} = u^2/g\).` } },
+      { derive: R`Maximum range and complementary angles`, steps: [
+        R`\(R = \dfrac{u^2\sin2\theta}{g}\). Since sin 2θ ≤ 1, the greatest range is \(R_{\max} = \dfrac{u^2}{g}\), reached when 2θ = 90°, i.e. θ = 45°.`,
+        R`Because \(\sin2\theta = \sin(180° - 2\theta) = \sin2(90° - \theta)\), the angles θ and 90° − θ give the <b>same range</b>: 30° and 60°, or 15° and 75°.`,
+        R`For these two angles the heights differ: \(H_1 + H_2 = \dfrac{u^2}{2g}\) and \(R = 4\sqrt{H_1H_2}\), and the times of flight satisfy \(T_1T_2 = \dfrac{2R}{g}\).`
+      ] },
+      { ex: { q: R`A ball is thrown at 20 m s⁻¹. At what angles will it land 20 m away (g = 10 m s⁻²)?`,
+        steps: [R`\(\sin2\theta = \dfrac{Rg}{u^2} = \dfrac{20 \times 10}{400} = 0.5\).`, R`2θ = 30° or 150°.`],
+        ans: R`15° or 75°` } }
     ] },
 
     { h: R`Uniform circular motion`, t: [9], blocks: [

@@ -206,7 +206,15 @@ JEE.book('physics', 'current-electricity', {
       { ex: { q: R`A wire is stretched to twice its length (its volume stays the same). How does its resistance change?`,
         steps: [R`Volume Al is constant, so if l doubles, A halves.`, R`\(R' = \rho\dfrac{2l}{A/2} = 4R\).`], ans: R`It becomes 4 times larger (R ∝ l² when stretched)` } },
       { tip: R`For a stretched wire, \(R\propto l^2\propto1/A^2\propto1/r^4\). A small percentage stretch x% raises R by about 2x%.` },
-      { check: { q: R`Two wires of the same material have the same length; one has twice the diameter. Compare their resistances.`, ans: R`The thicker one has 4 times the area, so 1/4 of the resistance.` } }
+      { check: { q: R`Two wires of the same material have the same length; one has twice the diameter. Compare their resistances.`, ans: R`The thicker one has 4 times the area, so 1/4 of the resistance.` } },
+      { derive: R`Why R = ρL/A`, steps: [
+        R`Think of the wire as many identical short slices joined end to end. Doubling the length doubles the number of slices in series, so R ∝ L.`,
+        R`Think of it as many identical thin strands side by side. Doubling the cross-section doubles the number of strands in parallel, which halves R, so R ∝ 1/A.`,
+        R`Together \(R \propto \dfrac LA\), and the constant of proportionality, which depends only on the material and temperature, is the resistivity: \(R = \dfrac{\rho L}{A}\). From the drift model, \(\rho = \dfrac{m}{ne^2\tau}\).`
+      ], open: true },
+      { ex: { q: R`A wire of resistance R is stretched uniformly to three times its length. Find its new resistance.`,
+        steps: [R`The volume is unchanged, so if L becomes 3L, A becomes A/3.`, R`\(R' = \dfrac{\rho(3L)}{A/3} = 9\dfrac{\rho L}{A}\).`],
+        ans: R`9R (in general n² R for stretching by a factor n)` } }
     ] },
 
     { h: R`Colour code of carbon resistors`, t: [5], blocks: [
@@ -236,7 +244,12 @@ JEE.book('physics', 'current-electricity', {
         steps: [R`\(R = 10[1 + 4\times10^{-3}\times50]\).`], ans: R`12 Ω` } },
       { ex: { q: R`A platinum resistance thermometer reads 100 Ω at 0 °C and 139 Ω at 100 °C. What is the temperature when it reads 119.5 Ω?`,
         steps: [R`The change is linear: \(t = \dfrac{119.5 - 100}{139 - 100}\times100\).`], ans: R`50 °C` } },
-      { check: { q: R`Why does a bulb's filament draw a larger current just after switching on than later?`, ans: R`When cold, its resistance is much lower; as it heats up, R rises and the current falls.` } }
+      { check: { q: R`Why does a bulb's filament draw a larger current just after switching on than later?`, ans: R`When cold, its resistance is much lower; as it heats up, R rises and the current falls.` } },
+      { derive: R`Linear temperature dependence R = R₀(1 + αΔT)`, steps: [
+        R`In a metal, n hardly changes with temperature, but the ions vibrate more strongly, so electrons collide more often and the relaxation time τ falls. Since \(\rho = \dfrac{m}{ne^2\tau}\), ρ rises.`,
+        R`Over a moderate range the rise is close to linear. Defining the temperature coefficient as the fractional change per kelvin, \(\alpha = \dfrac{1}{R_0}\dfrac{dR}{dT}\), gives \(R_T = R_0(1 + \alpha\Delta T)\).`,
+        R`For semiconductors, n increases steeply with temperature (more electrons are freed from bonds), which outweighs the fall in τ, so their resistance <b>decreases</b> as they get hotter: α is negative.`
+      ] }
     ] },
 
     { h: R`Resistors in series and in parallel`, t: [6], blocks: [
@@ -278,7 +291,15 @@ JEE.book('physics', 'current-electricity', {
       { tip: R`Which formula to use? For resistors in <b>series</b> (same I), use \(P = I^2R\): the larger resistor dissipates more. In <b>parallel</b> (same V), use \(P = V^2/R\): the smaller resistor dissipates more.` },
       { ex: { q: R`100 W and 60 W bulbs (both 220 V) are connected in series across 220 V. Which glows brighter?`,
         steps: [R`R = 484 Ω and 807 Ω. In series the current is the same, so \(P = I^2R\) is larger for the larger R.`, R`I = 220/1291 ≈ 0.17 A: P ≈ 14 W and 23 W.`], ans: R`The 60 W bulb glows brighter` } },
-      { check: { q: R`A heater coil is cut to half its length. Connected to the same supply, what happens to its power?`, ans: R`R halves, so P = V²/R doubles.` } }
+      { check: { q: R`A heater coil is cut to half its length. Connected to the same supply, what happens to its power?`, ans: R`R halves, so P = V²/R doubles.` } },
+      { derive: R`Electric power P = VI = I²R = V²/R`, steps: [
+        R`Moving a charge q through a potential difference V transfers energy qV. In time t, the charge passing is q = It, so the energy transferred is W = VIt.`,
+        R`Power is energy per unit time: \(P = \dfrac{W}{t} = VI\).`,
+        R`For a resistor, Ohm's law V = IR gives \(P = I^2R = \dfrac{V^2}{R}\). Use \(I^2R\) when the current is common (series) and \(\dfrac{V^2}{R}\) when the voltage is common (parallel).`
+      ], open: true },
+      { ex: { q: R`Two bulbs rated 100 W, 220 V and 60 W, 220 V are connected in series across 220 V. Which glows brighter?`,
+        steps: [R`R = V²/P: 100 W bulb 484 Ω; 60 W bulb 807 Ω.`, R`In series the current is the same, so P = I²R is larger for the larger resistance.`],
+        ans: R`the 60 W bulb glows brighter` } }
     ] },
 
     { h: R`Heating effect of current (Joule's law)`, t: [4], blocks: [
@@ -304,7 +325,12 @@ JEE.book('physics', 'current-electricity', {
         steps: [R`\(I = \dfrac{1.5}{2.5 + 0.5} = 0.5\) A.`, R`V = 1.5 − 0.5 × 0.5. Short circuit: E/r = 1.5/0.5.`], ans: R`0.5 A; 1.25 V; 3 A` } },
       { adv: R`<b>Maximum power transfer.</b> The power delivered to R is \(P = \dfrac{E^2R}{(R + r)^2}\). Setting dP/dR = 0 gives <b>R = r</b>, when \(P_{max} = \dfrac{E^2}{4r}\) and the efficiency is only 50%.` },
       { fig: figPR, cap: R`The power in the external resistor is greatest when R equals the internal resistance r.` },
-      { check: { q: R`A voltmeter across a cell reads 1.5 V on open circuit and 1.2 V when the cell sends current through a 4 Ω resistor. Find r.`, ans: R`I = 1.2/4 = 0.3 A; r = (1.5 − 1.2)/0.3 = 1 Ω.` } }
+      { check: { q: R`A voltmeter across a cell reads 1.5 V on open circuit and 1.2 V when the cell sends current through a 4 Ω resistor. Find r.`, ans: R`I = 1.2/4 = 0.3 A; r = (1.5 − 1.2)/0.3 = 1 Ω.` } },
+      { derive: R`Maximum power transfer`, steps: [
+        R`A cell of emf ε and internal resistance r drives current \(I = \dfrac{\varepsilon}{R + r}\) through a load R. The power delivered to the load is \(P = I^2R = \dfrac{\varepsilon^2R}{(R + r)^2}\).`,
+        R`Setting \(\dfrac{dP}{dR} = 0\): \(\varepsilon^2\dfrac{(R + r)^2 - 2R(R + r)}{(R + r)^4} = 0\), so \(R + r = 2R\), i.e. R = r.`,
+        R`The maximum power is \(P_{\max} = \dfrac{\varepsilon^2}{4r}\). At this point the efficiency is only 50%: as much power is wasted inside the cell as is delivered to the load.`
+      ] }
     ] },
 
     { h: R`Combination of cells`, t: [9], blocks: [
@@ -318,7 +344,12 @@ JEE.book('physics', 'current-electricity', {
       { adv: R`<b>Two different cells in parallel</b> (E₁, r₁ and E₂, r₂, like terminals together) are equivalent to one cell with \[E_{eq} = \frac{E_1r_2 + E_2r_1}{r_1 + r_2},\qquad r_{eq} = \frac{r_1r_2}{r_1 + r_2}\]` },
       { ex: { q: R`Four cells, each 1.5 V and 0.5 Ω, drive current through a 4 Ω resistor. Find the current when they are (a) in series (b) in parallel.`,
         steps: [R`(a) \(I = \dfrac{6}{4 + 2}\).`, R`(b) \(I = \dfrac{1.5}{4 + 0.125}\).`], ans: R`(a) 1 A (b) ≈ 0.36 A` } },
-      { check: { q: R`Three identical cells are in series, but one is reversed. What are the net emf and internal resistance?`, ans: R`E (= E + E − E) and 3r.` } }
+      { check: { q: R`Three identical cells are in series, but one is reversed. What are the net emf and internal resistance?`, ans: R`E (= E + E − E) and 3r.` } },
+      { derive: R`Equivalent emf and internal resistance of cells`, steps: [
+        R`<b>Series</b>: emfs add (with signs) and internal resistances add: \(\varepsilon_{eq} = \varepsilon_1 + \varepsilon_2\), \(r_{eq} = r_1 + r_2\).`,
+        R`<b>Parallel</b>: the terminal voltage V is common. For each cell \(I_i = \dfrac{\varepsilon_i - V}{r_i}\), and the total current is \(I = \sum I_i\).`,
+        R`Solving for V: \(V = \dfrac{\sum \varepsilon_i/r_i}{\sum 1/r_i} - I\dfrac{1}{\sum 1/r_i}\), which has the form \(V = \varepsilon_{eq} - Ir_{eq}\) with \[\varepsilon_{eq} = \frac{\varepsilon_1/r_1 + \varepsilon_2/r_2}{1/r_1 + 1/r_2}, \quad \frac{1}{r_{eq}} = \frac1{r_1} + \frac1{r_2}.\]`
+      ] }
     ] },
 
     { h: R`Kirchhoff's laws`, t: [10], blocks: [
@@ -364,7 +395,11 @@ JEE.book('physics', 'current-electricity', {
         steps: [R`\(\rho = \dfrac{6\times\pi\times(0.25\times10^{-3})^2}{1}\).`], ans: R`≈ 1.2 × 10⁻⁶ Ω m (like nichrome)` } },
       { points: [R`The balance point should be near the middle of the wire, where the bridge is most sensitive and end errors matter least.`, R`<b>End corrections:</b> extra resistance at the ends of the wire (contacts, strip) is removed by swapping R and S and averaging.`, R`Current should flow only briefly, so the wire does not heat up and change its resistance.`] },
       { adv: R`<b>Post office box.</b> A compact Wheatstone bridge with plug-in resistances. Two ratio arms (P and Q) have 10, 100 and 1000 Ω coils, and the third arm R has resistances from 1 Ω to 5000 Ω. With P/Q = 10/10, 100/10 or 1000/10, R is adjusted until the galvanometer deflection reverses direction; the unknown is then \(S = R\dfrac QP\), found to 1, 0.1 or 0.01 Ω in successive steps. The battery key is pressed before the galvanometer key to avoid a self-induced kick.` },
-      { check: { q: R`In a metre bridge, the balance point is at 50 cm. What can you say about R and S?`, ans: R`They are equal.` } }
+      { check: { q: R`In a metre bridge, the balance point is at 50 cm. What can you say about R and S?`, ans: R`They are equal.` } },
+      { derive: R`Metre bridge balance condition`, steps: [
+        R`The metre bridge is a Wheatstone bridge. Two arms are the known resistance R and the unknown X; the other two are the lengths l and (100 − l) cm of a uniform wire, whose resistances are \(\lambda l\) and \(\lambda(100 - l)\), with λ the resistance per cm.`,
+        R`At balance, \(\dfrac{X}{R} = \dfrac{\lambda l}{\lambda(100 - l)} = \dfrac{l}{100 - l}\), measuring l from the end next to X. The λ cancels, so the wire's resistance need not be known, only that it is uniform.`
+      ], open: true }
     ] }
   ],
   summary: [

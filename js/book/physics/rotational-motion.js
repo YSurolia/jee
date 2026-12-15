@@ -145,7 +145,12 @@ JEE.book('physics', 'rotational-motion', {
         steps: [R`The first half lands at R/2 (directly below the top). The CM still lands at R.`, R`\(\dfrac{m\cdot\frac R2 + m\cdot x}{2m} = R\), so \(x = \dfrac{3R}{2}\).`], ans: R`At 3R/2 from the launch point` } },
       { ex: { q: R`A 60 kg man walks 4 m from one end of a 240 kg boat to the other, on still water. How far does the boat move?`,
         steps: [R`No horizontal external force, so the CM stays where it is. If the boat moves back by D, the man moves forward 4 − D relative to the water.`, R`60(4 − D) = 240D, so 300D = 240.`], ans: R`0.8 m backwards` } },
-      { check: { q: R`A man walks from one end of a boat to the other on still water. What happens to the CM of the man–boat system?`, ans: R`It stays at rest (no horizontal external force); the boat moves backward.` } }
+      { check: { q: R`A man walks from one end of a boat to the other on still water. What happens to the CM of the man–boat system?`, ans: R`It stays at rest (no horizontal external force); the boat moves backward.` } },
+      { derive: R`The centre of mass moves as if all external forces acted on it`, steps: [
+        R`By definition \(M\vec R_{cm} = \sum m_i\vec r_i\). Differentiating twice: \(M\vec a_{cm} = \sum m_i\vec a_i = \sum \vec F_i\), where \(\vec F_i\) is the total force on particle i.`,
+        R`Each \(\vec F_i\) is the sum of external forces and internal forces from the other particles. Internal forces come in equal and opposite pairs (Newton's third law), so they cancel in the sum.`,
+        R`So \(M\vec a_{cm} = \vec F_{\text{ext}}\). If the net external force is zero, the centre of mass moves with constant velocity, however the parts move relative to each other, as when a shell explodes in flight.`
+      ], open: true }
     ] },
 
     { h: R`Rotational kinematics`, t: [7], blocks: [
@@ -156,7 +161,8 @@ JEE.book('physics', 'rotational-motion', {
         steps: [R`\(\omega = 2\times5 = 10\) rad/s; \(\theta = \frac12\times2\times25 = 25\) rad.`, R`Revolutions = 25/(2π).`], ans: R`10 rad/s; 25 rad ≈ 4 revolutions` } },
       { ex: { q: R`A fan turning at 1200 rpm is switched off and stops uniformly in 20 s. Find its angular deceleration and the number of turns it makes before stopping.`,
         steps: [R`ω₀ = 1200 × 2π/60 = 40π rad/s; α = −40π/20 = −2π rad/s².`, R`θ = ½(ω₀ + ω)t = ½ × 40π × 20 = 400π rad.`], ans: R`2π rad/s²; 200 turns` } },
-      { check: { q: R`Two points on a rotating disc are at 10 cm and 20 cm from the axis. Compare their angular speeds and their linear speeds.`, ans: R`Same ω; the outer point has twice the linear speed.` } }
+      { check: { q: R`Two points on a rotating disc are at 10 cm and 20 cm from the axis. Compare their angular speeds and their linear speeds.`, ans: R`Same ω; the outer point has twice the linear speed.` } },
+      R`The rotational equations for constant angular acceleration have exactly the same form as the linear ones, because they come from the same calculus with θ in place of x: \(\omega = \omega_0 + \alpha t\), \(\theta = \omega_0t + \tfrac12\alpha t^2\) and \(\omega^2 = \omega_0^2 + 2\alpha\theta\). Every point of the rigid body shares the same θ, ω and α, but its linear quantities depend on its distance r from the axis: \(v = r\omega\), \(a_t = r\alpha\) and \(a_c = r\omega^2\).`
     ] },
 
     { h: R`The vector (cross) product`, t: [1], blocks: [
@@ -209,7 +215,12 @@ JEE.book('physics', 'rotational-motion', {
       ] },
       { ex: { q: R`Four 1 kg masses sit at the corners of a light square frame of side 2 m. Find the moment of inertia about an axis through the centre, perpendicular to the frame.`,
         steps: [R`Each mass is at half the diagonal from the centre: \(r = \sqrt2\) m, so \(r^2 = 2\) m².`, R`\(I = 4\times1\times2\).`], ans: R`8 kg m²` } },
-      { check: { q: R`Why does a flywheel have most of its mass in the rim?`, ans: R`Mass far from the axis gives a large moment of inertia for little total mass.` } }
+      { check: { q: R`Why does a flywheel have most of its mass in the rim?`, ans: R`Mass far from the axis gives a large moment of inertia for little total mass.` } },
+      { derive: R`τ = Iα for rotation about a fixed axis`, steps: [
+        R`Particle i, at distance \(r_i\) from the axis, moves in a circle. Its tangential acceleration is \(a_i = r_i\alpha\), so the tangential force on it is \(F_i = m_ir_i\alpha\).`,
+        R`The torque of this force about the axis is \(\tau_i = r_iF_i = m_ir_i^2\alpha\).`,
+        R`Adding over all particles (internal torques cancel in pairs): \(\tau = \left(\sum m_ir_i^2\right)\alpha = I\alpha\). This is the rotational form of F = ma, with I playing the role of mass.`
+      ], open: true }
     ] },
 
     { h: R`Theorems of parallel and perpendicular axes`, t: [4], blocks: [
@@ -221,7 +232,17 @@ JEE.book('physics', 'rotational-motion', {
       { mistake: R`Using the perpendicular axes theorem for a 3-D body such as a sphere or cylinder. It works only for flat laminas.` },
       { ex: { q: R`Use the parallel axis theorem to find the moment of inertia of a uniform rod about one end, given \(\frac{1}{12}ML^2\) about its centre.`,
         steps: [R`The end is L/2 from the centre: \(I = \frac{1}{12}ML^2 + M\left(\frac L2\right)^2\).`], ans: R`\(\frac13ML^2\)` } },
-      { check: { q: R`A ring has \(I = MR^2\) about its central axis. What is its I about a diameter?`, ans: R`\(\frac12MR^2\).` } }
+      { check: { q: R`A ring has \(I = MR^2\) about its central axis. What is its I about a diameter?`, ans: R`\(\frac12MR^2\).` } },
+      { derive: R`Parallel axis theorem`, steps: [
+        R`Let the axis through the centre of mass be the z-axis, and the parallel axis pass through (d, 0). A particle at (x, y) is at distance \(\sqrt{(x - d)^2 + y^2}\) from the new axis.`,
+        R`\(I = \sum m\left[(x - d)^2 + y^2\right] = \sum m(x^2 + y^2) - 2d\sum mx + d^2\sum m\).`,
+        R`The first term is \(I_{cm}\). The middle term vanishes because \(\sum mx = Mx_{cm} = 0\) (the origin is at the centre of mass). The last term is \(Md^2\). So \[I = I_{cm} + Md^2.\]`
+      ], open: true },
+      { derive: R`Perpendicular axis theorem (lamina only)`, steps: [
+        R`For a flat body in the x–y plane, every particle has z = 0. Its distance from the z-axis is \(\sqrt{x^2 + y^2}\), from the x-axis is |y|, and from the y-axis is |x|.`,
+        R`\(I_z = \sum m(x^2 + y^2) = \sum my^2 + \sum mx^2 = I_x + I_y\).`,
+        R`This uses z = 0, so it holds only for a lamina. For a disc, \(I_x = I_y\) by symmetry and \(I_z = \tfrac12MR^2\), so \(I_{\text{diameter}} = \tfrac14MR^2\).`
+      ] }
     ] },
 
     { h: R`Moments of inertia of simple bodies`, t: [5], blocks: [
@@ -240,7 +261,13 @@ JEE.book('physics', 'rotational-motion', {
       { ex: { q: R`Find the radius of gyration of a solid sphere about a diameter.`,
         steps: [R`\(Mk^2 = \frac25MR^2\).`], ans: R`\(k = \sqrt{2/5}\,R \approx 0.63R\)` } },
       { tip: R`Bodies with mass concentrated far from the axis (ring, hollow cylinder, hollow sphere) have larger I than solid ones of the same mass and radius. Remember the ordering: ring/hollow cylinder (1) > hollow sphere (2/3) > disc/solid cylinder (1/2) > solid sphere (2/5).` },
-      { check: { q: R`Which has the larger moment of inertia about its axis: a ring or a disc of the same mass and radius?`, ans: R`The ring (\(MR^2\) versus \(\frac12MR^2\)).` } }
+      { check: { q: R`Which has the larger moment of inertia about its axis: a ring or a disc of the same mass and radius?`, ans: R`The ring (\(MR^2\) versus \(\frac12MR^2\)).` } },
+      { derive: R`Moment of inertia of a ring and a solid sphere`, steps: [
+        R`<b>Ring about its axis:</b> all the mass is at distance R, so \(I = MR^2\) directly.`,
+        R`<b>Solid sphere:</b> slice it into thin discs of radius \(r = \sqrt{R^2 - z^2}\), thickness dz, and mass \(dm = \rho\pi r^2dz\). Each disc contributes \(\tfrac12dm\,r^2 = \tfrac12\rho\pi(R^2 - z^2)^2dz\).`,
+        R`Integrating from −R to R: \(I = \tfrac12\rho\pi \cdot \tfrac{16}{15}R^5 = \tfrac{8}{15}\rho\pi R^5\). With \(M = \tfrac43\pi R^3\rho\), this is \(I = \tfrac25MR^2\).`,
+        R`A <b>hollow sphere</b> has all its mass far from the centre and a larger value, \(\tfrac23MR^2\).`
+      ] }
     ] },
 
     { h: R`Dynamics of rotation about a fixed axis`, t: [7], blocks: [
@@ -255,7 +282,12 @@ JEE.book('physics', 'rotational-motion', {
         steps: [R`\(\omega = 300\times\dfrac{2\pi}{60} = 31.4\) rad/s.`, R`\(P = \tau\omega\).`], ans: R`≈ 314 W` } },
       { ex: { q: R`A uniform rod of length 1 m is hinged at one end and released from rest in a horizontal position. Find its angular acceleration just after release and its angular velocity when it is vertical. (g = 10 m/s²)`,
         steps: [R`Torque of weight about the hinge: Mg(L/2) = (ML²/3)α, so α = 3g/2L = 15 rad/s².`, R`Energy: the CM falls L/2, so Mg(L/2) = ½(ML²/3)ω², giving ω = √(3g/L).`], ans: R`15 rad/s²; ≈ 5.5 rad/s` } },
-      { check: { q: R`A constant torque acts on a wheel at rest. Is its angular velocity constant?`, ans: R`No: constant torque gives constant angular acceleration, so ω increases steadily.` } }
+      { check: { q: R`A constant torque acts on a wheel at rest. Is its angular velocity constant?`, ans: R`No: constant torque gives constant angular acceleration, so ω increases steadily.` } },
+      { derive: R`Power in rotational motion, P = τω`, steps: [
+        R`When a torque τ turns a body through a small angle dθ, the work done is \(dW = \tau\,d\theta\) (the force \(\tau/r\) acting through the arc \(r\,d\theta\)).`,
+        R`Dividing by dt: \(P = \dfrac{dW}{dt} = \tau\dfrac{d\theta}{dt} = \tau\omega\).`,
+        R`This is the rotational analogue of P = Fv. Combining with the work–energy theorem: \(\int\tau\,d\theta = \Delta\left(\tfrac12I\omega^2\right)\).`
+      ] }
     ] },
 
     { h: R`Equilibrium of rigid bodies`, t: [6], blocks: [
@@ -286,7 +318,8 @@ JEE.book('physics', 'rotational-motion', {
       { tip: R`In a race down the same slope, the body with the smallest \(k^2/R^2\) wins: solid sphere first, then disc, then hollow sphere, then ring, regardless of mass or radius. A body that slides without friction beats them all.` },
       { ex: { q: R`A ring, a disc and a solid sphere roll without slipping down the same incline from rest. Find each acceleration and the order in which they reach the bottom.`,
         steps: [R`\(a = \dfrac{g\sin\theta}{1 + k^2/R^2}\) with k²/R² = 1, ½ and ⅖.`, R`Ring g sin θ/2, disc 2g sin θ/3, sphere 5g sin θ/7: the sphere has the largest acceleration.`], ans: R`Sphere first, then disc, then ring (independent of their masses and radii)` } },
-      { check: { q: R`For a ring rolling without slipping, what fraction of its kinetic energy is rotational?`, ans: R`Half (\(k^2/R^2 = 1\), so the two parts are equal).` } }
+      { check: { q: R`For a ring rolling without slipping, what fraction of its kinetic energy is rotational?`, ans: R`Half (\(k^2/R^2 = 1\), so the two parts are equal).` } },
+      R`The ordering on an incline follows from \(\dfrac{k^2}{R^2}\): ring 1, hollow sphere 2/3, disc 1/2, solid sphere 2/5. The smaller this ratio, the smaller the share of energy locked up in rotation, so the faster the body rolls. A solid sphere beats a disc, which beats a hollow sphere, which beats a ring, whatever their masses and radii. A block sliding without friction beats them all, because none of its energy goes into rotation.`
     ] },
 
     { h: R`Collisions of point masses with rigid bodies`, t: [8], blocks: [
