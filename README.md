@@ -15,7 +15,9 @@ Each chapter works like a coaching-centre app, with five tabs:
 - **Theory**: a full textbook-style **book chapter** (all 63 chapters have one). It has numbered sections covering every topic and
   subtopic of the chapter's outline, simple explanations with analogies, diagrams and graphs (drawn organic structures in the organic
   chemistry chapters), derivations, worked illustrations, common mistakes, quick checks, "JEE tip" and "JEE Advanced" boxes, a
-  "Chapter at a glance" summary and a **Further reading** list of free OpenStax and Wikipedia pages, with a Print / Save as PDF button
+  "Chapter at a glance" summary and a **Further reading** list of free OpenStax and Wikipedia pages, with a Print / Save as PDF button.
+  Every chapter has at least 4,000 words, 10 figures and 12 worked illustrations; in all the book has about 289,000 words, 780
+  figures, 1,637 illustrations and 540 derivations
 - **Examples**: solved examples ordered from Basic → JEE Main → JEE Advanced, with a level filter
 - **Practice**: 40 multiple-choice and numerical questions per chapter (2,520 in all, about a third numerical, at three levels), with instant right/wrong feedback, full solutions and a saved score
 - **Formulas**: the chapter's formula sheet, each formula under a short label

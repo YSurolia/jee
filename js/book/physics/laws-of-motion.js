@@ -326,7 +326,13 @@ JEE.book('physics', 'laws-of-motion', {
         steps: [R`\(a = 10(\sin30^\circ - 0.2\cos30^\circ) = 10(0.5 - 0.173)\).`], ans: R`≈ 3.27 m/s²` } },
       { ex: { q: R`A coin just begins to slide on a book when the book is tilted to 30°. Find \(\mu_s\).`,
         steps: [R`At the angle of repose, \(\mu_s = \tan30^\circ\).`], ans: R`≈ 0.577` } },
-      { check: { q: R`A block rests on an incline with \(\mu_s = 0.5\) tilted at 20°. What is the friction force on a 2 kg block? (g = 10 m/s²)`, ans: R`tan 20° = 0.36 < 0.5, so it stays at rest; static friction = mg sin 20° ≈ 6.8 N.` } }
+      { check: { q: R`A block rests on an incline with \(\mu_s = 0.5\) tilted at 20°. What is the friction force on a 2 kg block? (g = 10 m/s²)`, ans: R`tan 20° = 0.36 < 0.5, so it stays at rest; static friction = mg sin 20° ≈ 6.8 N.` } },
+      { derive: R`Acceleration of a block sliding down a rough incline`, steps: [
+        R`Resolve gravity along and perpendicular to the incline: \(mg\sin\theta\) down the slope and \(mg\cos\theta\) into the surface.`,
+        R`No motion perpendicular to the surface, so the normal reaction is \(N = mg\cos\theta\).`,
+        R`While the block slides, kinetic friction \(f = \mu N = \mu mg\cos\theta\) acts up the slope, opposing the motion.`,
+        R`Newton's second law along the slope: \(ma = mg\sin\theta - \mu mg\cos\theta\), so \[a = g(\sin\theta - \mu\cos\theta)\]`,
+        R`Setting \(a = 0\) gives \(\tan\theta = \mu\): the block slides at constant speed at this angle. With static friction the same condition gives the angle of repose.`] }
     ] },
 
     { h: R`Rolling friction`, t: [6], blocks: [
@@ -352,7 +358,12 @@ JEE.book('physics', 'laws-of-motion', {
       { ex: { q: R`A conical pendulum of length 1 m makes an angle of 60° with the vertical. Find its period. (g = 10 m/s²)`,
         steps: [R`\(T_p = 2\pi\sqrt{\dfrac{1\times0.5}{10}} = 2\pi\times0.224\).`], ans: R`≈ 1.41 s` } },
       { mistake: R`Adding "centripetal force" as an extra arrow in a free-body diagram. It is the <b>net</b> of the real forces towards the centre, not another force.` },
-      { check: { q: R`What provides the centripetal force for the Moon going round the Earth?`, ans: R`The Earth's gravitational pull.` } }
+      { check: { q: R`What provides the centripetal force for the Moon going round the Earth?`, ans: R`The Earth's gravitational pull.` } },
+      { derive: R`Maximum safe speed on a flat (unbanked) curve`, steps: [
+        R`On a level road the only horizontal force on the car is the friction from the road, pointing towards the centre of the curve.`,
+        R`To move in a circle of radius r the car needs a centripetal force \(mv^2/r\). Friction must supply it: \(f = mv^2/r\).`,
+        R`Static friction cannot exceed \(\mu N = \mu mg\). So \(mv^2/r \le \mu mg\), giving \[v \le \sqrt{\mu r g}\]`,
+        R`The mass cancels, so the safe speed is the same for a heavy truck and a light car. On a wet road \(\mu\) falls, and so does the safe speed.`] }
     ] },
 
     { h: R`Banking of roads`, t: [8], blocks: [

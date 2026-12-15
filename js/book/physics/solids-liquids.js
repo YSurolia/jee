@@ -286,7 +286,12 @@ JEE.book('physics', 'solids-liquids', {
       R`A venturimeter measures flow speed in a pipe. At its narrow throat the speed is higher and the pressure lower; a manometer measures the pressure difference, and Bernoulli plus continuity give the speed: \(v_1 = \sqrt{\dfrac{2\Delta P}{\rho\left((A_1/A_2)^2 - 1\right)}}\). Carburettors, sprayers and atomisers use the same low-pressure throat to suck in liquid.`,
       { h3: R`Dynamic lift` },
       R`An aeroplane wing is shaped so that air flows faster over its curved top than under its flatter bottom. The pressure below is greater, giving an upward <b>dynamic lift</b>. A spinning ball swerves (the Magnus effect) for a similar reason: the spin makes air move faster on one side. Strong winds blow off roofs because fast wind above lowers the pressure on top.`,
-      { check: { q: R`Why should you not stand very close to the edge of a railway platform when a fast train passes?`, ans: R`The fast-moving air near the train has low pressure, so the higher pressure behind you can push you towards the train.` } }
+      { check: { q: R`Why should you not stand very close to the edge of a railway platform when a fast train passes?`, ans: R`The fast-moving air near the train has low pressure, so the higher pressure behind you can push you towards the train.` } },
+      { derive: R`Torricelli's law of efflux`, steps: [
+        R`Take a wide tank, open at the top, with a small hole a depth h below the free surface. Apply Bernoulli's equation between a point on the free surface (1) and a point in the jet just outside the hole (2).`,
+        R`Both points are open to the air, so \(P_1 = P_2 = P_0\). The tank is wide, so the surface falls very slowly: \(v_1 \approx 0\).`,
+        R`\(P_0 + 0 + \rho g h = P_0 + \tfrac12\rho v^2 + 0\), taking the hole as the zero of height.`,
+        R`So \(v = \sqrt{2gh}\), the same speed a stone would have after falling freely through h. If the tank is closed with gas at pressure P above the liquid, \(v = \sqrt{2(P - P_0)/\rho + 2gh}\).`] }
     ] },
 
     { h: R`Surface tension and surface energy`, t: [7], blocks: [
@@ -351,7 +356,12 @@ JEE.book('physics', 'solids-liquids', {
       { fig: figWater, cap: R`Water contracts when heated from 0 °C to 4 °C and expands above 4 °C, so it is densest at 4 °C.` },
       R`Because water is densest at 4 °C, in winter the coldest water floats to the top of a lake and freezes there. The ice insulates the water below, which stays at about 4 °C, so fish survive.`,
       { adv: R`<b>Thermal stress.</b> If a rod is clamped so it cannot expand, heating it creates a compressive stress \(Y\alpha\Delta T\) (the stress needed to squeeze it back by the expansion it wanted). This is why bridges have expansion joints and railway tracks have gaps.` },
-      { check: { q: R`A metal plate with a hole is heated. Does the hole get bigger or smaller?`, ans: R`Bigger: the whole plate, including the hole, expands like a photographic enlargement.` } }
+      { check: { q: R`A metal plate with a hole is heated. Does the hole get bigger or smaller?`, ans: R`Bigger: the whole plate, including the hole, expands like a photographic enlargement.` } },
+      { derive: R`Why \(\beta = 2\alpha\) and \(\gamma = 3\alpha\)`, steps: [
+        R`Take a square plate of side L. After heating, each side becomes \(L(1 + \alpha\Delta T)\), so the area becomes \(A' = L^2(1 + \alpha\Delta T)^2\).`,
+        R`Expand: \(A' = A(1 + 2\alpha\Delta T + \alpha^2\Delta T^2)\). Since \(\alpha\) is about \(10^{-5}\ \text{K}^{-1}\), the square term is negligible: \(\Delta A = A(2\alpha)\Delta T\), so \(\beta = 2\alpha\).`,
+        R`For a cube, \(V' = L^3(1 + \alpha\Delta T)^3 \approx V(1 + 3\alpha\Delta T)\), so \(\gamma = 3\alpha\).`,
+        R`Hence \(\alpha : \beta : \gamma = 1 : 2 : 3\) for an isotropic solid. A hole in a plate expands as if it were made of the plate material.`] }
     ] },
 
     { h: R`Calorimetry and specific heat capacity`, t: [8], blocks: [
