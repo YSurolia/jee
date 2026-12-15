@@ -264,7 +264,15 @@ JEE.book('chemistry', 'p-block', {
         [R`Boiling point`, R`PH₃ < AsH₃ < NH₃ < SbH₃ < BiH₃`, R`NH₃ is raised by H-bonding`]] } },
       { h3: R`Reactivity towards oxygen and halogens` },
       R`They form oxides E₂O₃ and E₂O₅. The oxide in the higher state is more acidic. Down the group acidic character falls: N₂O₃ and P₂O₃ are acidic, As₂O₃ and Sb₂O₃ amphoteric, Bi₂O₃ basic. With halogens they form trihalides EX₃ (all) and pentahalides EX₅ (except N, which has no d orbitals). Pentahalides are more covalent than trihalides.`,
-      { check: { q: R`Why does NCl₅ not exist while PCl₅ does?`, ans: R`Nitrogen has no d orbitals, so it cannot expand its octet beyond four bonds.` } }
+      { check: { q: R`Why does NCl₅ not exist while PCl₅ does?`, ans: R`Nitrogen has no d orbitals, so it cannot expand its octet beyond four bonds.` } },
+      { derive: R`Why thermal stability falls from NH₃ to BiH₃`, steps: [
+        R`Down group 15 the central atom gets bigger: N 70 pm, P 110 pm, As 121 pm, Sb 141 pm.`,
+        R`A bigger atom uses larger, more diffuse orbitals, which overlap poorly with the small 1s orbital of hydrogen. Poor overlap means a longer, weaker E–H bond.`,
+        R`Bond enthalpies fall with it: N–H 389, P–H 322, As–H 297, Sb–H 255 kJ/mol.`,
+        R`A weaker bond breaks at a lower temperature, so \(\text{NH}_3 > \text{PH}_3 > \text{AsH}_3 > \text{SbH}_3 > \text{BiH}_3\) in thermal stability. The same weakness makes the lower hydrides better reducing agents.`] },
+      { ex: { q: R`Arrange NH₃, PH₃, AsH₃ and SbH₃ in order of (a) basic strength and (b) reducing power. Explain briefly.`,
+        steps: [R`(a) The lone pair on N sits in a small, compact orbital and is readily donated. Down the group the lone pair spreads over a larger volume and is less available, so basic strength falls.`, R`(b) Reducing power depends on how easily the E–H bond breaks to release H. The bond weakens down the group, so reducing power rises.`],
+        ans: R`(a) NH₃ > PH₃ > AsH₃ > SbH₃; (b) NH₃ < PH₃ < AsH₃ < SbH₃` } }
     ] },
 
     { h: R`Dinitrogen and ammonia`, t: [4], blocks: [
@@ -372,7 +380,15 @@ JEE.book('chemistry', 'p-block', {
       R`Fluorine is the <b>strongest oxidising agent</b> (E° = 2.87 V): it oxidises water to O₂ (2F₂ + 2H₂O → 4H⁺ + 4F⁻ + O₂), and each halogen oxidises the halide ions below it: F₂ + 2X⁻ → 2F⁻ + X₂ (X = Cl, Br, I).`,
       { h3: R`Reactivity towards hydrogen, oxygen and metals` },
       R`With hydrogen they form HX: F₂ explodes even in the dark; I₂ reacts only with a catalyst. Acid strength: HF < HCl < HBr < HI (HF is weak because of its strong H–F bond and H-bonding); thermal stability is the reverse. With oxygen, F forms OF₂ and O₂F₂ (oxygen fluorides, because F is more electronegative); Cl, Br and I form oxides like Cl₂O, ClO₂, Cl₂O₇, which are strong oxidants. With metals they form halides; ionic character M–F > M–Cl > M–Br > M–I.`,
-      { check: { q: R`Why is HF a weaker acid than HCl even though F is more electronegative?`, ans: R`The H–F bond is much stronger and HF molecules are H-bonded, so it ionises less.` } }
+      { check: { q: R`Why is HF a weaker acid than HCl even though F is more electronegative?`, ans: R`The H–F bond is much stronger and HF molecules are H-bonded, so it ionises less.` } },
+      { derive: R`Why acid strength runs HF < HCl < HBr < HI`, steps: [
+        R`In water, \(\text{HX} + \text{H}_2\text{O} \rightarrow \text{H}_3\text{O}^+ + \text{X}^-\). The ease of losing \(\text{H}^+\) depends mostly on the H–X bond enthalpy.`,
+        R`Bond enthalpies fall sharply down the group: H–F 565, H–Cl 431, H–Br 366, H–I 299 kJ/mol, because the halogen orbital gets larger and overlaps less well with H 1s.`,
+        R`Electronegativity would suggest the opposite order (HF most polar), but bond strength wins: the weaker the bond, the more easily H⁺ leaves.`,
+        R`HF is also held back by strong hydrogen bonding with water and with F⁻ (forming \(\text{HF}_2^-\)), so it is a weak acid while the other three are strong.`] },
+      { ex: { q: R`Why is HF a liquid at room temperature (boiling point 293 K) while HCl is a gas (189 K), even though HCl has the larger molar mass?`,
+        steps: [R`F is small and highly electronegative, so HF molecules form strong hydrogen bonds into zig-zag chains.`, R`Extra energy is needed to break these hydrogen bonds before the liquid boils. HCl has only weaker dipole–dipole and dispersion forces.`],
+        ans: R`Hydrogen bonding in HF raises its boiling point` } }
     ] },
 
     { h: R`Chlorine, hydrogen chloride and bleaching powder`, t: [4], blocks: [
@@ -395,7 +411,15 @@ JEE.book('chemistry', 'p-block', {
         [R`Chloric`, R`HOClO₂`, R`+5`, R`pyramidal (ClO₃⁻)`],
         [R`Perchloric`, R`HOClO₃`, R`+7`, R`tetrahedral (ClO₄⁻)`]] } },
       R`Acid strength increases with the oxidation state of Cl: <b>HOCl < HClO₂ < HClO₃ < HClO₄</b>, because the negative charge of the anion is spread over more O atoms (more stable conjugate base). Oxidising power is the reverse (HOCl strongest). For the same type of acid, strength falls down the group: HOCl > HOBr > HOI.`,
-      { check: { q: R`Which is the strongest oxoacid of chlorine and why?`, ans: R`HClO₄: its anion ClO₄⁻ spreads the negative charge over four O atoms, making it most stable.` } }
+      { check: { q: R`Which is the strongest oxoacid of chlorine and why?`, ans: R`HClO₄: its anion ClO₄⁻ spreads the negative charge over four O atoms, making it most stable.` } },
+      { derive: R`Predicting the shapes of interhalogens and xenon fluorides by VSEPR`, steps: [
+        R`Count electron pairs on the central atom: steric number = \(\tfrac12\)(valence electrons + number of monovalent atoms bonded).`,
+        R`ClF₃: \(\tfrac12(7 + 3) = 5\), three bond pairs and two lone pairs. The lone pairs take equatorial positions (more room), leaving a <b>T shape</b>.`,
+        R`SF₄: \(\tfrac12(6 + 4) = 5\), four bond pairs and one equatorial lone pair, giving a <b>see-saw</b>. XeF₂: \(\tfrac12(8 + 2) = 5\), three equatorial lone pairs, so the two F atoms are axial: <b>linear</b>.`,
+        R`XeF₄: \(\tfrac12(8 + 4) = 6\), two lone pairs placed opposite each other: <b>square planar</b>. XeF₆: \(\tfrac12(8 + 6) = 7\), six bond pairs and one lone pair, which distorts the octahedron: <b>distorted octahedral</b>.`] },
+      { ex: { q: R`Predict the shapes of BrF₅ and IF₇.`,
+        steps: [R`BrF₅: \(\tfrac12(7 + 5) = 6\), five bond pairs and one lone pair, so square pyramidal.`, R`IF₇: \(\tfrac12(7 + 7) = 7\), seven bond pairs, no lone pair, so pentagonal bipyramidal.`],
+        ans: R`BrF₅ square pyramidal; IF₇ pentagonal bipyramidal` } }
     ] },
 
     { h: R`Group 18: the noble gases`, t: [4], blocks: [
@@ -408,7 +432,10 @@ JEE.book('chemistry', 'p-block', {
         [R`XeF₂`, R`sp³d`, R`3`, R`linear`], [R`XeF₄`, R`sp³d²`, R`2`, R`square planar`], [R`XeF₆`, R`sp³d³`, R`1`, R`distorted octahedral`], [R`XeO₃`, R`sp³`, R`1`, R`pyramidal`], [R`XeOF₄`, R`sp³d²`, R`1`, R`square pyramidal`]] } },
       { ex: { q: R`How many moles of HF are produced by complete hydrolysis of 0.1 mol of XeF₆?`,
         steps: [R`XeF₆ + 3H₂O → XeO₃ + 6HF`, R`0.1 × 6 = 0.6 mol.`], ans: R`0.6 mol` } },
-      { check: { q: R`What gave Bartlett the idea that xenon could form compounds?`, ans: R`The first ionisation enthalpy of xenon (1170 kJ/mol) is almost the same as that of O₂ (1175 kJ/mol), which forms O₂⁺[PtF₆]⁻.` } }
+      { check: { q: R`What gave Bartlett the idea that xenon could form compounds?`, ans: R`The first ionisation enthalpy of xenon (1170 kJ/mol) is almost the same as that of O₂ (1175 kJ/mol), which forms O₂⁺[PtF₆]⁻.` } },
+      { ex: { q: R`Complete and balance: (a) \(\text{XeF}_6 + \text{H}_2\text{O}\) (complete hydrolysis); (b) \(\text{XeF}_4 + \text{O}_2\text{F}_2\).`,
+        steps: [R`(a) \(\text{XeF}_6 + 3\text{H}_2\text{O} \rightarrow \text{XeO}_3 + 6\text{HF}\). Xe stays +6, so this is hydrolysis, not a redox reaction.`, R`(b) \(\text{XeF}_4 + \text{O}_2\text{F}_2 \rightarrow \text{XeF}_6 + \text{O}_2\). O₂F₂ is a strong fluorinating agent and raises Xe from +4 to +6.`],
+        ans: R`(a) XeO₃ + 6HF; (b) XeF₆ + O₂` } }
     ] }
   ],
   summary: [

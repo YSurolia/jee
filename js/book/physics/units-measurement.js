@@ -273,7 +273,21 @@ JEE.book('physics', 'units-measurement', {
         steps: [R`Mean = 7.50/5 = 1.50 s.`, R`Absolute errors: 0.02, 0.02, 0.00, 0.05, 0.05. Mean absolute error = 0.14/5 = 0.028 ≈ 0.03 s.`, R`Percentage error = 0.03/1.50 × 100 = 2%.`],
         ans: R`T = (1.50 ± 0.03) s, about 2%` } },
       { tip: R`When a question gives a single measurement with an instrument, take the absolute error to be the least count of the instrument (unless told otherwise).` },
-      { check: { q: R`A length is given as (25.0 ± 0.1) cm. What is the percentage error?`, ans: R`0.1/25.0 × 100 = 0.4%.` } }
+      { check: { q: R`A length is given as (25.0 ± 0.1) cm. What is the percentage error?`, ans: R`0.1/25.0 × 100 = 0.4%.` } },
+      { fig: D.plot({ w: 420, h: 220, x: [0, 6], y: [1.42, 1.58], xlabel: 'trial', ylabel: 'T (s)', noOrigin: true, xticks: [1, 2, 3, 4, 5], yticks: [1.45, 1.5, 1.55],
+        fns: [{ f: function () { return 1.5; }, from: 0.3, to: 5.7, color: 'm', dash: true, w: 1.4 }],
+        segs: [{ x1: 1, y1: 1.5, x2: 1, y2: 1.52, color: 'o', w: 2 }, { x1: 2, y1: 1.5, x2: 2, y2: 1.48, color: 'o', w: 2 }, { x1: 4, y1: 1.5, x2: 4, y2: 1.55, color: 'o', w: 2 }, { x1: 5, y1: 1.5, x2: 5, y2: 1.45, color: 'o', w: 2 }],
+        pts: [{ x: 1, y: 1.52, color: 'c' }, { x: 2, y: 1.48, color: 'c' }, { x: 3, y: 1.5, color: 'c' }, { x: 4, y: 1.55, color: 'c' }, { x: 5, y: 1.45, color: 'c' }],
+        texts: [{ x: 5.7, y: 1.508, s: 'mean 1.50 s', size: 11, color: 'm', anchor: 'end' }, { x: 4.15, y: 1.535, s: '|Δa| = 0.05', size: 11, color: 'o', anchor: 'start' }],
+        label: 'Five period readings scattered about their mean' }), cap: R`The five readings of the worked example plotted against trial number. The dashed line is the mean, 1.50 s. Each orange stick is one absolute error \(|a_i - a_{mean}|\). The mean absolute error is the average stick length, 0.028 s.` },
+      { derive: R`Why the mean is the best estimate`, steps: [
+        R`Write each reading as the true value plus a random error: \(a_i = a_{true} + e_i\).`,
+        R`Add all n readings and divide by n: \(a_{mean} = a_{true} + \dfrac{e_1 + e_2 + \dots + e_n}{n}\).`,
+        R`Random errors are as likely to be positive as negative, so their sum grows much more slowly than n. Their average shrinks as n grows.`,
+        R`So \(a_{mean} \to a_{true}\) as more readings are taken. This is why repeating a measurement reduces random error (but never systematic error, which has the same sign every time).`] },
+      { ex: { q: R`The diameter of a wire is measured as 1.26 mm, 1.24 mm, 1.29 mm, 1.25 mm and 1.26 mm. Write the result with its error and find the percentage error.`,
+        steps: [R`Mean = (1.26 + 1.24 + 1.29 + 1.25 + 1.26)/5 = 6.30/5 = 1.26 mm.`, R`Absolute errors: 0.00, 0.02, 0.03, 0.01, 0.00. Their sum is 0.06, so the mean absolute error = 0.06/5 = 0.012 ≈ 0.01 mm.`, R`Percentage error = 0.01/1.26 × 100 ≈ 0.8%.`],
+        ans: R`d = (1.26 ± 0.01) mm, about 0.8%` } }
     ] },
 
     { h: R`Combination of errors`, t: [4], blocks: [
@@ -295,7 +309,33 @@ JEE.book('physics', 'units-measurement', {
         steps: [R`(a) Series: \(R = R_1 + R_2 = 300\ \Omega\); \(\Delta R = 3 + 4 = 7\ \Omega\).`, R`(b) Parallel: \(\dfrac1R = \dfrac1{R_1} + \dfrac1{R_2}\), so \(R = \dfrac{200}{3} = 66.7\ \Omega\).`, R`Differentiating, \(\dfrac{\Delta R}{R^2} = \dfrac{\Delta R_1}{R_1^2} + \dfrac{\Delta R_2}{R_2^2} = \dfrac{3}{10^4} + \dfrac{4}{4\times10^4} = 4\times10^{-4}\).`, R`\(\Delta R = (66.7)^2\times4\times10^{-4} \approx 1.8\ \Omega\).`],
         ans: R`(a) (300 ± 7) Ω (b) (66.7 ± 1.8) Ω` } },
       { mistake: R`Subtracting errors for a difference. In \(Z = A - B\) the errors still <b>add</b>: \(\Delta Z = \Delta A + \Delta B\). This makes the difference of two nearly equal quantities very uncertain.` },
-      { check: { q: R`The radius of a sphere has a 2% error. What is the error in its volume?`, ans: R`\(V \propto r^3\), so 3 × 2% = 6%.` } }
+      { check: { q: R`The radius of a sphere has a 2% error. What is the error in its volume?`, ans: R`\(V \propto r^3\), so 3 × 2% = 6%.` } },
+      { fig: (function () {
+        var p = [];
+        p.push(D.rect(60, 40, 240, 120, { color: 'c', fill: 'soft', w: 1.6 }));
+        p.push(D.rect(300, 40, 30, 120, { color: 'o', fill: 'soft', w: 1.2, dash: '4 3' }));
+        p.push(D.rect(60, 160, 240, 22, { color: 'g', fill: 'soft', w: 1.2, dash: '4 3' }));
+        p.push(D.rect(300, 160, 30, 22, { color: 'r', fill: 'soft', w: 1.2, dash: '4 3' }));
+        p.push(D.text(180, 104, 'A = LB', { size: 14, color: 'c', bold: true }));
+        p.push(D.text(338, 104, 'BΔL', { size: 11, color: 'o', anchor: 'start' }));
+        p.push(D.text(180, 175, 'LΔB', { size: 11, color: 'g' }));
+        p.push(D.line(315, 182, 380, 205, { color: 'r', w: 1 }));
+        p.push(D.text(384, 209, 'ΔLΔB (tiny)', { size: 11, color: 'r', anchor: 'start' }));
+        p.push(D.text(180, 28, 'L', { size: 13 }));
+        p.push(D.text(315, 28, 'ΔL', { size: 11, color: 'o' }));
+        p.push(D.text(44, 104, 'B', { size: 13 }));
+        p.push(D.text(40, 173, 'ΔB', { size: 11, color: 'g' }));
+        return D.svg(480, 220, p, 'Error in the area of a rectangle');
+      })(), cap: R`Why relative errors add for a product. Stretch each side by its error: the extra area is the strip \(B\Delta L\), the strip \(L\Delta B\) and a tiny corner \(\Delta L\Delta B\). Dropping the corner and dividing by \(A = LB\) gives \(\Delta A/A = \Delta L/L + \Delta B/B\).` },
+      { derive: R`The general rule for \(Z = A^pB^q/C^r\) by logarithms`, steps: [
+        R`Take natural logs: \(\ln Z = p\ln A + q\ln B - r\ln C\).`,
+        R`Differentiate. Since \(d(\ln x) = dx/x\): \(\dfrac{dZ}{Z} = p\dfrac{dA}{A} + q\dfrac{dB}{B} - r\dfrac{dC}{C}\).`,
+        R`Replace the small changes by errors. Errors can have either sign, so the worst case makes every term add: the minus sign becomes plus.`,
+        R`\[\frac{\Delta Z}{Z} = p\frac{\Delta A}{A} + q\frac{\Delta B}{B} + r\frac{\Delta C}{C}\]`,
+        R`The power multiplies the relative error, which is why the quantity with the highest power in a formula should be measured most carefully.`] },
+      { ex: { q: R`The density of a cube is found from its mass and side: \(\rho = m/a^3\). The mass has a 2% error and the side a 1% error. Find the percentage error in the density.`,
+        steps: [R`\(\dfrac{\Delta\rho}{\rho} = \dfrac{\Delta m}{m} + 3\dfrac{\Delta a}{a}\).`, R`= 2% + 3 × 1% = 5%.`],
+        ans: R`5%` } }
     ] },
 
     { h: R`Accuracy and precision`, t: [4], blocks: [
@@ -325,7 +365,16 @@ JEE.book('physics', 'units-measurement', {
       { ex: { q: R`Find the dimensions of the gravitational constant G from \(F = \dfrac{Gm_1m_2}{r^2}\).`,
         steps: [R`\([G] = \dfrac{[F][r^2]}{[m^2]} = \dfrac{[MLT^{-2}][L^2]}{[M^2]}\).`],
         ans: R`\([M^{-1}L^3T^{-2}]\)` } },
-      { check: { q: R`Do work and torque have the same dimensions? Are they the same quantity?`, ans: R`Same dimensions \([ML^2T^{-2}]\), but different quantities (work is a scalar, torque a vector).` } }
+      { check: { q: R`Do work and torque have the same dimensions? Are they the same quantity?`, ans: R`Same dimensions \([ML^2T^{-2}]\), but different quantities (work is a scalar, torque a vector).` } },
+      { derive: R`Where the dimensional formulas of G and h come from`, steps: [
+        R`<b>G.</b> Newton's law of gravitation: \(F = \dfrac{Gm_1m_2}{r^2}\), so \(G = \dfrac{Fr^2}{m_1m_2}\).`,
+        R`\([G] = \dfrac{[MLT^{-2}][L^2]}{[M^2]} = [M^{-1}L^3T^{-2}]\).`,
+        R`<b>h.</b> Planck's relation: \(E = h\nu\), so \(h = E/\nu\).`,
+        R`\([h] = \dfrac{[ML^2T^{-2}]}{[T^{-1}]} = [ML^2T^{-1}]\), the same as angular momentum.`,
+        R`<b>Force.</b> \(F = ma\): \([F] = [M][LT^{-2}] = [MLT^{-2}]\). Every other derived formula is built the same way: start from any equation that defines the quantity.`] },
+      { ex: { q: R`Find the dimensional formula of the coefficient of viscosity \(\eta\), defined by \(F = \eta A\dfrac{dv}{dx}\).`,
+        steps: [R`\(\eta = \dfrac{F}{A\,(dv/dx)}\).`, R`\([dv/dx] = [LT^{-1}]/[L] = [T^{-1}]\).`, R`\([\eta] = \dfrac{[MLT^{-2}]}{[L^2][T^{-1}]} = [ML^{-1}T^{-1}]\).`],
+        ans: R`\([ML^{-1}T^{-1}]\)` } }
     ] },
 
     { h: R`Dimensional analysis and its applications`, t: [6], blocks: [
@@ -348,7 +397,15 @@ JEE.book('physics', 'units-measurement', {
         steps: [R`Let \(F = k\,\eta^a r^b v^c\): \([MLT^{-2}] = [ML^{-1}T^{-1}]^a[L]^b[LT^{-1}]^c\).`, R`M: \(a = 1\). T: \(-2 = -a - c\), so \(c = 1\). L: \(1 = -a + b + c\), so \(b = 1\).`],
         ans: R`\(F = k\eta rv\) (Stokes' law, with \(k = 6\pi\))` } },
       { tip: R`To find the dimensions of an unknown constant in a formula, use homogeneity. For example, in \(x = A\sin(\omega t)\), ωt must be dimensionless, so \([\omega] = [T^{-1}]\); and in \(v = at + \dfrac{b}{t + c}\), c has the dimensions of time and \([b] = [v][t] = [L]\).` },
-      { check: { q: R`In \(P = \dfrac{a - t^2}{bx}\), P is pressure, x is distance and t is time. Find the dimensions of a and b.`, ans: R`a must have the dimensions of \(t^2\): \([T^2]\). Then \([b] = \dfrac{[T^2]}{[P][x]} = \dfrac{[T^2]}{[ML^{-1}T^{-2}][L]} = [M^{-1}T^4]\).` } }
+      { check: { q: R`In \(P = \dfrac{a - t^2}{bx}\), P is pressure, x is distance and t is time. Find the dimensions of a and b.`, ans: R`a must have the dimensions of \(t^2\): \([T^2]\). Then \([b] = \dfrac{[T^2]}{[P][x]} = \dfrac{[T^2]}{[ML^{-1}T^{-2}][L]} = [M^{-1}T^4]\).` } },
+      { derive: R`The unit-conversion formula`, steps: [
+        R`A physical quantity Q is the same however it is measured: \(Q = n_1u_1 = n_2u_2\), so \(n_2 = n_1\dfrac{u_1}{u_2}\).`,
+        R`If Q has dimensions \([M^aL^bT^c]\), its unit in each system is built from that system's base units: \(u_1 = M_1^aL_1^bT_1^c\) and \(u_2 = M_2^aL_2^bT_2^c\).`,
+        R`Substitute: \[n_2 = n_1\left[\frac{M_1}{M_2}\right]^a\left[\frac{L_1}{L_2}\right]^b\left[\frac{T_1}{T_2}\right]^c\]`,
+        R`Check: going to smaller units makes each bracket bigger than 1 (for positive powers), so the number grows, as it must.`] },
+      { ex: { q: R`In a new system the unit of mass is 10 kg, the unit of length is 1 km and the unit of time is 1 min. What is 1 N in the new unit of force?`,
+        steps: [R`Force \([MLT^{-2}]\): a = 1, b = 1, c = −2.`, R`\(n_2 = 1\times\left(\dfrac{1\ \text{kg}}{10\ \text{kg}}\right)\left(\dfrac{1\ \text{m}}{1000\ \text{m}}\right)\left(\dfrac{1\ \text{s}}{60\ \text{s}}\right)^{-2}\).`, R`\(= 0.1 \times 10^{-3}\times 3600 = 0.36\).`],
+        ans: R`1 N = 0.36 new units` } }
     ] },
 
     { h: R`Limitations of dimensional analysis`, t: [6], blocks: [

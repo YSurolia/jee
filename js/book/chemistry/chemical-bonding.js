@@ -257,7 +257,15 @@ JEE.book('chemistry', 'chemical-bonding', {
         [R`C–C`, R`1`, R`154`, R`348`], [R`C=C`, R`2`, R`134`, R`614`], [R`C≡C`, R`3`, R`120`, R`839`]] } },
       R`The table shows a key pattern: <b>as bond order increases, the bond gets shorter and stronger</b>. More shared electrons pull the two nuclei closer and hold them more tightly.`,
       { mistake: R`Assuming a double bond is exactly twice as strong as a single bond. C=C (614) is less than twice C–C (348), because the second bond (a π bond, explained later) is weaker than the first.` },
-      { check: { q: R`Which is longer: the bond in N₂ or the bond in O₂?`, ans: R`O₂. Its bond order is 2, while N₂'s is 3; higher bond order means a shorter bond.` } }
+      { check: { q: R`Which is longer: the bond in N₂ or the bond in O₂?`, ans: R`O₂. Its bond order is 2, while N₂'s is 3; higher bond order means a shorter bond.` } },
+      { derive: R`Why a higher bond order means a shorter, stronger bond`, steps: [
+        R`Each shared electron pair sits between the two nuclei and attracts both of them. More shared pairs means more electron density in the region between the nuclei.`,
+        R`That larger density pulls the nuclei closer together before their mutual repulsion balances it, so the equilibrium distance (the bond length) falls.`,
+        R`A deeper energy minimum also means more energy is needed to pull the atoms apart, so the bond enthalpy rises.`,
+        R`Carbon–carbon bonds show the trend: C–C 154 pm, 348 kJ/mol; C=C 134 pm, 614 kJ/mol; C≡C 120 pm, 839 kJ/mol. Note that a double bond is not twice as strong as a single one, because a π bond overlaps less well than a σ bond.`] },
+      { ex: { q: R`Arrange O₂, O₂⁺ and O₂⁻ in order of increasing bond length.`,
+        steps: [R`Bond orders from MO theory: O₂⁺ = 2.5, O₂ = 2, O₂⁻ = 1.5.`, R`Higher bond order means a shorter bond.`],
+        ans: R`O₂⁺ < O₂ < O₂⁻` } }
     ] },
 
     { h: R`Electronegativity, polar bonds and Fajans' rules`, t: [2], blocks: [
@@ -285,7 +293,15 @@ JEE.book('chemistry', 'chemical-bonding', {
       { ex: { q: R`HCl has a dipole moment of 1.03 D and a bond length of 127 pm. Find its percentage ionic character. (Electron charge = 1.6 × 10⁻¹⁹ C.)`,
         steps: [R`If fully ionic: \(\mu = 1.6\times10^{-19}\times127\times10^{-12} = 2.03\times10^{-29}\) C m.`, R`In debye: \(2.03\times10^{-29} \div 3.336\times10^{-30} \approx 6.09\) D.`, R`% ionic character = \(\dfrac{1.03}{6.09}\times100\).`],
         ans: R`about 17%` } },
-      { check: { q: R`Why is the dipole moment of BF₃ zero even though each B–F bond is polar?`, ans: R`BF₃ is trigonal planar and symmetrical; the three equal bond dipoles at 120° add up to zero.` } }
+      { check: { q: R`Why is the dipole moment of BF₃ zero even though each B–F bond is polar?`, ans: R`BF₃ is trigonal planar and symmetrical; the three equal bond dipoles at 120° add up to zero.` } },
+      { derive: R`Dipole moment and percentage ionic character`, steps: [
+        R`Two charges +q and −q a distance d apart form a dipole. Its moment is \(\mu = q\times d\), pointing (in chemistry) from the positive end towards the negative end.`,
+        R`If a bond were fully ionic, a whole electronic charge \(e = 1.602\times10^{-19}\) C would sit at each end, so \(\mu_{ionic} = e\times d\).`,
+        R`The measured moment is smaller because the electron pair is only partly shifted. The fraction actually shifted is the ionic character: \[\%\ \text{ionic character} = \frac{\mu_{observed}}{e\,d}\times100\]`,
+        R`Units: \(1\ \text{D} = 3.336\times10^{-30}\) C m. A charge of one electron at 100 pm gives \(1.602\times10^{-29}\) C m = 4.80 D, a handy number to remember.`] },
+      { ex: { q: R`HCl has a bond length of 127 pm and a dipole moment of 1.03 D. Find its percentage ionic character.`,
+        steps: [R`For a full charge: \(\mu_{ionic} = 4.80\ \text{D}\times\dfrac{127}{100} = 6.10\ \text{D}\).`, R`% ionic character = 1.03/6.10 × 100 ≈ 17%.`],
+        ans: R`About 17%` } }
     ] },
 
     { h: R`VSEPR theory: predicting the shapes of molecules`, t: [4], blocks: [
@@ -337,7 +353,15 @@ JEE.book('chemistry', 'chemical-bonding', {
         steps: [R`C1 and C2 form a double bond and have 3 σ bonds each: sp². C3 and C4 form a triple bond and have 2 σ bonds each: sp.`, R`σ bonds: 4 C–H + 3 C–C (one in each carbon–carbon link) = 7.`, R`π bonds: 1 in C=C + 2 in C≡C = 3.`],
         ans: R`sp², sp², sp, sp; 7 σ and 3 π bonds` } },
       { mistake: R`Thinking hybridisation is something that happens to an isolated atom. It is a model that explains the bonds an atom forms; we never "see" an atom hybridise on its own.` },
-      { check: { q: R`What is the hybridisation of the central atom in BF₃ and in NH₃?`, ans: R`BF₃: SN 3, so sp². NH₃: SN 4 (3 bond pairs + 1 lone pair), so sp³.` } }
+      { check: { q: R`What is the hybridisation of the central atom in BF₃ and in NH₃?`, ans: R`BF₃: SN 3, so sp². NH₃: SN 4 (3 bond pairs + 1 lone pair), so sp³.` } },
+      { derive: R`Where the steric-number formula comes from`, steps: [
+        R`Take the central atom's V valence electrons. Each monovalent atom (H or a halogen) bonded to it shares one of them in a σ bond, using M electrons and making M bond pairs.`,
+        R`Adjust for charge: an anion brings a extra electrons, a cation has lost c. The electrons around the centre that are not paired with a monovalent atom number \(V - M - c + a\), and they form \((V - M - c + a)/2\) lone pairs.`,
+        R`Steric number = bond pairs + lone pairs = \(M + \dfrac{V - M - c + a}{2} = \dfrac12[V + M - c + a]\).`,
+        R`Divalent atoms such as O and S are left out of M: they form double bonds that use two of the central atom's electrons, and the formula still counts each as one σ pair.`] },
+      { ex: { q: R`Use the steric-number formula to find the hybridisation and shape of \(\text{ICl}_4^-\) and \(\text{XeF}_2\).`,
+        steps: [R`\(\text{ICl}_4^-\): \(\tfrac12[7 + 4 - 0 + 1] = 6\), so sp³d². Four bond pairs and two lone pairs give a square planar shape.`, R`\(\text{XeF}_2\): \(\tfrac12[8 + 2] = 5\), so sp³d. Two bond pairs and three lone pairs (all equatorial) give a linear shape.`],
+        ans: R`ICl₄⁻: sp³d², square planar; XeF₂: sp³d, linear` } }
     ] },
 
     { h: R`Resonance`, t: [6], blocks: [
@@ -370,7 +394,15 @@ JEE.book('chemistry', 'chemical-bonding', {
         steps: [R`O₂ (16 electrons): 10 bonding, 6 antibonding, so bond order = ½(10 − 6) = 2.`, R`O₂⁺ loses one π* electron: ½(10 − 5) = 2.5. O₂⁻ gains one π* electron: ½(10 − 7) = 1.5. O₂²⁻: ½(10 − 8) = 1.`, R`Higher bond order means a shorter bond.`],
         ans: R`Bond orders 2, 2.5, 1.5, 1; bond length O₂⁺ < O₂ < O₂⁻ < O₂²⁻` } },
       { mistake: R`Counting only the 2p electrons when finding bond order and forgetting the σ2s and σ*2s electrons (or vice versa). Inner electrons cancel out, so use either all electrons or only the valence ones, but count consistently.` },
-      { check: { q: R`Why does He₂ not exist?`, ans: R`It would have 2 bonding and 2 antibonding electrons, so bond order = ½(2 − 2) = 0: no bond.` } }
+      { check: { q: R`Why does He₂ not exist?`, ans: R`It would have 2 bonding and 2 antibonding electrons, so bond order = ½(2 − 2) = 0: no bond.` } },
+      { derive: R`Why bond order is half the difference of bonding and antibonding electrons`, steps: [
+        R`Two atomic orbitals combine into one bonding MO (lower in energy) and one antibonding MO (raised by a little more than the bonding MO is lowered).`,
+        R`Each electron in a bonding MO adds stability; each in an antibonding MO cancels about the same amount. The net number of bonding electrons is \(N_b - N_a\).`,
+        R`A covalent bond is one shared pair, that is two net bonding electrons. So the number of bonds is \[\text{bond order} = \tfrac12(N_b - N_a)\]`,
+        R`Bond order 0 means no net bonding, so the molecule does not exist (He₂, Be₂ in simple MO theory). A fractional bond order, such as 0.5 for H₂⁺, is allowed.`] },
+      { ex: { q: R`Find the bond order and magnetic nature of N₂⁺ and compare its stability with N₂.`,
+        steps: [R`N₂⁺ has 13 electrons: σ1s² σ*1s² σ2s² σ*2s² π2p⁴ σ2p¹.`, R`\(N_b = 2 + 2 + 4 + 1 = 9\), \(N_a = 4\). Bond order = (9 − 4)/2 = 2.5.`, R`One unpaired electron, so it is paramagnetic. N₂ has bond order 3, so N₂⁺ is less stable.`],
+        ans: R`2.5, paramagnetic, less stable than N₂` } }
     ] },
 
     { h: R`Metallic bonding`, t: [0], blocks: [

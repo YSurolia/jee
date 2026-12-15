@@ -55,7 +55,15 @@ JEE.book('chemistry', 'oxygen-compounds', {
       { mol: [['CC=C', 'propene'], ['CC(C)O', 'H₂O/H⁺ → propan-2-ol'], ['CCCO', 'B₂H₆; H₂O₂/OH⁻ → propan-1-ol']], w: 150, h: 110, cap: R`Acid hydration follows Markovnikov's rule; hydroboration–oxidation gives the anti-Markovnikov alcohol.` },
       { ex: { q: R`What mass of ethanol is formed by reducing 4.4 g of ethanal completely with NaBH₄?`,
         steps: [R`CH₃CHO (44) → CH₃CH₂OH (46); 4.4/44 = 0.1 mol.`, R`0.1 × 46 = 4.6 g.`], ans: R`4.6 g` } },
-      { check: { q: R`Which Grignard reaction gives 2-methylpropan-2-ol?`, ans: R`CH₃MgBr with propanone, then hydrolysis.` } }
+      { check: { q: R`Which Grignard reaction gives 2-methylpropan-2-ol?`, ans: R`CH₃MgBr with propanone, then hydrolysis.` } },
+      { derive: R`Why the Grignard product class depends on the carbonyl compound`, steps: [
+        R`R⁻ (from RMgX) attacks the carbonyl carbon, and hydrolysis turns the O⁻ into OH. The carbon that was the C=O becomes the carbinol carbon, now carrying the new R group.`,
+        R`From HCHO the carbinol carbon carries H, H and R: a primary alcohol RCH₂OH.`,
+        R`From R′CHO it carries H, R′ and R: a secondary alcohol RR′CHOH. From R′R″CO it carries R′, R″ and R: a tertiary alcohol.`
+      ], open: true },
+      { ex: { q: R`Which Grignard reagent and carbonyl compound would you use to make 2-methylbutan-2-ol, (CH₃)₂C(OH)CH₂CH₃?`,
+        steps: [R`The carbinol carbon carries CH₃, CH₃ and C₂H₅: a tertiary alcohol, so start from a ketone.`, R`Either C₂H₅MgBr + propanone, or CH₃MgBr + butanone.`],
+        ans: R`C₂H₅MgBr with (CH₃)₂CO (or CH₃MgBr with CH₃COC₂H₅), then hydrolysis` } }
     ] },
 
     { h: R`Physical properties of alcohols; hydrogen bonding`, t: [0], blocks: [
@@ -80,7 +88,15 @@ JEE.book('chemistry', 'oxygen-compounds', {
       R`<b>Lucas test:</b> the alcohol is shaken with Lucas reagent (conc. HCl + anhydrous ZnCl₂). Alkyl chlorides are insoluble and make the solution <b>turbid</b>. The speed reflects the SN1 reactivity (carbocation stability):`,
       { table: { head: [R`Alcohol`, R`Observation with Lucas reagent`], rows: [[R`Tertiary`, R`turbidity immediately`], [R`Secondary`, R`turbidity within about 5 minutes`], [R`Primary`, R`no turbidity at room temperature (only on heating)`]] } },
       R`<b>Oxidation / dehydrogenation test:</b> passing the vapour over heated copper at 573 K: 1° alcohols give aldehydes, 2° give ketones, and 3° alcohols are dehydrated to alkenes (they have no α-H to lose).`,
-      { check: { q: R`An alcohol gives turbidity with Lucas reagent immediately. What type is it?`, ans: R`Tertiary.` } }
+      { check: { q: R`An alcohol gives turbidity with Lucas reagent immediately. What type is it?`, ans: R`Tertiary.` } },
+      { derive: R`Why the Lucas test distinguishes 1°, 2° and 3° alcohols`, steps: [
+        R`Lucas reagent (conc. HCl + anhydrous ZnCl₂) converts the alcohol into a chloroalkane, which is insoluble and makes the solution turbid.`,
+        R`ZnCl₂ coordinates to the –OH oxygen, and the reaction then goes through a carbocation (SN1). Its rate depends on how stable the carbocation is: 3° > 2° > 1°.`,
+        R`So a tertiary alcohol turns cloudy at once, a secondary one in about five minutes, and a primary one not at all at room temperature (its cation is too unstable).`
+      ], open: true },
+      { ex: { q: R`Which isomer of C₄H₉OH gives immediate turbidity with Lucas reagent?`,
+        steps: [R`Only a tertiary alcohol reacts instantly.`, R`The tertiary isomer of C₄H₉OH is (CH₃)₃COH.`],
+        ans: R`2-methylpropan-2-ol` } }
     ] },
 
     { h: R`Esterification`, t: [0], blocks: [
@@ -128,7 +144,10 @@ JEE.book('chemistry', 'oxygen-compounds', {
       { mol: [['[O-]C1=CC=CC=C1', 'phenoxide'], ['O=C1C=CC=C[CH-]1', 'C⁻ at ortho'], ['O=C1C=C[CH-]C=C1', 'C⁻ at para']], w: 140, h: 120, cap: R`Resonance spreads the negative charge of phenoxide onto the ring.` },
       { table: { head: [R`Compound`, R`pKa`], rows: [[R`o-Nitrophenol`, R`7.2`], [R`m-Nitrophenol`, R`8.3`], [R`p-Nitrophenol`, R`7.1`], [R`Phenol`, R`10.0`], [R`p-Cresol (4-methylphenol)`, R`10.2`], [R`2,4,6-Trinitrophenol (picric acid)`, R`0.4`], [R`Ethanol`, R`15.9`]] } },
       R`<b>Electron-withdrawing groups</b> (–NO₂, –CN, –X) increase acidity, especially at ortho and para (where they can delocalise the charge by resonance). <b>Electron-donating groups</b> (–CH₃, –OCH₃) decrease acidity. Picric acid is as strong as many mineral acids.`,
-      { check: { q: R`Arrange phenol, p-nitrophenol and p-cresol in order of acid strength.`, ans: R`p-Cresol < phenol < p-nitrophenol.` } }
+      { check: { q: R`Arrange phenol, p-nitrophenol and p-cresol in order of acid strength.`, ans: R`p-Cresol < phenol < p-nitrophenol.` } },
+      { ex: { q: R`Arrange in order of increasing acidity: phenol, 4-methylphenol, 4-nitrophenol, 2,4,6-trinitrophenol.`,
+        steps: [R`–CH₃ (+I, hyperconjugation) destabilises phenoxide: less acidic than phenol.`, R`–NO₂ at ortho/para stabilises the phenoxide by −R; more nitro groups, more stabilisation. Picric acid (pKa about 0.4) is almost as strong as a mineral acid.`],
+        ans: R`4-methylphenol < phenol < 4-nitrophenol < 2,4,6-trinitrophenol` } }
     ] },
 
     { h: R`Electrophilic substitution in phenol`, t: [1], blocks: [
@@ -257,7 +276,15 @@ JEE.book('chemistry', 'oxygen-compounds', {
       { points: [R`<b>To alcohols:</b> NaBH₄ or LiAlH₄ (or H₂/Pd): aldehydes → 1° alcohols; ketones → 2° alcohols.`, R`<b>To hydrocarbons</b> (C=O → CH₂): <b>Clemmensen reduction</b> with zinc amalgam and conc. HCl (acidic conditions); <b>Wolff–Kishner reduction</b> with hydrazine then KOH in ethylene glycol on heating (basic conditions).`] },
       { mol: [['CC(=O)C1=CC=CC=C1', 'acetophenone'], ['CCC1=CC=CC=C1', 'ethylbenzene']], w: 150, h: 110, cap: R`Clemmensen (Zn–Hg/HCl) or Wolff–Kishner (NH₂NH₂, KOH) reduces C=O to CH₂.` },
       { tip: R`Choose Clemmensen for acid-stable compounds and Wolff–Kishner for base-stable ones.` },
-      { check: { q: R`What is the product of Wolff–Kishner reduction of propanone?`, ans: R`Propane.` } }
+      { check: { q: R`What is the product of Wolff–Kishner reduction of propanone?`, ans: R`Propane.` } },
+      { derive: R`Choosing between Clemmensen and Wolff–Kishner reduction`, steps: [
+        R`Both convert C=O into CH₂. Clemmensen uses zinc amalgam and concentrated HCl (strongly <b>acidic</b>); Wolff–Kishner uses hydrazine and KOH in ethylene glycol at high temperature (strongly <b>basic</b>).`,
+        R`In Wolff–Kishner, the carbonyl first forms a hydrazone, \(\text{R}_2\text{C=NNH}_2\). Base removes the N–H protons, N₂ is lost, and the carbanion is protonated to give R₂CH₂. The escape of very stable N₂ gas drives the reaction.`,
+        R`So the choice depends on what else is in the molecule: use Wolff–Kishner if the compound has acid-sensitive groups (such as an alcohol that might dehydrate), and Clemmensen if it has base-sensitive groups (such as an ester or a halide).`
+      ], open: true },
+      { ex: { q: R`Convert acetophenone (C₆H₅COCH₃) into ethylbenzene.`,
+        steps: [R`Reduce the C=O to CH₂ without touching the ring.`, R`Either Zn–Hg/conc. HCl (Clemmensen) or NH₂NH₂/KOH, heat (Wolff–Kishner).`],
+        ans: R`C₆H₅COCH₃ → C₆H₅CH₂CH₃ by Clemmensen or Wolff–Kishner reduction` } }
     ] },
 
     { h: R`Acidity of α-hydrogen; aldol condensation`, t: [4], blocks: [
@@ -327,7 +354,10 @@ JEE.book('chemistry', 'oxygen-compounds', {
       { table: { head: [R`Acid`, R`pKa`, R`Effect`], rows: [
         [R`CF₃COOH`, R`0.23`, R`three strongly −I F atoms`], [R`Cl₃CCOOH`, R`0.7`, R`−I`], [R`ClCH₂COOH`, R`2.86`, R`−I`], [R`HCOOH`, R`3.75`, R`no +I group`], [R`p-Nitrobenzoic acid`, R`3.41`, R`−R, −I`], [R`C₆H₅COOH`, R`4.19`, R`sp² ring`], [R`p-Methoxybenzoic acid`, R`4.46`, R`+R`], [R`CH₃COOH`, R`4.76`, R`+I of CH₃`]] } },
       { points: [R`<b>Electron-withdrawing groups</b> (−I, −R) increase acidity; more of them, and closer to –COOH, have a greater effect. F > Cl > Br > I in −I.`, R`<b>Electron-donating groups</b> (+I, +R) decrease acidity.`, R`Direct attachment of a phenyl or vinyl group increases acidity (sp² carbon is electron-withdrawing): benzoic acid is stronger than acetic acid.`] },
-      { check: { q: R`Arrange in increasing acidity: CH₃COOH, ClCH₂COOH, HCOOH, CF₃COOH.`, ans: R`CH₃COOH < HCOOH < ClCH₂COOH < CF₃COOH.` } }
+      { check: { q: R`Arrange in increasing acidity: CH₃COOH, ClCH₂COOH, HCOOH, CF₃COOH.`, ans: R`CH₃COOH < HCOOH < ClCH₂COOH < CF₃COOH.` } },
+      { ex: { q: R`Arrange in order of increasing acidity: CH₃COOH, ClCH₂COOH, Cl₂CHCOOH, FCH₂COOH, HCOOH.`,
+        steps: [R`–I groups stabilise the carboxylate; more and stronger −I groups, stronger acid. CH₃ is +I, so ethanoic acid is weaker than methanoic acid.`, R`F is more electronegative than Cl, and two Cl atoms outweigh one F.`],
+        ans: R`CH₃COOH < HCOOH < ClCH₂COOH < FCH₂COOH < Cl₂CHCOOH` } }
     ] },
 
     { h: R`Reactions of carboxylic acids`, t: [6], blocks: [
