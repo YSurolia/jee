@@ -113,7 +113,8 @@ JEE.book('physics', 'atoms-nuclei', {
       { fig: figGM, cap: R`Alpha particles from a shielded source strike a gold foil; a detector that can rotate about the foil counts the particles scattered through each angle θ.` },
       { points: [R`Most alpha particles passed straight through or were deflected by only a degree or two.`, R`About 1 in 8000 was deflected by more than 90°, and a few bounced almost straight back.`] },
       R`Rutherford said it was "as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you". The thin, spread-out positive charge of the Thomson model could never deflect a fast, heavy alpha particle so much. The positive charge and nearly all the mass must be concentrated in a tiny <b>nucleus</b>. The number of particles scattered through θ is proportional to \(\dfrac{1}{\sin^4(\theta/2)}\), as his nuclear model predicted.`,
-      { check: { q: R`Why was a very thin foil used?`, ans: R`So that each alpha particle is scattered by at most one nucleus (single scattering).` } }
+      { check: { q: R`Why was a very thin foil used?`, ans: R`So that each alpha particle is scattered by at most one nucleus (single scattering).` } },
+      R`<b>Why the result was so surprising.</b> In Thomson's "plum pudding" model the positive charge is spread through the whole atom, so the electric field inside never becomes strong enough to turn a fast alpha particle through a large angle. The expected deflections were a fraction of a degree. Geiger and Marsden found that about 1 in 8000 alpha particles bounced back through more than 90°. Rutherford remarked that it was as if a 15-inch shell fired at tissue paper had come back and hit you. Only a tiny, massive, concentrated positive charge could produce such a strong repulsive field.`
     ] },
 
     { h: R`Distance of closest approach and impact parameter`, t: [0], blocks: [
@@ -132,7 +133,8 @@ JEE.book('physics', 'atoms-nuclei', {
       R`Rutherford's model: an atom has a tiny, massive, positively charged <b>nucleus</b> (about 10⁻¹⁵ to 10⁻¹⁴ m across, compared with 10⁻¹⁰ m for the atom), with electrons revolving around it like planets round the Sun, held by electrostatic attraction. The atom is mostly empty space, and it is neutral overall.`,
       { h3: R`Limitations` },
       { points: [R`<b>Stability:</b> a revolving electron is accelerating, so by classical electrodynamics it must radiate energy continuously, spiralling into the nucleus in about 10⁻⁸ s. Real atoms are stable.`, R`<b>Spectrum:</b> a spiralling electron would emit a continuous range of frequencies, but atoms emit sharp lines at definite wavelengths.`] },
-      { check: { q: R`What two facts about atoms could Rutherford's model not explain?`, ans: R`Their stability and their line spectra.` } }
+      { check: { q: R`What two facts about atoms could Rutherford's model not explain?`, ans: R`Their stability and their line spectra.` } },
+      R`<b>Two problems with the nuclear model.</b> Classical electromagnetism says that an accelerating charge radiates energy. An electron moving in a circle is accelerating, so it should radiate continuously, lose energy and spiral into the nucleus in about 10⁻⁸ s: atoms would not be stable. And as its orbit shrank, the frequency of its radiation would change smoothly, giving a <b>continuous</b> spectrum, whereas atoms actually emit sharp lines. Bohr's postulates were designed to overcome exactly these two failures.`
     ] },
 
     { h: R`Bohr's postulates`, t: [2], blocks: [
@@ -143,7 +145,12 @@ JEE.book('physics', 'atoms-nuclei', {
         R`<b>Frequency condition:</b> an electron jumping from an orbit of energy \(E_i\) to a lower one \(E_f\) emits a photon of frequency \(h\nu = E_i - E_f\). Absorbing a photon of exactly the right energy lifts it to a higher orbit.`
       ] },
       R`de Broglie later explained the second postulate: an orbit is allowed only if a whole number of electron wavelengths fits round it, \(2\pi r = n\lambda = n\dfrac{h}{mv}\), which is exactly \(mvr = nh/2\pi\): a standing wave round the orbit.`,
-      { check: { q: R`What is the angular momentum of the electron in the second Bohr orbit?`, ans: R`2h/2π = h/π.` } }
+      { check: { q: R`What is the angular momentum of the electron in the second Bohr orbit?`, ans: R`2h/2π = h/π.` } },
+      { derive: R`Bohr's quantum condition from de Broglie waves`, steps: [
+        R`De Broglie suggested that an electron of momentum mv has a wavelength \(\lambda = \dfrac{h}{mv}\).`,
+        R`For an orbit to be stable, the electron wave must fit exactly around it, forming a standing wave: the circumference must be a whole number of wavelengths, \(2\pi r = n\lambda\).`,
+        R`Substituting λ: \(2\pi r = \dfrac{nh}{mv}\), so \[mvr = \frac{nh}{2\pi}.\] This is Bohr's quantisation of angular momentum, now with a physical reason behind it.`
+      ], open: true }
     ] },
 
     { h: R`Radius, speed and energy in hydrogen-like atoms`, t: [2], blocks: [
@@ -156,7 +163,11 @@ JEE.book('physics', 'atoms-nuclei', {
       R`Note \(K = -E\) and \(U = 2E\). The radius of the first orbit of hydrogen, 0.529 Å, is the <b>Bohr radius</b> a₀. The speed in the first orbit is about c/137.`,
       { ex: { q: R`Find the radius, speed and energy of the electron in the n = 2 orbit of He⁺ (Z = 2).`,
         steps: [R`\(r = 0.529\times\dfrac{4}{2}\) Å; \(v = 2.19\times10^6\times\dfrac22\) m/s; \(E = -13.6\times\dfrac44\) eV.`], ans: R`1.06 Å; 2.19 × 10⁶ m/s; −13.6 eV` } },
-      { check: { q: R`If the total energy of an electron in an orbit is −3.4 eV, what are its kinetic and potential energies?`, ans: R`K = +3.4 eV, U = −6.8 eV.` } }
+      { check: { q: R`If the total energy of an electron in an orbit is −3.4 eV, what are its kinetic and potential energies?`, ans: R`K = +3.4 eV, U = −6.8 eV.` } },
+      R`The ground-state values for hydrogen are worth remembering: radius \(a_0 = 0.529\) Å, speed \(v_1 = \dfrac{c}{137} \approx 2.19 \times 10^6\) m s⁻¹, and energy −13.6 eV. For a hydrogen-like ion, \(r \propto \dfrac{n^2}{Z}\), \(v \propto \dfrac{Z}{n}\) and \(E \propto -\dfrac{Z^2}{n^2}\). Kinetic energy, potential energy and total energy are in the ratio K : U : E = 1 : −2 : −1, so the kinetic energy always equals the magnitude of the total energy.`,
+      { ex: { q: R`Find the radius and energy of the first orbit of Li²⁺.`,
+        steps: [R`Z = 3, n = 1.`, R`r = 0.529 × 1/3 = 0.176 Å.`, R`E = −13.6 × 9/1 = −122.4 eV.`],
+        ans: R`0.176 Å; −122.4 eV` } }
     ] },
 
     { h: R`Energy levels`, t: [2], blocks: [
@@ -174,7 +185,14 @@ JEE.book('physics', 'atoms-nuclei', {
       { ex: { q: R`Find the wavelength of the Hα line (n = 3 → 2) and the shortest wavelength in the Lyman series.`,
         steps: [R`Hα: \(\dfrac1\lambda = R\left(\dfrac14 - \dfrac19\right) = \dfrac{5R}{36}\), λ = 36/(5R).`, R`Lyman limit (∞ → 1): \(\dfrac1\lambda = R\), λ = 1/R.`], ans: R`≈ 656 nm (red); ≈ 91.2 nm` } },
       { tip: R`The number of different spectral lines possible when electrons fall from level n to the ground state (via any route) is \(\dfrac{n(n - 1)}{2}\). From n = 4: 6 lines.` },
-      { check: { q: R`Which series of hydrogen lies in the visible region?`, ans: R`The Balmer series.` } }
+      { check: { q: R`Which series of hydrogen lies in the visible region?`, ans: R`The Balmer series.` } },
+      { derive: R`Rydberg formula from Bohr's energy levels`, steps: [
+        R`When the electron jumps from level \(n_2\) to a lower level \(n_1\), it emits a photon of energy \(h\nu = E_{n_2} - E_{n_1}\).`,
+        R`With \(E_n = -\dfrac{13.6Z^2}{n^2}\) eV: \(\dfrac{hc}{\lambda} = 13.6Z^2\left(\dfrac{1}{n_1^2} - \dfrac{1}{n_2^2}\right)\) eV.`,
+        R`So \[\frac{1}{\lambda} = RZ^2\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right), \quad R = \frac{13.6\ \text{eV}}{hc} = \frac{me^4}{8\varepsilon_0^2h^3c} \approx 1.097 \times 10^7\ \text{m}^{-1}.\]`,
+        R`Bohr's theory therefore predicted the value of the Rydberg constant from m, e, h and c, matching the value found from experiment. This was the strongest early evidence for his model.`
+      ], open: true },
+      R`The number of spectral lines possible when electrons fall from level n to the ground state, by every possible route, is \(\dfrac{n(n - 1)}{2}\): each pair of levels gives one line. From n = 4, there are 6 lines: three in the Lyman series, two in Balmer and one in Paschen.`
     ] },
 
     { h: R`X-rays`, t: [3], blocks: [
@@ -188,14 +206,26 @@ JEE.book('physics', 'atoms-nuclei', {
       { fig: figMoseley, cap: R`\(\sqrt\nu\) against Z is a straight line for the \(K_\alpha\) lines of different elements.` },
       { ex: { q: R`Find the cut-off wavelength of X-rays from a tube operated at 30 kV, and the K_α wavelength of copper (Z = 29).`,
         steps: [R`\(\lambda_{min} = 1240/30\,000\) nm.`, R`\(\dfrac1\lambda = \dfrac34R(29 - 1)^2 = \dfrac34\times1.097\times10^7\times784\).`], ans: R`≈ 0.041 nm; ≈ 0.155 nm` } },
-      { check: { q: R`If the accelerating voltage of an X-ray tube is increased, what happens to λ_min and to the K_α wavelength?`, ans: R`λ_min decreases; the K_α wavelength is unchanged (it depends only on the target).` } }
+      { check: { q: R`If the accelerating voltage of an X-ray tube is increased, what happens to λ_min and to the K_α wavelength?`, ans: R`λ_min decreases; the K_α wavelength is unchanged (it depends only on the target).` } },
+      { derive: R`Cut-off wavelength of the continuous X-ray spectrum`, steps: [
+        R`Electrons accelerated through a potential difference V reach the target with kinetic energy eV.`,
+        R`The shortest wavelength is produced when an electron gives up all this energy in a single photon: \(\dfrac{hc}{\lambda_{\min}} = eV\).`,
+        R`So \(\lambda_{\min} = \dfrac{hc}{eV} = \dfrac{12\,400}{V}\) Å (V in volts). It depends only on the accelerating voltage, not on the target metal.`
+      ] },
+      { derive: R`Moseley's law from the Bohr model`, steps: [
+        R`A Kα X-ray is emitted when an electron drops from the L shell (n = 2) into a vacancy in the K shell (n = 1).`,
+        R`The remaining K electron screens one unit of nuclear charge, so the electron sees an effective charge of about (Z − 1)e.`,
+        R`Using Bohr's formula: \(\nu = cR(Z - 1)^2\left(1 - \dfrac14\right) = \dfrac34 cR(Z - 1)^2\), so \(\sqrt{\nu} \propto (Z - 1)\).`,
+        R`Moseley used this straight-line relation to show that atomic number, not atomic mass, decides an element's place in the periodic table, and to predict missing elements.`
+      ] }
     ] },
 
     { h: R`Composition of the nucleus and atomic masses`, t: [4], blocks: [
-      R`A nucleus contains <b>protons</b> (charge +e) and <b>neutrons</b> (neutral, discovered by Chadwick in 1932), together called <b>nucleons</b>. A nucleus is written \(^A_ZX\), where Z = atomic number (number of protons), A = mass number (number of nucleons) and N = A − Z = neutron number.`,
+      R`A nucleus contains <b>protons</b> (charge +e) and <b>neutrons</b> (neutral, discovered by Chadwick in 1932), together called <b>nucleons</b>. A nucleus is written \({}^A_ZX\), where Z = atomic number (number of protons), A = mass number (number of nucleons) and N = A − Z = neutron number.`,
       { points: [R`<b>Isotopes:</b> same Z, different A (¹H, ²H, ³H; ³⁵Cl, ³⁷Cl). Same chemistry.`, R`<b>Isobars:</b> same A, different Z (³H and ³He; ⁴⁰Ar and ⁴⁰Ca).`, R`<b>Isotones:</b> same N, different Z (¹⁹⁸Hg and ¹⁹⁷Au, both N = 118).`] },
       R`Atomic masses are measured in <b>atomic mass units</b>: 1 u is one-twelfth of the mass of a ¹²C atom, \(1\text{ u} = 1.6605\times10^{-27}\) kg. Proton mass = 1.007276 u, neutron mass = 1.008665 u, electron mass = 0.000549 u. Masses are measured very precisely with mass spectrometers.`,
-      { check: { q: R`How many protons, neutrons and electrons does a neutral ²³⁸₉₂U atom have?`, ans: R`92 protons, 146 neutrons, 92 electrons.` } }
+      { check: { q: R`How many protons, neutrons and electrons does a neutral ²³⁸₉₂U atom have?`, ans: R`92 protons, 146 neutrons, 92 electrons.` } },
+      R`<b>Isotopes, isobars and isotones.</b> Isotopes have the same Z but different A (¹²C, ¹³C, ¹⁴C), so they have the same chemistry but different masses. Isobars have the same A but different Z (⁴⁰Ar, ⁴⁰Ca). Isotones have the same number of neutrons N = A − Z (¹⁴C and ¹⁶O both have 8 neutrons). The atomic mass unit is defined as one-twelfth of the mass of a ¹²C atom: \(1\ \text{u} = 1.6605 \times 10^{-27}\) kg.`
     ] },
 
     { h: R`Size of the nucleus`, t: [4], blocks: [
@@ -215,7 +245,12 @@ JEE.book('physics', 'atoms-nuclei', {
       R`Useful conversion: \(1\text{ u}\times c^2 = 1.6605\times10^{-27}\times(3\times10^8)^2\) J ≈ 1.49 × 10⁻¹⁰ J = <b>931.5 MeV</b>.`,
       { ex: { q: R`How much energy is equivalent to 1 g of matter?`,
         steps: [R`\(E = 10^{-3}\times(3\times10^8)^2\).`], ans: R`9 × 10¹³ J, about the energy of a 20-kilotonne bomb` } },
-      { check: { q: R`Express the energy equivalent of an electron's mass (0.000549 u) in MeV.`, ans: R`0.000549 × 931.5 ≈ 0.511 MeV.` } }
+      { check: { q: R`Express the energy equivalent of an electron's mass (0.000549 u) in MeV.`, ans: R`0.000549 × 931.5 ≈ 0.511 MeV.` } },
+      { derive: R`1 u ≡ 931.5 MeV`, steps: [
+        R`Using \(E = mc^2\) with \(m = 1.6605 \times 10^{-27}\) kg and \(c = 2.998 \times 10^8\) m s⁻¹: \(E = 1.6605 \times 10^{-27} \times (2.998 \times 10^8)^2 = 1.4924 \times 10^{-10}\) J.`,
+        R`Converting to electronvolts: \(\dfrac{1.4924 \times 10^{-10}}{1.602 \times 10^{-19}} = 9.315 \times 10^8\) eV = 931.5 MeV.`,
+        R`So a mass difference measured in atomic mass units is converted to energy simply by multiplying by 931.5 MeV.`
+      ], open: true }
     ] },
 
     { h: R`Mass defect and binding energy`, t: [6], blocks: [
@@ -223,7 +258,12 @@ JEE.book('physics', 'atoms-nuclei', {
       { ex: { q: R`Find the binding energy and binding energy per nucleon of ⁴He. Atomic masses: ¹H 1.007825 u, n 1.008665 u, ⁴He 4.002603 u.`,
         steps: [R`Using atomic masses (the electron masses cancel): Δm = 2(1.007825) + 2(1.008665) − 4.002603 = 0.030377 u.`, R`\(E_b = 0.030377\times931.5\) MeV; divide by 4.`], ans: R`≈ 28.3 MeV; ≈ 7.07 MeV per nucleon` } },
       { mistake: R`Mixing nuclear and atomic masses. If you use the atomic mass of the nucleus, use the hydrogen atom mass (1.007825 u), not the bare proton mass, so the electrons cancel.` },
-      { check: { q: R`Is the mass of a deuteron more or less than the sum of a proton's and a neutron's masses?`, ans: R`Less, by the mass equivalent of its binding energy (2.22 MeV).` } }
+      { check: { q: R`Is the mass of a deuteron more or less than the sum of a proton's and a neutron's masses?`, ans: R`Less, by the mass equivalent of its binding energy (2.22 MeV).` } },
+      { derive: R`Binding energy from the mass defect`, steps: [
+        R`A nucleus of Z protons and N neutrons weighs less than its separate nucleons. The mass defect is \(\Delta m = Zm_p + Nm_n - M_{\text{nucleus}}\).`,
+        R`Using atomic masses (which include electrons), it is easier to write \(\Delta m = Zm_{\text{H}} + Nm_n - M_{\text{atom}}\); the electron masses cancel.`,
+        R`The binding energy is the energy needed to pull the nucleus apart into free nucleons: \(B = \Delta m\,c^2 = \Delta m\ (\text{u}) \times 931.5\) MeV.`
+      ] }
     ] },
 
     { h: R`Binding energy per nucleon and nuclear forces`, t: [6], blocks: [
@@ -245,7 +285,8 @@ JEE.book('physics', 'atoms-nuclei', {
       { fig: figFission, cap: R`A slow neutron is absorbed by ²³⁵U; the unstable ²³⁶U splits into two fragments and 2 or 3 fast neutrons, releasing about 200 MeV.` },
       { points: [R`The extra neutrons can cause further fissions: a <b>chain reaction</b>. Uncontrolled, it is an atomic bomb; controlled, a <b>nuclear reactor</b>.`, R`<b>In a reactor:</b> a <b>moderator</b> (heavy water, graphite) slows the fast neutrons so U-235 can capture them; <b>control rods</b> (cadmium, boron) absorb neutrons to keep the rate steady (multiplication factor k = 1); a <b>coolant</b> carries the heat away to make steam for turbines.`, R`Fission of 1 kg of U-235 releases about 8 × 10¹³ J, millions of times more than burning 1 kg of coal.`] },
       R`<b>Fusion:</b> light nuclei combine into a heavier one, releasing energy. The Sun and stars shine by fusing hydrogen into helium (the proton–proton cycle): \(4\,{}^1_1H \to {}^4_2He + 2e^+ + 2\nu + 26.7\) MeV. Fusion needs extremely high temperatures (about 10⁷ K or more) so that the nuclei move fast enough to overcome their electrostatic repulsion: <b>thermonuclear</b> fusion. Fusion reactors (tokamaks such as ITER) try to confine such hot plasma with magnetic fields.`,
-      { check: { q: R`Why must neutrons in a reactor be slowed down?`, ans: R`Slow (thermal) neutrons are much more likely to be captured by U-235 and cause fission.` } }
+      { check: { q: R`Why must neutrons in a reactor be slowed down?`, ans: R`Slow (thermal) neutrons are much more likely to be captured by U-235 and cause fission.` } },
+      R`<b>Why both fission and fusion release energy.</b> The binding energy per nucleon curve rises steeply for light nuclei, reaches a broad maximum of about 8.8 MeV near iron-56, and then falls slowly for heavy nuclei. Splitting a heavy nucleus (about 7.6 MeV per nucleon for uranium) into two middle-sized ones (about 8.5 MeV per nucleon) makes the nucleons more tightly bound, and the difference, about 0.9 MeV per nucleon or roughly 200 MeV per fission, is released. Joining two very light nuclei moves them up the steep part of the curve, so fusion releases even more energy per nucleon, though it needs temperatures of about 10⁷ K to overcome the Coulomb repulsion.`
     ] },
 
     { h: R`Energy calculations in nuclear reactions`, t: [7], blocks: [
@@ -255,7 +296,12 @@ JEE.book('physics', 'atoms-nuclei', {
       { ex: { q: R`In fission, a nucleus of A = 240 (7.6 MeV per nucleon) splits into two nuclei of A = 120 (8.5 MeV per nucleon). Estimate the energy released.`,
         steps: [R`Q = 240 × 8.5 − 240 × 7.6 = 240 × 0.9.`], ans: R`≈ 216 MeV` } },
       { tip: R`Per nucleon, fusion releases more energy than fission (17.6 MeV over 5 nucleons ≈ 3.5 MeV each, compared with 200/236 ≈ 0.85 MeV each for fission).` },
-      { check: { q: R`In any nuclear reaction, which quantities are conserved?`, ans: R`Charge (Z total), nucleon number (A total), and total energy (including rest-mass energy) and momentum.` } }
+      { check: { q: R`In any nuclear reaction, which quantities are conserved?`, ans: R`Charge (Z total), nucleon number (A total), and total energy (including rest-mass energy) and momentum.` } },
+      { derive: R`Q-value of a nuclear reaction`, steps: [
+        R`For a reaction a + X → Y + b, the Q-value is the energy released: \(Q = (m_a + m_X - m_Y - m_b)c^2\).`,
+        R`It can also be written in terms of binding energies, since a mass lost means binding gained: \(Q = B_Y + B_b - B_a - B_X\).`,
+        R`If Q > 0 the reaction is exoergic and releases energy, mostly as kinetic energy of the products. If Q < 0 it is endoergic and needs the incoming particle to supply energy.`
+      ] }
     ] },
 
     { h: R`Radioactivity: alpha, beta and gamma radiations`, t: [8], blocks: [
@@ -265,10 +311,18 @@ JEE.book('physics', 'atoms-nuclei', {
         [R`Nature`, R`helium nucleus ⁴₂He`, R`electron`, R`high-energy photon`], [R`Charge`, R`+2e`, R`−e`, R`0`],
         [R`Penetrating power`, R`least (stopped by paper)`, R`medium (a few mm of aluminium)`, R`most (several cm of lead)`], [R`Ionising power`, R`most`, R`medium`, R`least`]] } },
       R`<b>Decay equations</b> (charge and nucleon number are conserved):`,
-      { points: [R`<b>α decay:</b> \(^A_ZX \to {}^{A-4}_{Z-2}Y + {}^4_2He\). Example: \(^{238}_{92}U \to {}^{234}_{90}Th + \alpha\).`, R`<b>β⁻ decay:</b> a neutron turns into a proton: \(^A_ZX \to {}^A_{Z+1}Y + e^- + \bar\nu\). The antineutrino \(\bar\nu\) shares the energy, so β particles have a continuous range of energies.`, R`<b>β⁺ decay:</b> \(^A_ZX \to {}^A_{Z-1}Y + e^+ + \nu\).`, R`<b>γ decay:</b> an excited nucleus drops to a lower energy state, emitting a photon; A and Z do not change.`] },
+      { points: [R`<b>α decay:</b> \({}^A_ZX \to {}^{A-4}_{Z-2}Y + {}^4_2He\). Example: \(^{238}_{92}U \to {}^{234}_{90}Th + \alpha\).`, R`<b>β⁻ decay:</b> a neutron turns into a proton: \({}^A_ZX \to {}^A_{Z+1}Y + e^- + \bar\nu\). The antineutrino \(\bar\nu\) shares the energy, so β particles have a continuous range of energies.`, R`<b>β⁺ decay:</b> \({}^A_ZX \to {}^A_{Z-1}Y + e^+ + \nu\).`, R`<b>γ decay:</b> an excited nucleus drops to a lower energy state, emitting a photon; A and Z do not change.`] },
       { ex: { q: R`²³⁸U decays to ²⁰⁶Pb through a series of α and β⁻ decays. How many of each?`,
         steps: [R`Mass number falls by 32, and only α changes A (by 4): 8 α decays.`, R`8 α decays lower Z by 16 (92 → 76), but Pb has Z = 82, so 6 β⁻ decays raise Z by 6.`], ans: R`8 α and 6 β⁻` } },
-      { check: { q: R`Which radiation is the most ionising, and which the most penetrating?`, ans: R`α is the most ionising; γ the most penetrating.` } }
+      { check: { q: R`Which radiation is the most ionising, and which the most penetrating?`, ans: R`α is the most ionising; γ the most penetrating.` } },
+      { derive: R`Displacement laws for α and β decay`, steps: [
+        R`An α particle is a ⁴He nucleus (2 protons, 2 neutrons). Conservation of charge and of nucleon number gives \({}^A_ZX \rightarrow {}^{A-4}_{Z-2}Y + {}^4_2\text{He}\).`,
+        R`In β⁻ decay a neutron changes into a proton inside the nucleus, emitting an electron and an antineutrino: \(n \rightarrow p + e^- + \bar\nu\). So \({}^A_ZX \rightarrow {}^A_{Z+1}Y + e^- + \bar\nu\).`,
+        R`In β⁺ decay a proton changes into a neutron: \({}^A_ZX \rightarrow {}^A_{Z-1}Y + e^+ + \nu\). γ emission changes neither A nor Z; it only lowers the energy of an excited nucleus.`
+      ] },
+      { ex: { q: R`²³⁸U decays to ²⁰⁶Pb through a series of α and β⁻ decays. How many of each?`,
+        steps: [R`Only α changes A: (238 − 206)/4 = 8 α decays.`, R`8 α decays lower Z by 16, from 92 to 76. Lead has Z = 82, so Z must rise by 6: 6 β⁻ decays.`],
+        ans: R`8 α and 6 β⁻` } }
     ] },
 
     { h: R`Law of radioactive decay`, t: [8], blocks: [
@@ -277,7 +331,15 @@ JEE.book('physics', 'atoms-nuclei', {
       { fig: figDecay, cap: R`The number of undecayed nuclei falls exponentially, halving every half-life.` },
       { ex: { q: R`A sample has an activity of 8000 Bq. What is its activity after three half-lives?`,
         steps: [R`Each half-life halves it: 8000 → 4000 → 2000 → 1000.`], ans: R`1000 Bq` } },
-      { check: { q: R`Does heating a radioactive sample change its decay rate?`, ans: R`No: nuclear decay is not affected by ordinary physical or chemical conditions.` } }
+      { check: { q: R`Does heating a radioactive sample change its decay rate?`, ans: R`No: nuclear decay is not affected by ordinary physical or chemical conditions.` } },
+      { derive: R`The exponential decay law`, steps: [
+        R`Each nucleus has the same, constant probability λ per unit time of decaying, independent of its age or surroundings. In a sample of N nuclei, the number decaying per unit time is \(-\dfrac{dN}{dt} = \lambda N\).`,
+        R`Separating variables: \(\dfrac{dN}{N} = -\lambda\,dt\). Integrating from N₀ at t = 0: \(\ln\dfrac{N}{N_0} = -\lambda t\).`,
+        R`So \[N = N_0e^{-\lambda t},\] and the activity \(A = \lambda N = A_0e^{-\lambda t}\) falls in the same way.`
+      ], open: true },
+      { ex: { q: R`The activity of a sample falls from 800 Bq to 100 Bq in 6 hours. Find its half-life.`,
+        steps: [R`800 → 400 → 200 → 100 is three halvings.`, R`3 half-lives = 6 h.`],
+        ans: R`2 hours` } }
     ] },
 
     { h: R`Half-life and mean life`, t: [8], blocks: [
@@ -301,7 +363,7 @@ JEE.book('physics', 'atoms-nuclei', {
     R`Bohr: stationary orbits, \(mvr = nh/2\pi\), \(h\nu = E_i - E_f\). \(r_n = 0.529\,n^2/Z\) Å, \(v_n = 2.19\times10^6\,Z/n\) m/s, \(E_n = -13.6\,Z^2/n^2\) eV; K = −E, U = 2E.`,
     R`Spectrum: \(\frac1\lambda = RZ^2(\frac1{n_f^2} - \frac1{n_i^2})\); Lyman (UV), Balmer (visible), Paschen, Brackett, Pfund (IR). Lines from level n: n(n − 1)/2.`,
     R`X-rays: continuous with \(\lambda_{min} = hc/eV = 1240/V\) nm; characteristic K_α, K_β; Moseley \(\sqrt\nu = a(Z - b)\).`,
-    R`Nucleus \(^A_ZX\): isotopes, isobars, isotones; 1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV; R = 1.2 A^{1/3} fm; density ≈ 2.3 × 10¹⁷ kg/m³.`,
+    R`Nucleus \({}^A_ZX\): isotopes, isobars, isotones; 1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV; R = 1.2 A^{1/3} fm; density ≈ 2.3 × 10¹⁷ kg/m³.`,
     R`Mass defect \(\Delta m = Zm_p + Nm_n - M\); binding energy Δm c²; BE/A peaks near Fe-56 (8.8 MeV). Nuclear force: strong, short-range, charge-independent.`,
     R`Fission (U-235 + n, ≈ 200 MeV, chain reaction, moderator, control rods); fusion (D–T 17.6 MeV, stars, needs ~10⁷ K). Q = Δm c².`,
     R`α (He nucleus), β⁻ (electron + antineutrino), γ (photon). Decay law \(N = N_0e^{-\lambda t}\), A = λN; T½ = 0.693/λ, τ = 1/λ.`

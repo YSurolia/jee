@@ -134,7 +134,10 @@ JEE.book('chemistry', 'metallurgy', {
       { ex: { q: R`Find the percentage of copper in copper pyrites, CuFeS₂ (Cu 63.5, Fe 55.85, S 32.07).`,
         steps: [R`M = 63.5 + 55.85 + 2 × 32.07 = 183.5 g/mol.`, R`% Cu = 63.5/183.5 × 100 = 34.6%.`], ans: R`≈ 34.6%` } },
       { tip: R`Iron pyrites (FeS₂) is not used as an ore of iron: its iron content is low and roasting it releases a lot of SO₂. It is a mineral, not an ore of iron.` },
-      { check: { q: R`Why are all ores minerals, but not all minerals ores?`, ans: R`An ore is a mineral from which the metal can be extracted economically; many minerals have too little metal or are hard to process.` } }
+      { check: { q: R`Why are all ores minerals, but not all minerals ores?`, ans: R`An ore is a mineral from which the metal can be extracted economically; many minerals have too little metal or are hard to process.` } },
+      { ex: { q: R`Name the metal extracted from each ore and say what kind of ore it is: (a) haematite, (b) zinc blende, (c) calamine, (d) cryolite.`,
+        steps: [R`(a) Fe₂O₃: oxide ore of iron. (b) ZnS: sulphide ore of zinc.`, R`(c) ZnCO₃: carbonate ore of zinc. (d) Na₃AlF₆: a fluoride of aluminium, used mainly as a solvent in aluminium extraction.`],
+        ans: R`(a) Fe, oxide; (b) Zn, sulphide; (c) Zn, carbonate; (d) Al, halide` } }
     ] },
 
     { h: R`Concentration: hydraulic washing and magnetic separation`, t: [1], blocks: [
@@ -161,7 +164,19 @@ JEE.book('chemistry', 'metallurgy', {
       { points: [R`Al₂O₃(s) + 2NaOH(aq) + 3H₂O(l) → 2Na[Al(OH)₄](aq)`, R`The aluminate is neutralised by CO₂ (or seeded with fresh hydrated alumina): 2Na[Al(OH)₄] + CO₂ → Al₂O₃·xH₂O↓ + 2NaHCO₃.`, R`The hydrated alumina is filtered, dried and heated at 1470 K to give pure Al₂O₃.`] },
       { h3: R`Leaching of silver and gold` },
       R`Silver and gold are leached with dilute NaCN or KCN in the presence of air (see the cyanide process below). Low-grade copper ores are leached with acid or bacteria.`,
-      { check: { q: R`Why does bauxite dissolve in NaOH but the iron oxide impurity does not?`, ans: R`Al₂O₃ is amphoteric and dissolves as aluminate; Fe₂O₃ is basic and stays undissolved.` } }
+      { check: { q: R`Why does bauxite dissolve in NaOH but the iron oxide impurity does not?`, ans: R`Al₂O₃ is amphoteric and dissolves as aluminate; Fe₂O₃ is basic and stays undissolved.` } },
+      { fig: D.svg(440, 170, (function () {
+        var o = [], steps = [['bauxite', 'Al₂O₃·xH₂O + impurities', 'k'], ['+ NaOH, 473–523 K', 'Na[Al(OH)₄] in solution', 'b'], ['filter off', 'Fe₂O₃, TiO₂ (red mud)', 'r'], ['+ CO₂ (neutralise)', 'Al₂O₃·xH₂O precipitates', 'g'], ['heat at 1470 K', 'pure Al₂O₃', 'o']];
+        steps.forEach(function (s, i) { var y = 4 + i * 33; o.push(D.rect(40, y, 360, 26, { color: s[2], fill: 'soft', w: 1.3, r: 5 }), D.text(150, y + 13, s[0], { size: 10.5, math: false, bold: true, color: s[2] }), D.text(300, y + 13, s[1], { size: 10, math: false })); if (i < 4) o.push(D.arrow(220, y + 26, 220, y + 33, { color: 'k', w: 1.2, head: 4 })); });
+        return o;
+      })(), 'Leaching of bauxite in the Bayer process'),
+        cap: R`Al₂O₃ is amphoteric, so it dissolves in hot NaOH while the basic iron oxide and the other impurities do not. After filtration, the solution is neutralised with CO₂, hydrated alumina precipitates (seeded with a little freshly made Al(OH)₃), and heating drives off the water.` },
+      { derive: R`Equations of the Bayer process`, steps: [
+        R`Dissolving: \(\text{Al}_2\text{O}_3(s) + 2\text{NaOH}(aq) + 3\text{H}_2\text{O}(l) \rightarrow 2\text{Na}[\text{Al(OH)}_4](aq)\).`,
+        R`Precipitating: \(2\text{Na}[\text{Al(OH)}_4](aq) + \text{CO}_2(g) \rightarrow \text{Al}_2\text{O}_3\cdot x\text{H}_2\text{O}(s) + 2\text{NaHCO}_3(aq)\).`,
+        R`Calcining: \(\text{Al}_2\text{O}_3\cdot x\text{H}_2\text{O}(s) \xrightarrow{1470\,\text{K}} \text{Al}_2\text{O}_3(s) + x\text{H}_2\text{O}(g)\).`,
+        R`CO₂ is a weak acid, so it lowers the pH just enough to reverse the first reaction and make the aluminate release its hydroxide.`
+      ] }
     ] },
 
     { h: R`Conversion to oxide: calcination and roasting`, t: [2], blocks: [
@@ -205,7 +220,17 @@ JEE.book('chemistry', 'metallurgy', {
         [R`Wrought iron`, R`< 0.2%`, R`purest; malleable; made by oxidising impurities in a furnace lined with haematite`],
         [R`Steel`, R`0.2–1.5%`, R`alloys with Cr, Ni, Mn etc.`]] } },
       R`Wrought iron reaction: Fe₂O₃ + 3C → 2Fe + 3CO. Limestone is added as a flux, and sulphur, silicon and phosphorus are oxidised into the slag.`,
-      { check: { q: R`What is the role of limestone in the blast furnace?`, ans: R`It decomposes to CaO, a flux that removes silica as slag (CaSiO₃).` } }
+      { check: { q: R`What is the role of limestone in the blast furnace?`, ans: R`It decomposes to CaO, a flux that removes silica as slag (CaSiO₃).` } },
+      { derive: R`Balancing the blast furnace reduction`, steps: [
+        R`Fe goes from +3 in Fe₂O₃ to 0: each Fe gains 3 electrons, so Fe₂O₃ gains 6.`,
+        R`C goes from +2 in CO to +4 in CO₂: each CO loses 2 electrons.`,
+        R`Equal electron transfer needs 3 CO for each Fe₂O₃: \[\text{Fe}_2\text{O}_3 + 3\text{CO} \rightarrow 2\text{Fe} + 3\text{CO}_2.\]`,
+        R`Higher up in the furnace (500–800 K) CO is the better reducing agent; lower down (900–1500 K), where the Ellingham line for C → CO lies below that for Fe → FeO, coke reduces FeO directly: FeO + C → Fe + CO.`
+      ], open: true },
+      { ex: { q: R`What mass of iron can be obtained in principle from 1.00 tonne of Fe₂O₃?`,
+        steps: [R`Molar mass of Fe₂O₃ = 2(56) + 3(16) = 160 g mol⁻¹, containing 112 g of Fe.`, R`Fraction of Fe = 112/160 = 0.70.`],
+        ans: R`700 kg of iron` } },
+      R`Limestone is added as a <b>flux</b>. It decomposes to CaO, which combines with the main gangue, silica, to form a fusible slag: CaO + SiO₂ → CaSiO₃. The molten slag is lighter than molten iron, floats on top, and protects the iron from re-oxidation before both are tapped off separately.`
     ] },
 
     { h: R`Extraction of copper: self-reduction`, t: [3], blocks: [
@@ -213,14 +238,23 @@ JEE.book('chemistry', 'metallurgy', {
       R`Carbon cannot reduce a sulphide: CS₂ is less stable than the metal sulphide (its ΔfG° is positive), so carbon cannot take the sulphur away. Instead, the matte is placed in a <b>silica-lined (Bessemer) converter</b> with a blast of air, which turns part of the sulphide into oxide:`,
       { points: [R`2FeS + 3O₂ → 2FeO + 2SO₂; FeO + SiO₂ → FeSiO₃ (remaining iron removed as slag).`, R`2Cu₂S + 3O₂ → 2Cu₂O + 2SO₂`, R`<b>Self-reduction:</b> 2Cu₂O + Cu₂S → 6Cu + SO₂ (sulphide reduces the oxide).`] },
       R`The copper produced looks blistered, because SO₂ escapes as it solidifies: it is called <b>blister copper</b> (about 98% pure). Copper oxide ore (Cu₂O) can be reduced directly with coke: Cu₂O + C → 2Cu + CO, because the Cu₂O line lies high in the Ellingham diagram.`,
-      { check: { q: R`What is copper matte?`, ans: R`A molten mixture of Cu₂S with some FeS formed in the furnace.` } }
+      { check: { q: R`What is copper matte?`, ans: R`A molten mixture of Cu₂S with some FeS formed in the furnace.` } },
+      { derive: R`Balancing the self-reduction of copper`, steps: [
+        R`In 2Cu₂O + Cu₂S → 6Cu + SO₂, copper goes from +1 to 0 and sulphur from −2 to +4.`,
+        R`Electrons gained: each of the 6 Cu⁺ gains 1, a total of 6.`,
+        R`Electrons lost: the single S atom loses 6 (from −2 to +4). Gains and losses balance, so no external reducing agent is needed: the sulphide part of the ore reduces the oxide part.`,
+        R`The escaping SO₂ forms bubbles that solidify on the surface of the copper, giving it a blistered look: <b>blister copper</b>, about 98% pure.`
+      ], open: true }
     ] },
 
     { h: R`Extraction of zinc from zinc oxide`, t: [3], blocks: [
       R`Zinc blende is roasted and calamine calcined to ZnO. The oxide is mixed with powdered coke and heated to about 1673 K in a fireclay retort: ZnO + C → Zn + CO.`,
       R`Zinc boils at 1180 K, so at this temperature it distils off as vapour and is condensed (and collected by rapid chilling). Because zinc leaves as a gas, the reaction is pulled forward. The crude zinc is refined by distillation or electrolysis.`,
       { tip: R`On the Ellingham diagram, the C → CO line crosses the ZnO line at about 1260 K (with our simple numbers), so coke reduces ZnO only above roughly this temperature. Industrial retorts run hotter to make it fast.` },
-      { check: { q: R`Why is zinc collected by distillation during its extraction?`, ans: R`At the reduction temperature (~1673 K) zinc (bp 1180 K) is a vapour, so it is condensed separately.` } }
+      { check: { q: R`Why is zinc collected by distillation during its extraction?`, ans: R`At the reduction temperature (~1673 K) zinc (bp 1180 K) is a vapour, so it is condensed separately.` } },
+      { ex: { q: R`Why is zinc collected by distillation in its extraction from ZnO with coke, and why is the reduction done at about 1673 K?`,
+        steps: [R`ZnO + C → Zn + CO is non-spontaneous at low temperature; ΔG becomes negative only above about 1200 K, when the C → CO Ellingham line falls below the Zn → ZnO line.`, R`At 1673 K zinc (b.p. 1180 K) is a vapour, which is condensed and collected, and this also pulls the equilibrium forward.`],
+        ans: R`the reduction needs high T, at which Zn distils off and is condensed` } }
     ] },
 
     { h: R`Electrochemical principles of metallurgy`, t: [4], blocks: [
@@ -231,7 +265,10 @@ JEE.book('chemistry', 'metallurgy', {
       R`2Cl⁻(aq) + 2H₂O(l) → 2OH⁻(aq) + H₂(g) + Cl₂(g), ΔG° = +422 kJ. So E° = −422000/(2 × 96485) ≈ −2.2 V, and an external EMF greater than 2.2 V is needed (more in practice because of overpotential).`,
       { ex: { q: R`For a reaction with n = 3 and E° = +1.5 V, find ΔG°.`,
         steps: [R`ΔG° = −nFE° = −3 × 96485 × 1.5 J.`, R`= −434 kJ.`], ans: R`≈ −434 kJ (feasible)` } },
-      { check: { q: R`A reduction has E° = −0.5 V. Is it spontaneous?`, ans: R`No. ΔG° = −nFE° is positive; an external voltage above 0.5 V is needed.` } }
+      { check: { q: R`A reduction has E° = −0.5 V. Is it spontaneous?`, ans: R`No. ΔG° = −nFE° is positive; an external voltage above 0.5 V is needed.` } },
+      { ex: { q: R`At 500 °C, ΔG for ⅔Al₂O₃ → ⁴⁄₃Al + O₂ is +960 kJ mol⁻¹. Find the minimum voltage needed to electrolyse alumina.`,
+        steps: [R`Forming one O₂ from oxide ions releases 4 electrons (2O²⁻ → O₂ + 4e⁻), so n = 4.`, R`\(E = -\dfrac{\Delta G}{nF} = -\dfrac{960\,000}{4 \times 96\,500} = -2.48\) V.`],
+        ans: R`at least about 2.5 V (in practice 4–6 V, to overcome the cell resistance and overpotentials)` } }
     ] },
 
     { h: R`Extraction of aluminium: Hall–Héroult process`, t: [4], blocks: [
@@ -252,13 +289,20 @@ JEE.book('chemistry', 'metallurgy', {
       R`Here zinc acts as the reducing agent. Silver from argentite (Ag₂S) is leached similarly: Ag₂S + 4NaCN → 2Na[Ag(CN)₂] + Na₂S.`,
       { ex: { q: R`What mass of zinc is needed to recover 197 g (1 mol) of gold from [Au(CN)₂]⁻?`,
         steps: [R`2[Au(CN)₂]⁻ + Zn → [Zn(CN)₄]²⁻ + 2Au: 1 mol Zn per 2 mol Au.`, R`0.5 × 65.4 = 32.7 g.`], ans: R`32.7 g` } },
-      { check: { q: R`What is the role of O₂ in the cyanide process?`, ans: R`It oxidises Au (or Ag) to Au⁺ so that it can form the soluble [Au(CN)₂]⁻ complex.` } }
+      { check: { q: R`What is the role of O₂ in the cyanide process?`, ans: R`It oxidises Au (or Ag) to Au⁺ so that it can form the soluble [Au(CN)₂]⁻ complex.` } },
+      { derive: R`Why cyanide lets oxygen dissolve gold`, steps: [
+        R`Gold is very noble: \(E^\circ(\text{Au}^+/\text{Au}) = +1.69\) V, higher than \(E^\circ(\text{O}_2/\text{OH}^-) = +0.40\) V, so O₂ cannot oxidise gold on its own.`,
+        R`Cyanide forms the very stable complex [Au(CN)₂]⁻, which keeps [Au⁺] tiny. By the Nernst equation this lowers the potential: \(E^\circ([\text{Au(CN)}_2]^-/\text{Au}) \approx -0.60\) V.`,
+        R`Now O₂ (+0.40 V) can oxidise gold. Balancing electrons: 4 Au each lose 1 (4 e⁻), and one O₂ gains 4: \[4\text{Au} + 8\text{CN}^- + 2\text{H}_2\text{O} + \text{O}_2 \rightarrow 4[\text{Au(CN)}_2]^- + 4\text{OH}^-.\]`,
+        R`Zinc, whose cyanide complex has \(E^\circ \approx -1.26\) V, is more reducing still, so it displaces gold: \(2[\text{Au(CN)}_2]^- + \text{Zn} \rightarrow [\text{Zn(CN)}_4]^{2-} + 2\text{Au}\).`
+      ], open: true }
     ] },
 
     { h: R`Refining: distillation and liquation`, t: [6], blocks: [
       R`The metal obtained by reduction still contains impurities. <b>Refining</b> gives a high-purity metal; the method depends on the metal and its impurities.`,
       { points: [R`<b>Distillation:</b> for metals with low boiling points, like zinc and mercury. The impure metal is evaporated and the pure metal collected as the distillate.`, R`<b>Liquation:</b> for low-melting metals like tin (also Pb, Bi). The impure metal is placed on a sloping hearth and heated just above its melting point: the metal melts and flows down, leaving higher-melting impurities behind.`, R`<b>Poling:</b> stirring molten copper (or tin) with green wood poles; the hydrocarbons released reduce any oxide back to the metal.`] },
-      { check: { q: R`Which refining method suits mercury?`, ans: R`Distillation (it has a low boiling point).` } }
+      { check: { q: R`Which refining method suits mercury?`, ans: R`Distillation (it has a low boiling point).` } },
+      R`Distillation suits metals with low boiling points, such as zinc and mercury: the metal boils off and condenses, leaving non-volatile impurities behind. Liquation suits low-melting metals such as tin and lead: the impure metal is heated on a sloping hearth so that the metal melts and flows away, leaving the higher-melting impurities (dross) as a solid.`
     ] },
 
     { h: R`Refining: electrolytic refining`, t: [6], blocks: [
@@ -267,7 +311,10 @@ JEE.book('chemistry', 'metallurgy', {
       R`Copper, zinc, nickel, silver, tin and gold are refined in this way. For zinc, the anode is impure zinc and the electrolyte is acidified ZnSO₄.`,
       { ex: { q: R`What mass of copper is deposited at the cathode by a current of 2 A in 1 hour?`,
         steps: [R`Q = 2 × 3600 = 7200 C; n(e⁻) = 7200/96485 = 0.0746 mol.`, R`Cu²⁺ + 2e⁻ → Cu: 0.0373 mol × 63.5 = 2.37 g.`], ans: R`≈ 2.37 g` } },
-      { check: { q: R`Why do Ag and Au collect in the anode mud during copper refining?`, ans: R`They are less reactive than copper, so they are not oxidised at the anode and fall off as metal.` } }
+      { check: { q: R`Why do Ag and Au collect in the anode mud during copper refining?`, ans: R`They are less reactive than copper, so they are not oxidised at the anode and fall off as metal.` } },
+      { ex: { q: R`During the electrolytic refining of copper, what happens to impurities of zinc, iron, silver and gold present in the anode?`,
+        steps: [R`Zn and Fe are more reactive than Cu, so they are oxidised at the anode and pass into solution as Zn²⁺ and Fe²⁺; they are not deposited at the cathode because they need a more negative potential.`, R`Ag and Au are less reactive, so they are not oxidised; they fall from the anode as anode mud.`],
+        ans: R`Zn, Fe stay in solution; Ag, Au collect in the anode mud` } }
     ] },
 
     { h: R`Refining: zone refining`, t: [6], blocks: [
@@ -276,7 +323,8 @@ JEE.book('chemistry', 'metallurgy', {
       R`It is done in an inert-gas atmosphere and gives semiconductor-grade (very high purity) <b>silicon, germanium, boron, gallium and indium</b>.`,
       { h3: R`Chromatographic methods` },
       R`Column chromatography separates elements present in small amounts and those with similar properties: the mixture is adsorbed on a column of Al₂O₃ and eluted with a solvent, each component moving at its own speed.`,
-      { check: { q: R`Which elements are purified by zone refining?`, ans: R`Semiconductors such as Si, Ge, B, Ga and In.` } }
+      { check: { q: R`Which elements are purified by zone refining?`, ans: R`Semiconductors such as Si, Ge, B, Ga and In.` } },
+      R`Zone refining is used to make the extremely pure silicon, germanium, boron and gallium needed for semiconductors, where impurities must be below one part in a billion. It works because the impurity concentration in the solid that freezes out is lower than in the melt: as the molten zone moves along the rod, it carries the impurities with it and sweeps them to one end.`
     ] },
 
     { h: R`Refining: vapour-phase refining`, t: [6], blocks: [
@@ -284,7 +332,21 @@ JEE.book('chemistry', 'metallurgy', {
       { fig: figVapour, cap: R`The Mond process for nickel and the van Arkel method for zirconium and titanium.` },
       { points: [R`<b>Mond process (Ni):</b> Ni + 4CO → Ni(CO)₄ at 330–350 K; the volatile carbonyl decomposes at 450–470 K to give pure Ni.`, R`<b>van Arkel method (Zr, Ti):</b> the crude metal is heated with iodine in a vacuum to form the volatile iodide, which decomposes on a white-hot tungsten filament (about 1800 K): ZrI₄ → Zr + 2I₂. It removes oxygen and nitrogen impurities, which are harmful in these metals.`] },
       { table: { head: [R`Metal`, R`Refining method`], rows: [[R`Zn, Hg`, R`distillation`], [R`Sn, Pb, Bi`, R`liquation`], [R`Cu, Zn, Ni, Ag, Au`, R`electrolytic`], [R`Si, Ge, B, Ga, In`, R`zone refining`], [R`Ni`, R`Mond process`], [R`Zr, Ti`, R`van Arkel`]] } },
-      { check: { q: R`Name the method used to refine (a) nickel (b) zirconium.`, ans: R`(a) Mond process (b) van Arkel method.` } }
+      { check: { q: R`Name the method used to refine (a) nickel (b) zirconium.`, ans: R`(a) Mond process (b) van Arkel method.` } },
+      { fig: D.plot({ w: 400, h: 220, x: [300, 500], y: [-45, 45], xlabel: 'T (K)', ylabel: 'ΔG° (kJ/mol)', mathLabels: false, noOrigin: true, xticks: [[340, '340'], [393, '393'], [460, '460']], yticks: [[-20, '−20'], [20, '+20']],
+        fns: [{ f: function (t) { return -160.7 + 0.409 * t; }, from: 300, to: 500, color: 'b', w: 2.2 }],
+        segs: [{ x1: 300, y1: 0, x2: 500, y2: 0, color: 'k', w: 0.8, dash: '3 3' }, { x1: 330, y1: -38, x2: 350, y2: -38, color: 'g', w: 6 }, { x1: 450, y1: 38, x2: 470, y2: 38, color: 'r', w: 6 }],
+        pts: [{ x: 393, y: 0, color: 'k' }],
+        texts: [{ x: 352, y: -30, s: 'Ni + 4CO → Ni(CO)₄ forms', size: 10, color: 'g', anchor: 'start' }, { x: 448, y: 30, s: 'Ni(CO)₄ decomposes', size: 10, color: 'r', anchor: 'end' }],
+        label: 'Gibbs energy of formation of nickel tetracarbonyl against temperature' }),
+        cap: R`For Ni + 4CO → Ni(CO)₄, ΔG° is negative below about 393 K and positive above it. The Mond process uses this: carbonyl forms at 330–350 K and decomposes, depositing pure nickel, at 450–470 K.` },
+      { derive: R`Why the Mond reaction reverses with temperature`, steps: [
+        R`Ni(s) + 4CO(g) → Ni(CO)₄(g): four gas molecules become one, so ΔS° is large and negative (about −409 J K⁻¹ mol⁻¹). New Ni–C bonds form, so ΔH° is negative (about −161 kJ mol⁻¹).`,
+        R`\(\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ\). At low T the negative ΔH° dominates and ΔG° < 0: the carbonyl forms.`,
+        R`At high T the term \(-T\Delta S^\circ\) (positive) dominates and ΔG° > 0: the carbonyl decomposes back to Ni and CO.`,
+        R`The crossover temperature is \(T = \dfrac{\Delta H^\circ}{\Delta S^\circ} = \dfrac{-160\,700}{-409} \approx 393\) K, which is why one chamber is kept below it and the other above it.`
+      ], open: true },
+      R`The van Arkel method for zirconium and titanium works the same way: Zr + 2I₂ → ZrI₄ at about 870 K, and the volatile iodide decomposes on a tungsten filament heated to about 1800 K, depositing very pure metal. In both cases, the impurities do not form volatile compounds under the chosen conditions and are left behind.`
     ] },
 
     { h: R`Uses of aluminium, copper, zinc and iron`, t: [0], blocks: [
@@ -294,7 +356,8 @@ JEE.book('chemistry', 'metallurgy', {
         R`<b>Zinc:</b> galvanising iron, batteries, alloys (brass), zinc dust as a reducing agent (e.g. in the cyanide process).`,
         R`<b>Iron:</b> cast iron for stoves, pipes and railway sleepers; wrought iron for anchors, wires and bolts; steel (nickel steel for cables and automobiles, chrome steel for cutting tools).`
       ] },
-      { check: { q: R`Name the metal used to galvanise iron.`, ans: R`Zinc.` } }
+      { check: { q: R`Name the metal used to galvanise iron.`, ans: R`Zinc.` } },
+      R`The uses follow from properties covered in this chapter and elsewhere. Aluminium is light, resists corrosion because of its thin protective oxide film, and conducts electricity well, so it is used in aircraft, cans, foil and overhead power cables. Copper's very high electrical conductivity makes it the standard for wiring. Zinc is more reactive than iron, so a zinc coating (galvanising) protects steel sacrificially even when scratched. Cast iron is hard and easily cast; wrought iron is malleable; steel, iron with 0.1–1.5% carbon, combines strength with toughness.`
     ] }
   ],
   summary: [

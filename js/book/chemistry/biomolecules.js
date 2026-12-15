@@ -61,7 +61,16 @@ JEE.book('chemistry', 'biomolecules', {
       R`Sweet, crystalline, water-soluble carbohydrates (mono- and disaccharides) are called <b>sugars</b>; polysaccharides are tasteless and are called non-sugars.`,
       { ex: { q: R`Classify as mono-, di-, oligo- or polysaccharide: (a) glucose (b) sucrose (c) raffinose (gives three monosaccharides on hydrolysis) (d) starch.`,
         steps: [R`Count the monosaccharide units released on complete hydrolysis: 1, 2, 3 (2–10 is oligo-), very many.`], ans: R`(a) monosaccharide (b) disaccharide (c) oligosaccharide (trisaccharide) (d) polysaccharide` } },
-      { check: { q: R`Is sucrose a monosaccharide?`, ans: R`No: it is a disaccharide (glucose + fructose).` } }
+      { check: { q: R`Is sucrose a monosaccharide?`, ans: R`No: it is a disaccharide (glucose + fructose).` } },
+      { fig: D.svg(440, 170, (function () {
+        var o = [], top = [220, 22], kids = [[75, 'monosaccharides', 'glucose, fructose, ribose', 'b'], [220, 'oligosaccharides', 'sucrose, maltose, lactose', 'g'], [365, 'polysaccharides', 'starch, cellulose, glycogen', 'o']];
+        o.push(D.rect(150, 8, 140, 28, { color: 'k', fill: 'soft', w: 1.4, r: 6 }), D.text(220, 22, 'carbohydrates', { size: 11.5, math: false, bold: true }));
+        kids.forEach(function (k) { o.push(D.line(220, 36, k[0], 70, { color: 'k', w: 1.2 }), D.rect(k[0] - 68, 70, 136, 28, { color: k[3], fill: 'soft', w: 1.4, r: 6 }), D.text(k[0], 84, k[1], { size: 11, math: false, bold: true, color: k[3] }), D.text(k[0], 114, k[2], { size: 9.5, math: false })); });
+        o.push(D.text(75, 136, 'cannot be hydrolysed', { size: 9.5, math: false, color: 'm' }), D.text(220, 136, '2–10 units on hydrolysis', { size: 9.5, math: false, color: 'm' }), D.text(365, 136, 'many units on hydrolysis', { size: 9.5, math: false, color: 'm' }),
+          D.text(220, 160, 'sugars (sweet, crystalline, soluble): mono- and oligosaccharides; non-sugars: polysaccharides', { size: 9.5, math: false, color: 'm' }));
+        return o;
+      })(), 'Classification of carbohydrates by hydrolysis'),
+        cap: R`Carbohydrates are classified by what they give on hydrolysis. Monosaccharides are the units; oligosaccharides give a few (disaccharides give two); polysaccharides give hundreds or thousands.` }
     ] },
 
     { h: R`Aldoses and ketoses; reducing and non-reducing sugars`, t: [0], blocks: [
@@ -69,7 +78,8 @@ JEE.book('chemistry', 'biomolecules', {
       R`Carbohydrates that reduce Fehling's solution and Tollens' reagent are <b>reducing sugars</b>. All monosaccharides (aldoses and ketoses) are reducing sugars. In disaccharides, if the reducing groups (C1 of an aldose, C2 of a ketose) of both units are used in the glycosidic bond, the sugar is <b>non-reducing</b> (sucrose); if one is free, it is reducing (maltose, lactose).`,
       { ex: { q: R`Which of these reduce Tollens' and Fehling's reagents: glucose, fructose, maltose, lactose, sucrose, starch?`,
         steps: [R`A sugar is reducing if it has a free hemiacetal (or hemiketal) carbon that can open to an aldehyde. Fructose is a ketose but still reduces, because in alkaline solution it rearranges (via an enediol) to aldoses.`], ans: R`Reducing: glucose, fructose, maltose, lactose. Non-reducing: sucrose, starch` } },
-      { check: { q: R`Why is sucrose a non-reducing sugar?`, ans: R`Its glycosidic bond joins C1 of glucose to C2 of fructose, so no free hemiacetal (reducing) group remains.` } }
+      { check: { q: R`Why is sucrose a non-reducing sugar?`, ans: R`Its glycosidic bond joins C1 of glucose to C2 of fructose, so no free hemiacetal (reducing) group remains.` } },
+      R`<b>Why a free carbonyl makes a sugar reducing.</b> Tollens' reagent and Fehling's solution are mild oxidising agents. They oxidise the –CHO group of an aldose to –COOH and are themselves reduced (Ag⁺ to a silver mirror, Cu²⁺ to red Cu₂O). In solution, a cyclic sugar with a free hemiacetal (or hemiketal) carbon opens up to the open-chain form, so it can react. If that carbon is locked in a glycosidic bond, as in sucrose, the ring cannot open and the sugar is non-reducing. Fructose is a ketose, yet it is reducing because in alkaline solution it isomerises to an aldose.`
     ] },
 
     { h: R`Glucose: open-chain and cyclic structures; anomers`, t: [0], blocks: [
@@ -117,7 +127,23 @@ JEE.book('chemistry', 'biomolecules', {
       R`<b>Inversion of cane sugar:</b> sucrose is dextrorotatory (+66.5°). On hydrolysis it gives equal amounts of D-(+)-glucose (+52.5°) and D-(−)-fructose (−92.4°). Because fructose rotates more strongly, the mixture is laevorotatory: the sign of rotation is inverted, and the mixture is called <b>invert sugar</b>. The enzyme invertase does the same.`,
       { ex: { q: R`What masses of glucose and fructose are formed by hydrolysing 34.2 g of sucrose (M = 342)?`,
         steps: [R`C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose); 0.1 mol sucrose.`, R`0.1 × 180 = 18 g each.`], ans: R`18 g glucose and 18 g fructose` } },
-      { check: { q: R`Which disaccharide is present in milk and which monosaccharides make it?`, ans: R`Lactose: β-D-galactose + β-D-glucose.` } }
+      { check: { q: R`Which disaccharide is present in milk and which monosaccharides make it?`, ans: R`Lactose: β-D-galactose + β-D-glucose.` } },
+      { fig: D.svg(440, 190, (function () {
+        var o = [], rows = [['sucrose', 66.5, 'p'], ['glucose', 52.5, 'b'], ['fructose', -92.4, 'o'], ['invert sugar (1 : 1 mixture)', -20.0, 'r']], X0 = 260, s = 1.5;
+        o.push(D.line(X0, 10, X0, 150, { color: 'k', w: 1.2 }));
+        rows.forEach(function (r, i) { var y = 16 + i * 32, w = r[1] * s; o.push(D.rect(w >= 0 ? X0 : X0 + w, y, Math.abs(w), 20, { color: r[2], fill: 'soft', w: 1.3 }), D.text(w >= 0 ? X0 + w + 5 : X0 + w - 5, y + 10, (r[1] > 0 ? '+' : '−') + Math.abs(r[1]).toFixed(1) + '°', { size: 10, math: false, anchor: w >= 0 ? 'start' : 'end', color: r[2] }), D.text(w >= 0 ? X0 - 6 : X0 + 6, y + 10, r[0], { size: 10.5, math: false, anchor: w >= 0 ? 'end' : 'start', bold: true })); });
+        o.push(D.text(X0 - 70, 170, '← laevorotatory', { size: 10, math: false, color: 'm' }), D.text(X0 + 70, 170, 'dextrorotatory →', { size: 10, math: false, color: 'm' }), D.text(X0, 186, 'specific rotation', { size: 9.5, math: false, color: 'm' }));
+        return o;
+      })(), 'Specific rotations showing the inversion of sucrose'),
+        cap: R`Sucrose is dextrorotatory, but its hydrolysis gives an equal mixture of glucose (+52.5°) and fructose (−92.4°). Fructose rotates more strongly, so the mixture is laevorotatory: the sign of rotation is "inverted", hence the name invert sugar.` },
+      { derive: R`Why hydrolysis inverts the rotation`, steps: [
+        R`C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose), catalysed by acid or the enzyme invertase.`,
+        R`The products are formed in equal amounts, so the rotation of the mixture is the average of the two, weighted equally: \(\dfrac{(+52.5°) + (-92.4°)}{2} \approx -20°\).`,
+        R`The rotation changes from + (sucrose) to − (mixture). The progress of the hydrolysis can be followed with a polarimeter, which is the classic example of a first-order reaction studied by optical rotation.`
+      ], open: true },
+      { ex: { q: R`Maltose is a reducing sugar but sucrose is not. Explain in terms of their glycosidic links.`,
+        steps: [R`In maltose, C1 of one glucose is linked to C4 of the other (α-1,4); the second glucose still has a free hemiacetal C1, which can open to –CHO.`, R`In sucrose, C1 of glucose is linked to C2 of fructose: both anomeric carbons are tied up in the bond, so neither ring can open.`],
+        ans: R`maltose has a free anomeric carbon; sucrose has none` } }
     ] },
 
     { h: R`Starch, cellulose and glycogen`, t: [0], blocks: [
@@ -126,7 +152,8 @@ JEE.book('chemistry', 'biomolecules', {
         R`<b>Cellulose</b>, the main structural material of plant cell walls, is a straight-chain polymer of <b>β-D-glucose</b> joined by C1–C4 β-glycosidic links. The chains are held by hydrogen bonds into strong fibres. Humans lack the enzyme to break β-links, so we cannot digest cellulose (cattle can, with help from microorganisms).`,
         R`<b>Glycogen</b>, the storage carbohydrate of animals (liver, muscles, brain), is like amylopectin but more highly branched ("animal starch"). When the body needs glucose, enzymes break it down.`
       ] },
-      { check: { q: R`What is the key structural difference between starch and cellulose?`, ans: R`Starch is made of α-D-glucose (α-glycosidic links); cellulose of β-D-glucose (β-glycosidic links).` } }
+      { check: { q: R`What is the key structural difference between starch and cellulose?`, ans: R`Starch is made of α-D-glucose (α-glycosidic links); cellulose of β-D-glucose (β-glycosidic links).` } },
+      R`The difference between starch and cellulose comes down to one stereochemical detail. Both are polymers of D-glucose, but starch uses α-1,4 links and cellulose uses β-1,4 links. The α links give a helical chain that is easily digested by human enzymes (amylases). The β links give straight chains that lie side by side, held together by many hydrogen bonds into strong fibres. Humans lack the enzyme to break β links, so cellulose passes through as dietary fibre, while cattle and termites rely on gut microbes that can digest it.`
     ] },
 
     { h: R`α-Amino acids and zwitterions`, t: [1], blocks: [
@@ -136,7 +163,19 @@ JEE.book('chemistry', 'biomolecules', {
       R`In aqueous solution, the –COOH donates a proton to the –NH₂, forming a <b>zwitterion</b>, H₃N⁺–CHR–COO⁻. Amino acids are therefore crystalline solids with high melting points, soluble in water, and <b>amphoteric</b>. The pH at which the zwitterion has no net charge (and does not move in an electric field) is the <b>isoelectric point</b>.`,
       { ex: { q: R`In which direction does glycine move in an electric field at (a) pH 1 (b) its isoelectric point (pH 6.0) (c) pH 12?`,
         steps: [R`At low pH the –COO⁻ is protonated, giving a cation H₃N⁺CH₂COOH; at high pH the –NH₃⁺ loses a proton, giving an anion H₂NCH₂COO⁻.`, R`At the isoelectric point the zwitterion has no net charge.`], ans: R`(a) towards the cathode (b) no migration (c) towards the anode` } },
-      { check: { q: R`Why do amino acids have high melting points?`, ans: R`They exist as zwitterions, held together by strong ionic attractions in the crystal.` } }
+      { check: { q: R`Why do amino acids have high melting points?`, ans: R`They exist as zwitterions, held together by strong ionic attractions in the crystal.` } },
+      { fig: D.plot({ w: 400, h: 220, x: [0, 14], y: [-1.15, 1.15], xlabel: 'pH', ylabel: 'net charge', mathLabels: false, noOrigin: true, xticks: [[2.34, '2.3'], [5.97, '6.0'], [9.6, '9.6']], yticks: [[1, '+1'], [-1, '−1']],
+        fns: [{ f: function (p) { return 1 / (1 + Math.pow(10, p - 2.34)) - 1 / (1 + Math.pow(10, 9.6 - p)); }, from: 0, to: 14, color: 'b', w: 2.2, steps: 200 }],
+        segs: [{ x1: 0, y1: 0, x2: 14, y2: 0, color: 'k', w: 0.8, dash: '3 3' }],
+        pts: [{ x: 5.97, y: 0, color: 'r', label: 'pI', pos: 'n', math: false }],
+        texts: [{ x: 2.9, y: 0.62, s: '⁺H₃N–CH₂–COOH', size: 10, color: 'r', anchor: 'start' }, { x: 7.0, y: 0.3, s: '⁺H₃N–CH₂–COO⁻', size: 10, color: 'g', anchor: 'start' }, { x: 13.6, y: -0.68, s: 'H₂N–CH₂–COO⁻', size: 10, color: 'b', anchor: 'end' }],
+        label: 'Net charge on glycine against pH' }),
+        cap: R`Glycine is a cation in strong acid, a zwitterion around pH 6 and an anion in strong base. At the isoelectric point (pI ≈ 6.0, the average of the two pKa values) its net charge is zero, so it does not move in an electric field and is least soluble.` },
+      { derive: R`Isoelectric point from the two pKa values`, steps: [
+        R`Glycine has two acidic groups: –COOH (pKa₁ ≈ 2.34) and –NH₃⁺ (pKa₂ ≈ 9.60).`,
+        R`At the pI, the small amount of cation (from the first equilibrium) exactly balances the small amount of anion (from the second). Writing both equilibria and setting [cation] = [anion] gives \([\text{H}^+]^2 = K_{a1}K_{a2}\).`,
+        R`Taking −log: \[\text{pI} = \frac{\text{p}K_{a1} + \text{p}K_{a2}}{2} = \frac{2.34 + 9.60}{2} \approx 5.97.\]`
+      ] }
     ] },
 
     { h: R`Peptide bond and polypeptides`, t: [1], blocks: [
@@ -146,7 +185,15 @@ JEE.book('chemistry', 'biomolecules', {
       { ex: { q: R`How many peptide bonds are in a pentapeptide? How many different tripeptides can be made from Gly, Ala and Val using each once?`,
         steps: [R`n amino acids → n − 1 peptide bonds: 5 − 1 = 4.`, R`Arrangements of 3 different amino acids: 3! = 6.`], ans: R`4; 6` } },
       { mistake: R`Treating Gly-Ala and Ala-Gly as the same dipeptide. Peptides are written from the free –NH₂ end (N-terminus) to the free –COOH end (C-terminus); in Gly-Ala, glycine has the free amino group; in Ala-Gly, alanine does. They are different compounds.` },
-      { check: { q: R`What is lost when a peptide bond forms?`, ans: R`A molecule of water.` } }
+      { check: { q: R`What is lost when a peptide bond forms?`, ans: R`A molecule of water.` } },
+      { derive: R`An n-peptide has n − 1 peptide bonds`, steps: [
+        R`Each peptide bond joins the –COOH of one amino acid to the –NH₂ of the next, with loss of one H₂O.`,
+        R`In a straight chain of n units, every unit except the last is joined to the one after it, so there are n − 1 links, and n − 1 molecules of water are lost.`,
+        R`Therefore the molar mass of the peptide is \(\sum M_{\text{amino acids}} - 18(n - 1)\) g mol⁻¹.`
+      ], open: true },
+      { ex: { q: R`(a) How many different tripeptides can be made from glycine, alanine and valine, using each once? (b) Find the molar mass of Gly–Ala (Gly 75, Ala 89).`,
+        steps: [R`(a) The sequence matters (the N-terminus differs from the C-terminus), so count arrangements: 3! = 6.`, R`(b) One peptide bond, one water lost: 75 + 89 − 18 = 146.`],
+        ans: R`(a) 6; (b) 146 g mol⁻¹` } }
     ] },
 
     { h: R`Fibrous and globular proteins`, t: [1], blocks: [
@@ -155,7 +202,8 @@ JEE.book('chemistry', 'biomolecules', {
         [R`Solubility in water`, R`insoluble`, R`soluble`],
         [R`Role`, R`structural`, R`functional (enzymes, hormones, transport)`],
         [R`Examples`, R`keratin (hair, wool, silk), myosin (muscle), collagen`, R`insulin, albumin, haemoglobin`]] } },
-      { check: { q: R`Classify keratin and insulin.`, ans: R`Keratin: fibrous. Insulin: globular.` } }
+      { check: { q: R`Classify keratin and insulin.`, ans: R`Keratin: fibrous. Insulin: globular.` } },
+      R`The two classes differ in shape and therefore in properties. <b>Fibrous proteins</b> such as keratin (hair, nails, wool) and myosin (muscle) have long chains that lie side by side, held by hydrogen bonds and disulphide bridges; they are tough and insoluble in water, suited to structural jobs. <b>Globular proteins</b> such as insulin, albumin and most enzymes are folded into compact spheres with their polar side chains on the outside, which makes them soluble in water and able to move around the body.`
     ] },
 
     { h: R`Primary, secondary, tertiary and quaternary structures`, t: [1], blocks: [
@@ -165,19 +213,37 @@ JEE.book('chemistry', 'biomolecules', {
         R`<b>Tertiary structure:</b> the overall folding of the whole chain into a fibrous or globular shape, held by hydrogen bonds, disulphide (–S–S–) bridges, van der Waals forces and electrostatic attractions between side chains.`,
         R`<b>Quaternary structure:</b> the arrangement of two or more polypeptide subunits; haemoglobin has four subunits (2α + 2β).`
       ] },
-      { check: { q: R`What holds the α-helix together?`, ans: R`Hydrogen bonds between the C=O of one peptide unit and the N–H of the unit four residues along the chain.` } }
+      { check: { q: R`What holds the α-helix together?`, ans: R`Hydrogen bonds between the C=O of one peptide unit and the N–H of the unit four residues along the chain.` } },
+      { fig: D.svg(440, 150, (function () {
+        var o = [], labels = [['primary', 'sequence of amino acids'], ['secondary', 'α-helix or β-sheet'], ['tertiary', 'overall 3-D fold'], ['quaternary', 'several chains together']];
+        labels.forEach(function (l, i) { o.push(D.text(55 + i * 110, 128, l[0], { size: 11, math: false, bold: true }), D.text(55 + i * 110, 144, l[1], { size: 9, math: false, color: 'm' })); });
+        for (var k = 0; k < 6; k++) o.push(D.circle(12 + k * 17, 60, 7, { color: ['b', 'g', 'o', 'r', 'p', 'b'][k], fill: 'soft', w: 1.2 }));
+        var d = 'M120 95'; for (var t = 0; t <= 12 * Math.PI; t += 0.3) d += ' L' + (120 + t * 2.2).toFixed(1) + ' ' + (60 + 18 * Math.sin(t)).toFixed(1); o.push(D.path(d, { color: 'g', w: 1.8 }));
+        o.push(D.path('M230 60 C 230 20, 290 20, 290 50 S 240 100, 262 95 S 300 70, 280 60 S 240 40, 250 75', { color: 'o', w: 2.2 }));
+        o.push(D.ellipse(345, 48, 22, 18, { color: 'r', fill: 'soft', w: 1.4 }), D.ellipse(388, 48, 22, 18, { color: 'p', fill: 'soft', w: 1.4 }), D.ellipse(345, 86, 22, 18, { color: 'p', fill: 'soft', w: 1.4 }), D.ellipse(388, 86, 22, 18, { color: 'r', fill: 'soft', w: 1.4 }));
+        return o;
+      })(), 'Four levels of protein structure'),
+        cap: R`Primary structure is the order of amino acids, held by covalent peptide bonds. Secondary structure is the local coiling (α-helix) or pleating (β-sheet) held by N–H···O=C hydrogen bonds. Tertiary structure is the overall folding of one chain; quaternary structure is the packing of several chains, as in the four subunits of haemoglobin.` }
     ] },
 
     { h: R`Denaturation of proteins`, t: [1], blocks: [
       R`A protein in its natural shape and active form is called <b>native</b>. Heat, changes in pH, heavy metal ions, alcohol or strong agitation disrupt the hydrogen bonds and other forces that hold its secondary and tertiary structures, so the globules unfold and the helices uncoil: the protein loses its biological activity. This is <b>denaturation</b>. The <b>primary structure stays intact</b>.`,
       R`Examples: coagulation of egg white on boiling; curdling of milk (lactic acid from bacteria changes the pH).`,
-      { check: { q: R`Which level of protein structure is not affected by denaturation?`, ans: R`The primary structure (the amino-acid sequence; peptide bonds are not broken).` } }
+      { check: { q: R`Which level of protein structure is not affected by denaturation?`, ans: R`The primary structure (the amino-acid sequence; peptide bonds are not broken).` } },
+      R`Denaturation destroys the secondary and tertiary structure but leaves the primary structure (the peptide bonds) intact. Boiling an egg is the classic example: the soluble globular albumin unfolds and its chains tangle into an insoluble mass. Curdling of milk by lactic acid is another. In most cases the change cannot be reversed, because the chain cannot find its way back to its original fold, and the protein loses its biological activity.`
     ] },
 
     { h: R`Enzymes`, t: [1], blocks: [
       R`<b>Enzymes</b> are biological catalysts, almost all globular proteins. They speed up reactions in cells enormously under mild conditions (body temperature, near-neutral pH), and are highly <b>specific</b>: each enzyme acts on one substrate (or a few) because the substrate fits the <b>active site</b> like a key in a lock. Names usually end in -ase: maltase (maltose → glucose), invertase (sucrose → glucose + fructose), lipase, protease, urease.`,
       R`Enzymes lower the activation energy (sucrose hydrolysis: from 107 kJ/mol with acid to 36 kJ/mol with invertase). Many need non-protein helpers (cofactors: metal ions, coenzymes such as vitamins). Their activity is highest at an optimum temperature (about 310 K) and optimum pH, and they are inhibited by certain molecules (the basis of many drugs).`,
-      { check: { q: R`Why are enzymes specific?`, ans: R`The substrate must fit the shape of the enzyme's active site (lock-and-key).` } }
+      { check: { q: R`Why are enzymes specific?`, ans: R`The substrate must fit the shape of the enzyme's active site (lock-and-key).` } },
+      { fig: D.plot({ w: 380, h: 200, x: [0, 80], y: [0, 1.15], xlabel: 'temperature (°C)', ylabel: 'rate', mathLabels: false, noOrigin: true, xticks: [[37, '37']], yticks: [],
+        fns: [{ f: function (t) { var r = Math.pow(2, (t - 37) / 10); return t <= 37 ? r : Math.max(0, 1 - Math.pow((t - 37) / 18, 2)); }, from: 0, to: 60, color: 'b', w: 2.2, steps: 200 }],
+        segs: [{ x1: 37, y1: 0, x2: 37, y2: 1, color: 'r', w: 1, dash: '4 4' }],
+        texts: [{ x: 3, y: 0.8, s: 'rate rises (kinetic energy)', size: 10, color: 'b', anchor: 'start' }, { x: 51, y: 0.82, s: 'enzyme denatured', size: 10, color: 'r', anchor: 'start' }, { x: 38.5, y: 1.07, s: 'optimum', size: 10, color: 'r', anchor: 'start' }],
+        label: 'Rate of an enzyme-catalysed reaction against temperature' }),
+        cap: R`An enzyme-catalysed reaction speeds up with temperature, like any reaction, until the enzyme's folded shape begins to break down. Beyond the optimum (about 37 °C for human enzymes) the rate falls sharply as the active site is lost.` },
+      R`Enzymes are highly <b>specific</b> because the substrate must fit into the active site, a pocket shaped by the tertiary structure, and be held there by several weak interactions at once. In the induced-fit picture, the active site changes shape slightly as the substrate binds, which strains the substrate's bonds and lowers the activation energy. Enzymes can speed up reactions by factors of a million or more, and they work best at a particular pH as well as a particular temperature: pepsin in the stomach at pH about 2, trypsin in the intestine at pH about 8.`
     ] },
 
     { h: R`Vitamins`, t: [2], blocks: [
@@ -195,7 +261,12 @@ JEE.book('chemistry', 'biomolecules', {
       { ex: { q: R`Match each vitamin with the disease caused by its deficiency: A, B₁, C, D, K. Diseases: scurvy, rickets, night blindness, beriberi, delayed blood clotting.`,
         steps: [R`Vitamin A is needed for the visual pigment; B₁ (thiamine) for nerves and metabolism; C for collagen; D for calcium absorption into bones; K for clotting factors.`], ans: R`A: night blindness; B₁: beriberi; C: scurvy; D: rickets; K: delayed clotting` } },
       R`Water-soluble vitamins (B group and C) are not stored in the body and must be taken regularly; excess is excreted in urine. Fat-soluble vitamins (A, D, E and K) are stored in the liver and fatty tissue, so large doses can build up and become harmful.`,
-      { check: { q: R`Which vitamins are fat-soluble?`, ans: R`A, D, E and K.` } }
+      { check: { q: R`Which vitamins are fat-soluble?`, ans: R`A, D, E and K.` } },
+      { derive: R`Why some vitamins are fat-soluble and others water-soluble`, steps: [
+        R`Vitamins A, D, E and K are mostly hydrocarbon: long chains or ring systems with only one or two polar –OH groups. Like dissolves like, so they dissolve in fats and oils but hardly in water.`,
+        R`Because they dissolve in fat, the body stores them in the liver and in fatty tissue, so an excess can build up to harmful levels (for example, too much vitamin A).`,
+        R`The B vitamins and vitamin C have many polar groups (–OH, –NH₂, –COOH) that hydrogen-bond with water. They dissolve readily, are not stored, and any excess is excreted in urine, so they must be taken regularly in the diet.`
+      ], open: true }
     ] },
 
     { h: R`Nucleic acids: nucleosides and nucleotides`, t: [3], blocks: [
@@ -213,7 +284,8 @@ JEE.book('chemistry', 'biomolecules', {
         steps: [R`A = T = 30%; so G + C = 40%, and G = C.`], ans: R`T 30%, G 20%, C 20%` } },
       { ex: { q: R`Write the complementary strand of the DNA sequence 5′-ATGCCA-3′.`,
         steps: [R`Pair A with T and G with C, and run the new strand in the opposite direction.`], ans: R`3′-TACGGT-5′ (written 5′-TGGCAT-3′)` } },
-      { check: { q: R`Which base pair is held by three hydrogen bonds?`, ans: R`Guanine–cytosine.` } }
+      { check: { q: R`Which base pair is held by three hydrogen bonds?`, ans: R`Guanine–cytosine.` } },
+      R`<b>Chargaff's rules</b> follow from the base pairing. Because A always pairs with T and G with C, in any double-stranded DNA the amount of A equals the amount of T, and the amount of G equals the amount of C, so (A + G) = (T + C). The G–C pair is held by three hydrogen bonds and the A–T pair by two, so DNA rich in G–C needs a higher temperature to separate its strands.`
     ] },
 
     { h: R`Biological functions of nucleic acids`, t: [4], blocks: [
@@ -226,7 +298,8 @@ JEE.book('chemistry', 'biomolecules', {
       R`<b>Hormones</b> are molecules made in the endocrine glands and carried by the blood to target cells, where they act as chemical messengers to keep the body's activities balanced (homeostasis). Chemically, they are:`,
       { points: [R`<b>Steroids:</b> oestrogens and androgens (sex hormones), cortisone/glucocorticoids (control carbohydrate metabolism, inflammation), mineralocorticoids (salt and water balance).`, R`<b>Polypeptides:</b> <b>insulin</b> (lowers blood glucose) and <b>glucagon</b> (raises it), endorphins.`, R`<b>Amino acid derivatives:</b> <b>adrenaline</b> (epinephrine) and noradrenaline (stress response), <b>thyroxine</b> (from the thyroid; contains iodine; controls metabolic rate; deficiency causes hypothyroidism and goitre).`] },
       R`Hormones are chemical messengers made by endocrine glands and carried by the blood to target cells, where they bind to specific receptors. They are of three chemical types: steroids (sex hormones, cortisol), polypeptides (insulin, glucagon) and amino-acid derivatives (adrenaline, thyroxine). Insulin and glucagon together keep the blood glucose level steady: insulin lowers it, glucagon raises it.`,
-      { check: { q: R`Which hormone contains iodine?`, ans: R`Thyroxine.` } }
+      { check: { q: R`Which hormone contains iodine?`, ans: R`Thyroxine.` } },
+      R`Hormones act at tiny concentrations because each binds to a specific receptor protein on or inside its target cells, triggering a chain of reactions that amplifies the signal. Their levels are controlled by feedback: for example, when blood glucose rises after a meal, the pancreas releases insulin, which lowers blood glucose, and when blood glucose falls, it releases glucagon, which raises it. A failure of insulin production or response causes diabetes mellitus.`
     ] }
   ],
   summary: [
