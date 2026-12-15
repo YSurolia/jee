@@ -17,7 +17,7 @@ Each chapter works like a coaching-centre app, with five tabs:
   chemistry chapters), derivations, worked illustrations, common mistakes, quick checks, "JEE tip" and "JEE Advanced" boxes, a
   "Chapter at a glance" summary and a **Further reading** list of free OpenStax and Wikipedia pages, with a Print / Save as PDF button
 - **Examples**: solved examples ordered from Basic → JEE Main → JEE Advanced, with a level filter
-- **Practice**: multiple-choice and numerical questions with instant right/wrong feedback, full solutions and a saved score
+- **Practice**: 40 multiple-choice and numerical questions per chapter (2,520 in all, about a third numerical, at three levels), with instant right/wrong feedback, full solutions and a saved score
 - **Formulas**: the chapter's formula sheet, each formula under a short label
 - **Revise**: **flashcards** made from the chapter's quick checks and short-answer questions, and a **formula drill** (the label
   is shown; recall the formula, then check). Mark each card "I knew it" or "Review again"; your progress is saved in the browser.
@@ -139,7 +139,7 @@ JEE.lesson('physics', 'kinematics', {
   examples: [                       // added to the chapter's examples
     { level: 1, t: 3, q: R`...`, steps: [R`...`], ans: R`...` }
   ],
-  practice: [                       // keep ordered from level 1 to 3
+  practice: [                       // add new questions at the END: saved answers are keyed by position (the tab sorts by level)
     { level: 1, type: 'mcq', q: R`...`, options: [R`A`, R`B`, R`C`, R`D`], correct: 1, solution: R`...` },
     { level: 2, type: 'num', q: R`...`, answer: 24, tol: 0.01, unit: 'm', solution: R`...` }
   ]
