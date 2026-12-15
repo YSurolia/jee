@@ -126,7 +126,10 @@ JEE.book('physics', 'kinetic-theory', {
       { h3: R`Avogadro's law` },
       R`Equal volumes of all gases at the same temperature and pressure contain the same number of molecules. At STP (273 K, 1 atm), one mole of any gas occupies 22.4 L.`,
       { mistake: R`Using °C in gas-law formulas. Always convert to kelvin first; 27 °C to 54 °C is <b>not</b> doubling the temperature (300 K to 327 K).` },
-      { check: { q: R`At constant pressure, by what factor does the volume change if the temperature goes from 0 °C to 273 °C?`, ans: R`It doubles (273 K to 546 K).` } }
+      { check: { q: R`At constant pressure, by what factor does the volume change if the temperature goes from 0 °C to 273 °C?`, ans: R`It doubles (273 K to 546 K).` } },
+      { ex: { q: R`A sealed rigid can of air at 1.0 atm and 27 °C is thrown into a fire and heated to 327 °C. Find the pressure inside.`,
+        steps: [R`At constant volume \(P \propto T\) (Gay-Lussac's law), with T in kelvin: 300 K → 600 K.`, R`\(P_2 = 1.0 \times \dfrac{600}{300} = 2.0\) atm, which is why aerosol cans carry a warning not to burn them.`],
+        ans: R`2.0 atm` } }
     ] },
 
     { h: R`The ideal gas equation`, t: [0], blocks: [
@@ -139,7 +142,8 @@ JEE.book('physics', 'kinetic-theory', {
       { ex: { q: R`Find the number of molecules per cubic metre in a gas at STP.`,
         steps: [R`\(n = \dfrac{P}{k_BT} = \dfrac{1.013\times10^5}{1.38\times10^{-23}\times273}\).`], ans: R`≈ 2.69 × 10²⁵ m⁻³ (Loschmidt's number)` } },
       { tip: R`For two states of the same gas, use \(\dfrac{P_1V_1}{T_1} = \dfrac{P_2V_2}{T_2}\) directly; you don't need R or n.` },
-      { check: { q: R`If both P and T of a gas are doubled, what happens to its volume?`, ans: R`It stays the same (V ∝ T/P).` } }
+      { check: { q: R`If both P and T of a gas are doubled, what happens to its volume?`, ans: R`It stays the same (V ∝ T/P).` } },
+      { derive: R`PV = NkT and the Boltzmann constant`, steps: [R`Write the number of moles as \(n = N/N_A\), where N is the number of molecules: \(PV = nRT = \dfrac{N}{N_A}RT\).`, R`Define \(k = R/N_A = \dfrac{8.314}{6.022 \times 10^{23}} = 1.38 \times 10^{-23}\) J/K, the gas constant per molecule.`, R`Then \(PV = NkT\), or \(P = nkT\) with n = N/V the number density. At a given P and T every ideal gas has the same number of molecules per unit volume: Avogadro's law.`] }
     ] },
 
     { h: R`Dalton's law of partial pressures`, t: [0], blocks: [
@@ -148,7 +152,8 @@ JEE.book('physics', 'kinetic-theory', {
       R`It follows from PV = nRT: \(P = (n_1 + n_2 + \dots)\dfrac{RT}{V}\). So each partial pressure is proportional to the number of moles: \(p_i = x_iP\), where \(x_i = n_i/n\) is the <b>mole fraction</b>.`,
       { ex: { q: R`A container holds 1 mol of N₂ and 3 mol of H₂ at a total pressure of 4 atm. Find the partial pressures.`,
         steps: [R`Mole fractions: 1/4 and 3/4.`, R`\(p_{N_2} = \frac14\times4\), \(p_{H_2} = \frac34\times4\).`], ans: R`1 atm and 3 atm` } },
-      { check: { q: R`Why does Dalton's law need ideal gases?`, ans: R`It assumes the molecules of different gases do not attract each other, which is true only for ideal gases.` } }
+      { check: { q: R`Why does Dalton's law need ideal gases?`, ans: R`It assumes the molecules of different gases do not attract each other, which is true only for ideal gases.` } },
+      { derive: R`Dalton's law from kinetic theory`, steps: [R`In an ideal gas the molecules do not interact except in brief collisions, so the momentum delivered to the walls by each kind of molecule does not depend on the others being present.`, R`Each species therefore contributes \(p_i = \tfrac{1}{3}\dfrac{N_im_i\overline{v_i^2}}{V} = \dfrac{N_ikT}{V}\) (all species share the same T).`, R`The total pressure is the sum: \(P = \sum p_i = \dfrac{(N_1 + N_2 + \dots)kT}{V}\). Partial pressures simply add.`] }
     ] },
 
     { h: R`Work done in compressing a gas`, t: [1], blocks: [
@@ -157,7 +162,8 @@ JEE.book('physics', 'kinetic-theory', {
       { fig: figCompress, cap: R`The work done on the gas is the shaded area under the curve, between the final and initial volumes.` },
       { ex: { q: R`One mole of an ideal gas at 300 K is compressed isothermally to half its volume. How much work is done on it?`,
         steps: [R`\(W = nRT\ln2 = 1\times8.314\times300\times0.693\).`], ans: R`≈ 1729 J (all released as heat)` } },
-      { check: { q: R`Is more work needed to halve a gas's volume isothermally or adiabatically?`, ans: R`Adiabatically: the pressure rises faster (the gas heats up), so the area under the steeper curve is larger.` } }
+      { check: { q: R`Is more work needed to halve a gas's volume isothermally or adiabatically?`, ans: R`Adiabatically: the pressure rises faster (the gas heats up), so the area under the steeper curve is larger.` } },
+      { derive: R`Work done in an isothermal compression`, steps: [R`The work done on a gas when its volume changes by dV is \(dW = -P\,dV\). For an ideal gas at constant T, \(P = nRT/V\).`, R`\(W = -\displaystyle\int_{V_1}^{V_2}\dfrac{nRT}{V}\,dV = nRT\ln\dfrac{V_1}{V_2}\).`, R`On compression \(V_2 < V_1\), so W is positive: work is done on the gas, and since its temperature (and so its internal energy) does not change, the same amount of heat flows out.`] }
     ] },
 
     { h: R`Assumptions of the kinetic theory`, t: [2], blocks: [
@@ -170,7 +176,11 @@ JEE.book('physics', 'kinetic-theory', {
         R`In equilibrium the molecules are spread uniformly through the container, and no direction is special.`
       ] },
       { note: R`Real gases break the first and third assumptions at high pressure (molecules crowd together, so their size matters) and at low temperature (attractions matter). That is when they stop obeying PV = nRT, and eventually liquefy.` },
-      { check: { q: R`Which assumption fails when a gas is about to liquefy?`, ans: R`No intermolecular forces: attractions between molecules become important at low temperatures.` } }
+      { check: { q: R`Which assumption fails when a gas is about to liquefy?`, ans: R`No intermolecular forces: attractions between molecules become important at low temperatures.` } },
+      R`How good are these assumptions? At room temperature and pressure the molecules of air are about 3.3 nm apart on average, roughly ten times their own diameter, so they fill well under one per cent of the space. A molecule spends about 10⁻¹³ s in each collision but travels for about 10⁻¹⁰ s between collisions, so the time in collisions is tiny. Both assumptions fail at high pressure (molecules crowd together) and low temperature (molecules move slowly enough for attractions to matter), and that is exactly where real gases depart from the ideal gas laws.`,
+      { ex: { q: R`Estimate the fraction of the volume of a gas at STP actually occupied by its molecules. (Molecular diameter 3 × 10⁻¹⁰ m, n = 2.7 × 10²⁵ m⁻³)`,
+        steps: [R`Volume of one molecule \(= \tfrac{\pi}{6}d^3 = 0.524 \times 2.7 \times 10^{-29} = 1.4 \times 10^{-29}\) m³.`, R`Fraction \(= 2.7 \times 10^{25} \times 1.4 \times 10^{-29} = 3.8 \times 10^{-4}\), about 0.04 per cent.`],
+        ans: R`about 4 × 10⁻⁴: almost all of a gas is empty space` } }
     ] },
 
     { h: R`Pressure of an ideal gas`, t: [3], blocks: [
@@ -185,7 +195,11 @@ JEE.book('physics', 'kinetic-theory', {
       R`Writing \(PV = \frac13Nm\overline{v^2} = \frac23N\left(\frac12m\overline{v^2}\right)\): pressure is two-thirds of the translational kinetic energy per unit volume, \(P = \frac23E\) where E is the kinetic energy per unit volume.`,
       { ex: { q: R`Nitrogen at STP has density 1.25 kg/m³. Find the rms speed of its molecules.`,
         steps: [R`\(v_{rms} = \sqrt{\dfrac{3P}{\rho}} = \sqrt{\dfrac{3\times1.013\times10^5}{1.25}}\).`], ans: R`≈ 493 m/s, faster than sound` } },
-      { check: { q: R`Why don't collisions between molecules affect the pressure calculation?`, ans: R`Elastic collisions between identical molecules just exchange momentum; the average \(\overline{v_x^2}\) of the whole gas is unchanged.` } }
+      { check: { q: R`Why don't collisions between molecules affect the pressure calculation?`, ans: R`Elastic collisions between identical molecules just exchange momentum; the average \(\overline{v_x^2}\) of the whole gas is unchanged.` } },
+      { derive: R`Pressure as two-thirds of the kinetic energy density`, steps: [R`From the kinetic theory, \(P = \tfrac{1}{3}\rho\overline{v^2} = \tfrac{1}{3}\dfrac{Nm\overline{v^2}}{V}\).`, R`The total translational kinetic energy is \(E = \tfrac{1}{2}Nm\overline{v^2}\), so \(Nm\overline{v^2} = 2E\).`, R`Hence \(P = \tfrac{2}{3}\dfrac{E}{V}\): the pressure of a gas is two-thirds of its translational kinetic energy per unit volume.`] },
+      { ex: { q: R`Find the total translational kinetic energy of the molecules in 1.0 m³ of air at 1.0 atm.`,
+        steps: [R`\(E = \tfrac{3}{2}PV = 1.5 \times 1.013 \times 10^{5} \times 1.0\).`, R`\(= 1.52 \times 10^{5}\) J, whatever the temperature or the gas, as long as P and V are fixed.`],
+        ans: R`about 1.5 × 10⁵ J` } }
     ] },
 
     { h: R`Kinetic interpretation of temperature`, t: [4], blocks: [
@@ -196,7 +210,11 @@ JEE.book('physics', 'kinetic-theory', {
         steps: [R`\(\bar E = \frac32\times1.38\times10^{-23}\times300\).`, R`Divide by \(1.6\times10^{-19}\) J/eV.`], ans: R`≈ 6.2 × 10⁻²¹ J ≈ 0.039 eV` } },
       { ex: { q: R`A mixture of hydrogen and oxygen is at a uniform temperature. Compare the average kinetic energies of their molecules.`,
         steps: [R`Average KE depends only on T.`], ans: R`Equal: lighter H₂ molecules simply move faster` } },
-      { check: { q: R`By what factor must the absolute temperature rise to double the average kinetic energy?`, ans: R`2 (KE ∝ T).` } }
+      { check: { q: R`By what factor must the absolute temperature rise to double the average kinetic energy?`, ans: R`2 (KE ∝ T).` } },
+      { derive: R`Average kinetic energy = (3/2)kT`, steps: [R`Kinetic theory gives \(PV = \tfrac{1}{3}Nm\overline{v^2} = \tfrac{2}{3}N\left(\tfrac{1}{2}m\overline{v^2}\right)\).`, R`The ideal gas law gives \(PV = NkT\).`, R`Equating: \(\tfrac{1}{2}m\overline{v^2} = \tfrac{3}{2}kT\). The average translational kinetic energy of a molecule depends only on the absolute temperature, not on the mass or kind of molecule. Temperature <i>is</i> a measure of this average energy.`] },
+      { ex: { q: R`At what temperature is the average translational kinetic energy of a gas molecule equal to 1 eV?`,
+        steps: [R`\(\tfrac{3}{2}kT = 1.6 \times 10^{-19}\) J, so \(T = \dfrac{2 \times 1.6 \times 10^{-19}}{3 \times 1.38 \times 10^{-23}}\).`, R`\(T = 7.7 \times 10^{3}\) K. Room temperature corresponds to only about 0.04 eV.`],
+        ans: R`about 7700 K` } }
     ] },
 
     { h: R`Speeds of gas molecules`, t: [5], blocks: [
@@ -216,7 +234,11 @@ JEE.book('physics', 'kinetic-theory', {
       R`Even at ordinary temperatures, a small fraction of hydrogen and helium molecules in the tail of the distribution exceed the escape speed, so the Earth slowly loses them; that is why its atmosphere has almost no free hydrogen. The Moon, with an escape speed of only 2.4 km/s, has lost its atmosphere altogether.`,
       { adv: R`<b>Graham's law of effusion.</b> Gas leaking through a tiny hole escapes at a rate proportional to the average molecular speed, so \(\dfrac{r_1}{r_2} = \sqrt{\dfrac{M_2}{M_1}}\). Hydrogen effuses \(\sqrt{32/2} = 4\) times faster than oxygen. Uranium isotopes were first separated this way, using UF₆ gas.` },
       { mistake: R`Thinking that doubling the temperature doubles the speed. \(v\propto\sqrt T\), so you need 4 times the absolute temperature to double the speed.` },
-      { check: { q: R`Arrange the three speeds in increasing order.`, ans: R`\(v_{mp} < v_{av} < v_{rms}\).` } }
+      { check: { q: R`Arrange the three speeds in increasing order.`, ans: R`\(v_{mp} < v_{av} < v_{rms}\).` } },
+      { derive: R`The most probable speed from the Maxwell distribution`, steps: [R`The Maxwell distribution has the form \(f(v) = Av^2e^{-mv^2/2kT}\): the factor \(v^2\) counts how many velocity directions give the speed v, and the exponential is the Boltzmann factor for kinetic energy.`, R`At the peak, \(\dfrac{df}{dv} = A\left(2v - \dfrac{mv^3}{kT}\right)e^{-mv^2/2kT} = 0\), so \(v^2 = \dfrac{2kT}{m}\).`, R`Hence \(v_{mp} = \sqrt{\dfrac{2kT}{m}} = \sqrt{\dfrac{2RT}{M}}\). Averaging v and v² over the same distribution gives \(v_{avg} = \sqrt{8RT/\pi M}\) and \(v_{rms} = \sqrt{3RT/M}\), in the ratio 1 : 1.128 : 1.225.`] },
+      { ex: { q: R`The rms speed of the molecules of a gas at 27 °C is 500 m/s. Find its rms speed at 327 °C, and the most probable speed at 27 °C.`,
+        steps: [R`\(v_{rms} \propto \sqrt{T}\): \(500\sqrt{600/300} = 707\) m/s.`, R`\(v_{mp} = v_{rms}\sqrt{2/3} = 500 \times 0.816 = 408\) m/s.`],
+        ans: R`707 m/s; 408 m/s` } }
     ] },
 
     { h: R`Degrees of freedom`, t: [6], blocks: [
@@ -229,7 +251,11 @@ JEE.book('physics', 'kinetic-theory', {
       { fig: figDof, cap: R`A diatomic molecule moves along x, y and z (3 translational degrees of freedom) and rotates about the y and z axes (2 rotational).` },
       { table: { head: [R`Molecule`, R`Translational`, R`Rotational`, R`Total f (no vibration)`], rows: [
         [R`Monatomic (He, Ne, Ar)`, R`3`, R`0`, R`3`], [R`Diatomic or linear (N₂, O₂, CO₂)`, R`3`, R`2`, R`5`], [R`Non-linear polyatomic (H₂O, CH₄)`, R`3`, R`3`, R`6`]] } },
-      { check: { q: R`How many degrees of freedom does a CO₂ molecule (linear) have at room temperature, ignoring vibrations?`, ans: R`5: 3 translational and 2 rotational.` } }
+      { check: { q: R`How many degrees of freedom does a CO₂ molecule (linear) have at room temperature, ignoring vibrations?`, ans: R`5: 3 translational and 2 rotational.` } },
+      { derive: R`Counting degrees of freedom`, steps: [R`A system of N point atoms has 3N independent coordinates. Each fixed bond length removes one.`, R`<b>Monatomic</b> (He): 3 translational. <b>Rigid diatomic</b> (N₂): 3N − 1 = 5, that is 3 translational + 2 rotational (rotation about the bond axis does not count, because the atoms are points on it).`, R`<b>Rigid non-linear triatomic</b> (H₂O): 3 translational + 3 rotational = 6. <b>Linear</b> molecules (CO₂) have only 2 rotational. At high temperature, vibrations add 2 degrees of freedom (kinetic + potential) per vibrational mode.`] },
+      { ex: { q: R`Find Cv, Cp and γ for CO₂, treating it as a rigid linear molecule, and compare with a rigid non-linear triatomic gas.`,
+        steps: [R`Linear: f = 3 + 2 = 5, so \(C_v = \tfrac{5}{2}R\), \(C_p = \tfrac{7}{2}R\), \(\gamma = 1.40\).`, R`Non-linear: f = 6, so \(C_v = 3R\), \(C_p = 4R\), \(\gamma = 1.33\).`],
+        ans: R`CO₂: γ = 1.40 (rigid); non-linear: γ = 1.33` } }
     ] },
 
     { h: R`Law of equipartition of energy`, t: [7], blocks: [
@@ -252,7 +278,14 @@ JEE.book('physics', 'kinetic-theory', {
       { ex: { q: R`1 mol of helium is mixed with 1 mol of oxygen. Find γ for the mixture.`,
         steps: [R`\(C_v = \dfrac{1\times\frac32R + 1\times\frac52R}{2} = 2R\).`, R`\(C_p = C_v + R = 3R\), so γ = 3R/2R.`], ans: R`γ = 1.5` } },
       { tip: R`For any ideal gas, γ = 1 + 2/f. Remember the table by its denominators: f = 3, 5, 6 give γ = 5/3, 7/5, 4/3.` },
-      { check: { q: R`What is the average energy of a molecule of a monatomic gas at temperature T?`, ans: R`\(\frac32k_BT\).` } }
+      { check: { q: R`What is the average energy of a molecule of a monatomic gas at temperature T?`, ans: R`\(\frac32k_BT\).` } },
+      { fig: D.plot({ w: 420, h: 230, x: [1, 4.3], y: [1, 4], xlabel: 'T (K, log scale)', ylabel: 'Cv / R', mathLabels: false, noOrigin: true,
+          xticks: [[1, '10'], [2, '100'], [3, '1000']], yticks: [[1.5, '3/2'], [2.5, '5/2'], [3.5, '7/2']],
+          fns: [{ f: function (x) { return 1.5 + 1 / (1 + Math.exp(-(x - 1.85) * 8)) + 1 / (1 + Math.exp(-(x - 3.4) * 6)); }, from: 1, to: 4.3, color: 'r', w: 2.2 }],
+          segs: [{ x1: 2.48, y1: 1, x2: 2.48, y2: 3.9, color: 'm', dash: '4 3', w: 1 }],
+          texts: [{ x: 1.1, y: 1.28, s: 'translation only', size: 11, color: 'r', anchor: 'start' }, { x: 2.55, y: 2.25, s: 'room temperature', size: 10, color: 'm', anchor: 'start' }, { x: 2.0, y: 2.8, s: '+ rotation', size: 11, color: 'r' }, { x: 3.65, y: 3.8, s: '+ vibration', size: 11, color: 'r' }],
+          label: 'Molar heat capacity of hydrogen gas against temperature' }), cap: R`The molar heat capacity of hydrogen at constant volume. At very low temperature only translation absorbs energy (Cv = 3R/2). Around 100 K rotations start to share the energy (5R/2), and only above a few thousand kelvin do vibrations join in (7R/2). Quantum theory explains the steps: a motion takes part only once kT is comparable with its energy-level spacing.` },
+      { derive: R`Internal energy and γ from equipartition`, steps: [R`Each degree of freedom holds \(\tfrac{1}{2}kT\) per molecule on average, so a gas with f degrees of freedom has \(U = \tfrac{f}{2}nRT\).`, R`\(C_v = \dfrac{1}{n}\dfrac{dU}{dT} = \tfrac{f}{2}R\), and \(C_p = C_v + R = \left(\tfrac{f}{2} + 1\right)R\).`, R`\(\gamma = \dfrac{C_p}{C_v} = 1 + \dfrac{2}{f}\): 5/3 for monatomic gases, 7/5 for rigid diatomic ones, approaching 1 for complex molecules with many modes.`] }
     ] },
 
     { h: R`Mean free path`, t: [8], blocks: [
@@ -267,7 +300,10 @@ JEE.book('physics', 'kinetic-theory', {
       R`So λ is larger at lower pressure (fewer molecules in the way) and for smaller molecules. The number of collisions per second is the <b>collision frequency</b> \(\nu = v_{av}/\lambda\).`,
       { ex: { q: R`Estimate the mean free path of air molecules (d ≈ 3 × 10⁻¹⁰ m) at 300 K and 1 atm, and the number of collisions per second (average speed ≈ 476 m/s).`,
         steps: [R`\[\lambda = \frac{1.38\times10^{-23}\times300}{1.414\times3.14\times(3\times10^{-10})^2\times1.013\times10^5}\]`, R`\(\nu = 476/\lambda\).`], ans: R`λ ≈ 1.0 × 10⁻⁷ m (about 300 molecular diameters); about 4.7 × 10⁹ collisions per second` } },
-      { check: { q: R`How does the mean free path change if the pressure is halved at constant temperature?`, ans: R`It doubles (λ ∝ 1/P).` } }
+      { check: { q: R`How does the mean free path change if the pressure is halved at constant temperature?`, ans: R`It doubles (λ ∝ 1/P).` } },
+      { ex: { q: R`The mean free path of the molecules of a gas is 100 nm at 300 K and 1 atm. What is it at (a) 600 K and 1 atm (b) 300 K and 0.01 atm?`,
+        steps: [R`\(\lambda = \dfrac{1}{\sqrt{2}\pi d^2n}\) with \(n = P/kT\), so \(\lambda = \dfrac{kT}{\sqrt{2}\pi d^2P} \propto \dfrac{T}{P}\).`, R`(a) T doubles: λ = 200 nm. (b) P falls 100 times: λ = 10 μm.`],
+        ans: R`(a) 200 nm (b) 10 μm` } }
     ] },
 
     { h: R`Avogadro's number`, t: [9], blocks: [
@@ -278,7 +314,8 @@ JEE.book('physics', 'kinetic-theory', {
         steps: [R`Moles = 1/18.`, R`Molecules = \(\dfrac{6.022\times10^{23}}{18}\).`], ans: R`≈ 3.3 × 10²² molecules` } },
       { ex: { q: R`How many molecules are there in a 0.5 L breath of air at STP?`,
         steps: [R`At STP, 1 mol occupies 22.4 L, so moles = 0.5/22.4.`, R`Molecules = \(\dfrac{0.5}{22.4}\times6.022\times10^{23}\).`], ans: R`≈ 1.3 × 10²² molecules` } },
-      { check: { q: R`What is the mass of one oxygen molecule (M = 32 g/mol)?`, ans: R`\(\dfrac{0.032}{6.022\times10^{23}} \approx 5.3\times10^{-26}\) kg.` } }
+      { check: { q: R`What is the mass of one oxygen molecule (M = 32 g/mol)?`, ans: R`\(\dfrac{0.032}{6.022\times10^{23}} \approx 5.3\times10^{-26}\) kg.` } },
+      { derive: R`Three independent routes to Avogadro's number`, steps: [R`<b>Electrolysis:</b> the charge on a mole of electrons (Faraday constant) divided by the charge on one electron: \(N_A = \dfrac{F}{e} = \dfrac{96\,485}{1.602 \times 10^{-19}} = 6.02 \times 10^{23}\).`, R`<b>Gas constant:</b> \(N_A = R/k\), with k measured from the Brownian motion of small particles (Perrin's experiment).`, R`<b>Crystals:</b> X-ray diffraction gives the spacing of atoms; dividing the molar volume of a crystal by the volume per atom gives \(N_A\). All three agree, which was strong evidence that atoms really exist.`] }
     ] }
   ],
   summary: [

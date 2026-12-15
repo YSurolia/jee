@@ -67,14 +67,33 @@ JEE.book('chemistry', 'solutions', {
       { ex: { q: R`Find the mole fraction of solute in a 1 molal aqueous solution.`,
         steps: [R`1 mol solute per 1000 g water = 55.5 mol water.`, R`x = 1/(1 + 55.5).`], ans: R`≈ 0.0177` } },
       { mistake: R`Using the volume of solvent instead of the volume of solution for molarity, or the mass of solution instead of the mass of solvent for molality. Molarity: per litre of <b>solution</b>; molality: per kg of <b>solvent</b>.` },
-      { check: { q: R`Why is molality preferred to molarity for colligative properties?`, ans: R`It is based on mass, so it does not change with temperature.` } }
+      { check: { q: R`Why is molality preferred to molarity for colligative properties?`, ans: R`It is based on mass, so it does not change with temperature.` } },
+      { fig: D.svg(440, 180, [
+          D.circle(100, 118, 42, { color: 'b', fill: 'soft', w: 1.6 }), D.rect(91, 26, 18, 56, { color: 'b', w: 1.6 }), D.rect(92, 46, 16, 36, { color: 'b', fill: 'soft', w: 0.01 }),
+          D.line(84, 46, 116, 46, { color: 'r', w: 1.6 }), D.text(122, 42, 'fill to the mark: 1 L of solution', { size: 10, color: 'r', anchor: 'start' }), D.text(100, 122, '1 mol solute', { size: 10 }),
+          D.text(100, 174, 'molarity: mol per litre of solution', { size: 11, color: 'b', bold: true }),
+          D.rect(290, 70, 100, 80, { color: 'g', fill: 'soft', w: 1.6, r: 3 }), D.text(340, 102, '1 kg water', { size: 11 }), D.text(340, 120, '+ 1 mol solute', { size: 10 }),
+          D.rect(270, 150, 140, 10, { color: 'k', fill: 'soft', w: 1.2 }), D.text(340, 60, 'weigh the solvent', { size: 10, color: 'g' }),
+          D.text(340, 174, 'molality: mol per kg of solvent', { size: 11, color: 'g', bold: true })
+        ], 'Molarity and molality'), cap: R`Molarity is measured by volume of the whole solution, and volume changes with temperature, so molarity does too. Molality is measured by mass of solvent only, which does not change on heating, so it is the natural choice for boiling-point and freezing-point work.` },
+      { derive: R`Converting molarity to molality`, steps: [R`Take 1 L of solution of molarity M and density d (g/mL). Its mass is 1000d g, of which the solute is \(M \times M_2\) g (\(M_2\) = molar mass of solute).`, R`Mass of solvent = \(1000d - MM_2\) g = \((1000d - MM_2)/1000\) kg.`, R`So molality \(m = \dfrac{1000M}{1000d - MM_2}\). For dilute aqueous solutions (d ≈ 1, \(MM_2\) small), m ≈ M.`] },
+      { ex: { q: R`A 3.00 M NaCl solution has density 1.25 g/mL. Find its molality. (NaCl = 58.5)`,
+        steps: [R`1 L of solution: mass 1250 g, of which NaCl is 3.00 × 58.5 = 175.5 g. Water = 1074.5 g = 1.0745 kg.`, R`\(m = 3.00/1.0745 = 2.79\) mol/kg.`],
+        ans: R`2.79 m` } }
     ] },
 
     { h: R`Solubility of solids in liquids`, t: [0], blocks: [
       R`<b>Solubility</b> is the maximum amount of a substance that dissolves in a given amount of solvent at a given temperature: the solution is then <b>saturated</b>, in dynamic equilibrium between dissolving and crystallising.`,
       { points: [R`<b>"Like dissolves like":</b> polar and ionic solutes dissolve in polar solvents (salt, sugar in water); non-polar solutes in non-polar solvents (naphthalene in benzene).`, R`<b>Temperature:</b> by Le Chatelier's principle, if dissolving is endothermic (most salts, ΔH_sol > 0), solubility rises with temperature; if exothermic, it falls (Ce₂(SO₄)₃, CaO).`, R`<b>Pressure</b> has almost no effect, since solids and liquids are incompressible.`] },
       R`Dissolving involves three steps: separating solute particles (needs energy), making room among the solvent molecules (needs energy), and attraction between solute and solvent (releases energy). If the third step releases more energy than the first two absorb, dissolving is exothermic; otherwise it is endothermic, as when ammonium nitrate dissolves and the solution turns cold (the basis of instant cold packs).`,
-      { check: { q: R`Why does sugar dissolve better in hot tea than in cold?`, ans: R`Dissolving sugar is endothermic, so higher temperature increases its solubility.` } }
+      { check: { q: R`Why does sugar dissolve better in hot tea than in cold?`, ans: R`Dissolving sugar is endothermic, so higher temperature increases its solubility.` } },
+      { fig: D.plot({ w: 400, h: 230, x: [0, 100], y: [0, 260], xlabel: 't (°C)', ylabel: 'g per 100 g water', mathLabels: false, xticks: [[20, '20'], [40, '40'], [60, '60']], yticks: [[50, '50'], [100, '100'], [150, '150'], [200, '200']],
+          fns: [{ f: (function () { var t = [0, 20, 40, 60, 80, 100], s = [13.3, 31.6, 63.9, 110, 169, 246]; return function (x) { for (var i = 0; i < 5; i++) if (x <= t[i + 1]) return s[i] + (s[i + 1] - s[i]) * (x - t[i]) / 20; return 246; }; })(), from: 0, to: 100, color: 'r', w: 2 },
+            { f: function (x) { return 35.7 + 0.035 * x; }, from: 0, to: 100, color: 'b', w: 2 },
+            { f: function (x) { return 21 * Math.exp(-x / 30); }, from: 0, to: 100, color: 'g', w: 2 }],
+          texts: [{ x: 72, y: 175, s: 'KNO₃', size: 12, color: 'r' }, { x: 80, y: 52, s: 'NaCl', size: 12, color: 'b' }, { x: 40, y: 22, s: 'Ce₂(SO₄)₃', size: 12, color: 'g', anchor: 'start' }],
+          label: 'Solubility of three salts against temperature' }), cap: R`Dissolving KNO₃ absorbs heat (endothermic), so by Le Chatelier's principle its solubility rises steeply with temperature. NaCl dissolves with almost no heat change, so its solubility hardly changes. Cerium(III) sulfate dissolves exothermically, so it becomes less soluble on heating.` },
+      { derive: R`Le Chatelier and the temperature dependence of solubility`, steps: [R`In a saturated solution, dissolving and crystallising are in dynamic equilibrium: solute(s) ⇌ solute(aq), with enthalpy change \(\Delta_{sol}H\).`, R`If \(\Delta_{sol}H > 0\), heat is a "reactant"; raising the temperature shifts the equilibrium to the right, and solubility rises.`, R`If \(\Delta_{sol}H < 0\), heating shifts it to the left and solubility falls. Pressure has almost no effect on solids and liquids because they are nearly incompressible.`] }
     ] },
 
     { h: R`Solubility of gases in liquids: Henry's law`, t: [0], blocks: [
@@ -85,7 +104,8 @@ JEE.book('chemistry', 'solutions', {
       { fig: figHenry, cap: R`Henry's law: solubility rises in proportion to the partial pressure of the gas. A gas with a larger Henry's constant \(K_H\) is less soluble, so its line is flatter.` },
       { ex: { q: R`N₂ is bubbled through water at 293 K with a partial pressure of 0.987 bar. If K_H for N₂ is 76.48 kbar, how many millimoles of N₂ dissolve in 1 L of water?`,
         steps: [R`\(x = \dfrac{p}{K_H} = \dfrac{0.987}{76\,480} = 1.29\times10^{-5}\).`, R`1 L of water is 55.5 mol, so n(N₂) ≈ x × 55.5 = 7.16 × 10⁻⁴ mol.`], ans: R`≈ 0.72 mmol` } },
-      { check: { q: R`Does Henry's law hold for gases that react with water, like NH₃ or HCl?`, ans: R`No: they react with water, so their solubility is far higher than Henry's law predicts.` } }
+      { check: { q: R`Does Henry's law hold for gases that react with water, like NH₃ or HCl?`, ans: R`No: they react with water, so their solubility is far higher than Henry's law predicts.` } },
+      { derive: R`Henry's law from dynamic equilibrium`, steps: [R`At equilibrium, gas molecules enter the liquid and escape from it at equal rates.`, R`The rate of entry is proportional to how often gas molecules strike the surface, which is proportional to the partial pressure p. The rate of escape is proportional to the concentration already dissolved, roughly to its mole fraction x.`, R`Setting the rates equal gives \(x \propto p\), written \(p = K_Hx\). A larger \(K_H\) means a less soluble gas. Since dissolving a gas is usually exothermic, \(K_H\) increases (solubility falls) as the temperature rises.`] }
     ] },
 
     { h: R`Vapour pressure of liquid solutions`, t: [1], blocks: [
@@ -103,13 +123,20 @@ JEE.book('chemistry', 'solutions', {
       { ex: { q: R`Two liquids A (p° = 450 mm Hg) and B (p° = 700 mm Hg) form an ideal solution whose total vapour pressure is 600 mm Hg. Find the mole fraction of A in the liquid and in the vapour.`,
         steps: [R`\(600 = 700 + (450 - 700)x_A\), so \(x_A = 0.4\).`, R`\(p_A = 0.4\times450 = 180\) mm Hg, so \(y_A = 180/600\).`], ans: R`x_A = 0.4; y_A = 0.3 (the vapour is richer in the more volatile B)` } },
       { tip: R`Raoult's law is a special case of Henry's law with \(K_H = p^\circ\).` },
-      { check: { q: R`In the vapour above an ideal solution, which component is enriched?`, ans: R`The more volatile one (higher p°).` } }
+      { check: { q: R`In the vapour above an ideal solution, which component is enriched?`, ans: R`The more volatile one (higher p°).` } },
+      { fig: D.row([
+          [D.svg(200, 130, (function () { var out = [D.rect(10, 40, 180, 80, { color: 'b', w: 1.4 })], i, j; for (i = 0; i < 4; i++) for (j = 0; j < 8; j++) out.push(D.circle(24 + j * 22, 52 + i * 18, 7, { color: 'b', fill: 'soft', w: 1 })); [24, 68, 112, 156].forEach(function (x) { out.push(D.arrow(x, 40, x + 6, 14, { color: 'b', w: 1.2, head: 5 })); }); return out; })(), 'pure solvent'), 'pure solvent: every surface site can lose a molecule'],
+          [D.svg(200, 130, (function () { var out = [D.rect(10, 40, 180, 80, { color: 'b', w: 1.4 })], i, j, sol = { '0,1': 1, '0,4': 1, '0,6': 1, '2,2': 1, '3,5': 1, '1,7': 1 }; for (i = 0; i < 4; i++) for (j = 0; j < 8; j++) out.push(D.circle(24 + j * 22, 52 + i * 18, 7, sol[i + ',' + j] ? { color: 'r', fill: 'r', w: 1 } : { color: 'b', fill: 'soft', w: 1 })); [24, 112].forEach(function (x) { out.push(D.arrow(x, 40, x + 6, 14, { color: 'b', w: 1.2, head: 5 })); }); return out; })(), 'solution'), 'solution: solute particles (red) take up surface sites']
+        ]), cap: R`Molecules escape into the vapour only from the surface. In a solution some of the surface is occupied by non-volatile solute particles, so fewer solvent molecules escape per second. In an ideal solution the fraction of surface held by solvent equals its mole fraction, which is exactly Raoult's law.` },
+      { derive: R`Raoult's law from the surface picture`, steps: [R`At equilibrium the rate of evaporation equals the rate of condensation. For the pure solvent, the vapour pressure \(p_A^\circ\) is set by this balance.`, R`In an ideal solution each surface site is occupied by solvent with probability \(x_A\), and an A molecule escapes as easily as it did from the pure liquid. So the evaporation rate falls to \(x_A\) times its pure value.`, R`Condensation is proportional to the vapour pressure, so the vapour pressure that balances the new evaporation rate is \(p_A = x_Ap_A^\circ\). For a two-volatile-component mixture, the same holds for each: \(P = x_Ap_A^\circ + x_Bp_B^\circ\).`] },
+      { derive: R`Composition of the vapour`, steps: [R`By Dalton's law the mole fraction of A in the vapour is \(y_A = \dfrac{p_A}{P} = \dfrac{x_Ap_A^\circ}{P}\).`, R`Since \(P\) lies between \(p_A^\circ\) and \(p_B^\circ\), the more volatile component (larger p°) has \(y > x\): the vapour is richer in it than the liquid.`, R`This enrichment, repeated many times in a fractionating column, is what makes fractional distillation possible.`] }
     ] },
 
     { h: R`Ideal solutions`, t: [2], blocks: [
       R`An <b>ideal solution</b> obeys Raoult's law over the whole range of compositions. This happens when the A–B attractions are about the same as A–A and B–B attractions. Then: \[\Delta_{mix}H = 0,\qquad\Delta_{mix}V = 0\] Examples: n-hexane + n-heptane, benzene + toluene, bromoethane + chloroethane.`,
       { mistake: R`Thinking an ideal solution has no change at all on mixing. ΔH and ΔV are zero, but the entropy increases, and that increase drives mixing; ΔG_mix is negative.` },
-      { check: { q: R`Is ΔS_mix zero for an ideal solution?`, ans: R`No: mixing increases disorder, ΔS_mix > 0 (which is why ideal solutions form spontaneously).` } }
+      { check: { q: R`Is ΔS_mix zero for an ideal solution?`, ans: R`No: mixing increases disorder, ΔS_mix > 0 (which is why ideal solutions form spontaneously).` } },
+      { derive: R`Why an ideal solution mixes with no heat or volume change`, steps: [R`Mixing breaks some A–A and B–B attractions and forms A–B attractions in their place.`, R`If A–B attractions are just as strong as the average of A–A and B–B, the energy released in forming them equals the energy spent breaking the others: \(\Delta_{mix}H = 0\). The molecules pack just as closely as before, so \(\Delta_{mix}V = 0\).`, R`Mixing still happens, because it increases entropy (\(\Delta_{mix}S > 0\)), so \(\Delta_{mix}G = \Delta_{mix}H - T\Delta_{mix}S < 0\). Benzene + toluene and n-hexane + n-heptane, with very similar molecules, come close to ideal.`] }
     ] },
 
     { h: R`Non-ideal solutions: positive and negative deviations`, t: [2], blocks: [
@@ -123,7 +150,16 @@ JEE.book('chemistry', 'solutions', {
         steps: [R`(a) A hydrogen bond forms between the C–H of chloroform and the O of acetone, so A–B attractions are stronger: negative deviation, heat released.`, R`(b) Cyclohexane gets between ethanol molecules and breaks their hydrogen bonds, so A–B attractions are weaker: positive deviation, heat absorbed.`], ans: R`(a) negative, ΔH < 0 (b) positive, ΔH > 0` } },
       { h3: R`Azeotropes` },
       R`Large deviations give <b>azeotropes</b>: mixtures that boil at a constant temperature with the same composition in liquid and vapour, so they cannot be separated by fractional distillation. Positive deviation gives a <b>minimum-boiling</b> azeotrope (95% ethanol + water, b.p. 351 K); negative deviation gives a <b>maximum-boiling</b> azeotrope (68% HNO₃ + water, b.p. 393.5 K).`,
-      { check: { q: R`Why can't pure ethanol be made from dilute ethanol by fractional distillation alone?`, ans: R`It forms a minimum-boiling azeotrope at about 95% ethanol, which distils unchanged.` } }
+      { check: { q: R`Why can't pure ethanol be made from dilute ethanol by fractional distillation alone?`, ans: R`It forms a minimum-boiling azeotrope at about 95% ethanol, which distils unchanged.` } },
+      { fig: D.plot({ w: 400, h: 230, x: [0, 1], y: [66, 106], xlabel: 'mole fraction of B', ylabel: 'boiling point', mathLabels: false, noOrigin: true, xticks: [[0, 'pure A']], yticks: [],
+          fns: [{ f: function (x) { return x <= 0.7 ? 72 + 28 * Math.pow((0.7 - x) / 0.7, 1.7) : 72 + 8 * Math.pow((x - 0.7) / 0.3, 1.7); }, from: 0, to: 1, color: 'b', w: 2 },
+            { f: function (x) { return x <= 0.7 ? 72 + 28 * Math.pow((0.7 - x) / 0.7, 0.75) : 72 + 8 * Math.pow((x - 0.7) / 0.3, 0.75); }, from: 0, to: 1, color: 'r', w: 2 }],
+          pts: [{ x: 0.7, y: 72, color: 'k', label: 'minimum-boiling azeotrope', pos: 's', math: false }],
+          texts: [{ x: 0.3, y: 96, s: 'vapour', size: 11, color: 'r' }, { x: 0.2, y: 78, s: 'liquid', size: 11, color: 'b' }, { x: 0.86, y: 86, s: 'vapour', size: 11, color: 'r' }],
+          label: 'Boiling point against composition for a mixture with positive deviation' }), cap: R`A mixture with a large positive deviation has a maximum in its vapour pressure, and therefore a minimum in its boiling point. At that composition (the azeotrope) the vapour has the same composition as the liquid, so distillation cannot separate them further. Ethanol and water form such an azeotrope at 95.6 % ethanol, boiling at 351.3 K.` },
+      { ex: { q: R`Why cannot pure (absolute) ethanol be obtained by fractional distillation of a dilute ethanol–water mixture?`,
+        steps: [R`Ethanol–water shows positive deviation and forms a minimum-boiling azeotrope at 95.6 % ethanol by mass.`, R`Distilling any weaker mixture drives the vapour towards the azeotrope, which comes over at the top of the column. Once the azeotrope is reached, its vapour has the same composition as its liquid, so no further enrichment is possible. Water must be removed chemically (for example with quicklime) or by adding a third component.`],
+        ans: R`distillation stops at the 95.6 % azeotrope` } }
     ] },
 
     { h: R`Colligative properties: relative lowering of vapour pressure`, t: [3], blocks: [
@@ -152,7 +188,11 @@ JEE.book('chemistry', 'solutions', {
         steps: [R`ΔT_f = 5 = 1.86 × m, so m = 2.69 mol/kg.`, R`2.69 × 62 g.`], ans: R`≈ 167 g` } },
       R`Why use molality and not mole fraction here? For dilute solutions both are proportional to the number of solute particles, but molality is easy to make up by weighing and does not change with temperature, which matters when the solution is heated or cooled through its boiling or freezing point.`,
       R`Spreading salt on icy roads works the same way: the salt dissolves in the thin film of water on the ice, and the resulting brine freezes well below 0 °C, so the ice melts. Each NaCl unit gives two ions, which doubles the effect.`,
-      { check: { q: R`Why is ethylene glycol added to car radiators in cold countries?`, ans: R`It depresses the freezing point of water (antifreeze).` } }
+      { check: { q: R`Why is ethylene glycol added to car radiators in cold countries?`, ans: R`It depresses the freezing point of water (antifreeze).` } },
+      { derive: R`The ebullioscopic constant from thermodynamics`, steps: [R`Combining Raoult's law with the Clausius–Clapeyron equation for the solvent gives, for a dilute solution, \(\Delta T_b = \dfrac{RT_b^2}{\Delta_{vap}H}\,x_{solute}\).`, R`For a dilute solution \(x_{solute} \approx m M_1\), where \(M_1\) is the molar mass of the solvent in kg/mol and m is the molality.`, R`So \(K_b = \dfrac{RT_b^2M_1}{\Delta_{vap}H}\). In the same way \(K_f = \dfrac{RT_f^2M_1}{\Delta_{fus}H}\). Both constants depend only on the solvent, never on the solute.`] },
+      { ex: { q: R`Calculate \(K_b\) for water. (\(T_b\) = 373 K, \(\Delta_{vap}H\) = 40.66 kJ/mol, M = 0.018 kg/mol)`,
+        steps: [R`\(K_b = \dfrac{8.314 \times 373^2 \times 0.018}{40\,660}\).`, R`\(= \dfrac{8.314 \times 139\,129 \times 0.018}{40\,660} = \dfrac{20\,821}{40\,660} = 0.512\) K kg mol⁻¹, the tabulated value.`],
+        ans: R`0.512 K kg mol⁻¹` } }
     ] },
 
     { h: R`Osmosis and osmotic pressure`, t: [3], blocks: [
@@ -166,7 +206,11 @@ JEE.book('chemistry', 'solutions', {
         steps: [R`Glucose: 50 g/L ÷ 180 = 0.278 M. Isotonic means equal π, so equal molarity (both non-electrolytes).`, R`Urea: 0.278 × 60 g/L.`], ans: R`≈ 16.7 g/L (1.67%)` } },
       R`Osmosis keeps living things working: water moves into plant roots from the soil, plant cells stay firm (turgid), and kidneys use it to concentrate urine. Salting meat and pickling vegetables in brine preserve them because water is drawn out of the microbes, which then cannot grow.`,
       { tip: R`In π = iCRT use R = 0.0821 L atm K⁻¹ mol⁻¹ with C in mol/L to get atm, or R = 8.314 with C in mol/m³ to get pascals.` },
-      { check: { q: R`Why do raisins swell when placed in water?`, ans: R`Water moves by osmosis into the more concentrated solution inside the raisin.` } }
+      { check: { q: R`Why do raisins swell when placed in water?`, ans: R`Water moves by osmosis into the more concentrated solution inside the raisin.` } },
+      { derive: R`Osmotic pressure: π = CRT`, steps: [R`At osmotic equilibrium the solvent in the solution, pushed by the extra pressure π, has the same tendency to escape as the pure solvent across the membrane.`, R`Raising the pressure on a liquid by π raises its escaping tendency by an amount proportional to \(\pi\bar V_A\) (\(\bar V_A\) = molar volume of solvent). The solute lowers it by an amount proportional to \(RT x_B\) for a dilute solution. Equating: \(\pi\bar V_A = RTx_B\).`, R`For a dilute solution \(x_B \approx n_B/n_A\) and \(n_A\bar V_A \approx V\), the volume of solution. So \(\pi = \dfrac{n_BRT}{V} = CRT\): the same form as the ideal gas law, as van 't Hoff noticed. With dissociation or association, \(\pi = iCRT\).`] },
+      { ex: { q: R`Sea water is roughly 0.60 M NaCl. Find the minimum pressure needed to purify it by reverse osmosis at 300 K.`,
+        steps: [R`NaCl gives two ions: i = 2.`, R`\(\pi = iCRT = 2 \times 0.60 \times 0.0821 \times 300 = 29.6\) atm. Any pressure above this forces water out of the sea water through the membrane.`],
+        ans: R`about 30 atm` } }
     ] },
 
     { h: R`Molecular mass from colligative properties`, t: [4], blocks: [
@@ -177,7 +221,8 @@ JEE.book('chemistry', 'solutions', {
         steps: [R`\(M = \dfrac{wRT}{\pi V} = \dfrac{1\times0.0821\times300}{0.0025\times0.1}\).`], ans: R`≈ 98 500 g/mol` } },
       { ex: { q: R`1.00 g of a non-electrolyte dissolved in 50 g of benzene lowers its freezing point by 0.40 K (K_f = 5.12 K kg mol⁻¹). Find its molar mass.`,
         steps: [R`\(M_2 = \dfrac{1000\,K_fw_2}{\Delta T_fw_1} = \dfrac{1000\times5.12\times1.00}{0.40\times50}\).`], ans: R`256 g/mol` } },
-      { check: { q: R`Why is osmotic pressure preferred for finding the molar mass of polymers?`, ans: R`It gives measurable values even at the tiny molar concentrations of large molecules, at room temperature (no heating that could damage them).` } }
+      { check: { q: R`Why is osmotic pressure preferred for finding the molar mass of polymers?`, ans: R`It gives measurable values even at the tiny molar concentrations of large molecules, at room temperature (no heating that could damage them).` } },
+      { derive: R`Molar mass from the freezing-point depression`, steps: [R`Dissolve \(w_2\) g of solute of molar mass \(M_2\) in \(w_1\) g of solvent. The molality is \(m = \dfrac{w_2/M_2}{w_1/1000} = \dfrac{1000\,w_2}{M_2w_1}\).`, R`For a non-electrolyte, \(\Delta T_f = K_f m = \dfrac{1000\,K_fw_2}{M_2w_1}\).`, R`Rearranging: \(M_2 = \dfrac{1000\,K_fw_2}{\Delta T_f\,w_1}\). The same form holds with \(K_b\) and \(\Delta T_b\). If the solute dissociates or associates, the result is the "observed" molar mass, \(M_{normal}/i\).`] }
     ] },
 
     { h: R`Abnormal molar mass and the van 't Hoff factor`, t: [5], blocks: [
@@ -191,7 +236,11 @@ JEE.book('chemistry', 'solutions', {
       { fig: figVant, cap: R`At the same molality, the depression of freezing point is multiplied by i: 0.1 m glucose lowers the freezing point by 0.186 K, NaCl (i = 2) by 0.372 K and CaCl₂ (i = 3) by about 0.56 K.` },
       { ex: { q: R`Benzoic acid is 80% dimerised in benzene. Find i and say whether its observed molar mass is higher or lower than 122.`,
         steps: [R`Association with n = 2: \(i = 1 - \alpha\left(1 - \frac12\right) = 1 - 0.4\).`, R`i < 1 means fewer particles, so the colligative effect is smaller and the calculated molar mass larger: 122/0.6.`], ans: R`i = 0.6; observed M ≈ 203 (higher)` } },
-      { check: { q: R`Which 0.1 m solution has the lowest freezing point: glucose, NaCl, CaCl₂ or AlCl₃?`, ans: R`AlCl₃ (i = 4, the most particles).` } }
+      { check: { q: R`Which 0.1 m solution has the lowest freezing point: glucose, NaCl, CaCl₂ or AlCl₃?`, ans: R`AlCl₃ (i = 4, the most particles).` } },
+      { derive: R`The van 't Hoff factor for dissociation and association`, steps: [R`<b>Dissociation:</b> a solute giving n ions, with degree of dissociation α. Start with 1 mol: \((1 - \alpha)\) mol undissociated + nα mol of ions. Total particles: \(1 + (n - 1)\alpha\), so \(i = 1 + (n - 1)\alpha\) and \(\alpha = \dfrac{i - 1}{n - 1}\).`, R`<b>Association:</b> n molecules join into one, with degree of association α. Particles: \((1 - \alpha) + \alpha/n\), so \(i = 1 - \alpha\left(1 - \dfrac{1}{n}\right)\).`, R`Colligative properties count particles, so they are multiplied by i, and the observed molar mass is \(M_{normal}/i\): too low for dissociation, too high for association.`] },
+      { ex: { q: R`Find i for a solution of K₄[Fe(CN)₆] that is 50 % dissociated, and for acetic acid that is 90 % dimerised in benzene.`,
+        steps: [R`K₄[Fe(CN)₆] → 4K⁺ + [Fe(CN)₆]⁴⁻ gives n = 5 ions: \(i = 1 + 4 \times 0.5 = 3.0\).`, R`Dimerisation (n = 2): \(i = 1 - 0.9 \times \tfrac{1}{2} = 0.55\).`],
+        ans: R`3.0 and 0.55` } }
     ] }
   ],
   summary: [
