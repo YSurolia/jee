@@ -57,7 +57,12 @@ JEE.book('maths', 'differential-equations', {
         steps: [R`Isolate the root and square: \((y - xy')^2 = 1 + (y')^2\).`, R`Expanding gives \((x^2 - 1)(y')^2 - 2xyy' + y^2 - 1 = 0\): highest derivative y′, power 2.`], ans: R`Order 1, degree 2` } },
       { mistake: R`Reading off the degree before clearing radicals and fractional powers. In \(\sqrt{y''} = y'\) the degree is not ½: squaring gives \(y'' = (y')^2\), degree 1.` },
       { tip: R`The order of the equation of a family of curves equals the number of independent arbitrary constants in the family, so order questions and formation questions are two sides of the same idea.` },
-      { check: { q: R`What are the order and degree of \(\dfrac{dy}{dx} + y = e^x\)?`, ans: R`Order 1, degree 1.` } }
+      { check: { q: R`What are the order and degree of \(\dfrac{dy}{dx} + y = e^x\)?`, ans: R`Order 1, degree 1.` } },
+      { ex: { q: R`Find the order and degree of \(\dfrac{d^2y}{dx^2} = \left[1 + \left(\dfrac{dy}{dx}\right)^2\right]^{3/2}\).`,
+        steps: [R`Clear the fractional power by squaring both sides: \(\left(y''\right)^2 = \left[1 + (y')^2\right]^3\).`, R`The highest derivative is y″, and it now appears to the power 2.`, R`(This equation says that the curvature \(\dfrac{|y''|}{[1 + (y')^2]^{3/2}}\) equals 1, so its solution curves are arcs of circles of radius 1.)`], ans: R`Order 2, degree 2` } },
+      R`Order and degree are not just labels: the order tells you how many conditions are needed to pin down one solution, and first-order, first-degree equations \(\dfrac{dy}{dx} = f(x, y)\) are the ones with a slope defined at every point, which is what makes the three solution methods of this chapter work.`,
+      R`Most word problems become differential equations through the phrase "rate of change". Translating the sentence correctly is half the work:`,
+      { table: { head: [R`Statement`, R`Equation`], rows: [[R`N grows at a rate proportional to its size`, R`\(\dfrac{dN}{dt} = kN\)`], [R`A body cools at a rate proportional to its excess temperature over the surroundings`, R`\(\dfrac{dT}{dt} = -k(T - T_s)\)`], [R`The slope of the tangent at (x, y) equals x + y`, R`\(\dfrac{dy}{dx} = x + y\)`], [R`Velocity decreases at a rate proportional to the square of the velocity`, R`\(\dfrac{dv}{dt} = -kv^2\)`]] } }
     ] },
 
     { h: R`General and particular solutions`, t: [0], blocks: [
@@ -71,7 +76,19 @@ JEE.book('maths', 'differential-equations', {
       { note: R`An equation together with a starting value, such as dy/dx = 3x², y(1) = 2, is called an <b>initial value problem</b>. The equation fixes the shape of the solution curves; the starting value picks out the one curve that passes through the given point.`, title: 'Initial value problems' },
       { ex: { q: R`Verify that \(y = e^{2x}\) and \(y = e^{-2x}\) are both solutions of \(y'' - 4y = 0\).`,
         steps: [R`For \(y = e^{2x}\): \(y'' = 4e^{2x} = 4y\) ✓. For \(y = e^{-2x}\): \(y'' = 4e^{-2x} = 4y\) ✓.`, R`So the general solution (two constants, order 2) is \(y = Ae^{2x} + Be^{-2x}\).`], ans: R`Both satisfy it` } },
-      { check: { q: R`How many arbitrary constants does the general solution of a third-order equation have?`, ans: R`Three.` } }
+      { check: { q: R`How many arbitrary constants does the general solution of a third-order equation have?`, ans: R`Three.` } },
+      { fig: D.plot({ w: 300, h: 230, x: [-1.8, 1.8], y: [-4, 5], xticks: [[1, '1'], [-1, '−1']], yticks: [[2, '2']],
+          fns: [-2, -1, 0, 2, 3].map(function (C) { return { f: function (x) { return x * x * x + C; }, color: 'm', w: 1.2 }; }).concat([{ f: function (x) { return x * x * x + 1; }, color: 'r', w: 2.6 }]),
+          pts: [{ x: 1, y: 2, color: 'r' }],
+          segs: [{ x1: 1, y1: 0, x2: 1, y2: 2, color: 'm', w: 1, dash: '3 3' }],
+          texts: [{ x: -1.7, y: 4.4, s: 'y = x³ + C', color: 'm', size: 11, anchor: 'start' }, { x: -0.45, y: 1.42, s: 'C = 1', color: 'r', size: 11 }],
+          label: 'Particular solution of dy/dx = 3x squared through (1, 2)' }), cap: R`All the curves y = x³ + C solve dy/dx = 3x²; they are vertical shifts of one another. The condition y(1) = 2 selects the single curve with C = 1.` },
+      { derive: R`Why the number of arbitrary constants equals the order`, steps: [R`Going from a family to its equation: a family with n independent constants needs n differentiations before all n constants can be eliminated, so its differential equation has order n.`, R`Going the other way: solving an equation of order n means undoing n differentiations. Each integration brings in one new constant, so the general solution has n constants.`, R`Example: \(y'' = 6x\) gives \(y' = 3x^2 + A\) and then \(y = x^3 + Ax + B\): order 2, two constants.`], open: false },
+      R`For the same reason an n-th order initial value problem needs n conditions, for example y(0) and y′(0) for a second-order equation: each condition fixes one constant.`,
+      { ex: { q: R`Show that \(y = Cx + C^2\) is a solution of \(\left(\dfrac{dy}{dx}\right)^2 + x\dfrac{dy}{dx} - y = 0\) for every constant C.`,
+        steps: [R`Here \(y' = C\).`, R`Substitute: \(C^2 + xC - (Cx + C^2) = 0\). ✓`, R`One constant for a first-order equation, as expected: this is the general solution, a family of straight lines.`], ans: R`It satisfies the equation for every C` } },
+      { adv: R`The equation above also has the solution \(y = -\dfrac{x^2}{4}\), which is not a member of the family for any C: it is the curve that all the lines touch. Such a solution is called <b>singular</b>. Singular solutions are outside the JEE Main syllabus, but they show why "general solution" means "a family that contains the solutions you get by choosing constants", not necessarily every solution.` },
+      R`An initial value problem with a reasonable right-hand side has exactly one solution, so two different solution curves of a first-order equation never cross: if they met at a point, both would solve the same initial value problem there.`
     ] },
 
     { h: R`Formation of differential equations`, t: [0], blocks: [
@@ -91,7 +108,16 @@ JEE.book('maths', 'differential-equations', {
       { ex: { q: R`Form the differential equation of all circles with their centres on the x-axis.`,
         steps: [R`\((x - a)^2 + y^2 = r^2\): two constants a and r.`, R`Differentiate: \((x - a) + yy' = 0\). Differentiate again: \(1 + (y')^2 + yy'' = 0\); both constants have gone.`], ans: R`\(yy'' + (y')^2 + 1 = 0\) (order 2)` } },
       { mistake: R`Counting constants that are not independent. \(y = (A + B)e^x\) looks like it has two constants, but A + B is really one constant, so its equation is y′ = y, of order 1.` },
-      { check: { q: R`What is the order of the differential equation of the family y = mx + c (all straight lines)?`, ans: R`2 (two constants): y″ = 0.` } }
+      { check: { q: R`What is the order of the differential equation of the family y = mx + c (all straight lines)?`, ans: R`2 (two constants): y″ = 0.` } },
+      { fig: D.plot({ w: 300, h: 200, x: [-3.2, 3.2], y: [-1.7, 0], eq: true, xticks: [], yticks: [],
+          param: [[-1.6, 0.9, 'b'], [0, 1.5, 'o'], [1.7, 1.0, 'g'], [0.6, 0.55, 'p']].map(function (c) { return { fx: function (t) { return c[0] + c[1] * Math.cos(t); }, fy: function (t) { return c[1] * Math.sin(t); }, t: [0, 2 * Math.PI], color: c[2], w: 1.8 }; }),
+          pts: [{ x: -1.6, y: 0, color: 'b' }, { x: 0, y: 0, color: 'o' }, { x: 1.7, y: 0, color: 'g' }, { x: 0.6, y: 0, color: 'p' }],
+          texts: [{ x: -3.0, y: 2.05, s: '(x − a)² + y² = r²', color: 'm', size: 11, anchor: 'start' }],
+          label: 'Circles with centres on the x-axis' }), cap: R`Circles with centres on the x-axis need two numbers each (the centre a and the radius r), so the family's differential equation is of second order: yy″ + (y′)² + 1 = 0.` },
+      R`A good habit before differentiating is to arrange the family so that one constant stands alone. Then a single differentiation removes it immediately, and only the remaining constants need to be eliminated.`,
+      { ex: { q: R`Form the differential equation of the family \(y = ae^{bx}\), where a and b are constants.`,
+        steps: [R`Two constants, so differentiate twice: \(y' = abe^{bx} = by\) and \(y'' = b^2y\).`, R`From the first, \(b = y'/y\). Substitute in the second: \(y'' = \dfrac{(y')^2}{y^2}\,y\).`], ans: R`\(yy'' = (y')^2\)` } },
+      R`The equation you obtain describes a property that every member of the family shares, with no reference to which member it is. For instance, xy′ = 2y says that at every point of every parabola y = Cx², the slope of the tangent is twice the slope of the line joining the point to the origin. Solving the differential equation reverses the process and gives back the whole family.`
     ] },
 
     { h: R`Variables separable method`, t: [1], blocks: [
@@ -122,7 +148,13 @@ JEE.book('maths', 'differential-equations', {
       { ex: { q: R`The slope of the tangent at any point of a curve is twice the slope of the line joining that point to the origin. If the curve passes through (1, 2), find it.`,
         steps: [R`The line to the origin has slope y/x, so \(\dfrac{dy}{dx} = \dfrac{2y}{x}\).`, R`\(\int\dfrac{dy}{y} = \int\dfrac{2\,dx}{x} \Rightarrow \ln|y| = 2\ln|x| + c \Rightarrow y = Cx^2\).`, R`Through (1, 2): C = 2.`], ans: R`\(y = 2x^2\)` } },
       { tip: R`In word problems, translate "the rate of change of y" as dy/dt and "is proportional to" as "= k ×". Use the given data first to find k, then answer the question.` },
-      { check: { q: R`Solve dy/dx = eˣ⁻ʸ.`, ans: R`eʸ dy = eˣ dx ⟹ eʸ = eˣ + C.` } }
+      { check: { q: R`Solve dy/dx = eˣ⁻ʸ.`, ans: R`eʸ dy = eˣ dx ⟹ eʸ = eˣ + C.` } },
+      R`<b>Watch for lost solutions.</b> Separating \(\dfrac{dy}{dx} = f(x)g(y)\) means dividing by g(y), which is not allowed where g(y) = 0. Each value y = c with g(c) = 0 gives a constant solution that may be missing from the separated answer. For dy/dx = 2xy the constant solution y = 0 is recovered by putting C = 0 in \(y = Ce^{x^2}\), but this does not always happen, so check.`,
+      { ex: { q: R`Solve \(\dfrac{dy}{dx} = y^2\) with y(0) = 1, and find where the solution exists.`,
+        steps: [R`Separate: \(\dfrac{dy}{y^2} = dx\), so \(-\dfrac1y = x + C\).`, R`At x = 0, y = 1: −1 = C. So \(y = \dfrac{1}{1 - x}\).`, R`This blows up at x = 1, so the solution through (0, 1) exists only for x < 1, even though the equation itself looks harmless everywhere.`], ans: R`\(y = \dfrac{1}{1 - x}\), valid for x < 1` } },
+      { ex: { q: R`A tank holds 100 L of brine containing 20 kg of dissolved salt. Fresh water flows in at 5 L/min and the well-mixed solution flows out at the same rate. Find the salt S(t) after t minutes and when it has halved.`,
+        steps: [R`The volume stays 100 L, so the concentration is S/100 kg per litre and salt leaves at \(5\cdot\dfrac{S}{100} = \dfrac{S}{20}\) kg/min.`, R`\(\dfrac{dS}{dt} = -\dfrac{S}{20}\). Separate and integrate: \(S = 20e^{-t/20}\), using S(0) = 20.`, R`Half the salt: \(e^{-t/20} = \tfrac12\), so \(t = 20\ln2 \approx 13.9\) min.`], ans: R`\(S = 20e^{-t/20}\) kg; halved after 20 ln 2 ≈ 13.9 min` } },
+      R`For decay \(\dfrac{dN}{dt} = -\lambda N\), the solution \(N = N_0e^{-\lambda t}\) halves in a fixed time \(T_{1/2} = \dfrac{\ln2}{\lambda}\), whatever the starting amount. That is why a radioactive sample is described by its half-life rather than by how long it takes to "run out". In the same way, exponential growth has a fixed doubling time \(\dfrac{\ln 2}{k}\).`
     ] },
 
     { h: R`Homogeneous differential equations`, t: [2], blocks: [
@@ -142,7 +174,25 @@ JEE.book('maths', 'differential-equations', {
       { adv: R`<b>Reducible to homogeneous.</b> For \(\dfrac{dy}{dx} = \dfrac{a_1x + b_1y + c_1}{a_2x + b_2y + c_2}\) (with \(a_1b_2 \ne a_2b_1\)), shift the origin: put x = X + h, y = Y + k, where (h, k) is the point where the two lines \(a_1x + b_1y + c_1 = 0\) and \(a_2x + b_2y + c_2 = 0\) meet. The constants disappear and the equation becomes homogeneous in X and Y. (If \(a_1/a_2 = b_1/b_2\), put z = a₁x + b₁y instead.)` },
       { ex: { q: R`Solve \(\dfrac{dy}{dx} = \dfrac{x + y - 2}{x - y}\).`,
         steps: [R`The lines x + y = 2 and x = y meet at (1, 1). Put x = X + 1, y = Y + 1: \(\dfrac{dY}{dX} = \dfrac{X + Y}{X - Y}\).`, R`Y = vX: \(X\dfrac{dv}{dX} = \dfrac{1 + v}{1 - v} - v = \dfrac{1 + v^2}{1 - v}\), so \(\int\dfrac{1 - v}{1 + v^2}\,dv = \int\dfrac{dX}{X}\).`, R`\(\tan^{-1}v - \frac12\ln(1 + v^2) = \ln|X| + C\), i.e. \(\tan^{-1}\dfrac YX = \frac12\ln(X^2 + Y^2) + C\).`], ans: R`\(\tan^{-1}\dfrac{y - 1}{x - 1} = \frac12\ln\left[(x - 1)^2 + (y - 1)^2\right] + C\)` } },
-      { check: { q: R`Is dy/dx = (x² + y²)/(xy) homogeneous?`, ans: R`Yes: the right side is a function of y/x, namely (1 + v²)/v.` } }
+      { check: { q: R`Is dy/dx = (x² + y²)/(xy) homogeneous?`, ans: R`Yes: the right side is a function of y/x, namely (1 + v²)/v.` } },
+      { fig: D.plot({ w: 260, h: 280, x: [-2.4, 2.4], y: [-2.4, 0], eq: true, xticks: [], yticks: [],
+          segs: [{ x1: -2.3, y1: -2.3, x2: 2.3, y2: 2.3, color: 'o', w: 1.2, dash: '4 4' }, { x1: -2.3, y1: 2.3, x2: 2.3, y2: -2.3, color: 'g', w: 1.2, dash: '4 4' }].concat((function () {
+            var s = [], x, y, m, L;
+            for (x = -2; x <= 2.01; x += 0.5) for (y = -2; y <= 2.01; y += 0.5) {
+              if (Math.abs(x) < 0.01) continue;
+              m = 1 + y / x; L = Math.hypot(1, m);
+              s.push({ x1: x - 0.17 / L, y1: y - 0.17 * m / L, x2: x + 0.17 / L, y2: y + 0.17 * m / L, color: 'b', w: 1.4 });
+            }
+            return s;
+          })()),
+          texts: [{ x: 2.35, y: 2.65, s: 'y = x', color: 'o', size: 11, anchor: 'end' }, { x: -2.35, y: 2.65, s: 'y = −x', color: 'g', size: 11, anchor: 'start' }],
+          label: 'Slope field of dy/dx = 1 + y/x' }), cap: R`The slope field of the homogeneous equation dy/dx = 1 + y/x. Along any line through O the slope is the same: 2 on y = x, 0 on y = −x. The slope depends only on v = y/x, which is why the substitution y = vx works.` },
+      R`The picture explains the method. A homogeneous equation can be written \(\dfrac{dy}{dx} = F\!\left(\dfrac yx\right)\), so the slope is constant along each ray y = vx. Putting y = vx gives \(v + x\dfrac{dv}{dx} = F(v)\), and the variables separate: \(\dfrac{dv}{F(v) - v} = \dfrac{dx}{x}\). A quick test for homogeneity: replace x by λx and y by λy; the right-hand side must not change.`,
+      { ex: { q: R`Solve \(x\dfrac{dy}{dx} = y + \sqrt{x^2 + y^2}\) (x > 0).`,
+        steps: [R`Divide by x: \(\dfrac{dy}{dx} = \dfrac yx + \sqrt{1 + \left(\dfrac yx\right)^2}\), which is homogeneous. Put y = vx.`, R`\(v + x\dfrac{dv}{dx} = v + \sqrt{1 + v^2}\), so \(\dfrac{dv}{\sqrt{1 + v^2}} = \dfrac{dx}{x}\).`, R`Integrate: \(\ln\left(v + \sqrt{1 + v^2}\right) = \ln x + \ln C\), so \(v + \sqrt{1 + v^2} = Cx\).`, R`With v = y/x: \(\dfrac{y + \sqrt{x^2 + y^2}}{x} = Cx\).`], ans: R`\(y + \sqrt{x^2 + y^2} = Cx^2\)` } },
+      { ex: { q: R`Solve \((x^2 - y^2)\,dx + 2xy\,dy = 0\) and describe the solution curves.`,
+        steps: [R`\(\dfrac{dy}{dx} = \dfrac{y^2 - x^2}{2xy}\), which is homogeneous. Put y = vx: \(v + x\dfrac{dv}{dx} = \dfrac{v^2 - 1}{2v}\).`, R`So \(x\dfrac{dv}{dx} = \dfrac{v^2 - 1 - 2v^2}{2v} = -\dfrac{1 + v^2}{2v}\), giving \(\dfrac{2v\,dv}{1 + v^2} = -\dfrac{dx}{x}\).`, R`Integrate: \(\ln(1 + v^2) = -\ln x + \ln C\), so \(1 + \dfrac{y^2}{x^2} = \dfrac Cx\).`, R`Multiply by x²: \(x^2 + y^2 = Cx\). These are circles through the origin with centres on the x-axis.`], ans: R`\(x^2 + y^2 = Cx\)` } },
+      R`<b>Equations reducible to homogeneous form.</b> An equation such as \(\dfrac{dy}{dx} = \dfrac{x + y - 2}{x - y}\) is not homogeneous because of the constant term. Shift the origin to the point where the two lines x + y − 2 = 0 and x − y = 0 meet, here (1, 1), by putting x = X + 1 and y = Y + 1. The constants disappear and the equation becomes \(\dfrac{dY}{dX} = \dfrac{X + Y}{X - Y}\), which is homogeneous. If the two lines are parallel, substitute for the repeated combination of x and y instead.`
     ] },
 
     { h: R`Linear differential equations`, t: [3], blocks: [
@@ -151,7 +201,16 @@ JEE.book('maths', 'differential-equations', {
       R`<b>Linear in x instead of y.</b> Sometimes the equation is not linear in y but becomes linear if x is treated as the unknown function of y. Then use \(\dfrac{dx}{dy} + P(y)\,x = Q(y)\), with IF \(= e^{\int P\,dy}\) and solution \(x\cdot\text{IF} = \int Q\cdot\text{IF}\,dy + C\).`,
       { ex: { q: R`Solve \((x + 2y^2)\dfrac{dy}{dx} = y\) (y > 0).`,
         steps: [R`Flip it: \(\dfrac{dx}{dy} = \dfrac{x + 2y^2}{y}\), i.e. \(\dfrac{dx}{dy} - \dfrac{x}{y} = 2y\): linear in x.`, R`IF \(= e^{-\int dy/y} = \dfrac1y\). Then \(\dfrac xy = \int 2y\cdot\dfrac1y\,dy = 2y + C\).`], ans: R`\(x = 2y^2 + Cy\)` } },
-      { check: { q: R`Is \(x\dfrac{dy}{dx} + 2y = x^2\) linear? What are P and Q?`, ans: R`Yes; dividing by x: P = 2/x, Q = x.` } }
+      { check: { q: R`Is \(x\dfrac{dy}{dx} + 2y = x^2\) linear? What are P and Q?`, ans: R`Yes; dividing by x: P = 2/x, Q = x.` } },
+      R`<b>Structure of the solution.</b> The solution of a linear equation always splits into two parts: one particular solution, plus C times a solution of the "unforced" equation \(\dfrac{dy}{dx} + Py = 0\), namely \(Ce^{-\int P\,dx}\). When P is a positive constant, the second part dies away and every solution settles onto the same long-term behaviour. In physics this is the familiar split into a <b>steady state</b> and a <b>transient</b>.`,
+      { fig: D.plot({ w: 320, h: 220, x: [0, 3], y: [0, 4.4], xticks: [[1, '1'], [2, '2']], yticks: [[2, '2'], [4, '4']],
+          fns: [1, 3, 4].map(function (y0) { return { f: function (x) { return 2 + (y0 - 2) * Math.exp(-2 * x); }, color: 'm', w: 1.3 }; }).concat([{ f: function () { return 2; }, color: 'g', w: 1.2, dash: '5 4' }, { f: function (x) { return 2 - 2 * Math.exp(-2 * x); }, color: 'b', w: 2.6 }]),
+          texts: [{ x: 1.9, y: 2.4, s: 'steady state y = 2', color: 'g', size: 11, anchor: 'start' }, { x: 0.42, y: 0.5, s: 'y(0) = 0', color: 'b', size: 11, anchor: 'start' }],
+          label: 'Solutions of dy/dx + 2y = 4' }), cap: R`Solutions of dy/dx + 2y = 4 are y = 2 + Ce⁻²ˣ. Whatever the starting value, the transient Ce⁻²ˣ dies out and every curve approaches the steady state y = 2. The thick curve is the solution with y(0) = 0.` },
+      { ex: { q: R`Which of these are linear in y? (a) \(\dfrac{dy}{dx} + xy = \sin x\) (b) \(y\dfrac{dy}{dx} + x = 0\) (c) \(\dfrac{dy}{dx} = x + y\) (d) \(\dfrac{dy}{dx} + e^y = x\)`,
+        steps: [R`(a) Linear: P = x, Q = sin x.`, R`(b) Not linear: y multiplies dy/dx. (It is separable instead: y dy = −x dx.)`, R`(c) Linear: rewrite as \(\dfrac{dy}{dx} - y = x\), with P = −1, Q = x.`, R`(d) Not linear: \(e^y\) is not a first power of y.`], ans: R`(a) and (c)` } },
+      { ex: { q: R`Solve \(\dfrac{dy}{dx} + y\cot x = 2\cos x\) (0 < x < π).`,
+        steps: [R`Linear with P = cot x, so IF \(= e^{\int\cot x\,dx} = e^{\ln\sin x} = \sin x\).`, R`\(y\sin x = \int 2\cos x\sin x\,dx = \sin^2x + C\).`, R`Divide by sin x. Check: \(y' + y\cot x = \cos x - C\csc x\cot x + \cos x + C\csc x\cot x = 2\cos x\). ✓`], ans: R`\(y = \sin x + C\csc x\)` } }
     ] },
 
     { h: R`The integrating factor`, t: [3], blocks: [
@@ -177,7 +236,15 @@ JEE.book('maths', 'differential-equations', {
         steps: [R`Divide by L: \(\dfrac{di}{dt} + \dfrac RL i = \dfrac EL\), linear with IF = \(e^{Rt/L}\).`, R`\(ie^{Rt/L} = \dfrac EL\int e^{Rt/L}\,dt = \dfrac ER e^{Rt/L} + C\); i(0) = 0 gives C = −E/R.`], ans: R`\(i = \dfrac ER\left(1 - e^{-Rt/L}\right)\): the current grows towards E/R` } },
       { h3: R`Which method? A checklist` },
       { points: [R`Can you write dy/dx = f(x)·g(y)? → <b>separate the variables</b>.`, R`Is the right side of the form f(ax + by + c)? → put <b>z = ax + by + c</b>, then separate.`, R`Is the right side a function of y/x only (every term of the same degree)? → <b>homogeneous</b>, put y = vx.`, R`Do y and dy/dx appear only to the first power, with coefficients in x? → <b>linear</b>, use IF = \(e^{\int P\,dx}\). If it is linear in x instead, use dx/dy.`, R`Is it linear except for a \(y^n\) on the right? → <b>Bernoulli</b>, put \(z = y^{1-n}\).`, R`Spot an exact derivative such as \(x\,dy + y\,dx = d(xy)\) or \(\dfrac{x\,dy - y\,dx}{x^2} = d\!\left(\dfrac yx\right)\)? → integrate directly.`] },
-      { check: { q: R`Find the integrating factor of dy/dx + y tan x = sec x.`, ans: R`e^{∫tan x dx} = sec x.` } }
+      { check: { q: R`Find the integrating factor of dy/dx + y tan x = sec x.`, ans: R`e^{∫tan x dx} = sec x.` } },
+      { ex: { q: R`Find the curve through (0, 1) whose slope at every point (x, y) equals x + y.`,
+        steps: [R`\(\dfrac{dy}{dx} = x + y\), i.e. \(\dfrac{dy}{dx} - y = x\): linear with P = −1, so IF \(= e^{-x}\).`, R`\(ye^{-x} = \int xe^{-x}\,dx = -xe^{-x} - e^{-x} + C\) (by parts), so \(y = -x - 1 + Ce^x\).`, R`Through (0, 1): 1 = −1 + C, so C = 2.`, R`Check: \(y' = 2e^x - 1\) and \(x + y = 2e^x - 1\). ✓`], ans: R`\(y = 2e^x - x - 1\)` } },
+      R`A useful check on any integrating-factor answer is to differentiate it and substitute back, as in the last step above. It takes a few seconds and catches sign slips in the IF, which are the most common error.`,
+      R`<b>Choosing a method.</b> Faced with a first-order equation, run through these checks in order:`,
+      { points: [R`Can the variables be separated, as f(x) dx = g(y) dy? If so, integrate both sides.`, R`Is the right side a function of y/x alone (homogeneous)? Put y = vx.`, R`Is it linear in y, of the form y′ + P(x)y = Q(x)? Use the integrating factor. If not, is it linear in x when x is treated as a function of y?`, R`Does it contain an expression like ax + by + c, or is it Bernoulli (y′ + Py = Qyⁿ)? A substitution reduces it to one of the types above.`] },
+      R`Many equations fit more than one type. For example \(\dfrac{dy}{dx} + 2y = 4\) is both separable and linear, and either method gives \(y = 2 + Ce^{-2x}\). Choose whichever involves the easier integral.`,
+      { ex: { q: R`A capacitor of capacitance C is charged through a resistance R from a battery of emf E. The charge obeys \(R\dfrac{dq}{dt} + \dfrac qC = E\), with q(0) = 0. Find q(t).`,
+        steps: [R`Divide by R: \(\dfrac{dq}{dt} + \dfrac{q}{RC} = \dfrac ER\), linear with constant P = 1/RC. IF \(= e^{t/RC}\).`, R`\(qe^{t/RC} = \int \dfrac ER e^{t/RC}\,dt = CEe^{t/RC} + K\), so \(q = CE + Ke^{-t/RC}\).`, R`q(0) = 0 gives K = −CE.`, R`The product RC is the time constant: after one time constant the capacitor holds \(1 - e^{-1} \approx 63\%\) of its final charge CE.`], ans: R`\(q = CE\left(1 - e^{-t/RC}\right)\)` } }
     ] }
   ],
   summary: [

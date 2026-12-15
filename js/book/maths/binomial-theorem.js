@@ -80,7 +80,28 @@ JEE.book('maths', 'binomial-theorem', {
       { tip: R`\((a + b)^n + (a - b)^n = 2[{}^nC_0a^n + {}^nC_2a^{n-2}b^2 + \dots]\) keeps only the terms with <b>even</b> powers of b, and \((a + b)^n - (a - b)^n\) keeps only the <b>odd</b> powers of b. Surds often cancel this way.` },
       { ex: { q: R`Evaluate \((\sqrt2 + 1)^5 + (\sqrt2 - 1)^5\).`,
         steps: [R`Only the even powers of 1 survive: \(2[{}^5C_0(\sqrt2)^5 + {}^5C_2(\sqrt2)^3 + {}^5C_4\sqrt2]\).`, R`\((\sqrt2)^5 = 4\sqrt2\) and \((\sqrt2)^3 = 2\sqrt2\): \(2[4\sqrt2 + 10\cdot2\sqrt2 + 5\sqrt2] = 2 \times 29\sqrt2\).`], ans: R`\(58\sqrt2\)` } },
-      { check: { q: R`How many terms are in the expansion of (x + y)¹²?`, ans: R`13.` } }
+      { check: { q: R`How many terms are in the expansion of (x + y)¹²?`, ans: R`13.` } },
+      { fig: D.svg(420, 252, (function () {
+          var out = [], L1 = [80, 190], L2 = [52, 108, 162, 218], L3 = [38, 66, 94, 122, 150, 178, 206, 234], cols = ['k', 'b', 'o', 'r'];
+          out.push(D.text(130, 14, '1st (a + b)', { size: 11, color: 'm' }), D.text(230, 14, '2nd (a + b)', { size: 11, color: 'm' }), D.text(330, 14, '3rd (a + b)', { size: 11, color: 'm' }));
+          out.push(D.dot(30, 135, { color: 'k' }));
+          function edge(x1, y1, x2, y2) { out.push(D.line(x1 + 6, y1, x2 - 10, y2, { color: 'm', w: 1.2 })); }
+          L1.forEach(function (y, i) { edge(30, 135, 130, y); out.push(D.text(130, y, i ? 'b' : 'a', { bold: true, size: 13 })); });
+          L2.forEach(function (y, i) { edge(130, L1[i >> 1], 230, y); out.push(D.text(230, y, i % 2 ? 'b' : 'a', { bold: true, size: 13 })); });
+          L3.forEach(function (y, i) {
+            edge(230, L2[i >> 1], 330, y); out.push(D.text(330, y, i % 2 ? 'b' : 'a', { bold: true, size: 13 }));
+            var w = ((i >> 2) ? 'b' : 'a') + (((i >> 1) % 2) ? 'b' : 'a') + ((i % 2) ? 'b' : 'a'), nb = w.split('b').length - 1;
+            out.push(D.text(358, y, w, { anchor: 'start', size: 12, color: cols[nb] }));
+          });
+          return out;
+        })(), 'Tree of choices in (a + b) cubed'), cap: R`Expanding (a + b)(a + b)(a + b) means choosing a or b from each bracket: 2³ = 8 paths. Colour shows the number of b's: 1 path with none, 3 with one, 3 with two, 1 with three. Hence a³ + 3a²b + 3ab² + b³.` },
+      R`The tree makes the combinatorial view concrete. Every path picks one letter from each of the n brackets, so there are \(2^n\) paths in all, and the paths that give \(a^{n-r}b^r\) are exactly those that pick b at r of the n levels. Choosing those r levels can be done in \({}^nC_r\) ways, which is the coefficient. This argument proves the theorem without induction, and it is the idea behind every counting interpretation in this chapter.`,
+      { adv: R`<b>Multinomial expansion.</b> The same counting gives the coefficient of \(x^py^qz^s\) (with p + q + s = n) in \((x + y + z)^n\): choose which p brackets give x, then which q of the rest give y. The number of ways is \(\dfrac{n!}{p!\,q!\,s!}\).` },
+      { ex: { q: R`Find the coefficient of \(x^2y^3z\) in \((x + y + z)^6\).`,
+        steps: [R`Here p = 2, q = 3, s = 1, and 2 + 3 + 1 = 6.`, R`Coefficient \(= \dfrac{6!}{2!\,3!\,1!} = \dfrac{720}{12}\).`], ans: R`60` } },
+      R`Two practical habits help with expansions. First, it is often easier to take out a factor and expand \((1 + x)^n\): for example \((2 + 3x)^5 = 2^5\left(1 + \frac{3x}{2}\right)^5\). Second, when a binomial has a negative part, keep the sign inside the bracket and let the powers decide it: \((a - b)^n = \sum {}^nC_r\,a^{n-r}(-b)^r\), so the terms alternate in sign.`,
+      { ex: { q: R`How many terms are there in the expansion of \((a + b + c)^{10}\)?`,
+        steps: [R`Each term is \(a^pb^qc^s\) with p + q + s = 10 and p, q, s ≥ 0, so we count such triples.`, R`By the "stars and bars" count from permutations and combinations, the number is \({}^{10+2}C_2 = {}^{12}C_2\).`], ans: R`66` } }
     ] },
 
     { h: R`Pascal's triangle`, t: [0], blocks: [
@@ -95,7 +116,9 @@ JEE.book('maths', 'binomial-theorem', {
         steps: [R`Row 6 is 1, 6, 15, 20, 15, 6, 1 (each number is the sum of the two above it in row 5: 1, 5, 10, 10, 5, 1).`], ans: R`\(1 + 6x + 15x^2 + 20x^3 + 15x^4 + 6x^5 + x^6\)` } },
       { ex: { q: R`Find \({}^3C_3 + {}^4C_3 + {}^5C_3 + {}^6C_3 + {}^7C_3\).`,
         steps: [R`By the hockey-stick rule the sum is \({}^8C_4\).`, R`Check: 1 + 4 + 10 + 20 + 35 = 70.`], ans: R`70` } },
-      { check: { q: R`Write the row of Pascal's triangle for n = 4.`, ans: R`1, 4, 6, 4, 1.` } }
+      { check: { q: R`Write the row of Pascal's triangle for n = 4.`, ans: R`1, 4, 6, 4, 1.` } },
+      R`A small curiosity: the first rows of the triangle appear as powers of 11. \(11^2 = 121\), \(11^3 = 1331\) and \(11^4 = 14641\), because \(11^n = (10 + 1)^n\) and the coefficients become the digits. From row 5 onwards the coefficients exceed 9 and carry into the next digit, so the pattern hides: \(11^5 = 161051\) rather than "1 5 10 10 5 1".`,
+      R`Pascal's triangle is the fastest tool for small powers: for n up to about 8 it is quicker to write down the row than to compute factorials, and each new row needs only additions. For larger n, or for a single coefficient, the formula \({}^nC_r = \dfrac{n!}{r!\,(n - r)!}\) is better, and for neighbouring coefficients the ratio \(\dfrac{n - r + 1}{r}\) is quickest of all.`
     ] },
 
     { h: R`Binomial coefficients`, t: [0], blocks: [
@@ -107,7 +130,12 @@ JEE.book('maths', 'binomial-theorem', {
       R`<b>Why they rise and then fall.</b> The ratio of neighbours is \[\frac{{}^nC_r}{{}^nC_{r-1}} = \frac{n - r + 1}{r}.\] This is more than 1 while r < (n + 1)/2, so the coefficients grow up to the middle and then shrink. The same ratio is the key to many "coefficients in AP or GP" questions.`,
       { ex: { q: R`The coefficients of the 2nd, 3rd and 4th terms of \((1 + x)^n\) are in arithmetic progression. Find n.`,
         steps: [R`The coefficients are \({}^nC_1, {}^nC_2, {}^nC_3\). AP means \(2\,{}^nC_2 = {}^nC_1 + {}^nC_3\).`, R`\(n(n - 1) = n + \dfrac{n(n-1)(n-2)}{6}\). Divide by n and multiply by 6: \(6n - 6 = 6 + n^2 - 3n + 2\).`, R`\(n^2 - 9n + 14 = 0\), so n = 2 or 7. n = 2 gives only 3 terms, so it is rejected.`], ans: R`n = 7 (coefficients 7, 21, 35)` } },
-      { check: { q: R`What is the greatest binomial coefficient in (1 + x)⁷?`, ans: R`⁷C₃ = ⁷C₄ = 35.` } }
+      { check: { q: R`What is the greatest binomial coefficient in (1 + x)⁷?`, ans: R`⁷C₃ = ⁷C₄ = 35.` } },
+      { derive: R`The greatest binomial coefficient`, steps: [R`From \(\dfrac{{}^nC_r}{{}^nC_{r-1}} = \dfrac{n - r + 1}{r}\), the coefficients increase while \(n - r + 1 > r\), that is while \(r < \dfrac{n + 1}{2}\), and decrease after that.`, R`If n is even, the increase stops at \(r = \dfrac n2\), which gives a single greatest coefficient \({}^nC_{n/2}\).`, R`If n is odd, the ratio equals 1 at \(r = \dfrac{n + 1}{2}\), so the two middle coefficients \({}^nC_{(n-1)/2}\) and \({}^nC_{(n+1)/2}\) are equal and greatest.`], open: false },
+      R`Two facts about the coefficients are used constantly: \({}^nC_r = {}^nC_{n-r}\) (choosing r items to take is the same as choosing n − r to leave), and \({}^nC_x = {}^nC_y\) implies x = y or x + y = n. The second turns many coefficient questions into a one-line equation.`,
+      { ex: { q: R`If \({}^{18}C_r = {}^{18}C_{r+2}\), find \({}^rC_5\).`,
+        steps: [R`r ≠ r + 2, so the other possibility must hold: r + (r + 2) = 18, giving r = 8.`, R`\({}^8C_5 = {}^8C_3 = \dfrac{8\cdot7\cdot6}{6}\).`], ans: R`56` } },
+      R`Keep the two kinds of coefficient apart in every answer: the binomial coefficient is just the number of ways of choosing, while the numerical coefficient also absorbs every constant that is raised to a power inside the brackets.`
     ] },
 
     { h: R`The general term`, t: [1], blocks: [
@@ -122,7 +150,13 @@ JEE.book('maths', 'binomial-theorem', {
       { ex: { q: R`Find the ratio of the 5th term to the 4th term of \((1 + 2x)^{8}\).`,
         steps: [R`\(\dfrac{T_{r+1}}{T_r} = \dfrac{n - r + 1}{r}\cdot\dfrac{b}{a}\) with r = 4: \(\dfrac{5}{4}\cdot 2x\).`], ans: R`\(\dfrac{5x}{2}\)` } },
       { check: { q: R`Which term of \((x + 2)^{10}\) contains \(x^7\)?`, ans: R`The power of x is 10 − r = 7, so r = 3: the 4th term, \({}^{10}C_3\,2^3x^7 = 960x^7\).` } },
-      { check: { q: R`Write the general term of (1 − x)ⁿ.`, ans: R`\(T_{r+1} = (-1)^r\,{}^nC_r\,x^r\).` } }
+      { check: { q: R`Write the general term of (1 − x)ⁿ.`, ans: R`\(T_{r+1} = (-1)^r\,{}^nC_r\,x^r\).` } },
+      R`Almost every question about a single term starts from \(T_{r+1} = {}^nC_r\,a^{n-r}b^r\). Write it with all the powers of x collected into one exponent, set that exponent to what the question asks for, and solve for r. Remember that r starts at 0, so the term number is one more than r: the 4th term has r = 3.`,
+      { ex: { q: R`Find the coefficient of \(x^5\) in \((x + 3)^8\).`,
+        steps: [R`\(T_{r+1} = {}^8C_r\,x^{8-r}\,3^r\).`, R`For \(x^5\): 8 − r = 5, so r = 3 (the 4th term).`, R`Coefficient \(= {}^8C_3 \cdot 3^3 = 56 \times 27\).`], ans: R`1512` } },
+      R`<b>Terms counted from the end.</b> The k-th term from the end of \((a + b)^n\) is the (n − k + 2)-th term from the start. Equivalently, it is the k-th term from the start of \((b + a)^n\), with the two parts swapped. The second form avoids arithmetic slips with the term number.`,
+      { ex: { q: R`Find the 3rd term from the end of \(\left(2x - \dfrac1x\right)^{7}\).`,
+        steps: [R`Swap the parts: it is the 3rd term from the start of \(\left(-\dfrac1x + 2x\right)^7\), so r = 2.`, R`\(T_3 = {}^7C_2\left(-\dfrac1x\right)^5(2x)^2 = 21\cdot(-1)\cdot4\cdot x^{-5}x^2\).`], ans: R`\(-\dfrac{84}{x^3}\)` } }
     ] },
 
     { h: R`Middle term(s)`, t: [1], blocks: [
@@ -134,7 +168,20 @@ JEE.book('maths', 'binomial-theorem', {
       { mistake: R`Taking the "middle term" of \((a + b)^9\) to be \(T_5\) alone. With 10 terms there is no single middle, so both \(T_5\) and \(T_6\) are middle terms.` },
       { note: R`The middle term always carries the <b>greatest binomial coefficient</b>, but it need not be the numerically greatest term, because the powers of the numbers in a and b also matter.`, title: 'Middle term and greatest coefficient' },
       { adv: R`<b>A classic result.</b> The middle term of \((1 + x)^{2n}\) is \({}^{2n}C_n x^n = \dfrac{1\cdot3\cdot5\cdots(2n - 1)}{n!}\,2^n x^n\). Proof: split \((2n)!\) into its odd factors and its even factors, \(2\cdot4\cdots2n = 2^n\,n!\), and cancel one n!. For n = 3: \(\frac{1\cdot3\cdot5}{6}\cdot 8 = 20 = {}^6C_3\).` },
-      { check: { q: R`Which terms are the middle terms of (a + b)⁹?`, ans: R`T₅ and T₆.` } }
+      { check: { q: R`Which terms are the middle terms of (a + b)⁹?`, ans: R`T₅ and T₆.` } },
+      { fig: D.row((function () {
+          function bars(cs, mids, lab) {
+            var n = cs.length - 1;
+            return D.plot({ w: 200, h: 170, x: [-0.8, n + 0.8], y: [0, 80], noOrigin: true, xticks: [[0, '0'], [n, String(n)]], yticks: [],
+              segs: cs.map(function (c, r) { return { x1: r, y1: 0, x2: r, y2: c, color: mids.indexOf(r) >= 0 ? 'r' : 'b', w: 7 }; }),
+              texts: [{ x: (mids[0] + mids[mids.length - 1]) / 2, y: cs[mids[0]] + 7, s: lab, color: 'r', size: 11 }],
+              label: 'Binomial coefficients for n = ' + n });
+          }
+          return [[bars([1, 7, 21, 35, 35, 21, 7, 1], [3, 4], '35, 35'), R`n = 7: 8 terms, two middle terms T₄ and T₅`], [bars([1, 8, 28, 56, 70, 56, 28, 8, 1], [4], '70'), R`n = 8: 9 terms, one middle term T₅`]];
+        })()), cap: R`An odd power has an even number of terms and so two middle terms with equal (greatest) coefficients; an even power has one middle term.` },
+      R`To find the middle term quickly, count the terms first: there are n + 1. If n + 1 is odd, the middle is term number \(\frac n2 + 1\); if n + 1 is even, the two middle terms are numbers \(\frac{n+1}{2}\) and \(\frac{n+3}{2}\). Then use the general term with r one less than the term number.`,
+      { ex: { q: R`Find the middle term of \(\left(\dfrac x3 + 9y\right)^{10}\).`,
+        steps: [R`n = 10, so there are 11 terms and the middle one is \(T_6\) (r = 5).`, R`\(T_6 = {}^{10}C_5\left(\dfrac x3\right)^5(9y)^5 = 252\cdot\dfrac{9^5}{3^5}\,x^5y^5 = 252 \times 3^5\,x^5y^5\).`], ans: R`\(61\,236\,x^5y^5\)` } }
     ] },
 
     { h: R`Coefficient of a given power; term independent of x`, t: [1], blocks: [
@@ -152,7 +199,13 @@ JEE.book('maths', 'binomial-theorem', {
       { ex: { q: R`How many rational terms are there in the expansion of \((\sqrt2 + \sqrt[3]{3})^{12}\)?`,
         steps: [R`\(T_{r+1} = {}^{12}C_r\,2^{(12-r)/2}\,3^{r/3}\). It is rational when (12 − r)/2 and r/3 are both whole numbers.`, R`So r must be even and a multiple of 3: r = 0, 6 or 12.`], ans: R`3 rational terms (T₁, T₇ and T₁₃)` } },
       { mistake: R`Multiplying out two long expansions term by term. First look for a way to combine the factors, as above, or pick only the pairs of terms whose powers add up to the one you need.` },
-      { check: { q: R`Is there a term independent of x in (x + 1/x)⁵?`, ans: R`No: 5 − 2r = 0 gives r = 2.5, not an integer.` } }
+      { check: { q: R`Is there a term independent of x in (x + 1/x)⁵?`, ans: R`No: 5 − 2r = 0 gives r = 2.5, not an integer.` } },
+      { ex: { q: R`Find the term independent of x in \(\left(2x - \dfrac1x\right)^{10}\).`,
+        steps: [R`\(T_{r+1} = {}^{10}C_r\,(2x)^{10-r}\left(-\dfrac1x\right)^r = (-1)^r\,{}^{10}C_r\,2^{10-r}\,x^{10-2r}\).`, R`Independent of x: 10 − 2r = 0, so r = 5.`, R`\(T_6 = (-1)^5\,{}^{10}C_5\,2^5 = -252 \times 32\).`], ans: R`−8064` } },
+      R`If solving for r gives a fraction or a negative number, the requested power does not occur and its coefficient is 0. For instance, in \(\left(x + \frac1x\right)^5\) the powers are \(x^{5-2r}\), which are always odd, so there is no constant term.`,
+      R`<b>Products of two binomials.</b> To find a coefficient in a product such as \((1 - x)^2(1 + x)^6\), first look for a simplification. Here \((1 - x)^2(1 + x)^2 = (1 - x^2)^2\), so the product is \((1 - 2x^2 + x^4)(1 + x)^4\), which is much easier to handle. If nothing simplifies, multiply the general terms of both factors and add up every pair whose powers give the one you want.`,
+      { ex: { q: R`Find the coefficient of \(x^4\) in \((1 - x)^2(1 + x)^6\).`,
+        steps: [R`Rewrite as \((1 - 2x^2 + x^4)(1 + x)^4\).`, R`An \(x^4\) term comes from 1 × (x⁴ term), −2x² × (x² term) or x⁴ × (constant): \({}^4C_4 - 2\cdot{}^4C_2 + {}^4C_0 = 1 - 12 + 1\).`, R`Check directly: \((1 - 2x + x^2)(1 + x)^6\) gives \({}^6C_4 - 2\cdot{}^6C_3 + {}^6C_2 = 15 - 40 + 15 = -10\).`], ans: R`−10` } }
     ] },
 
     { h: R`Sums of binomial coefficients`, t: [0], blocks: [
@@ -166,7 +219,20 @@ JEE.book('maths', 'binomial-theorem', {
         steps: [R`f(1) = (1 + 1 − 2)⁶ = 0; f(−1) = (1 − 1 − 2)⁶ = 64.`, R`Even powers: (0 + 64)/2.`], ans: R`0 and 32` } },
       { ex: { q: R`Show that \(C_0 + 2C_1 + 3C_2 + \dots + (n + 1)C_n = (n + 2)\,2^{n-1}\).`,
         steps: [R`Split \((r + 1)C_r = rC_r + C_r\).`, R`\(\sum rC_r = n2^{n-1}\) and \(\sum C_r = 2^n\), so the total is \(n2^{n-1} + 2\cdot2^{n-1}\).`, R`Check for n = 3: 1 + 6 + 9 + 4 = 20 = 5 × 4.`], ans: R`\((n + 2)\,2^{n-1}\)` } },
-      { check: { q: R`Find C₀ + C₁ + … + C₁₀ for n = 10.`, ans: R`2¹⁰ = 1024.` } }
+      { check: { q: R`Find C₀ + C₁ + … + C₁₀ for n = 10.`, ans: R`2¹⁰ = 1024.` } },
+      { fig: D.svg(420, 160, (function () {
+          var out = [], cols = [['∅'], ['{a}', '{b}', '{c}'], ['{a, b}', '{a, c}', '{b, c}'], ['{a, b, c}']], xs = [55, 150, 260, 370], ws = [36, 44, 60, 76], cs = ['k', 'b', 'o', 'r'], heads = ['³C₀ = 1', '³C₁ = 3', '³C₂ = 3', '³C₃ = 1'];
+          cols.forEach(function (col, i) {
+            out.push(D.text(xs[i], 18, heads[i], { size: 12, color: cs[i], bold: true }));
+            col.forEach(function (s, j) { var y = 34 + 32 * j; out.push(D.rect(xs[i] - ws[i] / 2, y, ws[i], 24, { color: cs[i], fill: 'soft', r: 6 }), D.text(xs[i], y + 12, s, { size: 12 })); });
+          });
+          out.push(D.text(210, 148, 'total: 1 + 3 + 3 + 1 = 2³ = 8 subsets of {a, b, c}', { size: 12, color: 'm' }));
+          return out;
+        })(), 'Subsets of a three-element set grouped by size'), cap: R`The subsets of {a, b, c} grouped by size. There are ³Cᵣ subsets of size r, and every element is either in or out of a subset (2 × 2 × 2 choices), so the coefficients add up to 2³.` },
+      { derive: R`Two proofs that \(\sum {}^nC_r = 2^n\)`, steps: [R`<b>Algebra:</b> put x = 1 in \((1 + x)^n = \sum {}^nC_rx^r\).`, R`<b>Counting:</b> a set of n elements has \({}^nC_r\) subsets of size r, so \(\sum_r {}^nC_r\) counts all its subsets. But a subset is built by deciding, for each element, "in" or "out": \(2^n\) ways. The two counts must agree.`, R`Putting x = −1 instead gives \(\sum (-1)^r\,{}^nC_r = 0\): a non-empty set has as many subsets of even size as of odd size, each \(2^{n-1}\).`], open: false },
+      { ex: { q: R`A set has 10 elements. How many of its subsets have an odd number of elements, and how many have at least 2 elements?`,
+        steps: [R`Odd-sized subsets: \(C_1 + C_3 + \dots + C_9 = 2^{9} = 512\).`, R`At least 2 elements: all subsets minus those of size 0 and 1, \(2^{10} - 1 - 10\).`], ans: R`512; 1013` } },
+      R`The trick of substituting special values works for any identity in x. Besides x = 1 and x = −1, the value x = i (with \(i^2 = -1\)) separates the coefficients into four classes by r mod 4, and the cube roots of unity separate them by r mod 3. These are beyond the main syllabus but show how far one idea can go.`
     ] },
 
     { h: R`Identities involving binomial coefficients`, t: [0], blocks: [
@@ -181,7 +247,13 @@ JEE.book('maths', 'binomial-theorem', {
       { adv: R`The <b>greatest term</b> (numerically) in \((1 + x)^n\) for x > 0: compute \(\dfrac{T_{r+1}}{T_r} = \dfrac{n - r + 1}{r}\,x\); the terms increase while this ratio exceeds 1.` },
       { ex: { q: R`Find the numerically greatest term in the expansion of \((3 + 2x)^9\) when x = 1.`,
         steps: [R`\(\dfrac{T_{r+1}}{T_r} = \dfrac{10 - r}{r}\cdot\dfrac{2}{3} \ge 1\) ⟺ 20 − 2r ≥ 3r ⟺ r ≤ 4.`, R`At r = 4 the ratio is exactly 1, so \(T_5 = T_4\). Both equal \({}^9C_3\,3^6\,2^3 = 84 \times 729 \times 8\).`], ans: R`\(T_4 = T_5 = 489\,888\)` } },
-      { check: { q: R`Find Σ r·¹⁰Cᵣ (r = 1 to 10).`, ans: R`10 × 2⁹ = 5120.` } }
+      { check: { q: R`Find Σ r·¹⁰Cᵣ (r = 1 to 10).`, ans: R`10 × 2⁹ = 5120.` } },
+      { fig: D.plot({ w: 340, h: 210, x: [-0.8, 9.8], y: [0, 560], noOrigin: true, xticks: [[0, 'T₁'], [3, 'T₄'], [4, 'T₅'], [9, 'T₁₀']], yticks: [],
+          segs: [19.683, 118.098, 314.928, 489.888, 489.888, 326.592, 145.152, 41.472, 6.912, 0.512].map(function (v, r) { return { x1: r, y1: 0, x2: r, y2: v, color: r === 3 || r === 4 ? 'r' : 'b', w: 12 }; }),
+          texts: [{ x: 3.5, y: 525, s: 'T₄ = T₅ = 489 888', color: 'r', size: 11 }],
+          label: 'Terms of (3 + 2x) to the 9 at x = 1' }), cap: R`The ten terms of (3 + 2)⁹, drawn to scale. They grow while T₍ᵣ₊₁₎/Tᵣ > 1 and shrink after; here the ratio is exactly 1 between T₄ and T₅, so there are two equal greatest terms. Compare the middle terms T₅ and T₆, which have the greatest binomial coefficient but are not the greatest terms.` },
+      { derive: R`Why \(C_0^2 + C_1^2 + \dots + C_n^2 = {}^{2n}C_n\)`, steps: [R`Counting: from n men and n women, choose a committee of n people. Directly, there are \({}^{2n}C_n\) ways.`, R`Alternatively, choose r men and n − r women for each r: \({}^nC_r\cdot{}^nC_{n-r} = ({}^nC_r)^2\) ways. Add over r.`, R`Algebra gives the same: \(C_r^2 = C_r\,C_{n-r}\) is the product of the coefficient of \(x^r\) in one factor and of \(x^{n-r}\) in the other, so the sum is the coefficient of \(x^n\) in \((1 + x)^n(1 + x)^n = (1 + x)^{2n}\).`], open: false },
+      R`When a sum involves products of coefficients such as \(C_rC_{r+k}\), think of it as the coefficient of a single power in a product of two expansions, exactly as in the derivation above. When the coefficients are multiplied by r or divided by r + 1, differentiate or integrate \((1 + x)^n\) first. Recognising which of these two tools a sum needs is most of the work.`
     ] },
 
     { h: R`Applications: approximations, divisibility and remainders`, t: [2], blocks: [
@@ -212,7 +284,12 @@ JEE.book('maths', 'binomial-theorem', {
         steps: [R`\((1 + 0.02)^{1/2} \approx 1 + \frac12(0.02) + \dfrac{\frac12\left(-\frac12\right)}{2}(0.02)^2\).`, R`= 1 + 0.01 − 0.00005.`], ans: R`≈ 1.00995 (calculator: 1.009950)` } },
       { ex: { q: R`Find the coefficient of \(x^3\) in \(\dfrac{1}{(1 - 2x)^2}\).`,
         steps: [R`\((1 - y)^{-2} = \sum (r + 1)y^r\) with y = 2x.`, R`r = 3: \(4 \times 2^3\).`], ans: R`32 (valid for |x| < ½)` } },
-      { check: { q: R`Which is larger: 1.01¹⁰⁰⁰⁰⁰⁰ or 10 000?`, ans: R`1.01¹⁰⁰⁰⁰⁰⁰ > 1 + 10⁶ × 0.01 = 10 001 > 10 000.` } }
+      { check: { q: R`Which is larger: 1.01¹⁰⁰⁰⁰⁰⁰ or 10 000?`, ans: R`1.01¹⁰⁰⁰⁰⁰⁰ > 1 + 10⁶ × 0.01 = 10 001 > 10 000.` } },
+      R`<b>Comparing huge numbers.</b> The binomial theorem also settles comparisons that a calculator cannot. The trick is to expand both numbers around a common middle value and compare term by term.`,
+      { ex: { q: R`Which is larger, \(101^{50}\) or \(100^{50} + 99^{50}\)?`,
+        steps: [R`Expand around 100: \(101^{50} - 99^{50} = (100 + 1)^{50} - (100 - 1)^{50} = 2\left[{}^{50}C_1\,100^{49} + {}^{50}C_3\,100^{47} + \dots\right]\).`, R`The first term alone is \(2 \times 50 \times 100^{49} = 100^{50}\), and all other terms are positive.`, R`So \(101^{50} - 99^{50} > 100^{50}\).`], ans: R`\(101^{50}\) is larger` } },
+      R`<b>A link to probability.</b> If a trial succeeds with probability p and fails with probability q = 1 − p, the probability of exactly r successes in n independent trials is \({}^nC_r\,p^rq^{n-r}\), which is a term of \((q + p)^n\). Since \(q + p = 1\), all these probabilities add up to \(1^n = 1\), as they must. This binomial distribution is studied in the probability chapter.`,
+      R`The binomial theorem is also how calculators and computers evaluate powers and roots in practice: for numbers close to 1, a few terms of \((1 + x)^n\) give many correct decimal places, and the size of the first omitted term tells you how accurate the answer is.`
     ] }
   ],
   summary: [
