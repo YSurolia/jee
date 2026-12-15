@@ -74,7 +74,20 @@ JEE.book('maths', 'vector-algebra', {
       R`Why does direction matter? Walk 3 km and then 4 km: you could end up 7 km from home, 1 km from home, or 5 km from home (if the walks were at right angles). Distances (scalars) add like ordinary numbers; displacements (vectors) add according to their directions. That is the whole reason for vector algebra.`,
       { ex: { q: R`For A(1, 2, 3) and B(3, −1, 9), find \(\overrightarrow{AB}\) and its magnitude.`,
         steps: [R`\(\overrightarrow{AB} = (3 - 1)\hat i + (-1 - 2)\hat j + (9 - 3)\hat k = 2\hat i - 3\hat j + 6\hat k\).`, R`\(|\overrightarrow{AB}| = \sqrt{4 + 9 + 36}\).`], ans: R`\(2\hat i - 3\hat j + 6\hat k\); 7` } },
-      { check: { q: R`Find \(\overrightarrow{AB}\) if A = (1, 2, 3) and B = (4, 0, 5).`, ans: R`3î − 2ĵ + 2k̂.` } }
+      { check: { q: R`Find \(\overrightarrow{AB}\) if A = (1, 2, 3) and B = (4, 0, 5).`, ans: R`3î − 2ĵ + 2k̂.` } },
+      { h3: R`Position vectors and the vector joining two points` },
+      R`Fix an origin O. Every point P then has a <b>position vector</b> \(\overrightarrow{OP}\), and the point and its position vector carry the same information: P(x, y, z) corresponds to \(x\hat i + y\hat j + z\hat k\). If A and B have position vectors \(\vec a\) and \(\vec b\), the triangle law applied to O, A, B gives \(\vec a + \overrightarrow{AB} = \vec b\), so`,
+      R`\[\overrightarrow{AB} = \vec b - \vec a \qquad (\text{head minus tail}).\]`,
+      { fig: D.svg(340, 200, [
+          D.dot(50, 170, { color: 'k' }), D.text(40, 184, 'O', { size: 12, bold: true }),
+          D.arrow(50, 170, 120, 50, { color: 'b', w: 2.2 }), D.text(72, 102, 'a', { size: 13, color: 'b', bold: true }),
+          D.arrow(50, 170, 290, 110, { color: 'o', w: 2.2 }), D.text(170, 156, 'b', { size: 13, color: 'o', bold: true }),
+          D.arrow(120, 50, 290, 110, { color: 'g', w: 2.4 }), D.text(215, 66, 'AB = b − a', { size: 12, color: 'g', bold: true }),
+          D.text(112, 38, 'A', { size: 12, bold: true }), D.text(302, 108, 'B', { size: 12, bold: true })
+        ], 'The vector from A to B is b minus a'), cap: R`With position vectors \(\vec a\) and \(\vec b\), going from A to B is the same as going back from A to O and then out from O to B: \(\overrightarrow{AB} = -\vec a + \vec b\).` },
+      R`Physics uses two kinds of vectors. A <b>free vector</b> (velocity, displacement) can be moved parallel to itself without change, and that is the kind studied in this chapter. A <b>localised vector</b> (a force acting at a point of a rigid body) also depends on where it acts, since moving it changes the turning effect. Two free vectors are equal when they have the same length and the same direction, wherever they are drawn.`,
+      { ex: { q: R`A is (1, −2, 3) and B is (4, 2, 3). Find \(\overrightarrow{AB}\), its length and the unit vector along it.`,
+        steps: [R`\(\overrightarrow{AB} = (4 - 1)\hat i + (2 + 2)\hat j + (3 - 3)\hat k = 3\hat i + 4\hat j\).`, R`\(|\overrightarrow{AB}| = \sqrt{9 + 16} = 5\), so the unit vector is \(\tfrac35\hat i + \tfrac45\hat j\).`], ans: R`3î + 4ĵ; length 5; unit vector (3î + 4ĵ)/5` } }
     ] },
 
     { h: R`Types of vectors`, t: [0], blocks: [
@@ -84,7 +97,10 @@ JEE.book('maths', 'vector-algebra', {
       { ex: { q: R`Find a vector of magnitude 9 in the direction of \(2\hat i - \hat j + 2\hat k\).`,
         steps: [R`The unit vector is \(\frac13(2\hat i - \hat j + 2\hat k)\); multiply by 9.`], ans: R`\(6\hat i - 3\hat j + 6\hat k\)` } },
       { mistake: R`Treating "equal vectors" as vectors that start at the same point. Equal vectors only need the same magnitude and direction; the opposite sides AB and DC of a parallelogram are equal vectors even though they are in different places.` },
-      { check: { q: R`Are 2î − 4ĵ and −î + 2ĵ collinear?`, ans: R`Yes: the first is −2 times the second.` } }
+      { check: { q: R`Are 2î − 4ĵ and −î + 2ĵ collinear?`, ans: R`Yes: the first is −2 times the second.` } },
+      R`Two non-zero vectors are <b>collinear</b> (parallel or antiparallel) exactly when one is a scalar multiple of the other, \(\vec b = \lambda\vec a\). In components this means the ratios \(b_1 : b_2 : b_3\) and \(a_1 : a_2 : a_3\) are equal. Three points A, B, C are collinear when \(\overrightarrow{AB}\) and \(\overrightarrow{AC}\) are collinear vectors.`,
+      { ex: { q: R`Show that the points A(1, 2, 3), B(2, 3, 5) and C(4, 5, 9) are collinear, and find the ratio AB : BC.`,
+        steps: [R`\(\overrightarrow{AB} = \hat i + \hat j + 2\hat k\) and \(\overrightarrow{BC} = 2\hat i + 2\hat j + 4\hat k = 2\,\overrightarrow{AB}\).`, R`The two vectors are parallel and share the point B, so A, B, C lie on one line, with BC twice as long as AB.`], ans: R`Collinear; AB : BC = 1 : 2` } }
     ] },
 
     { h: R`Addition of vectors: triangle and parallelogram laws`, t: [1], blocks: [
@@ -96,7 +112,10 @@ JEE.book('maths', 'vector-algebra', {
         steps: [R`By the parallelogram law (or the cosine rule): \(|\vec a + \vec b|^2 = 9 + 16 + 2\cdot3\cdot4\cos60° = 37\).`], ans: R`√37 ≈ 6.08` } },
       { ex: { q: R`Prove that the line joining the midpoints of two sides of a triangle is parallel to the third side and half as long.`,
         steps: [R`Let A be the origin, with \(\overrightarrow{AB} = \vec b\) and \(\overrightarrow{AC} = \vec c\). The midpoints of AB and AC have position vectors \(\frac12\vec b\) and \(\frac12\vec c\).`, R`The vector joining them is \(\frac12\vec c - \frac12\vec b = \frac12(\vec c - \vec b) = \frac12\overrightarrow{BC}\).`], ans: R`It is ½ BC: parallel to BC and half its length` } },
-      { check: { q: R`In a parallelogram ABCD, express \(\overrightarrow{AC}\) in terms of \(\overrightarrow{AB}\) and \(\overrightarrow{AD}\).`, ans: R`\(\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{AD}\).` } }
+      { check: { q: R`In a parallelogram ABCD, express \(\overrightarrow{AC}\) in terms of \(\overrightarrow{AB}\) and \(\overrightarrow{AD}\).`, ans: R`\(\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{AD}\).` } },
+      R`Vector addition is <b>commutative</b> (\(\vec a + \vec b = \vec b + \vec a\): the two routes round a parallelogram) and <b>associative</b> (\((\vec a + \vec b) + \vec c = \vec a + (\vec b + \vec c)\)), so a sum of many vectors can be taken in any order. Placing them head to tail gives the <b>polygon law</b>: the sum is the vector from the first tail to the last head, and if the chain closes up the sum is \(\vec 0\). For example, the sides of any triangle taken in order satisfy \(\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CA} = \vec 0\).`,
+      { ex: { q: R`ABCDEF is a regular hexagon. Show that \(\overrightarrow{AB} + \overrightarrow{AC} + \overrightarrow{AD} + \overrightarrow{AE} + \overrightarrow{AF} = 3\overrightarrow{AD}\).`,
+        steps: [R`Take the centre O as origin, so the six position vectors add to \(\vec 0\) and \(\vec d = -\vec a\) (D is opposite A).`, R`The left side is \((\vec b + \vec c + \vec d + \vec e + \vec f) - 5\vec a = (\vec 0 - \vec a) - 5\vec a = -6\vec a\).`, R`And \(\overrightarrow{AD} = \vec d - \vec a = -2\vec a\), so \(-6\vec a = 3\overrightarrow{AD}\).`], ans: R`The sum equals 3AD` } }
     ] },
 
     { h: R`Multiplication of a vector by a scalar`, t: [1], blocks: [
@@ -104,7 +123,19 @@ JEE.book('maths', 'vector-algebra', {
       { ex: { q: R`Show that A(1, 2, 3), B(2, 3, 4) and C(4, 5, 6) are collinear.`,
         steps: [R`\(\overrightarrow{AB} = \hat i + \hat j + \hat k\) and \(\overrightarrow{AC} = 3\hat i + 3\hat j + 3\hat k = 3\overrightarrow{AB}\).`, R`The two vectors are parallel and share the point A.`], ans: R`Collinear (C is three times as far from A as B)` } },
       R`If \(\vec a\) and \(\vec b\) are not collinear, every vector in their plane can be written in exactly one way as \(x\vec a + y\vec b\). Such vectors are called <b>linearly independent</b>. In space, three non-coplanar vectors play the same role, which is why \(\hat i, \hat j, \hat k\) can describe every vector.`,
-      { check: { q: R`What is the magnitude of −3â, where â is a unit vector?`, ans: R`3.` } }
+      { check: { q: R`What is the magnitude of −3â, where â is a unit vector?`, ans: R`3.` } },
+      R`Multiplying \(\vec a\) by a scalar λ stretches its length by the factor |λ|. If λ > 0 the direction is kept; if λ < 0 it is reversed (Fig. below). The zero scalar gives the zero vector. The usual rules hold: \(\lambda(\vec a + \vec b) = \lambda\vec a + \lambda\vec b\), \((\lambda + \mu)\vec a = \lambda\vec a + \mu\vec a\) and \(\lambda(\mu\vec a) = (\lambda\mu)\vec a\).`,
+      { fig: D.svg(380, 150, [
+          D.arrow(30, 40, 130, 40, { color: 'b', w: 2.2 }), D.text(80, 26, 'a', { size: 13, color: 'b', bold: true }),
+          D.arrow(30, 80, 230, 80, { color: 'g', w: 2.2 }), D.text(130, 66, '2a', { size: 13, color: 'g', bold: true }),
+          D.arrow(30, 120, 80, 120, { color: 'p', w: 2.2 }), D.text(55, 106, '½a', { size: 13, color: 'p', bold: true }),
+          D.arrow(360, 120, 260, 120, { color: 'r', w: 2.2 }), D.text(310, 106, '−a', { size: 13, color: 'r', bold: true }),
+          D.text(300, 50, 'same line,', { size: 10, color: 'm' }), D.text(300, 64, 'different lengths', { size: 10, color: 'm' })
+        ], 'Scalar multiples of a vector'), cap: R`Scalar multiples of \(\vec a\): 2a is twice as long, ½a half as long, and −a has the same length but points the opposite way.` },
+      R`Dividing a non-zero vector by its own length gives the <b>unit vector</b> in its direction: \(\hat a = \dfrac{\vec a}{|\vec a|}\). A vector of length k in the direction of \(\vec a\) is therefore \(k\hat a\). This is how a direction and a magnitude are combined.`,
+      { ex: { q: R`Find a vector of length 14 in the direction of \(2\hat i - 3\hat j + 6\hat k\).`,
+        steps: [R`\(|2\hat i - 3\hat j + 6\hat k| = \sqrt{4 + 9 + 36} = 7\).`, R`Required vector \(= 14 \cdot \dfrac{2\hat i - 3\hat j + 6\hat k}{7} = 4\hat i - 6\hat j + 12\hat k\).`], ans: R`4î − 6ĵ + 12k̂` } },
+      { check: { q: R`If \(\vec a\) is a non-zero vector and λ is a scalar with \(|\lambda\vec a| = 1\), what can you say about λ, and what is \(\lambda\vec a\) called when λ > 0?`, ans: R`|λ| = 1/|a|. With λ = 1/|a| > 0, λa is the unit vector â in the direction of a; with λ = −1/|a| it is the unit vector pointing the opposite way.` } }
     ] },
 
     { h: R`Section formula in vector form`, t: [1], blocks: [
@@ -114,7 +145,10 @@ JEE.book('maths', 'vector-algebra', {
         steps: [R`\(\dfrac{2(4\hat i - \hat j) + (\hat i + 2\hat j)}{3} = \dfrac{9\hat i}{3}\).`], ans: R`\(3\hat i\)` } },
       { ex: { q: R`P and Q have position vectors \(2\vec a + \vec b\) and \(\vec a - 3\vec b\). Find the point R dividing PQ externally in the ratio 1 : 2, and show that P is the midpoint of RQ.`,
         steps: [R`\(\vec r = \dfrac{1(\vec a - 3\vec b) - 2(2\vec a + \vec b)}{1 - 2} = \dfrac{-3\vec a - 5\vec b}{-1} = 3\vec a + 5\vec b\).`, R`Midpoint of RQ: \(\frac12(3\vec a + 5\vec b + \vec a - 3\vec b) = 2\vec a + \vec b\), which is P.`], ans: R`\(\vec r = 3\vec a + 5\vec b\)` } },
-      { check: { q: R`Write the position vector of the midpoint of \(\vec a\) and \(\vec b\).`, ans: R`½(a + b).` } }
+      { check: { q: R`Write the position vector of the midpoint of \(\vec a\) and \(\vec b\).`, ans: R`½(a + b).` } },
+      R`The same reasoning gives the <b>external</b> section formula. If R divides AB externally in the ratio m : n (R lies on line AB, outside the segment), then \(\vec r = \dfrac{m\vec b - n\vec a}{m - n}\). With m = n = 1 we get the midpoint \(\tfrac12(\vec a + \vec b)\), and three applications give the centroid of a triangle, \(\tfrac13(\vec a + \vec b + \vec c)\).`,
+      { ex: { q: R`Prove, using vectors, that the medians of a triangle meet at a point that divides each median in the ratio 2 : 1.`,
+        steps: [R`The midpoint of BC is \(\vec m = \tfrac12(\vec b + \vec c)\).`, R`The point dividing the median AM in the ratio 2 : 1 is \(\dfrac{2\vec m + 1 \cdot \vec a}{3} = \dfrac{\vec a + \vec b + \vec c}{3}\).`, R`This expression is symmetric in a, b and c, so the same point lies on all three medians.`], ans: R`All three medians pass through (a + b + c)/3` } }
     ] },
 
     { h: R`Components; unit vectors i, j, k`, t: [2], blocks: [
@@ -122,7 +156,10 @@ JEE.book('maths', 'vector-algebra', {
       { fig: figAxes, cap: R`The position vector of P(x, y, z) is xî + yĵ + zk̂.` },
       { ex: { q: R`A vector of length 10 makes an angle of 30° with the positive x-axis in the xy-plane. Write it in component form.`,
         steps: [R`Components: \(10\cos30° = 5\sqrt3\) and \(10\sin30° = 5\).`], ans: R`\(5\sqrt3\,\hat i + 5\hat j\)` } },
-      { check: { q: R`If a = 2î + ĵ − k̂ and b = î − 3ĵ + 2k̂, find a + 2b.`, ans: R`4î − 5ĵ + 3k̂.` } }
+      { check: { q: R`If a = 2î + ĵ − k̂ and b = î − 3ĵ + 2k̂, find a + 2b.`, ans: R`4î − 5ĵ + 3k̂.` } },
+      R`Components turn geometry into arithmetic. In a plane, a vector of length r making angle θ with the x-axis is \(r\cos\theta\,\hat i + r\sin\theta\,\hat j\). To add several vectors given by lengths and directions (forces on a body, for instance), resolve each into components, add the x-parts and the y-parts separately, and only then convert back to a length and a direction. Adding lengths directly is wrong unless all the vectors point the same way.`,
+      { ex: { q: R`Forces of 10 N along the x-axis and 10 N at 60° to the x-axis act at a point. Find the magnitude and direction of their resultant.`,
+        steps: [R`Components: \(10\hat i\) and \(10\cos60^\circ\,\hat i + 10\sin60^\circ\,\hat j = 5\hat i + 5\sqrt3\,\hat j\).`, R`Resultant: \(15\hat i + 5\sqrt3\,\hat j\), with magnitude \(\sqrt{225 + 75} = 10\sqrt3 \approx 17.3\) N.`, R`Direction: \(\tan\phi = \dfrac{5\sqrt3}{15} = \dfrac{1}{\sqrt3}\), so φ = 30°, along the bisector, as expected for two equal forces.`], ans: R`10√3 N at 30° to the x-axis` } }
     ] },
 
     { h: R`Direction cosines and direction ratios`, t: [2], blocks: [
@@ -134,7 +171,8 @@ JEE.book('maths', 'vector-algebra', {
         steps: [R`Direction ratios: −2, −4, 4; their root-sum-square is 6.`], ans: R`−1/3, −2/3, 2/3 (or their negatives, for the opposite direction)` } },
       { ex: { q: R`A vector makes equal acute angles with the three axes. Find its direction cosines.`,
         steps: [R`l = m = n and 3l² = 1.`], ans: R`\(\dfrac{1}{\sqrt3}, \dfrac{1}{\sqrt3}, \dfrac{1}{\sqrt3}\)` } },
-      { check: { q: R`Can a vector make angles 45°, 60° and 120° with the axes?`, ans: R`Yes: ½ + ¼ + ¼ = 1.` } }
+      { check: { q: R`Can a vector make angles 45°, 60° and 120° with the axes?`, ans: R`Yes: ½ + ¼ + ¼ = 1.` } },
+      R`Direction cosines are simply the components of the unit vector: if \(\vec a\) makes angles α, β, γ with the axes, then \(\hat a = \cos\alpha\,\hat i + \cos\beta\,\hat j + \cos\gamma\,\hat k = l\hat i + m\hat j + n\hat k\). Because \(\hat a\) has length 1, it follows at once that \(l^2 + m^2 + n^2 = 1\). Direction ratios are any multiple of (l, m, n), such as the components of \(\vec a\) itself.`
     ] },
 
     { h: R`Scalar (dot) product: definition and properties`, t: [3], blocks: [
@@ -148,7 +186,15 @@ JEE.book('maths', 'vector-algebra', {
         steps: [R`\(|\vec a + \vec b|^2 = 1 + 1 + 2\cos\theta = 3\), so \(\cos\theta = \frac12\).`], ans: R`60°` } },
       { ex: { q: R`A force \(\vec F = 2\hat i + \hat j - \hat k\) moves a particle from (1, 1, 1) to (3, 2, 4). Find the work done.`,
         steps: [R`Displacement \(\vec d = 2\hat i + \hat j + 3\hat k\).`, R`\(W = \vec F\cdot\vec d = 4 + 1 - 3\).`], ans: R`2 units` } },
-      { check: { q: R`For which λ are 2î + λĵ + k̂ and î − 2ĵ + 3k̂ perpendicular?`, ans: R`2 − 2λ + 3 = 0 ⟹ λ = 5/2.` } }
+      { check: { q: R`For which λ are 2î + λĵ + k̂ and î − 2ĵ + 3k̂ perpendicular?`, ans: R`2 − 2λ + 3 = 0 ⟹ λ = 5/2.` } },
+      R`The sign of the dot product tells you about the angle at a glance, because \(|\vec a||\vec b|\) is always positive. The product is positive for an acute angle, zero for a right angle and negative for an obtuse angle (Fig. below). In physics the work done by a force over a displacement is \(W = \vec F\cdot\vec d\). A force at right angles to the motion, like the tension in a string whirling a stone in a circle, does no work at all.`,
+      { fig: D.row([
+          [D.svg(160, 110, [D.arrow(20, 90, 140, 90, { color: 'b', w: 2 }), D.arrow(20, 90, 100, 30, { color: 'o', w: 2 }), D.angle(20, 90, 26, 0, 37, 'θ', { size: 11 })], 'acute angle'), R`acute: a·b > 0`],
+          [D.svg(160, 110, [D.arrow(40, 90, 150, 90, { color: 'b', w: 2 }), D.arrow(40, 90, 40, 20, { color: 'o', w: 2 }), D.square(40, 90, [1, 0], [0, -1], 9)], 'right angle'), R`right angle: a·b = 0`],
+          [D.svg(160, 110, [D.arrow(80, 90, 150, 90, { color: 'b', w: 2 }), D.arrow(80, 90, 20, 30, { color: 'o', w: 2 }), D.angle(80, 90, 22, 0, 135, 'θ', { size: 11 })], 'obtuse angle'), R`obtuse: a·b < 0`]
+        ]), cap: R`a (orange) and b (blue). Only the angle between them decides the sign of \(\vec a\cdot\vec b = |\vec a||\vec b|\cos\theta\).` },
+      { ex: { q: R`A force \(\vec F = 2\hat i + \hat j - \hat k\) N moves a particle from A(1, 1, 1) to B(3, 4, 2) m. Find the work done.`,
+        steps: [R`Displacement \(\vec d = \overrightarrow{AB} = 2\hat i + 3\hat j + \hat k\).`, R`\(W = \vec F\cdot\vec d = 4 + 3 - 1 = 6\) J.`], ans: R`6 J` } }
     ] },
 
     { h: R`Angle between two vectors; projection`, t: [3], blocks: [
@@ -159,7 +205,10 @@ JEE.book('maths', 'vector-algebra', {
       { ex: { q: R`Vectors a, b, c satisfy a + b + c = 0 with |a| = 3, |b| = 5, |c| = 7. Find the angle between a and b.`,
         steps: [R`\(\vec c = -(\vec a + \vec b)\), so \(49 = 9 + 25 + 2\vec a\cdot\vec b\), giving \(\vec a\cdot\vec b = 7.5\).`, R`\(\cos\theta = \dfrac{7.5}{3\times5} = \dfrac12\).`], ans: R`60°` } },
       { tip: R`When a sum of vectors is zero, move one to the other side and square (dot it with itself). Magnitudes turn into dot products, and angles drop out.` },
-      { check: { q: R`Find the projection of 2î + 3ĵ on î.`, ans: R`2.` } }
+      { check: { q: R`Find the projection of 2î + 3ĵ on î.`, ans: R`2.` } },
+      { derive: R`The projection formula`, steps: [R`Drop a perpendicular from the head of \(\vec a\) to the line of \(\vec b\). The "shadow" of \(\vec a\) on that line has signed length \(|\vec a|\cos\theta\), where θ is the angle between the vectors.`, R`Since \(\vec a\cdot\vec b = |\vec a||\vec b|\cos\theta\), we get \(|\vec a|\cos\theta = \dfrac{\vec a\cdot\vec b}{|\vec b|} = \vec a\cdot\hat b\).`, R`The vector projection (the shadow as a vector) is this length times \(\hat b\): \(\left(\dfrac{\vec a\cdot\vec b}{|\vec b|^2}\right)\vec b\). A negative scalar projection means the shadow points opposite to \(\vec b\).`], open: false },
+      { ex: { q: R`Write \(\vec a = 3\hat i + 4\hat j\) as the sum of a vector parallel to \(\vec b = \hat i + \hat j\) and a vector perpendicular to \(\vec b\).`,
+        steps: [R`Parallel part: \(\dfrac{\vec a\cdot\vec b}{|\vec b|^2}\vec b = \dfrac{7}{2}(\hat i + \hat j)\).`, R`Perpendicular part: \(\vec a - \tfrac72(\hat i + \hat j) = -\tfrac12\hat i + \tfrac12\hat j\). Check: its dot product with \(\vec b\) is 0.`], ans: R`(7/2)(î + ĵ) + (−½î + ½ĵ)` } }
     ] },
 
     { h: R`Vector (cross) product: definition and properties`, t: [3], blocks: [
@@ -174,7 +223,9 @@ JEE.book('maths', 'vector-algebra', {
       { ex: { q: R`If |a| = 2, |b| = 5 and |a × b| = 8, find a · b.`,
         steps: [R`Lagrange identity: \((\vec a\cdot\vec b)^2 = |\vec a|^2|\vec b|^2 - |\vec a \times \vec b|^2 = 100 - 64\).`], ans: R`±6` } },
       { mistake: R`Writing \(\vec a \times \vec b = \vec b \times \vec a\). Swapping the order reverses the direction; also, the middle (ĵ) term of the determinant carries a minus sign.` },
-      { check: { q: R`What is ĵ × î?`, ans: R`−k̂.` } }
+      { check: { q: R`What is ĵ × î?`, ans: R`−k̂.` } },
+      { derive: R`The determinant formula for the cross product`, steps: [R`Use the products of the unit vectors: \(\hat i\times\hat j = \hat k\), \(\hat j\times\hat k = \hat i\), \(\hat k\times\hat i = \hat j\) (cyclic order), the reverse order gives the negatives, and \(\hat i\times\hat i = \hat j\times\hat j = \hat k\times\hat k = \vec 0\).`, R`Expand \((a_1\hat i + a_2\hat j + a_3\hat k)\times(b_1\hat i + b_2\hat j + b_3\hat k)\) by the distributive law. Of the nine products, the three with equal unit vectors vanish.`, R`Collecting the rest: \((a_2b_3 - a_3b_2)\hat i + (a_3b_1 - a_1b_3)\hat j + (a_1b_2 - a_2b_1)\hat k\).`, R`This is exactly the expansion of the determinant with rows \(\hat i, \hat j, \hat k\); \(a_1, a_2, a_3\); \(b_1, b_2, b_3\) along its first row.`], open: false },
+      R`The right-hand rule fixes the direction: curl the fingers of the right hand from \(\vec a\) towards \(\vec b\) through the smaller angle, and the thumb points along \(\vec a\times\vec b\). Swapping the order reverses the curl, which is why \(\vec b\times\vec a = -\vec a\times\vec b\). In physics, torque \(\vec\tau = \vec r\times\vec F\) and angular momentum \(\vec L = \vec r\times\vec p\) are cross products.`
     ] },
 
     { h: R`Area of a triangle and a parallelogram`, t: [3], blocks: [
@@ -186,7 +237,19 @@ JEE.book('maths', 'vector-algebra', {
       { ex: { q: R`The diagonals of a parallelogram are \(3\hat i + \hat j - 2\hat k\) and \(\hat i - 3\hat j + 4\hat k\). Find its area.`,
         steps: [R`\(\vec d_1 \times \vec d_2 = -2\hat i - 14\hat j - 10\hat k\), of magnitude \(\sqrt{300} = 10\sqrt3\).`, R`Area = ½|d₁ × d₂|.`], ans: R`\(5\sqrt3\) square units` } },
       { tip: R`For the area of a triangle given its three vertices, always form two side vectors from the <b>same</b> vertex (such as AB and AC). Using AB and CA instead still works, but mixing directions is where sign slips creep in.` },
-      { check: { q: R`Find the area of the triangle with vertices (0,0,0), (1,0,0), (0,1,0).`, ans: R`½|î × ĵ| = ½.` } }
+      { check: { q: R`Find the area of the triangle with vertices (0,0,0), (1,0,0), (0,1,0).`, ans: R`½|î × ĵ| = ½.` } },
+      { derive: R`Area of a parallelogram and of a triangle`, steps: [R`Take the parallelogram with adjacent sides \(\vec a\) and \(\vec b\), with angle θ between them. Using \(|\vec a|\) as the base, the height is \(|\vec b|\sin\theta\) (Fig. below).`, R`Area = base × height = \(|\vec a||\vec b|\sin\theta = |\vec a\times\vec b|\).`, R`A diagonal cuts the parallelogram into two congruent triangles, so the triangle with sides \(\vec a\) and \(\vec b\) has area \(\tfrac12|\vec a\times\vec b|\). For a triangle ABC, take \(\vec a = \overrightarrow{AB}\) and \(\vec b = \overrightarrow{AC}\).`], open: false },
+      { fig: D.svg(360, 185, [
+          D.poly([[40, 140], [230, 140], [310, 50], [120, 50]], { closed: true, color: 'm', fill: 'soft', w: 1.2 }),
+          D.arrow(40, 140, 230, 140, { color: 'b', w: 2.2 }), D.text(135, 158, 'a', { size: 13, color: 'b', bold: true }),
+          D.arrow(40, 140, 120, 50, { color: 'o', w: 2.2 }), D.text(68, 88, 'b', { size: 13, color: 'o', bold: true }),
+          D.line(120, 50, 120, 140, { color: 'g', w: 1.6, dash: '5 4' }), D.text(126, 104, '|b| sin θ', { size: 11, color: 'g', anchor: 'start' }),
+          D.angle(40, 140, 24, 0, 48, 'θ', { size: 11 }), D.line(40, 140, 310, 50, { color: 'r', w: 1.2, dash: '3 3' }),
+          D.text(285, 158, 'the dashed diagonal makes', { size: 10, color: 'r' }), D.text(285, 171, 'two equal triangles', { size: 10, color: 'r' })
+        ], 'Area of a parallelogram as base times height'), cap: R`Area of the parallelogram = \(|\vec a| \times |\vec b|\sin\theta = |\vec a\times\vec b|\). The diagonal splits it into two triangles of half that area.` },
+      { ex: { q: R`Find the area of the parallelogram whose diagonals are \(\vec d_1 = 3\hat i + \hat j - 2\hat k\) and \(\vec d_2 = \hat i - 3\hat j + 4\hat k\).`,
+        steps: [R`If the sides are \(\vec a\) and \(\vec b\), then \(\vec d_1 = \vec a + \vec b\) and \(\vec d_2 = \vec b - \vec a\), which gives \(\vec d_1\times\vec d_2 = 2\,\vec a\times\vec b\). So the area is \(\tfrac12|\vec d_1\times\vec d_2|\).`, R`\(\vec d_1\times\vec d_2 = (4 - 6)\hat i - (12 + 2)\hat j + (-9 - 1)\hat k = -2\hat i - 14\hat j - 10\hat k\), with length \(\sqrt{4 + 196 + 100} = 10\sqrt3\).`, R`Area \(= 5\sqrt3\).`], ans: R`5√3 square units` } },
+      { tip: R`For a triangle given by its three vertices in a plane, the vector method agrees with the determinant formula of coordinate geometry. Put the triangle in the xy-plane: \(\overrightarrow{AB}\times\overrightarrow{AC}\) then points along \(\hat k\), and its length is exactly the determinant \(|(x_2 - x_1)(y_3 - y_1) - (x_3 - x_1)(y_2 - y_1)|\). In 3-D only the vector method works directly, so learn it well: it is the standard JEE route for the area of a triangle in space.` }
     ] },
 
     { h: R`Scalar triple product and its geometrical meaning`, t: [4], blocks: [
@@ -200,7 +263,10 @@ JEE.book('maths', 'vector-algebra', {
         steps: [R`The edges from O are \(\hat i, \hat j, \hat k\), and \([\hat i\ \hat j\ \hat k] = 1\).`, R`A tetrahedron is one-sixth of the parallelepiped.`], ans: R`1/6 cubic unit` } },
       { ex: { q: R`Show that \([\vec a + \vec b\ \ \vec b + \vec c\ \ \vec c + \vec a] = 2[\vec a\ \vec b\ \vec c]\).`,
         steps: [R`Expand by linearity: every term with a repeated vector is 0, leaving \([\vec a\ \vec b\ \vec c] + [\vec b\ \vec c\ \vec a]\).`, R`The cyclic property makes these equal.`], ans: R`Proved` } },
-      { check: { q: R`Find [î ĵ k̂].`, ans: R`1.` } }
+      { check: { q: R`Find [î ĵ k̂].`, ans: R`1.` } },
+      R`Two properties make triple products quick to handle. A <b>cyclic</b> change of order leaves the value unchanged, \([\vec a\ \vec b\ \vec c] = [\vec b\ \vec c\ \vec a] = [\vec c\ \vec a\ \vec b]\), while swapping any two vectors changes the sign. Also, the dot and the cross can be exchanged: \(\vec a\cdot(\vec b\times\vec c) = (\vec a\times\vec b)\cdot\vec c\). Both facts follow from the determinant form, since swapping rows changes a determinant's sign and a cyclic change is two swaps.`,
+      { ex: { q: R`Find the volume of the tetrahedron with vertices O(0, 0, 0), A(1, 2, 0), B(0, 1, 3) and C(2, 0, 1).`,
+        steps: [R`A tetrahedron is \(\tfrac16\) of the parallelepiped on the same three edges, so \(V = \tfrac16|[\vec a\ \vec b\ \vec c]|\).`, R`\([\vec a\ \vec b\ \vec c] = 1(1 \cdot 1 - 3 \cdot 0) - 2(0 \cdot 1 - 3 \cdot 2) + 0 = 1 + 12 = 13\).`, R`\(V = \tfrac{13}{6}\).`], ans: R`13/6 cubic units` } }
     ] },
 
     { h: R`Condition for coplanarity`, t: [4], blocks: [
@@ -209,7 +275,10 @@ JEE.book('maths', 'vector-algebra', {
         steps: [R`\(\begin{vmatrix} 1 & -1 & 1 \\ 2 & 1 & -1 \\ \lambda & -1 & \lambda \end{vmatrix} = (\lambda - 1) + (2\lambda + \lambda) + (-2 - \lambda) = 3\lambda - 3\).`], ans: R`λ = 1` } },
       { ex: { q: R`Show that A(0, −1, −1), B(4, 5, 1), C(3, 9, 4) and D(−4, 4, 4) are coplanar.`,
         steps: [R`\(\overrightarrow{AB} = (4, 6, 2)\), \(\overrightarrow{AC} = (3, 10, 5)\), \(\overrightarrow{AD} = (-4, 5, 5)\).`, R`\(\begin{vmatrix} 4 & 6 & 2 \\ 3 & 10 & 5 \\ -4 & 5 & 5 \end{vmatrix} = 4(25) - 6(35) + 2(55) = 100 - 210 + 110 = 0\).`], ans: R`Coplanar` } },
-      { check: { q: R`Are î, ĵ and î + ĵ coplanar?`, ans: R`Yes: the third is the sum of the first two (determinant 0).` } }
+      { check: { q: R`Are î, ĵ and î + ĵ coplanar?`, ans: R`Yes: the third is the sum of the first two (determinant 0).` } },
+      R`Another way to state coplanarity: three vectors are coplanar exactly when one of them can be written as a combination of the other two, \(\vec c = x\vec a + y\vec b\). Four points A, B, C, D are coplanar when the three vectors \(\overrightarrow{AB}, \overrightarrow{AC}, \overrightarrow{AD}\) are coplanar, that is, when \([\overrightarrow{AB}\ \overrightarrow{AC}\ \overrightarrow{AD}] = 0\).`,
+      { ex: { q: R`Show that A(1, 1, 1), B(2, 3, 1), C(3, 4, 2) and D(2, 2, 2) are coplanar.`,
+        steps: [R`\(\overrightarrow{AB} = (1, 2, 0)\), \(\overrightarrow{AC} = (2, 3, 1)\) and \(\overrightarrow{AD} = (1, 1, 1)\).`, R`The triple product is \(1(3 \cdot 1 - 1 \cdot 1) - 2(2 \cdot 1 - 1 \cdot 1) + 0 = 2 - 2 = 0\).`, R`The three vectors are coplanar, so all four points lie in one plane (it is 2x − y − z = 0).`], ans: R`The triple product is 0, so the points are coplanar` } }
     ] },
 
     { h: R`Vector triple product`, t: [4], blocks: [
@@ -220,7 +289,10 @@ JEE.book('maths', 'vector-algebra', {
       { ex: { q: R`Prove that \(\hat i \times (\vec a \times \hat i) + \hat j \times (\vec a \times \hat j) + \hat k \times (\vec a \times \hat k) = 2\vec a\).`,
         steps: [R`\(\hat i \times (\vec a \times \hat i) = (\hat i\cdot\hat i)\vec a - (\hat i\cdot\vec a)\hat i = \vec a - a_1\hat i\), and similarly for ĵ and k̂.`, R`Adding: \(3\vec a - (a_1\hat i + a_2\hat j + a_3\hat k) = 3\vec a - \vec a\).`], ans: R`\(2\vec a\)` } },
       { adv: R`Two more identities worth knowing: \((\vec a \times \vec b)\cdot(\vec c \times \vec d) = (\vec a\cdot\vec c)(\vec b\cdot\vec d) - (\vec a\cdot\vec d)(\vec b\cdot\vec c)\), and \([\vec a \times \vec b\ \ \vec b \times \vec c\ \ \vec c \times \vec a] = [\vec a\ \vec b\ \vec c]^2\). With \(\vec c = \vec a\) and \(\vec d = \vec b\), the first becomes the Lagrange identity.` },
-      { check: { q: R`Write a × (b × c) in terms of dot products.`, ans: R`(a·c)b − (a·b)c.` } }
+      { check: { q: R`Write a × (b × c) in terms of dot products.`, ans: R`(a·c)b − (a·b)c.` } },
+      { ex: { q: R`Verify \(\vec a\times(\vec b\times\vec c) = (\vec a\cdot\vec c)\vec b - (\vec a\cdot\vec b)\vec c\) for \(\vec a = \hat i\), \(\vec b = \hat i + \hat j\), \(\vec c = \hat k\).`,
+        steps: [R`Left side: \(\vec b\times\vec c = (\hat i + \hat j)\times\hat k = -\hat j + \hat i\). Then \(\hat i\times(\hat i - \hat j) = -\hat k\).`, R`Right side: \(\vec a\cdot\vec c = 0\) and \(\vec a\cdot\vec b = 1\), so the result is \(0 \cdot \vec b - 1 \cdot \hat k = -\hat k\).`], ans: R`Both sides equal −k̂` } },
+      { mistake: R`The cross product is not associative: in general \(\vec a\times(\vec b\times\vec c) \ne (\vec a\times\vec b)\times\vec c\). For example \(\hat i\times(\hat i\times\hat j) = \hat i\times\hat k = -\hat j\), but \((\hat i\times\hat i)\times\hat j = \vec 0\). Keep the brackets.` }
     ] }
   ],
   summary: [
