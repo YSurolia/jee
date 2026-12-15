@@ -66,7 +66,8 @@ JEE.book('chemistry', 'polymers', {
       { ex: { q: R`Identify the monomer of the polymer –[CH₂–CH(CH₃)]ₙ–, and find the degree of polymerisation of a sample of PVC with average molar mass 125 000 g/mol.`,
         steps: [R`The repeat unit CH₂–CH(CH₃) comes from CH₂=CH–CH₃: propene (giving polypropene).`, R`PVC repeat unit –CH₂–CHCl– has molar mass 62.5 g/mol; n = 125 000/62.5.`], ans: R`Propene; n = 2000` } },
       { tip: R`To find the monomer of an addition polymer, take the repeating unit and put back the double bond between its two main-chain carbons: –CH₂–CHX– comes from CH₂=CHX.` },
-      { check: { q: R`What is the role of benzoyl peroxide in the polymerisation of ethene?`, ans: R`It is the initiator: it decomposes into free radicals that start the chain.` } }
+      { check: { q: R`What is the role of benzoyl peroxide in the polymerisation of ethene?`, ans: R`It is the initiator: it decomposes into free radicals that start the chain.` } },
+      { derive: R`Why addition polymerisation gives long chains at once`, steps: [R`An initiator (such as benzoyl peroxide) splits into radicals. A radical adds to the C=C of a monomer, and the electron left over moves to the far carbon: a new, longer radical.`, R`Each addition takes a tiny fraction of a second and regenerates the reactive end, so thousands of monomers add to one chain before termination (two radical ends meeting) stops it.`, R`So long chains appear right from the start of the reaction, mixed with unreacted monomer. The overall reaction converts π bonds into σ bonds, \(n\,\text{CH}_2{=}\text{CH}_2 \rightarrow \text{–(CH}_2\text{–CH}_2\text{)}_n\text{–}\), and is strongly exothermic (about −90 kJ per mole of monomer for ethene).`] }
     ] },
 
     { h: R`Polythene, Teflon, polyacrylonitrile and PVC`, t: [1], blocks: [
@@ -94,7 +95,16 @@ JEE.book('chemistry', 'polymers', {
       R`Why must the monomers have <b>two</b> functional groups? A molecule with only one reactive group can join just one partner and the chain stops at once. With a reactive group at each end, every product still has two free ends that can react again, so the chain keeps growing. A monomer with three groups (such as glycerol or phenol, which can react at three ring positions) can branch out in three directions and form a cross-linked network.`,
       { ex: { q: R`Classify the polymerisation as addition or condensation: (a) PVC (b) nylon-6 (c) terylene (d) polystyrene (e) Bakelite.`,
         steps: [R`PVC and polystyrene come from C=C monomers with no by-product. Nylon-6 (from caprolactam), terylene and Bakelite link bifunctional monomers; terylene and Bakelite lose water. (Nylon-6 is a ring-opening step-growth polymer.)`], ans: R`(a) addition (b) condensation (c) condensation (d) addition (e) condensation` } },
-      { check: { q: R`Name the small molecule eliminated in forming nylon-6,6.`, ans: R`Water.` } }
+      { check: { q: R`Name the small molecule eliminated in forming nylon-6,6.`, ans: R`Water.` } },
+      { fig: D.plot({ w: 400, h: 230, x: [0, 1.02], y: [0, 110], xlabel: 'p (fraction reacted)', ylabel: 'average chain length', mathLabels: false,
+          xticks: [[0.5, '0.5']], yticks: [[50, '50'], [100, '100']],
+          fns: [{ f: function (p) { return 1 / (1 - p); }, from: 0, to: 0.991, color: 'b', w: 2 }, { f: function () { return 95; }, from: 0.02, to: 0.9, color: 'r', w: 2, dash: '6 4' }],
+          texts: [{ x: 0.42, y: 102, s: 'chain growth: long chains from the start', size: 11, color: 'r' }, { x: 0.55, y: 18, s: 'step growth: 1/(1 − p)', size: 11, color: 'b', anchor: 'start' }],
+          label: 'Chain length against extent of reaction' }), cap: R`In step-growth (condensation) polymerisation any two molecules can join, so the monomers first form dimers, trimers and short chains. Long chains appear only when almost every functional group has reacted: 90 per cent reaction gives chains only 10 units long on average, and 99 per cent gives 100. In chain-growth (addition) polymerisation long chains form immediately.` },
+      { derive: R`Carothers' equation for step-growth polymers`, steps: [R`Start with \(N_0\) molecules of a bifunctional monomer (or an equal mixture of two). Each reaction between two groups joins two molecules into one, reducing the number of molecules by one.`, R`If a fraction p of the groups has reacted, the number of molecules left is \(N = N_0(1 - p)\).`, R`The average number of monomer units per molecule is \(X_n = \dfrac{N_0}{N} = \dfrac{1}{1 - p}\). This is why condensation polymers such as nylon need very pure monomers in exactly equal amounts: any imbalance stops p from approaching 1.`] },
+      { ex: { q: R`In the preparation of a polyester, 98 per cent of the –COOH groups have reacted. What is the average degree of polymerisation? What extent of reaction is needed for an average of 500 units?`,
+        steps: [R`\(X_n = \dfrac{1}{1 - 0.98} = 50\).`, R`For 500: \(1 - p = 1/500\), so \(p = 0.998\): 99.8 per cent of the groups must react.`],
+        ans: R`50; p = 0.998` } }
     ] },
 
     { h: R`Polyamides: nylon-6,6 and nylon-6`, t: [2], blocks: [
@@ -106,7 +116,9 @@ JEE.book('chemistry', 'polymers', {
         steps: [R`Repeat unit –NH(CH₂)₆NH–CO(CH₂)₄CO– = C₁₂H₂₂N₂O₂.`, R`12 × 12.01 + 22 × 1.008 + 2 × 14.01 + 2 × 16.00 = 226.3 g/mol.`], ans: R`≈ 226 g/mol` } },
       { ex: { q: R`How many water molecules are released when 100 molecules of hexamethylenediamine react completely with 100 molecules of adipic acid to form one chain?`,
         steps: [R`Each new amide bond releases one H₂O. Joining 200 molecules into one chain needs 199 bonds.`], ans: R`199 (about 2n for n repeat units)` } },
-      { check: { q: R`Why is it called nylon-6,6?`, ans: R`Both monomers (hexamethylenediamine and adipic acid) contain six carbon atoms.` } }
+      { check: { q: R`Why is it called nylon-6,6?`, ans: R`Both monomers (hexamethylenediamine and adipic acid) contain six carbon atoms.` } },
+      { derive: R`Counting water molecules in a condensation`, steps: [R`Every amide link formed between –NH₂ and –COOH releases one molecule of H₂O.`, R`A linear chain made from n diamine and n diacid molecules (2n molecules in all) has 2n − 1 links, so it releases 2n − 1 water molecules.`, R`For a very long chain this is effectively 2n, two water molecules per repeating unit \(\text{–[NH(CH}_2)_6\text{NH–CO(CH}_2)_4\text{CO]–}\). So the repeating unit's mass is the sum of the monomer masses minus 36: 116 + 146 − 36 = 226 g/mol.`] },
+      { derive: R`Nylon-6 by ring-opening`, steps: [R`Caprolactam is a seven-membered cyclic amide (six carbons and one nitrogen in the ring).`, R`Heating it with a trace of water opens a few rings to 6-aminohexanoic acid, H₂N(CH₂)₅COOH. The amino group of this attacks the C=O of another caprolactam ring, opening it and adding it to the chain.`, R`Each repeat adds –NH(CH₂)₅CO– without losing any small molecule (the ring already "lost" its water when it was made), so the polymer has the same empirical formula as the monomer, C₆H₁₁NO. The "6" in the name counts the carbons in that single monomer.`] }
     ] },
 
     { h: R`Polyesters`, t: [2], blocks: [
@@ -123,7 +135,8 @@ JEE.book('chemistry', 'polymers', {
       R`Bakelite is used for combs, phonograph records, electrical switches and handles of utensils. A related thermoset, <b>melamine–formaldehyde</b>, makes unbreakable crockery.`,
       { ex: { q: R`Novolac can be softened on heating, but Bakelite cannot. Explain.`,
         steps: [R`Novolac is a mostly linear chain of phenol units joined by –CH₂– bridges at the ortho and para positions; its chains can slide apart when heated.`, R`With more formaldehyde, the remaining ring positions also form –CH₂– bridges, joining the chains into one three-dimensional network.`], ans: R`Novolac is linear (thermoplastic); Bakelite is cross-linked (thermosetting)` } },
-      { check: { q: R`Is Bakelite a thermoplastic or a thermosetting polymer?`, ans: R`Thermosetting (cross-linked network).` } }
+      { check: { q: R`Is Bakelite a thermoplastic or a thermosetting polymer?`, ans: R`Thermosetting (cross-linked network).` } },
+      { derive: R`How phenol and formaldehyde build a network`, steps: [R`In acid or base, formaldehyde attacks the ring of phenol at the ortho and para positions (activated by –OH), giving o- and p-hydroxymethylphenol: \(\text{C}_6\text{H}_5\text{OH} + \text{HCHO} \rightarrow \text{HOC}_6\text{H}_4\text{CH}_2\text{OH}\).`, R`A –CH₂OH group condenses with the ring of another phenol, forming a –CH₂– bridge and releasing water. Linear chains of phenol units linked through ortho positions form first: <b>novolac</b>, a soluble, fusible thermoplastic.`, R`Heating novolac with more formaldehyde links the third reactive position (o or p) of each ring, giving –CH₂– bridges in three directions: a rigid, insoluble three-dimensional network, <b>Bakelite</b>, which cannot be remelted (thermosetting).`] }
     ] },
 
     { h: R`Homopolymers and copolymers`, t: [3], blocks: [
@@ -143,7 +156,14 @@ JEE.book('chemistry', 'polymers', {
       { ex: { q: R`Why is vulcanised rubber used for tyres instead of natural rubber?`,
         steps: [R`Raw rubber's chains are held only by weak forces, so it becomes sticky in summer, brittle in winter and wears quickly.`, R`Sulphur bridges between chains stop them sliding permanently: the rubber stays elastic over a wider temperature range, is harder, stronger and more resistant to abrasion and oxidation.`], ans: R`Cross-linking makes it tougher, less sticky and stable over a wide range of temperatures` } },
       { mistake: R`Thinking all polyisoprene is rubbery. The trans isomer (gutta-percha) has straight chains that pack into crystals; it is hard and inelastic. Only cis-1,4-polyisoprene coils and stretches like rubber.` },
-      { check: { q: R`What is the monomer of natural rubber, and what is its configuration in the polymer?`, ans: R`Isoprene; cis-1,4 linkage.` } }
+      { check: { q: R`What is the monomer of natural rubber, and what is its configuration in the polymer?`, ans: R`Isoprene; cis-1,4 linkage.` } },
+      { fig: D.row([
+          [D.svg(210, 140, (function () { var out = [], k; for (k = 0; k < 3; k++) { var y = 30 + k * 40; out.push(D.path('M10 ' + y + ' C 50 ' + (y - 18) + ', 90 ' + (y + 18) + ', 130 ' + y + ' S 180 ' + (y - 10) + ', 200 ' + y, { color: 'b', w: 2 })); } return out; })(), 'natural rubber'), 'raw rubber: chains slide past each other'],
+          [D.svg(210, 140, (function () { var out = [], k; for (k = 0; k < 3; k++) { var y = 30 + k * 40; out.push(D.path('M10 ' + y + ' C 50 ' + (y - 18) + ', 90 ' + (y + 18) + ', 130 ' + y + ' S 180 ' + (y - 10) + ', 200 ' + y, { color: 'b', w: 2 })); } [[48, 30, 70], [140, 30, 70], [96, 70, 110], [180, 70, 110]].forEach(function (s) { out.push(D.line(s[0], s[1] + 4, s[0], s[2] - 4, { color: 'o', w: 2.4 }), D.text(s[0] + 8, (s[1] + s[2]) / 2 + 4, 'S–S', { size: 9, color: 'o', anchor: 'start' })); }); return out; })(), 'vulcanised rubber'), 'vulcanised: sulfur bridges tie chains together']
+        ]), cap: R`In raw rubber the coiled chains are held only by weak van der Waals forces, so they slide past each other: the rubber is soft and sticky when warm, brittle when cold, and does not spring back fully after stretching. Heating with sulfur forms –S–S– cross-links at the allylic positions next to the double bonds. The chains can still uncoil when stretched, but the cross-links pull them back, giving a tough, elastic material.` },
+      { ex: { q: R`A sample of natural rubber has an average molar mass of 1.36 × 10⁵ g/mol. How many isoprene units does an average chain contain?`,
+        steps: [R`Isoprene, CH₂=C(CH₃)–CH=CH₂, is C₅H₈: M = 5 × 12 + 8 × 1 = 68 g/mol. Addition polymerisation loses no atoms, so the repeating unit has the same mass.`, R`Degree of polymerisation \(= \dfrac{1.36 \times 10^{5}}{68} = 2000\).`],
+        ans: R`about 2000 isoprene units` } }
     ] },
 
     { h: R`Synthetic rubbers`, t: [4], blocks: [
@@ -152,13 +172,21 @@ JEE.book('chemistry', 'polymers', {
         [R`Neoprene (polychloroprene)`, R`chloroprene (2-chlorobuta-1,3-diene)`, R`resistant to vegetable and mineral oils: conveyor belts, gaskets, hoses`],
         [R`Buna-N`, R`buta-1,3-diene + acrylonitrile`, R`oil and solvent resistant: oil seals, tank linings`],
         [R`Buna-S (SBR)`, R`buta-1,3-diene + styrene`, R`tyres, footwear, floor tiles`]] } },
-      { check: { q: R`Which synthetic rubber is a homopolymer of chloroprene?`, ans: R`Neoprene.` } }
+      { check: { q: R`Which synthetic rubber is a homopolymer of chloroprene?`, ans: R`Neoprene.` } },
+      R`Each synthetic rubber was designed to fix a weakness of natural rubber. <b>Neoprene</b> (polychloroprene, from 2-chlorobuta-1,3-diene) resists oil, petrol and weathering much better, because the polar C–Cl bonds make it less soluble in hydrocarbons; it is used for hoses, gaskets and wetsuits. <b>Buna-N</b> (from buta-1,3-diene and acrylonitrile) has polar –CN groups for the same reason and is used for oil seals and tank linings. <b>Buna-S</b> (from buta-1,3-diene and styrene) is tough and wear-resistant and is the main rubber in car tyres. All of them still contain C=C bonds in the chain, so all can be vulcanised like natural rubber.`,
+      { ex: { q: R`Write the monomers of (a) neoprene (b) Buna-N, and say what "Bu", "na" and "N" stand for.`,
+        steps: [R`(a) Chloroprene, CH₂=C(Cl)–CH=CH₂. (b) Buta-1,3-diene, CH₂=CH–CH=CH₂, and acrylonitrile, CH₂=CH–CN.`, R`"Bu" stands for butadiene, "na" for sodium (Na, the original polymerisation catalyst), and "N" for the nitrile (acrylonitrile) comonomer; in Buna-S, "S" stands for styrene.`],
+        ans: R`(a) chloroprene (b) butadiene + acrylonitrile` } }
     ] },
 
     { h: R`Cellulose as a natural polymer`, t: [4], blocks: [
       R`<b>Cellulose</b> is the most abundant natural polymer, the structural material of plant cell walls (cotton is almost pure cellulose). It is a linear condensation polymer of <b>β-D-glucose</b> units joined by β(1→4) glycosidic links; hydrogen bonds between chains give strong fibres. Chemical modification gives semi-synthetic polymers: <b>cellulose acetate</b> (rayon, films), <b>cellulose nitrate</b> (gun-cotton, celluloid), and regenerated cellulose such as viscose rayon.`,
       R`Starch and cellulose are both polymers of glucose, but starch uses α-glucose links that coil the chain into a helix, which our enzymes can digest, while cellulose uses β-links that keep the chains straight and lets them hydrogen-bond side by side into tough fibres. Humans cannot digest cellulose; cows and termites rely on microbes that can.`,
-      { check: { q: R`Which monomer makes up cellulose?`, ans: R`β-D-glucose.` } }
+      { check: { q: R`Which monomer makes up cellulose?`, ans: R`β-D-glucose.` } },
+      R`Cellulose and starch are both polymers of glucose, yet one is a fibre and the other a food. In cellulose the glucose units are joined by β(1→4) links, which make the chain straight; neighbouring straight chains line up and hydrogen-bond to each other through their many –OH groups, forming strong, insoluble fibres. Starch uses α(1→4) links, which make the chain curl into a helix that packs loosely and is easily attacked by our digestive enzymes. Humans lack the enzyme that breaks β links, which is why we cannot digest grass.`,
+      { ex: { q: R`A sample of cotton cellulose has an average molar mass of 5.0 × 10⁵ g/mol. Find its degree of polymerisation. (The repeating unit is C₆H₁₀O₅.)`,
+        steps: [R`Each glucose unit (C₆H₁₂O₆, 180) loses one water molecule as it joins the chain: \(\text{C}_6\text{H}_{10}\text{O}_5\), M = 162.`, R`\(\dfrac{5.0 \times 10^{5}}{162} = 3.1 \times 10^{3}\).`],
+        ans: R`about 3100 glucose units` } }
     ] },
 
     { h: R`Important polymers: monomers, properties and uses`, t: [5], blocks: [
@@ -178,7 +206,11 @@ JEE.book('chemistry', 'polymers', {
         [R`Neoprene`, R`chloroprene`, R`addition`, R`hoses, gaskets`]] } },
       R`Read the table by asking two questions for each polymer: is it made by addition or condensation, and what does its structure (linear, branched or cross-linked) and its intermolecular forces make it good for? The answers explain the uses. Strong, hydrogen-bonded linear chains make fibres (nylon); inert, non-polar chains make containers and coatings (polythene, Teflon); rigid networks make heat-resistant fittings (Bakelite).`,
       { adv: [R`<b>Molar mass of polymers:</b> a polymer sample contains chains of different lengths, so we use averages. Number-average Mₙ = ΣNᵢMᵢ/ΣNᵢ; weight-average M_w = ΣNᵢMᵢ²/ΣNᵢMᵢ. The ratio M_w/Mₙ is the <b>polydispersity index</b> (PDI): 1 for natural polymers (monodisperse), more than 1 for synthetic polymers.`, R`Example: 30 molecules of mass 20 000 and 20 molecules of 30 000: Mₙ = (30 × 20 000 + 20 × 30 000)/50 = 24 000; M_w = (30 × 20 000² + 20 × 30 000²)/(1.2 × 10⁶) = 25 000; PDI = 1.04.`] },
-      { check: { q: R`Which polymer is used to make unbreakable crockery?`, ans: R`Melamine–formaldehyde resin.` } }
+      { check: { q: R`Which polymer is used to make unbreakable crockery?`, ans: R`Melamine–formaldehyde resin.` } },
+      { derive: R`Number-average and weight-average molar masses`, steps: [R`A polymer sample contains chains of many lengths. If \(N_i\) chains have molar mass \(M_i\), the <b>number-average</b> molar mass is \(\bar M_n = \dfrac{\sum N_iM_i}{\sum N_i}\): total mass divided by the number of chains. Colligative properties such as osmotic pressure measure it.`, R`The <b>weight-average</b> molar mass weights each chain by its own mass: \(\bar M_w = \dfrac{\sum N_iM_i^2}{\sum N_iM_i}\). Light scattering measures it.`, R`Heavier chains count more in \(\bar M_w\), so \(\bar M_w \ge \bar M_n\). Their ratio, the <b>polydispersity index</b> \(\bar M_w/\bar M_n\), is 1 only if every chain has the same length (as in proteins).`] },
+      { ex: { q: R`A polymer sample contains equal numbers of chains of molar mass 10 000 and 20 000 g/mol. Find \(\bar M_n\), \(\bar M_w\) and the polydispersity index.`,
+        steps: [R`\(\bar M_n = \dfrac{10\,000 + 20\,000}{2} = 15\,000\).`, R`\(\bar M_w = \dfrac{10\,000^2 + 20\,000^2}{10\,000 + 20\,000} = \dfrac{5 \times 10^{8}}{3 \times 10^{4}} = 16\,700\). PDI = 16 700/15 000 = 1.11.`],
+        ans: R`15 000; 16 700; 1.11` } }
     ] },
 
     { h: R`Biodegradable polymers`, t: [6], blocks: [
@@ -194,7 +226,11 @@ JEE.book('chemistry', 'polymers', {
     { h: R`Applications of polymers`, t: [6], blocks: [
       R`Polymers are used in almost every part of modern life: packaging (polythene, polystyrene), construction (PVC pipes, insulation), clothing (nylon, polyester, acrylic fibres), transport (tyres, lightweight composites), electrical insulation (PVC, Bakelite), medicine (sutures, implants, drug delivery with biodegradable polymers), household goods (non-stick pans, crockery) and adhesives and paints (glyptal, epoxy resins).`,
       R`The problem of plastic waste is addressed by recycling, using biodegradable polymers, and reducing single-use plastics. Thermoplastics such as PET (terylene-type polyester), HDPE and polypropene can be melted and reshaped, which is why they carry recycling codes; thermosets and cross-linked rubbers cannot be remelted and are much harder to recycle, so used tyres are often shredded for road surfaces instead.`,
-      { check: { q: R`Give one advantage of biodegradable polymers in medicine.`, ans: R`They can be used as sutures or drug carriers that the body breaks down safely, so they need not be removed.` } }
+      { check: { q: R`Give one advantage of biodegradable polymers in medicine.`, ans: R`They can be used as sutures or drug carriers that the body breaks down safely, so they need not be removed.` } },
+      R`The property that makes a polymer suit a job usually follows from its structure. Long, linear chains packed closely (HDPE, nylon) give strength and stiffness for pipes, ropes and fibres. Branched chains that cannot pack (LDPE) give soft, flexible films for bags and squeeze bottles. Cross-linked networks (Bakelite, melamine) give hard, heat-resistant objects such as switches and kitchenware. Fluorinated chains (Teflon) are inert and slippery. Polar groups along the chain (–CN in orlon, –Cl in PVC) raise the strength of the intermolecular forces and change how the polymer dissolves, dyes and burns.`,
+      { ex: { q: R`Suggest a polymer for each use and give the structural reason: (a) an electric switch (b) a fishing line (c) a non-stick frying pan.`,
+        steps: [R`(a) Bakelite or melamine: a cross-linked thermosetting network does not soften when the switch warms up, and it is a good insulator.`, R`(b) Nylon: long linear chains with hydrogen bonds between amide groups give high tensile strength. (c) Teflon: strong C–F bonds make it inert and stable to about 300 °C, and the fluorine sheath gives very low friction.`],
+        ans: R`(a) Bakelite (b) nylon (c) Teflon` } }
     ] }
   ],
   summary: [

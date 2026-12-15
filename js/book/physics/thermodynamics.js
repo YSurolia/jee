@@ -123,7 +123,11 @@ JEE.book('physics', 'thermodynamics', {
       { ex: { q: R`A gas absorbs 500 J of heat and does 200 J of work. Find the change in its internal energy.`,
         steps: [R`\(\Delta U = \Delta Q - \Delta W = 500 - 200\).`], ans: R`+300 J (it gets hotter)` } },
       { mistake: R`Mixing sign conventions. Chemistry books often write \(\Delta U = q + w\) with w = work done <b>on</b> the system. Both are the same law; just be consistent within a problem.` },
-      { check: { q: R`A gas is compressed with no heat exchange. What happens to its internal energy?`, ans: R`ΔQ = 0 and ΔW < 0, so ΔU = −ΔW > 0: it heats up (as in a bicycle pump).` } }
+      { check: { q: R`A gas is compressed with no heat exchange. What happens to its internal energy?`, ans: R`ΔQ = 0 and ΔW < 0, so ΔU = −ΔW > 0: it heats up (as in a bicycle pump).` } },
+      { derive: R`ΔU = nCvΔT for every process of an ideal gas`, steps: [R`The internal energy of an ideal gas is purely the kinetic energy of its molecules, so it depends only on its temperature: U = U(T).`, R`In a constant-volume process no work is done, so the heat supplied all goes into U: \(\Delta U = Q_V = nC_v\Delta T\).`, R`Because U is a state function and depends only on T, any other process between the same two temperatures (isobaric, adiabatic, anything) has the same \(\Delta U = nC_v\Delta T\), even though Q and W differ from process to process.`] },
+      { ex: { q: R`1 mol of a monatomic ideal gas is heated at constant pressure from 300 K to 310 K. Find Q, ΔU and W.`,
+        steps: [R`\(Q = nC_p\Delta T = 1 \times \tfrac{5}{2} \times 8.314 \times 10 = 208\) J; \(\Delta U = nC_v\Delta T = \tfrac{3}{2} \times 8.314 \times 10 = 125\) J.`, R`First law: \(W = Q - \Delta U = 83\) J, which equals \(nR\Delta T\), as it should for an isobaric process.`],
+        ans: R`Q = 208 J, ΔU = 125 J, W = 83 J (by the gas)` } }
     ] },
 
     { h: R`Specific heats of a gas`, t: [2], blocks: [
@@ -137,7 +141,11 @@ JEE.book('physics', 'thermodynamics', {
         [R`Monatomic (He, Ar)`, R`\(\frac32R\)`, R`\(\frac52R\)`, R`5/3 ≈ 1.67`], [R`Diatomic (N₂, O₂), room temperature`, R`\(\frac52R\)`, R`\(\frac72R\)`, R`7/5 = 1.4`], [R`Polyatomic, non-linear (rigid)`, R`3R`, R`4R`, R`4/3 ≈ 1.33`]] } },
       R`These values follow from the law of equipartition of energy (next chapter): each degree of freedom contributes \(\frac12R\) to \(C_v\).`,
       { adv: R`<b>Mixtures of gases.</b> For \(n_1\) moles of one gas and \(n_2\) of another, \(C_v = \dfrac{n_1C_{v1} + n_2C_{v2}}{n_1 + n_2}\) (and similarly \(C_p\)). One mole of a monatomic gas mixed with one mole of a diatomic gas has \(C_v = 2R\), \(C_p = 3R\) and γ = 1.5.` },
-      { check: { q: R`Why is \(C_p\) greater than \(C_v\)?`, ans: R`At constant pressure the gas expands and does work, so extra heat is needed for the same temperature rise.` } }
+      { check: { q: R`Why is \(C_p\) greater than \(C_v\)?`, ans: R`At constant pressure the gas expands and does work, so extra heat is needed for the same temperature rise.` } },
+      { derive: R`Molar heat capacity in a polytropic process \(PV^x\) = constant`, steps: [R`For one mole, the first law gives \(C\,dT = C_v\,dT + P\,dV\), so \(C = C_v + P\dfrac{dV}{dT}\).`, R`Combine \(PV^x = \text{const}\) with \(PV = RT\): \(TV^{x-1} = \text{const}\), so \(\dfrac{dV}{dT} = -\dfrac{V}{(x - 1)T}\), and \(P\dfrac{dV}{dT} = -\dfrac{R}{x - 1}\).`, R`Hence \(C = C_v + \dfrac{R}{1 - x}\). Checks: x = 0 (isobaric) gives \(C_v + R = C_p\); x = 1 (isothermal) gives infinite C; x = γ (adiabatic) gives \(C_v + R/(1 - \gamma) = 0\), since no heat flows.`] },
+      { ex: { q: R`A monatomic ideal gas undergoes a process in which \(PV^2\) = constant. Find its molar heat capacity. Does the gas warm or cool when heat is supplied?`,
+        steps: [R`\(C = C_v + \dfrac{R}{1 - x} = \tfrac{3}{2}R + \dfrac{R}{1 - 2} = \tfrac{1}{2}R\).`, R`C is positive but only one-third of \(C_v\). Since \(\Delta T = Q/(nC)\), a given amount of heat raises the temperature three times as much as at constant volume: in this process the gas is compressed while it is heated (\(TV\) = constant), so work done on it adds to its internal energy.`],
+        ans: R`C = R/2; the gas warms, three times as fast as at constant volume` } }
     ] },
 
     { h: R`Thermodynamic processes`, t: [3], blocks: [
@@ -175,14 +183,29 @@ JEE.book('physics', 'thermodynamics', {
       { tip: R`The slope of an adiabatic curve on a P–V graph is γ times the slope of the isothermal curve at the same point (\(dP/dV = -\gamma P/V\) versus \(-P/V\)). So an adiabatic expansion does less work than an isothermal one between the same volumes, and an adiabatic compression needs more.` },
       { ex: { q: R`Air (γ = 1.4) at 300 K is compressed adiabatically to one-eighth of its volume, as in a diesel engine. Find its final temperature.`,
         steps: [R`\(TV^{\gamma-1}\) = constant: \(T_2 = 300\times8^{0.4}\).`], ans: R`≈ 690 K, hot enough to ignite the fuel without a spark` } },
-      { check: { q: R`In which process does all the heat supplied go into work?`, ans: R`Isothermal (for an ideal gas, ΔU = 0).` } }
+      { check: { q: R`In which process does all the heat supplied go into work?`, ans: R`Isothermal (for an ideal gas, ΔU = 0).` } },
+      { derive: R`Work done in an adiabatic process`, steps: [R`With \(PV^\gamma = K\): \(W = \displaystyle\int_{V_1}^{V_2}P\,dV = K\int_{V_1}^{V_2}V^{-\gamma}\,dV = \dfrac{K\left(V_2^{1-\gamma} - V_1^{1-\gamma}\right)}{1 - \gamma}\).`, R`Since \(KV_2^{1-\gamma} = P_2V_2\) and \(KV_1^{1-\gamma} = P_1V_1\): \(W = \dfrac{P_1V_1 - P_2V_2}{\gamma - 1} = \dfrac{nR(T_1 - T_2)}{\gamma - 1}\).`, R`Check with the first law: Q = 0, so \(W = -\Delta U = nC_v(T_1 - T_2)\), and \(C_v = R/(\gamma - 1)\). The two results agree.`] },
+      { derive: R`Other forms of the adiabatic equation`, steps: [R`Substitute \(P = nRT/V\) into \(PV^\gamma = \text{const}\): \(TV^{\gamma - 1} = \text{const}\).`, R`Substitute \(V = nRT/P\) instead: \(P^{1-\gamma}T^\gamma = \text{const}\), or \(T^\gamma/P^{\gamma - 1} = \text{const}\).`, R`So in an adiabatic compression both P and T rise; this is why air in a diesel engine gets hot enough to ignite the fuel without a spark.`] },
+      { ex: { q: R`1 mol of a monatomic ideal gas expands adiabatically, cooling from 300 K to 200 K. Find the work it does.`,
+        steps: [R`\(W = nC_v(T_1 - T_2) = 1 \times \tfrac{3}{2} \times 8.314 \times 100\).`, R`= 1247 J, all of it taken from the gas's internal energy.`],
+        ans: R`about 1.25 kJ` } }
     ] },
 
     { h: R`Bulk modulus of a gas`, t: [3], blocks: [
       R`A gas resists compression, so it has a bulk modulus \(B = -\dfrac{dP}{dV/V}\). Its value depends on how it is compressed:`,
       { points: [R`<b>Isothermal:</b> from PV = constant, \(P\,dV + V\,dP = 0\), so \(B_{iso} = P\).`, R`<b>Adiabatic:</b> from \(PV^\gamma\) = constant, \(\gamma P\,dV + V\,dP = 0\), so \(B_{adi} = \gamma P\).`] },
       R`This explains the speed of sound in a gas, \(v = \sqrt{B/\rho}\). Newton assumed the compressions in a sound wave were isothermal and got \(\sqrt{P/\rho} \approx 280\) m/s for air, too low. Laplace realised they are adiabatic (too fast for heat to flow), giving \(\sqrt{\gamma P/\rho} \approx 331\) m/s, matching experiment.`,
-      { check: { q: R`Which is larger for a gas: the isothermal or the adiabatic bulk modulus?`, ans: R`Adiabatic, by a factor γ.` } }
+      { check: { q: R`Which is larger for a gas: the isothermal or the adiabatic bulk modulus?`, ans: R`Adiabatic, by a factor γ.` } },
+      { fig: D.plot({ w: 400, h: 230, x: [0.6, 4.4], y: [0, 4.4], xlabel: 'V', ylabel: 'P', xticks: [], yticks: [], noOrigin: true,
+          fns: [{ f: function (v) { return 4 / v; }, from: 0.92, to: 4.4, color: 'b', w: 1.8 }, { f: function (v) { return 5.278 / Math.pow(v, 1.4); }, from: 1.1, to: 4.4, color: 'r', w: 1.8 }],
+          segs: [{ x1: 1.2, y1: 2.8, x2: 2.8, y2: 1.2, color: 'b', w: 1, dash: '4 3' }, { x1: 1.4, y1: 2.84, x2: 2.6, y2: 1.16, color: 'r', w: 1, dash: '4 3' }],
+          pts: [{ x: 2, y: 2, color: 'k', label: '(V, P)', pos: 'ne', math: false }],
+          texts: [{ x: 3.6, y: 1.65, s: 'isothermal: slope −P/V', size: 11, color: 'b' }, { x: 3.4, y: 0.42, s: 'adiabatic: slope −γP/V', size: 11, color: 'r' }],
+          label: 'Isothermal and adiabatic curves through the same state' }), cap: R`Through any state, the adiabatic curve is steeper than the isothermal one by the factor γ. When a gas is squeezed adiabatically it also heats up, so its pressure rises faster than when the heat produced is allowed to escape. A gas is therefore stiffer (harder to compress) under adiabatic conditions.` },
+      { derive: R`Isothermal and adiabatic bulk moduli`, steps: [R`Bulk modulus is \(B = -V\dfrac{dP}{dV}\).`, R`Isothermal: \(PV = \text{const}\), so \(\dfrac{dP}{dV} = -\dfrac{P}{V}\) and \(B_{iso} = P\).`, R`Adiabatic: \(PV^\gamma = \text{const}\), so \(\dfrac{dP}{dV} = -\gamma\dfrac{P}{V}\) and \(B_{ad} = \gamma P\). Sound compressions are too quick for heat to flow, so the adiabatic value applies: \(v = \sqrt{\gamma P/\rho}\) (Laplace's correction to Newton's \(\sqrt{P/\rho}\)).`] },
+      { ex: { q: R`Find the speed of sound in air at STP (P = 1.013 × 10⁵ Pa, ρ = 1.29 kg/m³, γ = 1.40), and the value Newton's isothermal formula would give.`,
+        steps: [R`Laplace: \(v = \sqrt{\dfrac{1.40 \times 1.013 \times 10^{5}}{1.29}} = \sqrt{1.10 \times 10^{5}} = 332\) m/s, matching measurement.`, R`Newton: \(v = \sqrt{\dfrac{1.013 \times 10^{5}}{1.29}} = 280\) m/s, about 15 per cent too low.`],
+        ans: R`332 m/s (Newton's formula gives 280 m/s)` } }
     ] },
 
     { h: R`Cyclic processes`, t: [3], blocks: [
@@ -190,7 +213,8 @@ JEE.book('physics', 'thermodynamics', {
       { fig: figCycle, cap: R`On a P–V diagram, the net work done in one cycle is the area enclosed by the loop. It is positive (work done by the gas) when the cycle runs clockwise.` },
       { ex: { q: R`A gas is taken round the rectangular cycle of the figure, between 1 × 10⁵ Pa and 3 × 10⁵ Pa and between 1 L and 3 L, clockwise. Find the net work done and the net heat absorbed per cycle.`,
         steps: [R`Area = (3 − 1) × 10⁵ Pa × (3 − 1) × 10⁻³ m³.`, R`ΔU = 0 for a cycle, so Q = W.`], ans: R`400 J of work; 400 J of heat absorbed` } },
-      { check: { q: R`If the same cycle is run anticlockwise, what is the sign of the net work done by the gas?`, ans: R`Negative: work is done on the gas (this is how a refrigerator runs).` } }
+      { check: { q: R`If the same cycle is run anticlockwise, what is the sign of the net work done by the gas?`, ans: R`Negative: work is done on the gas (this is how a refrigerator runs).` } },
+      { derive: R`Work and heat in a cyclic process`, steps: [R`At the end of a cycle the gas returns to its starting state, so every state function returns to its starting value: \(\Delta U = 0\).`, R`The first law then gives \(Q_{net} = W_{net}\): the net heat absorbed in a cycle equals the net work done.`, R`On a P–V diagram the work in each step is the area under that part of the path. Going out along the upper path and back along the lower one, the difference is the area enclosed. It is positive (work done by the gas) for a clockwise cycle and negative (work done on the gas) for an anticlockwise one.`] }
     ] },
 
     { h: R`Heat engines`, t: [4], blocks: [
@@ -199,7 +223,17 @@ JEE.book('physics', 'thermodynamics', {
       R`Its <b>efficiency</b> is the fraction of the heat input turned into work: \[\eta = \frac{W}{Q_1} = 1 - \frac{Q_2}{Q_1}\] Real engines are far from 100% efficient: a petrol engine manages about 25–30%, a diesel engine about 35–40%.`,
       { ex: { q: R`An engine absorbs 1000 J of heat per cycle and rejects 600 J. Find the work done per cycle and the efficiency.`,
         steps: [R`W = 1000 − 600 = 400 J.`, R`η = 400/1000.`], ans: R`400 J; 40%` } },
-      { check: { q: R`Can a heat engine convert all the heat it absorbs into work?`, ans: R`No. The second law says some heat must always be rejected to a colder reservoir.` } }
+      { check: { q: R`Can a heat engine convert all the heat it absorbs into work?`, ans: R`No. The second law says some heat must always be rejected to a colder reservoir.` } },
+      { fig: D.plot({ w: 400, h: 240, x: [0, 4.8], y: [0, 6], xlabel: 'V', ylabel: 'P', xticks: [[1, 'V₂'], [4, 'V₁']], yticks: [], mathLabels: false,
+          fns: [{ f: function (v) { return 3.482 / Math.pow(v, 1.4); }, from: 1, to: 4, color: 'b', w: 2 }, { f: function (v) { return 5.5 / Math.pow(v, 1.4); }, from: 1, to: 4, color: 'r', w: 2 }],
+          segs: [{ x1: 1, y1: 3.48, x2: 1, y2: 5.5, color: 'o', w: 2.4, arrow: true }, { x1: 4, y1: 0.79, x2: 4, y2: 0.5, color: 'c', w: 2.4, arrow: true }],
+          pts: [{ x: 4, y: 0.5, label: '1', pos: 'e', math: false }, { x: 1, y: 3.48, label: '2', pos: 'w', math: false }, { x: 1, y: 5.5, label: '3', pos: 'nw', math: false }, { x: 4, y: 0.79, label: '4', pos: 'ne', math: false }],
+          texts: [{ x: 1.12, y: 4.6, s: 'Q in (spark, fuel burns)', size: 11, color: 'o', anchor: 'start' }, { x: 3.9, y: 1.4, s: 'Q out', size: 11, color: 'c', anchor: 'end' }, { x: 2.6, y: 1.95, s: 'power stroke', size: 11, color: 'r' }, { x: 2.1, y: 0.55, s: 'compression', size: 11, color: 'b' }],
+          label: 'The Otto cycle' }), cap: R`The idealised petrol-engine (Otto) cycle: adiabatic compression 1→2, heat added at constant volume 2→3 when the fuel burns, adiabatic expansion 3→4 (the power stroke) and heat rejected at constant volume 4→1. The enclosed area is the work per cycle.` },
+      { derive: R`Efficiency of the Otto cycle`, steps: [R`Heat in (2→3) and out (4→1) are both at constant volume: \(Q_1 = nC_v(T_3 - T_2)\), \(Q_2 = nC_v(T_4 - T_1)\).`, R`For the two adiabats with compression ratio \(r = V_1/V_2\): \(T_2 = T_1r^{\gamma - 1}\) and \(T_3 = T_4r^{\gamma - 1}\), so \(T_3 - T_2 = (T_4 - T_1)r^{\gamma - 1}\).`, R`\(\eta = 1 - \dfrac{Q_2}{Q_1} = 1 - \dfrac{1}{r^{\gamma - 1}}\). A higher compression ratio means higher efficiency, limited in practice by the fuel igniting too early ("knocking").`] },
+      { ex: { q: R`Find the ideal efficiency of a petrol engine with compression ratio 8 (γ = 1.4).`,
+        steps: [R`\(r^{\gamma - 1} = 8^{0.4} = 2.30\).`, R`\(\eta = 1 - \dfrac{1}{2.30} = 0.565\). Real engines reach only about half of this because of friction, heat loss and incomplete burning.`],
+        ans: R`about 56 %` } }
     ] },
 
     { h: R`Refrigerators and heat pumps`, t: [4], blocks: [
@@ -210,21 +244,48 @@ JEE.book('physics', 'thermodynamics', {
         steps: [R`α = 300/100 = 3.`, R`\(Q_1 = Q_2 + W = 300 + 100\).`], ans: R`3; 400 J` } },
       { ex: { q: R`An ideal (Carnot) refrigerator keeps its inside at 270 K in a 300 K kitchen. Find its coefficient of performance.`,
         steps: [R`\(\beta = \dfrac{T_2}{T_1 - T_2} = \dfrac{270}{30}\).`], ans: R`9: each joule of work removes 9 J of heat from inside` } },
-      { check: { q: R`Can you cool a closed room by leaving the refrigerator door open?`, ans: R`No. The fridge releases more heat (\(Q_2 + W\)) than it removes, so the room actually gets warmer.` } }
+      { check: { q: R`Can you cool a closed room by leaving the refrigerator door open?`, ans: R`No. The fridge releases more heat (\(Q_2 + W\)) than it removes, so the room actually gets warmer.` } },
+      { derive: R`Coefficients of performance, and the Carnot limit`, steps: [R`A refrigerator removes \(Q_2\) from the cold space using work W and dumps \(Q_1 = Q_2 + W\) outside. Its COP is \(\beta = \dfrac{Q_2}{W} = \dfrac{Q_2}{Q_1 - Q_2}\).`, R`A heat pump is the same machine valued for the heat it delivers: \(\text{COP}_{hp} = \dfrac{Q_1}{W} = 1 + \beta\).`, R`For a reversible (Carnot) machine, \(Q_1/Q_2 = T_1/T_2\), so \(\beta = \dfrac{T_2}{T_1 - T_2}\) and \(\text{COP}_{hp} = \dfrac{T_1}{T_1 - T_2}\). The smaller the temperature difference, the easier the pumping.`] },
+      { ex: { q: R`An ideal heat pump warms a room at 27 °C using outside air at 7 °C. How much heat does it deliver for each joule of electrical work?`,
+        steps: [R`\(\text{COP}_{hp} = \dfrac{T_1}{T_1 - T_2} = \dfrac{300}{300 - 280} = 15\).`, R`So each joule of work delivers 15 J of heat to the room (14 J taken from the cold outside air plus the 1 J of work itself). An electric heater delivers only 1 J per joule.`],
+        ans: R`15 J of heat per joule of work` } }
     ] },
 
     { h: R`The second law of thermodynamics`, t: [4], blocks: [
       R`The first law says energy is conserved, but it does not say which way processes go. Heat flows from hot to cold by itself, never the reverse; a moving car stops by friction, but a stopped car never cools its brakes to start moving. The <b>second law</b> captures this one-way nature of nature. It has two equivalent statements:`,
       { points: [R`<b>Kelvin–Planck statement:</b> no process is possible whose sole result is the absorption of heat from a reservoir and its complete conversion into work. (No heat engine can be 100% efficient.)`, R`<b>Clausius statement:</b> no process is possible whose sole result is the transfer of heat from a colder body to a hotter body. (A refrigerator needs work.)`] },
       R`If either statement were false, the other could be broken too, so they are equivalent. The second law sets the maximum possible efficiency of any engine, which we find with the Carnot engine.`,
-      { check: { q: R`Does a refrigerator violate the Clausius statement?`, ans: R`No. It moves heat from cold to hot only because work is done on it; that is not the "sole result".` } }
+      { check: { q: R`Does a refrigerator violate the Clausius statement?`, ans: R`No. It moves heat from cold to hot only because work is done on it; that is not the "sole result".` } },
+      { fig: D.svg(440, 200, [
+          D.rect(30, 10, 160, 32, { color: 'r', fill: 'soft', w: 1.4, r: 6 }), D.text(110, 27, 'hot reservoir', { size: 11, color: 'r' }),
+          D.circle(110, 104, 28, { color: 'c', fill: 'soft', w: 1.8 }), D.text(110, 105, 'engine', { size: 11, bold: true }),
+          D.arrow(110, 42, 110, 74, { color: 'r', w: 2.2, head: 6 }), D.text(122, 60, 'Q', { size: 12, color: 'r', anchor: 'start' }),
+          D.arrow(140, 104, 196, 104, { color: 'g', w: 2.2, head: 6 }), D.text(170, 96, 'W = Q', { size: 11, color: 'g' }),
+          D.line(70, 64, 150, 144, { color: 'r', w: 3 }), D.line(150, 64, 70, 144, { color: 'r', w: 3 }),
+          D.text(110, 168, 'Kelvin–Planck forbids:', { size: 11, color: 'k' }), D.text(110, 184, 'all heat turned into work', { size: 11, color: 'k' }),
+          D.rect(250, 10, 160, 32, { color: 'r', fill: 'soft', w: 1.4, r: 6 }), D.text(330, 27, 'hot reservoir', { size: 11, color: 'r' }),
+          D.rect(250, 112, 160, 32, { color: 'b', fill: 'soft', w: 1.4, r: 6 }), D.text(330, 129, 'cold reservoir', { size: 11, color: 'b' }),
+          D.circle(330, 77, 20, { color: 'c', fill: 'soft', w: 1.8 }), D.text(330, 78, 'W = 0', { size: 10 }),
+          D.arrow(330, 110, 330, 98, { color: 'b', w: 2, head: 5 }), D.arrow(330, 56, 330, 44, { color: 'r', w: 2, head: 5 }), D.text(342, 106, 'Q', { size: 12, color: 'b', anchor: 'start' }), D.text(342, 52, 'Q', { size: 12, color: 'r', anchor: 'start' }),
+          D.line(290, 50, 370, 130, { color: 'r', w: 3 }), D.line(370, 50, 290, 130, { color: 'r', w: 3 }),
+          D.text(330, 168, 'Clausius forbids:', { size: 11, color: 'k' }), D.text(330, 184, 'heat flowing uphill unaided', { size: 11, color: 'k' })
+        ], 'Two machines the second law forbids'), cap: R`Left: a "perfect engine" that turns all the heat it takes in into work, with nothing rejected. Right: a "perfect refrigerator" that moves heat from cold to hot with no work. Either would allow the other to be built, so the two statements of the second law stand or fall together.` },
+      { derive: R`Why the Kelvin–Planck and Clausius statements are equivalent`, steps: [R`Suppose a perfect engine existed. Use its work W = Q₁ to drive an ordinary refrigerator, which takes Q₂ from the cold body and delivers Q₂ + W to the hot body.`, R`The combination takes Q₂ from the cold body and delivers a net (Q₂ + W) − Q₁ = Q₂ to the hot body, with no outside work: a perfect refrigerator, violating Clausius.`, R`Conversely, a perfect refrigerator combined with an ordinary engine (returning the engine's rejected heat to the hot body) gives a perfect engine. So violating either statement violates the other.`] }
     ] },
 
     { h: R`Reversible and irreversible processes`, t: [5], blocks: [
       R`A process is <b>reversible</b> if it can be run backwards so that both the system and its surroundings return exactly to their original states, with no other change anywhere. This needs the process to be quasi-static (always in equilibrium) and free of dissipative effects such as friction, viscosity and electrical resistance.`,
       R`All real processes are <b>irreversible</b>: heat flowing across a finite temperature difference, free expansion of a gas into a vacuum, mixing of two gases, friction. A reversible process is an ideal limit, like a frictionless surface, but it is extremely useful because reversible engines are the most efficient possible.`,
       R`Real processes are always irreversible to some extent, because of friction, heat flowing across a finite temperature difference, or sudden expansion. A reversible process is an ideal limit: it must happen infinitely slowly, through a series of equilibrium states, so that a tiny change in conditions could send it backwards.`,
-      { check: { q: R`Is the free expansion of a gas into a vacuum reversible?`, ans: R`No. The gas never collects itself back into one half on its own.` } }
+      { check: { q: R`Is the free expansion of a gas into a vacuum reversible?`, ans: R`No. The gas never collects itself back into one half on its own.` } },
+      { fig: D.svg(440, 150, (function () {
+          var out = [D.rect(20, 30, 160, 80, { color: 'k', w: 2.4 }), D.line(100, 30, 100, 110, { color: 'k', w: 2.4 }), D.rect(260, 30, 160, 80, { color: 'k', w: 2.4 })], a = [[34, 44], [56, 60], [78, 42], [40, 80], [66, 92], [86, 70], [48, 100], [90, 98]], b = [[290, 50], [330, 90], [370, 44], [404, 80], [276, 96], [350, 62], [312, 40], [392, 100]];
+          a.forEach(function (q) { out.push(D.dot(q[0], q[1], { r: 4, color: 'c' })); }); b.forEach(function (q) { out.push(D.dot(q[0], q[1], { r: 4, color: 'c' })); });
+          out.push(D.text(140, 72, 'vacuum', { size: 11, color: 'm' }), D.arrow(190, 70, 250, 70, { color: 'k', w: 1.6, head: 7 }), D.text(220, 60, 'remove', { size: 10 }), D.text(220, 90, 'partition', { size: 10 }));
+          out.push(D.text(100, 20, 'insulated: Q = 0', { size: 11, color: 'r' }), D.text(340, 20, 'no piston pushed: W = 0', { size: 11, color: 'r' }), D.text(220, 134, 'so ΔU = 0, and for an ideal gas T is unchanged; the gas never goes back by itself', { size: 11, color: 'k' }));
+          return out;
+        })(), 'Free expansion'), cap: R`A gas rushing into a vacuum does no work and, in an insulated box, exchanges no heat, so its internal energy and (for an ideal gas) temperature stay the same. Yet the process is clearly one-way: the gas will never gather itself back into one half. Free expansion is the simplest example of an irreversible process.` },
+      { derive: R`Why real processes are irreversible`, steps: [R`A process is reversible only if it passes through a series of equilibrium states, so that an infinitesimal change in conditions could send it back along the same path with system and surroundings both restored.`, R`Friction, heat flow across a finite temperature difference, sudden expansion and mixing all happen through non-equilibrium states. Reversing them would require heat to flow from cold to hot or work to appear from nothing, which the second law forbids.`, R`So every real process is irreversible to some degree; reversible processes are an ideal limit, approached by carrying out changes extremely slowly.`] }
     ] },
 
     { h: R`The Carnot engine`, t: [6], blocks: [
@@ -239,7 +300,10 @@ JEE.book('physics', 'thermodynamics', {
       { ex: { q: R`A Carnot engine works between 500 K and 300 K. Find its efficiency. If it absorbs 1000 J per cycle, how much work does it do?`,
         steps: [R`\(\eta = 1 - \dfrac{300}{500} = 0.4\).`, R`W = 0.4 × 1000.`], ans: R`40%; 400 J` } },
       { tip: R`To increase the efficiency of a Carnot engine, lowering \(T_2\) by ΔT helps more than raising \(T_1\) by the same ΔT (since \(T_2 < T_1\)). Always use kelvin temperatures in these formulas.` },
-      { check: { q: R`An inventor claims an engine working between 400 K and 300 K with 30% efficiency. Is it possible?`, ans: R`No: the Carnot limit is 1 − 300/400 = 25%.` } }
+      { check: { q: R`An inventor claims an engine working between 400 K and 300 K with 30% efficiency. Is it possible?`, ans: R`No: the Carnot limit is 1 − 300/400 = 25%.` } },
+      { ex: { q: R`A Carnot engine works between 500 K and 300 K. Which improves its efficiency more: raising the hot reservoir by 100 K, or lowering the cold reservoir by 100 K?`,
+        steps: [R`At present \(\eta = 1 - 300/500 = 0.40\).`, R`Raising \(T_1\) to 600 K: \(\eta = 1 - 300/600 = 0.50\). Lowering \(T_2\) to 200 K: \(\eta = 1 - 200/500 = 0.60\).`],
+        ans: R`lowering the cold reservoir helps more (0.60 against 0.50)` } }
     ] }
   ],
   summary: [
