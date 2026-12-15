@@ -72,7 +72,23 @@ JEE.book('chemistry', 'periodicity', {
       R`Mendeleev's table had anomalies: some elements had to be placed out of mass order (Ar 39.9 before K 39.1; Te 127.6 before I 126.9), and isotopes had no proper place.`,
       { ex: { q: R`Check whether Ca (40.1), Sr (87.6) and Ba (137.3) form a Döbereiner triad.`,
         steps: [R`Average of the outer two: (40.1 + 137.3)/2 = 88.7, close to Sr (87.6).`], ans: R`Yes, roughly a triad` } },
-      { check: { q: R`What was the most remarkable feature of Mendeleev's table?`, ans: R`The gaps he left for undiscovered elements, whose properties he predicted correctly.` } }
+      { check: { q: R`What was the most remarkable feature of Mendeleev's table?`, ans: R`The gaps he left for undiscovered elements, whose properties he predicted correctly.` } },
+      { fig: D.svg(440, 124, (function () {
+          var els = ['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'K'], out = [], i;
+          function cx(k) { return 26 + k * 28; }
+          for (i = 0; i < els.length; i++) {
+            var c = [0, 7, 14].indexOf(i) >= 0 ? 'r' : [6, 13].indexOf(i) >= 0 ? 'g' : 'm';
+            out.push(D.rect(cx(i) - 13, 50, 26, 26, { color: c, fill: c === 'm' ? undefined : 'soft', w: 1.2, r: 3 }), D.text(cx(i), 63, els[i], { size: 11, color: c === 'm' ? 'k' : c, bold: c !== 'm' }));
+          }
+          out.push(D.path('M' + cx(0) + ' 48 Q ' + (cx(0) + cx(7)) / 2 + ' 6 ' + cx(7) + ' 48', { color: 'r', w: 1.4 }), D.path('M' + cx(7) + ' 48 Q ' + (cx(7) + cx(14)) / 2 + ' 6 ' + cx(14) + ' 48', { color: 'r', w: 1.4 }));
+          out.push(D.text((cx(0) + cx(7)) / 2, 22, '8th element', { size: 10, color: 'r' }), D.text((cx(7) + cx(14)) / 2, 22, '8th element', { size: 10, color: 'r' }));
+          out.push(D.path('M' + cx(6) + ' 78 Q ' + (cx(6) + cx(13)) / 2 + ' 118 ' + cx(13) + ' 78', { color: 'g', w: 1.4 }), D.text((cx(6) + cx(13)) / 2, 112, 'F and Cl: alike', { size: 10, color: 'g' }));
+          return out;
+        })(), 'Newlands\' law of octaves'), cap: R`Newlands arranged the known elements by atomic mass and noticed that every eighth element repeated the properties of the first, like the notes of a musical scale: Li, Na and K are all soft reactive metals, and F and Cl are both reactive non-metals. The pattern broke down after calcium, because the heavier elements include the d-block, where the period is longer than eight.` },
+      R`Mendeleev's boldest step was to leave gaps. He placed elements by properties first and atomic mass second, so when the next known element did not fit the next box, he left the box empty and predicted the missing element. For "eka-aluminium" (below aluminium) he predicted an atomic mass near 68, a density near 5.9 g/cm³, a low melting point and an oxide of formula E₂O₃. Gallium, found in 1875, has atomic mass 69.7, density 5.9 g/cm³, melts at 30 °C and forms Ga₂O₃. Successful predictions like this one, and eka-silicon (germanium), made the table accepted.`,
+      { ex: { q: R`Mendeleev placed tellurium (127.6) before iodine (126.9) even though tellurium is heavier. Why, and how does the modern table justify him?`,
+        steps: [R`Tellurium resembles sulfur and selenium (group 16, valency 2 with hydrogen), and iodine resembles chlorine and bromine (group 17). Placing them by mass would put each in the wrong family.`, R`Moseley showed that the true ordering quantity is the atomic number: Te has Z = 52 and I has Z = 53, so the order Te, I is correct. The mass anomaly comes from tellurium's heavier isotopes.`],
+        ans: R`properties demanded the swap; atomic numbers (52 < 53) confirm it` } }
     ] },
 
     { h: R`The modern periodic law and the periodic table`, t: [0], blocks: [
@@ -80,7 +96,11 @@ JEE.book('chemistry', 'periodicity', {
       { fig: figTable, cap: R`The long form of the periodic table: 18 groups and 7 periods, divided into s, p, d and f blocks.` },
       R`The <b>long form</b> of the periodic table has 7 horizontal rows (<b>periods</b>) and 18 vertical columns (<b>groups</b>, numbered 1–18 by IUPAC). The period number equals the principal quantum number of the outermost shell. Periods contain 2, 8, 8, 18, 18, 32 and 32 elements. The lanthanoids (Z = 58–71) and actinoids (Z = 90–103) are placed separately at the bottom.`,
       R`Why 2, 8, 8, 18, 18, 32, 32? Each period fills the subshells available at that stage in the order of increasing energy: period 1 only 1s (2); periods 2 and 3, ns and np (2 + 6 = 8); periods 4 and 5 add the (n − 1)d subshell (2 + 10 + 6 = 18); periods 6 and 7 add (n − 2)f as well (2 + 14 + 10 + 6 = 32).`,
-      { check: { q: R`How many elements are in the 4th period, and why?`, ans: R`18: filling 4s (2), 3d (10) and 4p (6).` } }
+      { check: { q: R`How many elements are in the 4th period, and why?`, ans: R`18: filling 4s (2), 3d (10) and 4p (6).` } },
+      { derive: R`Why atomic number, not atomic mass, sets the order (Moseley's evidence)`, steps: [R`Moseley measured the frequency ν of the characteristic X-rays (the Kα line) emitted by many elements and found \(\sqrt{\nu} = a(Z - b)\): a straight line against a whole number Z, with a and b constants.`, R`A straight line against atomic mass did not work: the points scattered, and some pairs (Ar/K, Co/Ni, Te/I) were in the wrong order.`, R`Since X-ray frequency depends on the charge of the nucleus seen by the inner electrons, Z is the nuclear charge. The chemical properties depend on the electrons, whose number equals Z in a neutral atom. Hence properties are periodic functions of atomic number.`] },
+      { ex: { q: R`Which pairs of elements would be in the wrong order if the periodic table were arranged strictly by atomic mass?`,
+        steps: [R`Compare masses and atomic numbers: Ar (39.9, Z = 18) and K (39.1, Z = 19); Co (58.9, Z = 27) and Ni (58.7, Z = 28); Te (127.6, Z = 52) and I (126.9, Z = 53).`, R`In each pair the element with the smaller Z is the heavier one, so ordering by mass would swap them.`],
+        ans: R`Ar/K, Co/Ni and Te/I (also Th/Pa and U/Np)` } }
     ] },
 
     { h: R`Nomenclature of elements with Z > 100`, t: [0], blocks: [
@@ -89,7 +109,10 @@ JEE.book('chemistry', 'periodicity', {
       { ex: { q: R`Give the IUPAC temporary name and symbol for Z = 109 and Z = 120.`,
         steps: [R`109: un-nil-enn-ium; 120: un-bi-nil-ium.`], ans: R`Unnilennium (Une, now meitnerium); Unbinilium (Ubn)` } },
       R`The rule exists because newly made superheavy elements are often claimed by more than one laboratory, and naming them can take years. The systematic name gives every element an unambiguous label from the moment it is reported, until IUPAC approves a permanent name (for example, element 109 is now meitnerium, after Lise Meitner).`,
-      { check: { q: R`What is the temporary symbol for element 114?`, ans: R`Uuq (ununquadium, now flerovium, Fl).` } }
+      { check: { q: R`What is the temporary symbol for element 114?`, ans: R`Uuq (ununquadium, now flerovium, Fl).` } },
+      { ex: { q: R`Write the IUPAC temporary name and symbol of the elements with Z = 104 and Z = 118, and give their permanent names.`,
+        steps: [R`104 → un + nil + quad + ium = unnilquadium, Unq (permanent: rutherfordium, Rf).`, R`118 → un + un + oct + ium = ununoctium, Uuo (permanent: oganesson, Og).`],
+        ans: R`Unnilquadium (Unq) = Rf; Ununoctium (Uuo) = Og` } }
     ] },
 
     { h: R`Electronic configurations: periods and groups`, t: [1], blocks: [
@@ -98,7 +121,11 @@ JEE.book('chemistry', 'periodicity', {
         steps: [R`Outermost shell n = 3: period 3.`, R`Last electron in a p subshell: p-block; group = 10 + (2 + 4) = 16.`], ans: R`Period 3, group 16, p-block (sulphur)` } },
       { ex: { q: R`Find the period, group and block of the elements with Z = 26 and Z = 37.`,
         steps: [R`Z = 26: [Ar] 3d⁶ 4s². Highest shell n = 4; last electron enters 3d: d-block; group = number of (n − 1)d + ns electrons = 6 + 2 = 8.`, R`Z = 37: [Kr] 5s¹: period 5, s-block, group 1.`], ans: R`Fe: period 4, group 8, d-block; Rb: period 5, group 1, s-block` } },
-      { check: { q: R`How is the group number of a p-block element found from its configuration?`, ans: R`10 + number of electrons in the outermost s and p subshells.` } }
+      { check: { q: R`How is the group number of a p-block element found from its configuration?`, ans: R`10 + number of electrons in the outermost s and p subshells.` } },
+      { derive: R`Why the periods have 2, 8, 8, 18, 18 and 32 elements`, steps: [R`A new period starts each time an electron enters a new main shell: period n begins with the filling of the ns orbital.`, R`It ends when the np orbitals are full, so it includes every orbital whose energy lies between ns and np (Aufbau order). Period 1 has only 1s: 2 elements. Periods 2 and 3 have ns and np: 2 + 6 = 8.`, R`Period 4 has 4s, 3d and 4p: 2 + 10 + 6 = 18, and period 5 likewise (5s, 4d, 5p). Period 6 adds 4f: 2 + 14 + 10 + 6 = 32, and so does period 7.`] },
+      { ex: { q: R`An element is in period 4 and group 16. Write its electronic configuration and name it.`,
+        steps: [R`Period 4 means n = 4 is the outermost shell. Group 16 means six valence electrons in 4s and 4p, with the 3d filled: \([Ar]\,3d^{10}\,4s^2\,4p^4\).`, R`Z = 18 + 10 + 6 = 34, which is selenium.`],
+        ans: R`[Ar] 3d¹⁰ 4s² 4p⁴, selenium (Z = 34)` } }
     ] },
 
     { h: R`The s, p, d and f blocks`, t: [1], blocks: [
@@ -111,7 +138,8 @@ JEE.book('chemistry', 'periodicity', {
       { ex: { q: R`To which block do these belong: (a) [Rn] 5f³ 6d¹ 7s² (b) [Ne] 3s² 3p³ (c) [Kr] 4d¹⁰ 5s²?`,
         steps: [R`Look at the subshell that receives the last (differentiating) electron.`], ans: R`(a) f-block (uranium) (b) p-block (phosphorus) (c) d-block (cadmium)` } },
       R`Metallic character fades towards the top right because those atoms are small and hold their electrons tightly. Metalloids sit on the border: silicon and germanium look metallic and conduct a little, but behave chemically like non-metals, which is exactly what makes them useful as semiconductors.`,
-      { check: { q: R`Which block contains elements with configuration (n−1)d¹⁰ns²?`, ans: R`The d-block (group 12: Zn, Cd, Hg).` } }
+      { check: { q: R`Which block contains elements with configuration (n−1)d¹⁰ns²?`, ans: R`The d-block (group 12: Zn, Cd, Hg).` } },
+      { derive: R`Finding the group number from the configuration`, steps: [R`<b>s-block:</b> group = number of ns electrons (1 or 2).`, R`<b>p-block:</b> group = 10 + number of ns and np electrons (so ns² np³ is group 15).`, R`<b>d-block:</b> group = number of ns electrons + number of (n − 1)d electrons (so 3d⁶ 4s² is group 8).`, R`<b>f-block:</b> all lanthanoids and actinoids are placed in group 3.`] }
     ] },
 
     { h: R`Atomic and ionic radii`, t: [2], blocks: [
@@ -119,7 +147,28 @@ JEE.book('chemistry', 'periodicity', {
       { points: [R`A <b>cation</b> is smaller than its atom (fewer electrons, same nuclear charge, often a lost shell): Na 186 pm, Na⁺ 95 pm.`, R`An <b>anion</b> is larger than its atom (more electrons repelling each other, same nuclear charge): F 64 pm, F⁻ 136 pm.`, R`<b>Isoelectronic species</b> have the same number of electrons; among them, the one with the larger nuclear charge is smaller: O²⁻ > F⁻ > Na⁺ > Mg²⁺ > Al³⁺ (all 10 electrons).`] },
       { ex: { q: R`Arrange N³⁻, O²⁻, F⁻, Na⁺ and Mg²⁺ in order of increasing size.`,
         steps: [R`All have 10 electrons; nuclear charges 7, 8, 9, 11, 12.`, R`More protons pull the same electrons closer.`], ans: R`Mg²⁺ < Na⁺ < F⁻ < O²⁻ < N³⁻` } },
-      { check: { q: R`Which is larger, Fe²⁺ or Fe³⁺?`, ans: R`Fe²⁺ (more electrons for the same nuclear charge).` } }
+      { check: { q: R`Which is larger, Fe²⁺ or Fe³⁺?`, ans: R`Fe²⁺ (more electrons for the same nuclear charge).` } },
+      { fig: D.plot({ w: 420, h: 230, x: [0.3, 6.7], y: [0, 210], noOrigin: true, mathLabels: false, ylabel: 'radius (pm)', xticks: [], yticks: [[50, '50'], [100, '100'], [150, '150']],
+          extra: function (X, Y) {
+            var d = [['N³⁻', 171, 7], ['O²⁻', 140, 8], ['F⁻', 136, 9], ['Na⁺', 95, 11], ['Mg²⁺', 65, 12], ['Al³⁺', 50, 13]], out = [];
+            d.forEach(function (q, i) { var c = i < 3 ? 'b' : 'r'; out.push(D.rect(X(i + 1 - 0.3), Y(q[1]), X(0.6) - X(0), Y(0) - Y(q[1]), { color: c, fill: 'soft', w: 1.4 }), D.text(X(i + 1), Y(q[1]) - 18, q[0], { size: 12, color: c, bold: true }), D.text(X(i + 1), Y(q[1]) - 5, String(q[1]), { size: 10 }), D.text(X(i + 1), Y(0) + 12, 'Z = ' + q[2], { size: 10, color: 'm' })); });
+            out.push(D.text(X(4.8), Y(190), 'all have 10 electrons', { size: 11, color: 'k' }));
+            return out;
+          }, label: 'Radii of an isoelectronic series' }), cap: R`Every species here has the neon configuration, 1s² 2s² 2p⁶. The only thing that changes is the nuclear charge, from 7 to 13. Each extra proton pulls the same ten electrons in more tightly, so the radius falls steadily: anions with low Z are large, cations with high Z are small.` },
+      { derive: R`Isoelectronic species: larger nuclear charge, smaller radius`, steps: [R`Species with the same number of electrons have the same configuration, so the screening of the outer electrons by the inner ones is about the same.`, R`The effective nuclear charge felt by the outer electrons is \(Z_{eff} = Z - S\), with S nearly constant across the series. So \(Z_{eff}\) rises by one with every step in Z.`, R`A larger effective pull draws the electron cloud closer: radius falls as Z rises. A rough guide is to compare the ratio Z/(number of electrons): N³⁻ 7/10, F⁻ 9/10, Na⁺ 11/10, Al³⁺ 13/10, in order of shrinking size.`] },
+      { fig: D.svg(420, 190, [
+          D.circle(70, 105, 56, { color: 'r', fill: 'soft', w: 1.6 }), D.text(70, 100, 'Na', { size: 13, color: 'r', bold: true }), D.text(70, 117, '186 pm', { size: 10 }),
+          D.circle(170, 105, 28.5, { color: 'r', fill: 'soft', w: 1.6 }), D.text(170, 100, 'Na⁺', { size: 12, color: 'r', bold: true }), D.text(170, 115, '95', { size: 10 }),
+          D.circle(260, 105, 30, { color: 'g', fill: 'soft', w: 1.6 }), D.text(260, 100, 'Cl', { size: 12, color: 'g', bold: true }), D.text(260, 115, '99', { size: 10 }),
+          D.circle(356, 105, 54, { color: 'g', fill: 'soft', w: 1.6 }), D.text(356, 100, 'Cl⁻', { size: 13, color: 'g', bold: true }), D.text(356, 117, '181 pm', { size: 10 }),
+          D.arrow(100, 34, 158, 34, { color: 'r', w: 1.4, head: 6 }), D.text(129, 22, 'loses 3s¹', { size: 10, color: 'r' }),
+          D.arrow(272, 34, 330, 34, { color: 'g', w: 1.4, head: 6 }), D.text(301, 22, 'gains 1 e⁻', { size: 10, color: 'g' }),
+          D.text(120, 180, 'cation smaller than atom', { size: 11, color: 'r' }), D.text(310, 180, 'anion larger than atom', { size: 11, color: 'g' })
+        ], 'Sizes of atoms and their ions, drawn to scale'), cap: R`Sodium loses its single 3s electron, and with it the whole third shell: Na⁺ is about half the size of Na. Chlorine gains an electron into its third shell; the extra electron–electron repulsion, with no extra protons, swells Cl⁻ to nearly twice the size of Cl.` },
+      { derive: R`Why cation < neutral atom < anion`, steps: [R`<b>Cation:</b> same nuclear charge, fewer electrons. Electron–electron repulsion falls and each remaining electron feels a larger share of the nuclear pull. If the last electron was the only one in its shell (as for Na → Na⁺), a whole shell disappears and the shrinkage is large.`, R`<b>Anion:</b> same nuclear charge, more electrons. Repulsion rises, the screening increases and \(Z_{eff}\) per electron falls, so the cloud expands.`, R`For the same element, the more positive the charge, the smaller the ion: \(\text{Fe}^{3+} < \text{Fe}^{2+} < \text{Fe}\).`] },
+      { ex: { q: R`Arrange Fe, Fe²⁺ and Fe³⁺ in order of increasing radius, and S, S²⁻ and Cl⁻ in order of increasing radius.`,
+        steps: [R`Same element: more positive charge, smaller ion. Fe³⁺ < Fe²⁺ < Fe.`, R`S²⁻ and Cl⁻ are isoelectronic (18 electrons); Cl⁻ has the larger Z, so Cl⁻ < S²⁻. The neutral S atom is smaller than both anions, because it has two fewer electrons than S²⁻ with the same Z. So S < Cl⁻ < S²⁻.`],
+        ans: R`Fe³⁺ < Fe²⁺ < Fe; S < Cl⁻ < S²⁻` } }
     ] },
 
     { h: R`Trends in atomic radius`, t: [2], blocks: [
@@ -129,7 +178,9 @@ JEE.book('chemistry', 'periodicity', {
       { ex: { q: R`Arrange Mg, Na, K and Cl in order of increasing atomic radius.`,
         steps: [R`Na, Mg and Cl are in period 3: radius decreases across, so Cl < Mg < Na.`, R`K is below Na (a new shell), so it is largest.`], ans: R`Cl < Mg < Na < K` } },
       { analogy: R`Think of the outer electrons as children at the back of a crowded hall, trying to see a speaker (the nucleus). The rows of people in front (inner electrons) block some of the pull; this is <b>shielding</b>. The pull the outer electrons actually feel is the <b>effective nuclear charge</b>, Z_eff. Across a period, the speaker gets louder (more protons) but no new rows are added, so Z_eff rises and the electrons move closer.` },
-      { check: { q: R`Which is larger: Li or F?`, ans: R`Li (radius decreases across the period).` } }
+      { check: { q: R`Which is larger: Li or F?`, ans: R`Li (radius decreases across the period).` } },
+      R`Two anomalies in the radius trend are worth knowing. Down group 13, gallium (135 pm) is slightly <i>smaller</i> than aluminium (143 pm), because the ten 3d electrons added before gallium shield the nucleus poorly. In the sixth period, the fourteen 4f electrons shield poorly too; the result, called the <b>lanthanoid contraction</b>, makes the 5d metals almost the same size as the 4d metals above them (Zr 160 pm, Hf 159 pm).`,
+      { derive: R`Estimating the effective nuclear charge (Slater's rules, simplified)`, steps: [R`For an electron in an s or p orbital of shell n: each other electron in shell n screens 0.35; each electron in shell n − 1 screens 0.85; each electron in deeper shells screens 1.00.`, R`For the 3s electron of Na (1s² 2s² 2p⁶ 3s¹): \(S = 8 \times 0.85 + 2 \times 1.00 = 8.8\), so \(Z_{eff} = 11 - 8.8 = 2.2\).`, R`For a 3p electron of Cl (1s² 2s² 2p⁶ 3s² 3p⁵): \(S = 6 \times 0.35 + 8 \times 0.85 + 2 \times 1.00 = 10.9\), so \(Z_{eff} = 17 - 10.9 = 6.1\). The much larger pull explains why Cl is smaller than Na in the same period.`] }
     ] },
 
     { h: R`Ionisation enthalpy`, t: [3], blocks: [
@@ -146,7 +197,11 @@ JEE.book('chemistry', 'periodicity', {
         steps: [R`The general rise across period 2 is broken at O (paired p electron) and B (p electron above a full 2s).`], ans: R`B < C < O < N` } },
       { ex: { q: R`Why is the first ionisation enthalpy of sodium low (496 kJ/mol) but its second very high (4562 kJ/mol)?`,
         steps: [R`The first electron is the lone 3s electron, far from the nucleus and well shielded.`, R`The second must come from the stable, complete 2p⁶ shell of Na⁺, much closer to the nucleus.`], ans: R`Na⁺ has a noble-gas configuration; breaking into it costs a lot of energy` } },
-      { check: { q: R`Why does nitrogen have a higher first ionisation enthalpy than oxygen?`, ans: R`Nitrogen's half-filled 2p³ configuration is extra stable; oxygen's paired 2p electron is easier to remove.` } }
+      { check: { q: R`Why does nitrogen have a higher first ionisation enthalpy than oxygen?`, ans: R`Nitrogen's half-filled 2p³ configuration is extra stable; oxygen's paired 2p electron is easier to remove.` } },
+      { derive: R`Why successive ionisation enthalpies always increase`, steps: [R`After one electron leaves, the species is a positive ion. The remaining electrons are held by the same nuclear charge but repel each other less, so each is held more tightly.`, R`Pulling a negative electron away from an ion that is already positive also requires more work than pulling it from a neutral atom. Hence \(\text{IE}_1 < \text{IE}_2 < \text{IE}_3 < \dots\) for every element.`, R`The increase is gradual while electrons come from the same shell, and very large when the next electron must come from an inner, noble-gas core. The position of that big jump tells the number of valence electrons.`] },
+      { ex: { q: R`The first ionisation enthalpy of sodium is 496 kJ/mol. Find (a) the energy needed to ionise all the atoms in 1.0 g of sodium vapour, (b) the longest wavelength of light that could ionise a single sodium atom.`,
+        steps: [R`(a) 1.0 g = 1/23 mol, so energy \(= 496/23 = 21.6\) kJ.`, R`(b) Per atom: \(\dfrac{496 \times 10^3}{6.02 \times 10^{23}} = 8.24 \times 10^{-19}\) J. \(\lambda = \dfrac{hc}{E} = \dfrac{1.99 \times 10^{-25}}{8.24 \times 10^{-19}} = 2.41 \times 10^{-7}\) m.`],
+        ans: R`(a) 21.6 kJ; (b) about 241 nm (ultraviolet)` } }
     ] },
 
     { h: R`Electron gain enthalpy`, t: [4], blocks: [
@@ -157,7 +212,11 @@ JEE.book('chemistry', 'periodicity', {
       { fig: figEGE, cap: R`Electron gain enthalpies of the halogens (kJ/mol). The value becomes less negative down group 17, except that chlorine (red) beats fluorine: the incoming electron finds the tiny 2p shell of F too crowded.` },
       { ex: { q: R`Arrange F, Cl, O and S in order of decreasing (most negative first) electron gain enthalpy.`,
         steps: [R`Values: Cl −349, F −328, S −200, O −141 kJ/mol. Halogens are more negative than chalcogens, and in each pair the period-3 element beats the small period-2 element.`], ans: R`Cl > F > S > O` } },
-      { check: { q: R`Which element has the most negative electron gain enthalpy?`, ans: R`Chlorine.` } }
+      { check: { q: R`Which element has the most negative electron gain enthalpy?`, ans: R`Chlorine.` } },
+      { derive: R`Why the electron gain enthalpy of chlorine is more negative than that of fluorine`, steps: [R`Down a group the added electron enters a larger shell, so it is attracted less: the trend is towards less negative values (Cl → Br → I).`, R`Fluorine breaks the trend. Its 2p shell is very small and already crowded with seven electrons, so an incoming electron feels strong repulsion. Part of the attraction is cancelled.`, R`Chlorine's 3p shell is larger and less crowded. The added electron is farther from the nucleus but suffers much less repulsion, so more energy is released overall: \(\Delta_{eg}H\) is −349 kJ/mol for Cl and −328 kJ/mol for F. The same effect makes O (−141) less negative than S (−200).`] },
+      { ex: { q: R`How much energy is released when 1.0 g of gaseous chlorine atoms becomes chloride ions? (Electron gain enthalpy of Cl = −349 kJ/mol.). How does this compare with the energy needed to ionise 1.0 g of sodium?`,
+        steps: [R`1.0 g Cl = 1/35.5 mol, so energy released \(= 349/35.5 = 9.8\) kJ.`, R`Ionising 1.0 g of Na needs 21.6 kJ. Even per mole, 496 kJ in exceeds 349 kJ out, so forming gaseous Na⁺ and Cl⁻ ions from atoms is uphill. NaCl is stable only because of the large lattice energy released when the ions pack into a crystal.`],
+        ans: R`9.8 kJ released; less than the energy needed to form the cation` } }
     ] },
 
     { h: R`Electronegativity`, t: [6], blocks: [
@@ -167,7 +226,11 @@ JEE.book('chemistry', 'periodicity', {
       { ex: { q: R`Using Pauling electronegativities (Na 0.9, H 2.1, Cl 3.0), predict the type of bond in NaCl and in HCl.`,
         steps: [R`NaCl: difference 2.1 (> 1.7): mainly ionic.`, R`HCl: difference 0.9: polar covalent, with the H end δ+.`], ans: R`NaCl ionic; HCl polar covalent` } },
       { adv: R`Other scales exist. Mulliken defined electronegativity as the average of the ionisation enthalpy and the electron affinity, \(\chi = \frac12(IE + EA)\), which links it to measurable energies: an atom that holds its own electrons tightly and also welcomes an extra one attracts bonding electrons strongly.` },
-      { check: { q: R`How is electronegativity different from electron gain enthalpy?`, ans: R`Electronegativity refers to a bonded atom attracting a shared pair (a relative number); electron gain enthalpy is a measurable energy for an isolated gaseous atom gaining an electron.` } }
+      { check: { q: R`How is electronegativity different from electron gain enthalpy?`, ans: R`Electronegativity refers to a bonded atom attracting a shared pair (a relative number); electron gain enthalpy is a measurable energy for an isolated gaseous atom gaining an electron.` } },
+      { derive: R`Electronegativity from ionisation and electron gain (Mulliken's idea)`, steps: [R`An atom that holds its own electrons tightly (high IE) and also attracts an extra electron strongly (large negative \(\Delta_{eg}H\)) will pull shared electrons towards itself.`, R`Mulliken therefore defined electronegativity as the average \(\chi_M = \dfrac{\text{IE} + \text{EA}}{2}\), where EA is the energy released on gaining an electron.`, R`This explains the trends: both IE and EA rise across a period and fall down a group, so electronegativity follows the same pattern, highest at F and lowest at Cs/Fr.`] },
+      { ex: { q: R`Arrange the bonds C–H, N–H, O–H and F–H in order of increasing polarity. (χ: H 2.1, C 2.5, N 3.0, O 3.5, F 4.0)`,
+        steps: [R`Differences: C–H 0.4, N–H 0.9, O–H 1.4, F–H 1.9.`, R`Polarity rises with the electronegativity difference.`],
+        ans: R`C–H < N–H < O–H < F–H` } }
     ] },
 
     { h: R`Periodicity of valence and oxidation states`, t: [5], blocks: [
@@ -177,7 +240,8 @@ JEE.book('chemistry', 'periodicity', {
         steps: [R`Al +3, O −2: Al₂O₃. Si +4, Cl −1: SiCl₄.`], ans: R`Al₂O₃; SiCl₄` } },
       { ex: { q: R`Predict the formulas of the highest oxide and the hydride of the element with Z = 15.`,
         steps: [R`Z = 15 is phosphorus, [Ne] 3s² 3p³: five valence electrons.`, R`Highest oxidation state +5 with oxygen; −3 with hydrogen.`], ans: R`P₄O₁₀ (empirically P₂O₅) and PH₃` } },
-      { check: { q: R`Why is the oxidation state of fluorine always −1 in compounds?`, ans: R`It is the most electronegative element and needs just one electron to complete its octet.` } }
+      { check: { q: R`Why is the oxidation state of fluorine always −1 in compounds?`, ans: R`It is the most electronegative element and needs just one electron to complete its octet.` } },
+      { derive: R`Valence from the group number`, steps: [R`For s- and p-block elements, the valence is either the number of valence electrons or eight minus that number.`, R`Groups 1, 2 and 13 lose their valence electrons: valence 1, 2, 3. Groups 15, 16 and 17 usually gain or share to reach an octet: valence 3, 2, 1 with hydrogen. Group 14 shares four.`, R`With oxygen, many p-block elements show the full group valence in their highest oxide: Cl₂O₇ (7), SO₃ (6), P₄O₁₀ (5), because oxygen is electronegative enough to pull all the valence electrons.`] }
     ] },
 
     { h: R`Chemical reactivity and metallic character`, t: [7], blocks: [
@@ -190,7 +254,17 @@ JEE.book('chemistry', 'periodicity', {
         steps: [R`Across period 3, the elements change from metals to non-metals, and their oxides change from basic to acidic.`], ans: R`Na₂O < MgO < Al₂O₃ < SiO₂ < P₄O₁₀ < SO₃ < Cl₂O₇` } },
       { ex: { q: R`Why does lithium resemble magnesium more than sodium in some properties?`,
         steps: [R`Moving right in the table makes atoms smaller and more charged per unit size; moving down makes them larger. Diagonal neighbours (Li and Mg) end up with similar size and charge density, hence similar polarising power.`], ans: R`Diagonal relationship: similar charge/radius ratio` } },
-      { check: { q: R`Is Al₂O₃ acidic or basic?`, ans: R`Amphoteric: it reacts with both acids and bases.` } }
+      { check: { q: R`Is Al₂O₃ acidic or basic?`, ans: R`Amphoteric: it reacts with both acids and bases.` } },
+      { fig: D.svg(430, 128, (function () {
+          var ox = ['Na₂O', 'MgO', 'Al₂O₃', 'SiO₂', 'P₄O₁₀', 'SO₃', 'Cl₂O₇'], ch = [['strongly', 'basic'], ['basic', ''], ['ampho-', 'teric'], ['weakly', 'acidic'], ['acidic', ''], ['strongly', 'acidic'], ['most', 'acidic']], cl = ['r', 'r', 'o', 'b', 'b', 'b', 'b'], out = [], i;
+          for (i = 0; i < 7; i++) { var x = 14 + i * 58; out.push(D.rect(x, 26, 54, 64, { color: cl[i], fill: 'soft', w: 1.2, r: 4 }), D.text(x + 27, 44, ox[i], { size: 12, color: cl[i], bold: true }), D.text(x + 27, 64, ch[i][0], { size: 9 }), D.text(x + 27, 76, ch[i][1], { size: 9 })); }
+          out.push(D.text(215, 14, 'oxides of period 3 (highest oxidation state)', { size: 11, color: 'k' }), D.arrow(30, 108, 400, 108, { color: 'm', w: 1.6, head: 7 }), D.text(215, 122, 'metallic character falls, acidic character rises →', { size: 10, color: 'm' }));
+          return out;
+        })(), 'Acid–base character of the period 3 oxides'), cap: R`Across period 3 the elements change from metals to non-metals, and their oxides change from ionic and basic (Na₂O + H₂O → 2NaOH) through amphoteric Al₂O₃ (dissolves in both acids and alkalis) to covalent and acidic (SO₃ + H₂O → H₂SO₄). The same pattern holds in every period.` },
+      { derive: R`Why oxides become more acidic across a period`, steps: [R`Across the period the electronegativity of the element E rises. In an E–O–H unit, a low-electronegativity metal lets the E–O bond break, releasing OH⁻: the oxide is basic.`, R`A high-electronegativity non-metal holds the oxygen firmly and pulls electron density from the O–H bond, which then breaks to release H⁺: the oxide is acidic.`, R`Elements of intermediate electronegativity (Al, Be, Zn) can break either bond depending on the partner, so their oxides are amphoteric.`] },
+      { ex: { q: R`Write equations to show that aluminium oxide is amphoteric.`,
+        steps: [R`With an acid it acts as a base: \(\text{Al}_2\text{O}_3 + 6\text{HCl} \rightarrow 2\text{AlCl}_3 + 3\text{H}_2\text{O}\).`, R`With an alkali it acts as an acid: \(\text{Al}_2\text{O}_3 + 2\text{NaOH} + 3\text{H}_2\text{O} \rightarrow 2\text{Na}[\text{Al(OH)}_4]\).`],
+        ans: R`it reacts with both HCl and NaOH, forming a salt and water (or an aluminate) in each case` } }
     ] }
   ],
   summary: [

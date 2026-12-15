@@ -35,7 +35,10 @@ JEE.book('chemistry', 'nitrogen-compounds', {
       { mistake: R`Using the alcohol definition. (CH₃)₃C–NH₂ is a <b>primary</b> amine (one group on N), even though the carbon is tertiary.` },
       { ex: { q: R`Classify each amine as 1°, 2° or 3°: (a) C₆H₅NHCH₃ (b) (CH₃)₃C–NH₂ (c) (C₂H₅)₃N (d) H₂N–CH₂–CH₂–NH₂.`,
         steps: [R`Count the carbon groups attached to N: (a) two (phenyl and methyl); (b) one (tert-butyl); (c) three; (d) one on each N.`], ans: R`(a) 2° (b) 1° (c) 3° (d) 1° (a diamine)` } },
-      { check: { q: R`Classify (CH₃)₂N–C₂H₅.`, ans: R`Tertiary amine (three carbon groups on N): N,N-dimethylethanamine.` } }
+      { check: { q: R`Classify (CH₃)₂N–C₂H₅.`, ans: R`Tertiary amine (three carbon groups on N): N,N-dimethylethanamine.` } },
+      { ex: { q: R`How many structural isomers of formula C₄H₁₁N are amines? Classify them.`,
+        steps: [R`<b>Primary (4):</b> butan-1-amine, butan-2-amine, 2-methylpropan-1-amine and 2-methylpropan-2-amine.`, R`<b>Secondary (3):</b> N-methylpropan-1-amine, N-methylpropan-2-amine and N-ethylethanamine. <b>Tertiary (1):</b> N,N-dimethylethanamine.`],
+        ans: R`8 amines: four 1°, three 2°, one 3°` } }
     ] },
 
     { h: R`Structure and IUPAC nomenclature`, t: [0], blocks: [
@@ -45,7 +48,8 @@ JEE.book('chemistry', 'nitrogen-compounds', {
       R`<b>Physical properties:</b> lower aliphatic amines are gases with a fishy smell. 1° and 2° amines form intermolecular H-bonds (weaker than in alcohols, since N is less electronegative than O), so their boiling points are higher than those of similar hydrocarbons but lower than alcohols. 3° amines cannot H-bond with each other. Order of bp for isomers: 1° > 2° > 3°. Lower amines are water-soluble. Aniline is a colourless liquid that darkens on standing in air (oxidation).`,
       { ex: { q: R`Give IUPAC names: (a) CH₃CH₂CH(NH₂)CH₃ (b) C₆H₅CH₂NH₂ (c) (CH₃)₂CHNH₂ (d) CH₃N(C₂H₅)₂.`,
         steps: [R`Find the longest chain carrying N; for 2° and 3° amines, the largest group on N is the parent and the others take the prefix N-.`], ans: R`(a) butan-2-amine (b) phenylmethanamine (benzylamine) (c) propan-2-amine (d) N-ethyl-N-methylethanamine` } },
-      { check: { q: R`Why does trimethylamine have a lower boiling point than propan-1-amine?`, ans: R`It has no N–H bond, so it cannot form intermolecular hydrogen bonds.` } }
+      { check: { q: R`Why does trimethylamine have a lower boiling point than propan-1-amine?`, ans: R`It has no N–H bond, so it cannot form intermolecular hydrogen bonds.` } },
+      { derive: R`Shape of the amino group and why simple amines cannot be resolved`, steps: [R`Nitrogen in an amine is sp³ hybridised: three σ bonds and one lone pair. The lone pair repels the bonding pairs more strongly than they repel each other, so the C–N–C angle in trimethylamine is about 108°, slightly less than the tetrahedral 109.5°.`, R`An amine with three different groups on N is chiral in principle, but the molecule rapidly turns inside out like an umbrella in the wind (<b>nitrogen inversion</b>), passing through a flat transition state. The barrier is only about 25 kJ/mol, so the two mirror forms interconvert millions of times a second and cannot be separated.`, R`In aniline the lone pair is partly delocalised into the ring, so the nitrogen is flatter (closer to sp²) and the C–N bond is shorter than in an alkylamine. A quaternary ammonium ion with four different groups has no lone pair and cannot invert, so it can be resolved.`] }
     ] },
 
     { h: R`Preparation: reduction of nitro compounds, nitriles and amides; ammonolysis`, t: [0], blocks: [
@@ -58,7 +62,14 @@ JEE.book('chemistry', 'nitrogen-compounds', {
       { mol: [['[O-][N+](=O)C1=CC=CC=C1', 'nitrobenzene'], ['NC1=CC=CC=C1', 'aniline']], w: 150, h: 110, cap: R`Sn/HCl or Fe/HCl (or catalytic hydrogenation) reduces nitrobenzene to aniline.` },
       { ex: { q: R`How is aniline made from benzene? Why can it not be made by heating chlorobenzene with ammonia?`,
         steps: [R`Nitrate benzene (conc. HNO₃ + conc. H₂SO₄) to nitrobenzene, then reduce with Sn/HCl (or Fe/HCl) and neutralise with NaOH.`, R`The C–Cl bond of chlorobenzene has partial double-bond character (resonance with the ring), so NH₃ cannot displace Cl under ordinary conditions.`], ans: R`Benzene → nitrobenzene → aniline; aryl halides resist nucleophilic substitution` } },
-      { check: { q: R`How can ethanamine be made from methyl bromide?`, ans: R`CH₃Br + KCN → CH₃CN; reduce with LiAlH₄ or H₂/Ni → CH₃CH₂NH₂ (ascent by one carbon).` } }
+      { check: { q: R`How can ethanamine be made from methyl bromide?`, ans: R`CH₃Br + KCN → CH₃CN; reduce with LiAlH₄ or H₂/Ni → CH₃CH₂NH₂ (ascent by one carbon).` } },
+      { derive: R`Electrons needed to reduce a nitro group`, steps: [R`Overall: \(\text{ArNO}_2 + 6[\text{H}] \rightarrow \text{ArNH}_2 + 2\text{H}_2\text{O}\). The oxidation state of N changes from +3 to −3, a gain of six electrons.`, R`With tin and HCl, each Sn gives two electrons (Sn → Sn²⁺), so 3 Sn are needed per nitro group. With iron, Fe → Fe²⁺ also gives two each.`, R`Iron with a little HCl is preferred industrially: the FeCl₂ formed is hydrolysed and regenerates HCl, so only a small amount of acid is needed to start the reaction.`] },
+      { ex: { q: R`What mass of tin is needed to reduce 12.3 g of nitrobenzene to aniline? (Sn = 118.7)`,
+        steps: [R`Nitrobenzene: M = 123, so 12.3 g = 0.100 mol. Six electrons per molecule means 0.600 mol of electrons.`, R`Each Sn supplies 2 electrons: 0.300 mol Sn = 0.300 × 118.7 = 35.6 g.`],
+        ans: R`about 35.6 g of tin` } },
+      { ex: { q: R`Convert bromomethane into ethanamine (a step-up in the carbon chain).`,
+        steps: [R`\(\text{CH}_3\text{Br} + \text{KCN} \rightarrow \text{CH}_3\text{CN} + \text{KBr}\) (nucleophilic substitution adds one carbon).`, R`\(\text{CH}_3\text{CN} \xrightarrow{\text{LiAlH}_4 \text{ or } \text{H}_2/\text{Ni}} \text{CH}_3\text{CH}_2\text{NH}_2\).`],
+        ans: R`via ethanenitrile and its reduction (one carbon added)` } }
     ] },
 
     { h: R`Hoffmann bromamide degradation`, t: [0], blocks: [
@@ -69,7 +80,11 @@ JEE.book('chemistry', 'nitrogen-compounds', {
       R`<b>What happens in the flask?</b> Br₂ and NaOH first replace an H on the amide nitrogen by Br (an N-bromoamide). The base removes the remaining N–H, and the alkyl group moves from carbon to nitrogen as Br⁻ leaves, giving an isocyanate R–N=C=O. Hydrolysis of the isocyanate releases CO₂ (trapped as carbonate) and leaves the amine. The carbon that is lost is the C=O carbon.`,
       { ex: { q: R`Identify the amine formed when propanamide is treated with Br₂ and NaOH.`,
         steps: [R`CH₃CH₂CONH₂ loses its C=O carbon: CH₃CH₂–NH₂.`], ans: R`Ethanamine (one carbon fewer)` } },
-      { check: { q: R`Which amide gives aniline in the Hoffmann bromamide reaction?`, ans: R`Benzamide, C₆H₅CONH₂.` } }
+      { check: { q: R`Which amide gives aniline in the Hoffmann bromamide reaction?`, ans: R`Benzamide, C₆H₅CONH₂.` } },
+      { derive: R`Mechanism of the Hoffmann bromamide degradation`, steps: [R`Base and bromine convert the amide into an N-bromoamide: \(\text{RCONH}_2 + \text{Br}_2 + \text{OH}^- \rightarrow \text{RCONHBr} + \text{Br}^- + \text{H}_2\text{O}\).`, R`OH⁻ removes the remaining N–H proton. The anion loses Br⁻, and at the same moment the group R moves from carbon to the electron-poor nitrogen, giving an <b>isocyanate</b> R–N=C=O. R moves with its bonding pair, so its configuration is kept.`, R`The isocyanate adds water and loses CO₂: \(\text{RNCO} + 2\text{OH}^- \rightarrow \text{RNH}_2 + \text{CO}_3^{2-}\). The carbonyl carbon leaves as carbonate, so the amine has one carbon less than the amide.`, R`Overall: \(\text{RCONH}_2 + \text{Br}_2 + 4\text{NaOH} \rightarrow \text{RNH}_2 + \text{Na}_2\text{CO}_3 + 2\text{NaBr} + 2\text{H}_2\text{O}\).`] },
+      { ex: { q: R`Show how ethanoic acid can be converted into methanamine.`,
+        steps: [R`\(\text{CH}_3\text{COOH} \xrightarrow{\text{SOCl}_2} \text{CH}_3\text{COCl} \xrightarrow{\text{NH}_3} \text{CH}_3\text{CONH}_2\).`, R`\(\text{CH}_3\text{CONH}_2 \xrightarrow{\text{Br}_2/\text{NaOH}} \text{CH}_3\text{NH}_2\) (one carbon removed).`],
+        ans: R`acid → acid chloride → amide → Hoffmann degradation` } }
     ] },
 
     { h: R`Gabriel phthalimide synthesis`, t: [0], blocks: [
@@ -78,7 +93,11 @@ JEE.book('chemistry', 'nitrogen-compounds', {
       R`<b>Limitation:</b> aromatic primary amines (aniline) cannot be made this way, because aryl halides do not undergo nucleophilic substitution with the phthalimide anion.`,
       { ex: { q: R`Which amine is obtained by Gabriel synthesis from benzyl chloride? Could you make p-toluidine (4-methylaniline) this way?`,
         steps: [R`Benzyl chloride, C₆H₅CH₂Cl, is an alkyl-type halide that reacts readily by SN2 with potassium phthalimide; hydrolysis gives C₆H₅CH₂NH₂.`, R`p-Toluidine needs N on the ring carbon, which would require an aryl halide (p-chlorotoluene), and aryl halides do not react.`], ans: R`Benzylamine; no` } },
-      { check: { q: R`Why is the Gabriel synthesis useful?`, ans: R`It gives pure primary amines without secondary or tertiary amines as by-products.` } }
+      { check: { q: R`Why is the Gabriel synthesis useful?`, ans: R`It gives pure primary amines without secondary or tertiary amines as by-products.` } },
+      { derive: R`Why Gabriel synthesis gives pure primary amines`, steps: [R`The N–H of phthalimide is flanked by two C=O groups. Its conjugate base is stabilised by resonance over both carbonyl oxygens, so the N–H is acidic (pKa about 8.3) and ethanolic KOH converts it fully to potassium phthalimide.`, R`The phthalimide anion attacks a primary alkyl halide by S<sub>N</sub>2, giving N-alkylphthalimide. This nitrogen now has no hydrogen left, so it cannot be alkylated a second time: there is no route to 2° or 3° amines or quaternary salts.`, R`Hydrolysis (or hydrazine) releases \(\text{RNH}_2\) and phthalic acid (or phthalhydrazide). Aryl halides do not undergo S<sub>N</sub>2, so arylamines such as aniline cannot be made this way.`] },
+      { ex: { q: R`Which of these amines can be made by Gabriel synthesis: (a) propan-1-amine (b) N-methylethanamine (c) aniline (d) 2-methylpropan-2-amine?`,
+        steps: [R`Only 1° amines from halides that undergo S<sub>N</sub>2 qualify.`, R`(a) Yes, from 1-bromopropane. (b) No, it is 2°. (c) No, aryl halides do not react. (d) No: tert-butyl bromide is too hindered for S<sub>N</sub>2 and eliminates instead.`],
+        ans: R`only (a)` } }
     ] },
 
     { h: R`Basic character of amines`, t: [1], blocks: [
@@ -95,7 +114,12 @@ JEE.book('chemistry', 'nitrogen-compounds', {
         steps: [R`In aniline the nitrogen lone pair is delocalised into the benzene ring (five resonance structures), so it is less available to accept a proton.`, R`Protonation destroys this resonance: the anilinium ion has only two Kekulé structures. In cyclohexylamine there is no ring to share the lone pair, and the alkyl group is electron-releasing.`], ans: R`Resonance makes the lone pair of aniline less available` } },
       { ex: { q: R`Arrange in increasing basic strength: p-nitroaniline, aniline, p-toluidine.`,
         steps: [R`–NO₂ withdraws electrons (−R, −I), pulling the lone pair further away; –CH₃ pushes electrons (+I, hyperconjugation) onto the ring and nitrogen.`], ans: R`p-nitroaniline < aniline < p-toluidine (pKb 13.0, 9.38, 8.92)` } },
-      { check: { q: R`Arrange in increasing basicity in water: aniline, NH₃, CH₃NH₂, (CH₃)₂NH.`, ans: R`Aniline < NH₃ < CH₃NH₂ < (CH₃)₂NH.` } }
+      { check: { q: R`Arrange in increasing basicity in water: aniline, NH₃, CH₃NH₂, (CH₃)₂NH.`, ans: R`Aniline < NH₃ < CH₃NH₂ < (CH₃)₂NH.` } },
+      { derive: R`pKb, the pKa of the conjugate acid, and pH`, steps: [R`For \(\text{RNH}_2 + \text{H}_2\text{O} \rightleftharpoons \text{RNH}_3^+ + \text{OH}^-\): \(K_b = \dfrac{[\text{RNH}_3^+][\text{OH}^-]}{[\text{RNH}_2]}\). A larger \(K_b\) (smaller pKb) means a stronger base.`, R`For the conjugate acid \(\text{RNH}_3^+ \rightleftharpoons \text{RNH}_2 + \text{H}^+\), multiplying the two constants gives \(K_aK_b = [\text{H}^+][\text{OH}^-] = K_w\), so \(\text{p}K_a + \text{p}K_b = 14\) at 298 K.`, R`For a weak base of concentration C with small ionisation: \([\text{OH}^-] = \sqrt{K_bC}\), so \(\text{pOH} = \tfrac{1}{2}(\text{p}K_b - \log C)\) and pH = 14 − pOH.`] },
+      { derive: R`The basicity order of ethylamines in water`, steps: [R`<b>Inductive effect:</b> alkyl groups push electron density onto N, so in the gas phase basicity rises steadily: 3° > 2° > 1° > NH₃.`, R`<b>Solvation:</b> in water the ammonium ion is stabilised by hydrogen bonds from its N–H hydrogens. RNH₃⁺ has three, R₂NH₂⁺ two, R₃NH⁺ only one, so solvation favours 1° > 2° > 3°.`, R`<b>Steric hindrance</b> to approach of water and of H⁺ grows with the number and size of groups.`, R`The balance gives, for ethyl groups, \((\text{C}_2\text{H}_5)_2\text{NH} > (\text{C}_2\text{H}_5)_3\text{N} > \text{C}_2\text{H}_5\text{NH}_2 > \text{NH}_3\), and for the smaller methyl groups \((\text{CH}_3)_2\text{NH} > \text{CH}_3\text{NH}_2 > (\text{CH}_3)_3\text{N} > \text{NH}_3\).`] },
+      { ex: { q: R`The pKb of aniline is 9.38. Find the pKa of the anilinium ion, and the pH of a 0.010 M aniline solution.`,
+        steps: [R`pKa = 14 − 9.38 = 4.62.`, R`\(\text{pOH} = \tfrac{1}{2}(9.38 - \log 0.010) = \tfrac{1}{2}(9.38 + 2) = 5.69\), so pH = 14 − 5.69 = 8.31.`],
+        ans: R`pKa = 4.62; pH ≈ 8.3` } }
     ] },
 
     { h: R`Alkylation and acylation`, t: [0], blocks: [
@@ -110,7 +134,11 @@ JEE.book('chemistry', 'nitrogen-compounds', {
         steps: [R`Protect: acetylate with (CH₃CO)₂O to acetanilide; –NHCOCH₃ is a milder o,p-director and its bulk favours para.`, R`Brominate (Br₂ in acetic acid) to p-bromoacetanilide.`, R`Deprotect: hydrolyse with aqueous acid or alkali.`], ans: R`Aniline → acetanilide → p-bromoacetanilide → p-bromoaniline` } },
       { ex: { q: R`What is the product of aniline with excess methyl iodide?`,
         steps: [R`Each CH₃I alkylates the nitrogen in turn until no N–H remains, then a fourth group gives the quaternary salt.`], ans: R`N,N,N-trimethylanilinium iodide, C₆H₅N(CH₃)₃⁺I⁻` } },
-      { check: { q: R`Why does nitration of aniline give a lot of meta product?`, ans: R`In the acidic nitrating mixture aniline is protonated to anilinium (–NH₃⁺), which is meta-directing.` } }
+      { check: { q: R`Why does nitration of aniline give a lot of meta product?`, ans: R`In the acidic nitrating mixture aniline is protonated to anilinium (–NH₃⁺), which is meta-directing.` } },
+      { derive: R`Why acetylation tames the amino group`, steps: [R`In aniline the lone pair on N is delocalised into the ring, making the ortho and para positions so electron-rich that bromine water substitutes all three at once, and nitric acid oxidises the ring.`, R`In acetanilide (C₆H₅NHCOCH₃) the same lone pair is also delocalised into the C=O of the acetyl group. Less of it is available to the ring, so the group is only moderately activating and still ortho/para directing.`, R`The bulky acetamido group also blocks the ortho positions, so mono-substitution at the para position dominates. Afterwards the acetyl group is removed by acid or alkaline hydrolysis.`] },
+      { ex: { q: R`Show how p-nitroaniline is made from aniline. Why is direct nitration of aniline unsuitable?`,
+        steps: [R`Direct nitration: the strongly acidic nitrating mixture protonates aniline to anilinium (−NH₃⁺, meta directing), and oxidation also occurs. A mixture rich in the meta product (about 47 %) and tars results.`, R`Route: aniline \(\xrightarrow{(\text{CH}_3\text{CO})_2\text{O}}\) acetanilide \(\xrightarrow{\text{HNO}_3/\text{H}_2\text{SO}_4,\ 288\text{ K}}\) p-nitroacetanilide \(\xrightarrow{\text{H}^+/\text{H}_2\text{O},\ \Delta}\) p-nitroaniline.`],
+        ans: R`protect by acetylation, nitrate, then hydrolyse` } }
     ] },
 
     { h: R`Carbylamine reaction`, t: [2], blocks: [
@@ -120,7 +148,8 @@ JEE.book('chemistry', 'nitrogen-compounds', {
       { ex: { q: R`Four amines have the formula C₃H₉N. Which of them give the carbylamine test?`,
         steps: [R`Isomers: propan-1-amine and propan-2-amine (1°), N-methylethanamine (2°) and N,N-dimethylmethanamine (3°).`, R`Only 1° amines, with two N–H bonds, can form isocyanides.`], ans: R`Propan-1-amine and propan-2-amine` } },
       R`Isocyanides are isomers of nitriles: in R–N≡C the alkyl group is bonded to nitrogen, while in a nitrile R–C≡N it is bonded to carbon. Their smell is so strong and unpleasant that the test is done in a fume cupboard with tiny amounts.`,
-      { check: { q: R`Which type of amine gives the carbylamine test?`, ans: R`Primary amines only.` } }
+      { check: { q: R`Which type of amine gives the carbylamine test?`, ans: R`Primary amines only.` } },
+      { derive: R`How the carbylamine reaction works`, steps: [R`Alcoholic KOH removes HCl from chloroform to give dichlorocarbene: \(\text{CHCl}_3 + \text{OH}^- \rightarrow {:}\text{CCl}_2 + \text{H}_2\text{O} + \text{Cl}^-\).`, R`The amine nitrogen attacks the electron-poor carbene carbon. Two molecules of HCl are then removed by the base, using both N–H hydrogens.`, R`Overall: \(\text{RNH}_2 + \text{CHCl}_3 + 3\text{KOH} \rightarrow \text{R–N}{\equiv}\text{C} + 3\text{KCl} + 3\text{H}_2\text{O}\). The need for two hydrogens on N is why only primary amines (aliphatic or aromatic) give the foul-smelling isocyanide.`] }
     ] },
 
     { h: R`Reaction with nitrous acid`, t: [2], blocks: [
@@ -133,7 +162,11 @@ JEE.book('chemistry', 'nitrogen-compounds', {
         [R`3° aromatic (N,N-dimethylaniline)`, R`ring nitrosation at para: p-nitroso-N,N-dimethylaniline`, R`green crystals`]] } },
       { ex: { q: R`A compound C₂H₇N reacts with nitrous acid with brisk effervescence and gives a compound C₂H₆O. Identify both.`,
         steps: [R`Evolution of N₂ with HNO₂ is the sign of a 1° aliphatic amine; the diazonium ion breaks down to an alcohol.`], ans: R`Ethanamine, C₂H₅NH₂, giving ethanol` } },
-      { check: { q: R`What is observed when ethanamine is treated with NaNO₂ and HCl?`, ans: R`Brisk effervescence of nitrogen gas (ethanol also forms).` } }
+      { check: { q: R`What is observed when ethanamine is treated with NaNO₂ and HCl?`, ans: R`Brisk effervescence of nitrogen gas (ethanol also forms).` } },
+      { derive: R`The real reagent in nitrous acid reactions`, steps: [R`Nitrous acid is unstable, so it is made in the flask: \(\text{NaNO}_2 + \text{HCl} \rightarrow \text{HNO}_2 + \text{NaCl}\).`, R`In acid it is protonated and loses water: \(\text{HNO}_2 + \text{H}^+ \rightleftharpoons \text{H}_2\text{O–NO}^+ \rightarrow \text{NO}^+ + \text{H}_2\text{O}\). The <b>nitrosonium ion</b> NO⁺ is the electrophile.`, R`It attacks the lone pair of the amine N. A 1° amine goes on to a diazonium ion (which, if aliphatic, loses N₂ at once); a 2° amine stops at the yellow N-nitrosamine because it has no second H to lose; a 3° aliphatic amine just forms a salt.`] },
+      { ex: { q: R`What volume of N₂ at STP is evolved when 4.5 g of ethanamine reacts completely with nitrous acid? (C₂H₅NH₂ = 45)`,
+        steps: [R`\(\text{C}_2\text{H}_5\text{NH}_2 + \text{HNO}_2 \rightarrow \text{C}_2\text{H}_5\text{OH} + \text{N}_2 + \text{H}_2\text{O}\): one mole of N₂ per mole of amine.`, R`4.5 g = 0.10 mol, so 0.10 mol N₂ = 0.10 × 22.4 = 2.24 L at STP.`],
+        ans: R`2.24 L (this is the basis of the Van Slyke estimation of –NH₂ groups)` } }
     ] },
 
     { h: R`Hinsberg test and other distinguishing tests`, t: [2], blocks: [
@@ -146,7 +179,11 @@ JEE.book('chemistry', 'nitrogen-compounds', {
       { points: [R`<b>Carbylamine test:</b> only 1° amines (foul-smelling isocyanide).`, R`<b>Nitrous acid test:</b> 1° aliphatic → N₂ gas; 1° aromatic → diazonium salt (gives orange dye with β-naphthol); 2° → yellow oily nitrosamine; 3° → no gas.`, R`<b>Azo dye test</b> for aromatic 1° amines: diazotise and couple with alkaline β-naphthol → orange-red dye.`] },
       { ex: { q: R`How would you distinguish (a) methanamine from N-methylmethanamine (b) aniline from N-methylaniline?`,
         steps: [R`(a) Carbylamine test: only methanamine (1°) gives the foul isocyanide smell. Hinsberg: methanamine's sulphonamide dissolves in KOH; dimethylamine's does not.`, R`(b) Carbylamine test again (aniline gives phenyl isocyanide); or diazotise and add β-naphthol: only aniline gives an orange dye.`], ans: R`Carbylamine or Hinsberg tests` } },
-      { check: { q: R`An amine reacts with Hinsberg's reagent to give a product insoluble in KOH. What is it?`, ans: R`A secondary amine.` } }
+      { check: { q: R`An amine reacts with Hinsberg's reagent to give a product insoluble in KOH. What is it?`, ans: R`A secondary amine.` } },
+      { derive: R`Why the Hinsberg test separates the three classes`, steps: [R`Benzenesulfonyl chloride reacts with any N–H: \(\text{C}_6\text{H}_5\text{SO}_2\text{Cl} + \text{RNH}_2 \rightarrow \text{C}_6\text{H}_5\text{SO}_2\text{NHR} + \text{HCl}\).`, R`In the product from a 1° amine, the remaining N–H sits next to the strongly electron-withdrawing SO₂ group, whose conjugate base is resonance-stabilised. It is acidic enough to dissolve in aqueous KOH.`, R`A 2° amine gives \(\text{C}_6\text{H}_5\text{SO}_2\text{NR}_2\), which has no N–H, so it is neutral and insoluble in alkali. A 3° amine has no N–H and does not react at all.`] },
+      { ex: { q: R`Three unlabelled bottles contain propan-1-amine, N-methylethanamine and N,N-dimethylmethanamine (all C₃H₉N). How would Hinsberg's reagent identify them?`,
+        steps: [R`Shake each with C₆H₅SO₂Cl and aqueous KOH.`, R`Propan-1-amine (1°): forms a sulfonamide that dissolves in KOH (clear solution, precipitate on acidifying). N-methylethanamine (2°): insoluble sulfonamide precipitates. Trimethylamine (3°): no reaction; the amine dissolves when the mixture is acidified.`],
+        ans: R`soluble product = 1°, insoluble product = 2°, no reaction = 3°` } }
     ] },
 
     { h: R`Diazonium salts: preparation and importance`, t: [3], blocks: [
@@ -156,7 +193,11 @@ JEE.book('chemistry', 'nitrogen-compounds', {
       { ex: { q: R`What volume of N₂ (STP) is released when 0.1 mol of benzenediazonium chloride is warmed with water? What is the organic product?`,
         steps: [R`C₆H₅N₂⁺Cl⁻ + H₂O → C₆H₅OH + N₂ + HCl; 0.1 mol N₂ × 22.4 L.`], ans: R`2.24 L N₂; phenol` } },
       { mistake: R`Writing a diazonium salt for an aliphatic amine as a stable product. Alkanediazonium ions lose N₂ instantly to give a carbocation, which forms a mixture of alcohol, alkene and halide; only arenediazonium salts are stable enough to use.` },
-      { check: { q: R`Why is diazotisation carried out at 273–278 K?`, ans: R`Diazonium salts decompose at higher temperatures (to phenol and N₂).` } }
+      { check: { q: R`Why is diazotisation carried out at 273–278 K?`, ans: R`Diazonium salts decompose at higher temperatures (to phenol and N₂).` } },
+      { derive: R`Mechanism of diazotisation, and why it needs 273–278 K`, steps: [R`NO⁺ (from NaNO₂ and HCl) attacks the nitrogen of the arylamine: \(\text{ArNH}_2 + \text{NO}^+ \rightarrow \text{ArNH}_2\text{–NO}^+ \rightarrow \text{ArNH–N=O} + \text{H}^+\).`, R`The N-nitrosamine tautomerises to Ar–N=N–OH, which is protonated and loses water to give the diazonium ion \(\text{Ar–N}^+{\equiv}\text{N}\).`, R`The aryl diazonium ion is stabilised by delocalisation of the ring π electrons into the N≡N group, but only modestly: above about 278 K it decomposes, giving N₂ and a phenol. Ice-cold conditions keep it intact long enough to use. Alkyl diazonium ions have no such stabilisation and lose N₂ instantly even in the cold.`] },
+      { ex: { q: R`What mass of sodium nitrite is needed to diazotise 9.3 g of aniline? (NaNO₂ = 69)`,
+        steps: [R`\(\text{C}_6\text{H}_5\text{NH}_2 + \text{NaNO}_2 + 2\text{HCl} \rightarrow \text{C}_6\text{H}_5\text{N}_2^+\text{Cl}^- + \text{NaCl} + 2\text{H}_2\text{O}\): 1 mol NaNO₂ per mol of aniline.`, R`Aniline (M = 93): 9.3 g = 0.10 mol, so 0.10 mol × 69 = 6.9 g NaNO₂.`],
+        ans: R`6.9 g` } }
     ] },
 
     { h: R`Sandmeyer and related replacement reactions`, t: [3], blocks: [
@@ -175,7 +216,11 @@ JEE.book('chemistry', 'nitrogen-compounds', {
         steps: [R`First diazotise: NaNO₂ + HCl at 273–278 K gives C₆H₅N₂⁺Cl⁻.`, R`Then (a) warm with water; (b) Cu₂Cl₂/HCl; (c) KI; (d) H₃PO₂.`], ans: R`Each is one step from benzenediazonium chloride` } },
       { ex: { q: R`Make 1,3,5-tribromobenzene from aniline.`,
         steps: [R`Bromine water gives 2,4,6-tribromoaniline (the –NH₂ directs Br to both ortho positions and the para position).`, R`Diazotise, then remove the –N₂⁺ group with H₃PO₂. The three Br atoms are left meta to each other.`], ans: R`Aniline → 2,4,6-tribromoaniline → diazonium salt → 1,3,5-tribromobenzene` } },
-      { check: { q: R`How is benzonitrile made from aniline?`, ans: R`Diazotise (NaNO₂/HCl, 273–278 K), then treat with CuCN/KCN (Sandmeyer).` } }
+      { check: { q: R`How is benzonitrile made from aniline?`, ans: R`Diazotise (NaNO₂/HCl, 273–278 K), then treat with CuCN/KCN (Sandmeyer).` } },
+      { ex: { q: R`Convert aniline into benzoic acid.`,
+        steps: [R`Diazotise: \(\text{C}_6\text{H}_5\text{NH}_2 \xrightarrow{\text{NaNO}_2/\text{HCl},\ 273\text{ K}} \text{C}_6\text{H}_5\text{N}_2^+\text{Cl}^-\).`, R`Sandmeyer with CuCN/KCN gives benzonitrile, C₆H₅CN. Acid hydrolysis converts –CN into –COOH: benzoic acid.`],
+        ans: R`aniline → diazonium → benzonitrile → benzoic acid` } },
+      R`Replacing the diazonium group is the main reason diazonium salts are so useful in synthesis. It lets you put groups such as F, I, CN and OH onto a ring in positions that direct substitution cannot reach, and it lets you use the strongly directing –NH₂ group to place other substituents, then remove the –NH₂ itself (with H₃PO₂) once it has done its job.`
     ] },
 
     { h: R`Azo coupling reactions`, t: [3], blocks: [
@@ -185,7 +230,11 @@ JEE.book('chemistry', 'nitrogen-compounds', {
       R`Methyl orange (an acid–base indicator) is an azo dye made by coupling diazotised sulphanilic acid with N,N-dimethylaniline.`,
       { ex: { q: R`Why is coupling with phenol done in mildly alkaline solution, but with aniline in mildly acidic solution?`,
         steps: [R`In alkali, phenol becomes phenoxide (–O⁻), a far stronger activator, so the weak diazonium electrophile attacks it easily. Too much alkali would convert the diazonium ion into an unreactive diazotate.`, R`For aniline, mild acid keeps the diazonium ion intact, while the solution is not acidic enough to protonate all the aniline (anilinium would be deactivated).`], ans: R`Each pH maximises the activated form of the partner while keeping the diazonium ion stable` } },
-      { check: { q: R`What is the colour of the product of benzenediazonium chloride with phenol?`, ans: R`Orange (p-hydroxyazobenzene).` } }
+      { check: { q: R`What is the colour of the product of benzenediazonium chloride with phenol?`, ans: R`Orange (p-hydroxyazobenzene).` } },
+      { derive: R`Why coupling needs an activated ring and goes to the para position`, steps: [R`The diazonium ion is a weak electrophile: the positive charge is spread over the ring and both nitrogens. It can attack only rings made very electron-rich by –OH (as phenoxide) or –NR₂/–NH₂.`, R`Like other electrophiles it attacks the ortho and para positions of these groups. The large diazonium ion prefers the less hindered para position; if para is blocked, coupling occurs ortho.`, R`The product Ar–N=N–Ar′ has a long conjugated system through both rings and the N=N bridge. It absorbs visible light strongly, which is why azo compounds are intensely coloured dyes.`] },
+      { ex: { q: R`Write the product of benzenediazonium chloride with (a) phenol in NaOH (b) aniline in mild acid, and give their colours.`,
+        steps: [R`(a) p-Hydroxyazobenzene, HO–C₆H₄–N=N–C₆H₅: orange.`, R`(b) p-Aminoazobenzene, H₂N–C₆H₄–N=N–C₆H₅: yellow ("aniline yellow").`],
+        ans: R`(a) orange p-hydroxyazobenzene (b) yellow p-aminoazobenzene` } }
     ] }
   ],
   summary: [

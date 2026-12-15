@@ -91,7 +91,11 @@ JEE.book('physics', 'em-waves', {
       { fig: figBcap, cap: R`The magnetic field between the plates rises linearly up to the edge of the plates, then falls off as 1/r. It is exactly the pattern around a thick wire carrying the same current.` },
       { ex: { q: R`A capacitor with circular plates of radius 6 cm is charged by a current of 0.15 A. Find the magnetic field 3 cm from the axis, between the plates.`,
         steps: [R`\(B = \dfrac{\mu_0ir}{2\pi R^2} = \dfrac{2\times10^{-7}\times0.15\times0.03}{0.0036}\).`], ans: R`2.5 × 10⁻⁷ T (half the value at the edge, 5 × 10⁻⁷ T)` } },
-      { check: { q: R`Is there a displacement current between the plates of a capacitor connected to a steady DC supply after it is fully charged?`, ans: R`No: the field is no longer changing, so \(d\Phi_E/dt = 0\).` } }
+      { check: { q: R`Is there a displacement current between the plates of a capacitor connected to a steady DC supply after it is fully charged?`, ans: R`No: the field is no longer changing, so \(d\Phi_E/dt = 0\).` } },
+      { derive: R`Why Ampère's law must be corrected (charge conservation)`, steps: [R`Take a closed surface S surrounding one plate of a charging capacitor. Current I flows in through the wire, and none flows out through the gap, so the charge inside grows: \(I = \dfrac{dQ}{dt}\).`, R`Gauss's law for the same closed surface gives \(\Phi_E = Q/\varepsilon_0\), so \(\dfrac{dQ}{dt} = \varepsilon_0\dfrac{d\Phi_E}{dt}\).`, R`So \(I - \varepsilon_0\dfrac{d\Phi_E}{dt} = 0\) through any closed surface: the quantity \(I + \varepsilon_0\,d\Phi_E/dt\) (with flux counted outward) is conserved, flowing continuously through wire and gap alike. Ampère's law stays consistent only if this total, \(I + I_d\) with \(I_d = \varepsilon_0\,d\Phi_E/dt\), appears on the right-hand side.`] },
+      { ex: { q: R`A 1.0 μF capacitor is connected to an AC source of 100 V (peak) at 50 Hz. Find the peak displacement current between its plates.`,
+        steps: [R`\(V = V_0\sin\omega t\), so \(Q = CV_0\sin\omega t\) and \(I_d = I = \dfrac{dQ}{dt} = CV_0\omega\cos\omega t\).`, R`Peak: \(I_d = CV_0\omega = 1.0 \times 10^{-6} \times 100 \times 2\pi \times 50 = 3.14 \times 10^{-2}\) A.`],
+        ans: R`about 31 mA` } }
     ] },
 
     { h: R`Sources of electromagnetic waves`, t: [1], blocks: [
@@ -102,7 +106,20 @@ JEE.book('physics', 'em-waves', {
       R`To radiate well, an antenna must be comparable in size to the wavelength. That is why a radio station at 1 MHz (λ = 300 m) needs a tall mast, while a mobile phone at about 2 GHz (λ = 15 cm) fits its antenna inside the case. Visible light (λ about 500 nm) is radiated by atoms, which are themselves tiny oscillators.`,
       { fig: figHertz, cap: R`Hertz made sparks jump across a gap in an oscillating circuit; tiny sparks then appeared across the gap of a separate detector loop, proving the waves had crossed the room.` },
       R`In 1887 Heinrich Hertz produced and detected EM waves (about 6 m wavelength) in the laboratory, showing that they reflect, refract and interfere just like light. In 1895 Jagadish Chandra Bose produced much shorter waves (5 mm to 25 mm), and Marconi soon sent radio signals across the Atlantic.`,
-      { check: { q: R`Does an electron moving in a straight line at constant velocity radiate EM waves?`, ans: R`No: only accelerated charges radiate.` } }
+      { check: { q: R`Does an electron moving in a straight line at constant velocity radiate EM waves?`, ans: R`No: only accelerated charges radiate.` } },
+      { fig: D.svg(360, 230, (function () {
+          var cx = 180, cy = 118, pts = [], k;
+          for (k = 0; k <= 200; k++) { var t = 2 * Math.PI * k / 200, r = 95 * Math.pow(Math.sin(t), 2); pts.push([cx + r * Math.sin(t), cy - r * Math.cos(t)]); }
+          return [D.poly(pts, { closed: true, color: 'c', fill: 'soft', w: 1.6 }),
+            D.line(cx, cy - 34, cx, cy + 34, { color: 'k', w: 3 }), D.text(cx + 10, cy - 30, '+q', { size: 11, color: 'r', anchor: 'start' }), D.text(cx + 10, cy + 34, '−q', { size: 11, color: 'b', anchor: 'start' }),
+            D.arrow(cx + 100, cy, cx + 150, cy, { color: 'g', w: 1.6, head: 7 }), D.arrow(cx - 100, cy, cx - 150, cy, { color: 'g', w: 1.6, head: 7 }),
+            D.text(cx, 16, 'no radiation along the axis', { size: 11, color: 'm' }), D.text(cx + 125, cy - 12, 'strongest', { size: 11, color: 'g' }), D.text(cx + 125, cy + 20, 'broadside', { size: 11, color: 'g' }),
+            D.text(cx, cy + 108, 'intensity ∝ sin²θ (θ from the antenna axis)', { size: 11, color: 'c' })];
+        })(), 'Radiation pattern of an oscillating dipole'), cap: R`An oscillating dipole antenna (charges surging up and down a rod) radiates most strongly at right angles to the rod and not at all along it. The distance from the centre to the shaded curve shows the relative intensity in each direction. This is why a TV or radio mast is vertical: it sends its signal sideways towards the horizon, not up into the sky.` },
+      { derive: R`Why only accelerated charges radiate`, steps: [R`A charge at rest has a static electric field and no magnetic field: nothing changes, so nothing propagates.`, R`A charge moving at steady velocity carries its fields along with it, unchanged in shape. Viewed from a frame moving with it, it is at rest, so it cannot radiate in that frame or (since radiation is a physical event) in any other.`, R`When a charge accelerates, the field far away does not "know" yet and still points to where the charge would have been. A kink forms in the field lines and travels outward at speed c: that kink is the electromagnetic wave. An oscillating charge accelerates all the time and sends out a continuous wave at its own frequency.`] },
+      { ex: { q: R`What length should a half-wave dipole antenna have to receive an FM station broadcasting at 100 MHz?`,
+        steps: [R`\(\lambda = c/f = 3 \times 10^{8}/10^{8} = 3.0\) m.`, R`A half-wave dipole is \(\lambda/2\) long: 1.5 m.`],
+        ans: R`1.5 m` } }
     ] },
 
     { h: R`Characteristics of electromagnetic waves`, t: [1], blocks: [
@@ -134,7 +151,22 @@ JEE.book('physics', 'em-waves', {
       { ex: { q: R`Sunlight reaching the Earth has an intensity of about 1360 W/m². Find the peak electric field and the radiation pressure on a black surface.`,
         steps: [R`\(E_0 = \sqrt{\dfrac{2I}{c\varepsilon_0}} = \sqrt{\dfrac{2\times1360}{3\times10^8\times8.85\times10^{-12}}}\).`, R`\(p = I/c = 1360/(3\times10^8)\).`], ans: R`E₀ ≈ 1.0 × 10³ V/m; pressure ≈ 4.5 × 10⁻⁶ Pa (tiny)` } },
       { tip: R`Energy questions often hide the equal sharing: the average electric and magnetic energy densities are each \(\frac14\varepsilon_0E_0^2\), and together they make \(\frac12\varepsilon_0E_0^2\). Intensity is always energy density × c.` },
-      { check: { q: R`In an EM wave, which carries more energy: the electric field or the magnetic field?`, ans: R`Neither: they carry equal shares.` } }
+      { check: { q: R`In an EM wave, which carries more energy: the electric field or the magnetic field?`, ans: R`Neither: they carry equal shares.` } },
+      { derive: R`Energy density and intensity of an EM wave`, steps: [R`The energy stored per unit volume in the fields is \(u = \tfrac{1}{2}\varepsilon_0E^2 + \dfrac{B^2}{2\mu_0}\).`, R`For a wave, \(B = E/c\) and \(c^2 = 1/\mu_0\varepsilon_0\), so \(\dfrac{B^2}{2\mu_0} = \dfrac{E^2}{2\mu_0c^2} = \tfrac{1}{2}\varepsilon_0E^2\). The electric and magnetic fields carry <b>equal</b> shares of the energy, so \(u = \varepsilon_0E^2\).`, R`With \(E = E_0\sin(kx - \omega t)\), the average of \(\sin^2\) is ½, so \(\bar u = \tfrac{1}{2}\varepsilon_0E_0^2\).`, R`All this energy moves at speed c, so the energy crossing unit area per second is \(I = \bar u\,c = \tfrac{1}{2}c\,\varepsilon_0E_0^2 = \dfrac{cB_0^2}{2\mu_0}\).`] },
+      { fig: D.plot({ w: 440, h: 210, x: [0, 2.6], y: [0, 1.25], xlabel: 'x', ylabel: 'energy density', mathLabels: false,
+          xticks: [[0.5, 'λ/2'], [1, 'λ'], [1.5, '3λ/2']], yticks: [[1, 'ε₀E₀²'], [0.5, '½ε₀E₀²']],
+          fns: [{ f: function (x) { return Math.pow(Math.sin(2 * Math.PI * x), 2); }, from: 0, to: 2, color: 'p', w: 2 },
+            { f: function (x) { return 0.5 * Math.pow(Math.sin(2 * Math.PI * x), 2); }, from: 0, to: 2, color: 'c', w: 1.4, dash: '5 4' },
+            { f: function () { return 0.5; }, from: 0, to: 2, color: 'k', w: 1, dash: '2 3' }],
+          texts: [{ x: 0.25, y: 1.12, s: 'total u', size: 11, color: 'p' }, { x: 2.05, y: 0.56, s: 'average', size: 10, color: 'k', anchor: 'start' }, { x: 2.05, y: 0.22, s: 'dashed: E share', size: 10, color: 'c', anchor: 'start' }, { x: 2.05, y: 0.1, s: '= B share', size: 10, color: 'c', anchor: 'start' }],
+          label: 'Energy density along a plane EM wave' }), cap: R`At an instant, the energy density along the wave rises and falls twice per wavelength, because it depends on E². The electric and magnetic shares (dashed) are always equal, and the average over a wavelength is ½ε₀E₀². Multiplying the average by c gives the intensity.` },
+      { derive: R`Momentum and radiation pressure`, steps: [R`An EM wave carrying energy U also carries momentum \(p = U/c\) in its direction of travel.`, R`If the wave is completely absorbed by a surface, it gives up all its momentum: in time t, through area A, \(U = IAt\), so the force is \(F = \dfrac{p}{t} = \dfrac{IA}{c}\) and the pressure is \(P = \dfrac{I}{c}\).`, R`If the wave is completely reflected, its momentum is reversed, so the change is twice as large: \(P = \dfrac{2I}{c}\). For partial reflection with reflectivity r: \(P = (1 + r)\dfrac{I}{c}\).`] },
+      { ex: { q: R`An EM wave has electric-field amplitude 100 V/m. Find its average energy density, its intensity, and the amplitude of its magnetic field.`,
+        steps: [R`\(\bar u = \tfrac{1}{2}\varepsilon_0E_0^2 = 0.5 \times 8.85 \times 10^{-12} \times 10^{4} = 4.4 \times 10^{-8}\) J/m³.`, R`\(I = \bar u\,c = 4.4 \times 10^{-8} \times 3 \times 10^{8} = 13\) W/m². \(B_0 = E_0/c = 3.3 \times 10^{-7}\) T.`],
+        ans: R`4.4 × 10⁻⁸ J/m³; 13 W/m²; 3.3 × 10⁻⁷ T` } },
+      { ex: { q: R`A laser pulse carrying 1.0 J of energy is completely absorbed by a small mirror-less target. How much momentum does it deliver? How fast would a 1.0 g target move afterwards?`,
+        steps: [R`\(p = U/c = 1.0/(3 \times 10^{8}) = 3.3 \times 10^{-9}\) kg m/s.`, R`\(v = p/m = 3.3 \times 10^{-9}/10^{-3} = 3.3 \times 10^{-6}\) m/s.`],
+        ans: R`3.3 × 10⁻⁹ kg m/s; about 3 μm/s` } }
     ] },
 
     { h: R`Transverse nature of electromagnetic waves`, t: [2], blocks: [
@@ -147,7 +179,26 @@ JEE.book('physics', 'em-waves', {
       { ex: { q: R`An EM wave travels along −x and its electric field is along +z. Find the direction of its magnetic field.`,
         steps: [R`\(\vec E\times\vec B\) must point along −x, and \(\hat z\times\hat y = -\hat x\).`], ans: R`+y` } },
       { mistake: R`Thinking that E and B in a travelling wave are 90° out of phase, as the energies are in an LC circuit. In a travelling EM wave, E and B peak together.` },
-      { check: { q: R`Can EM waves have an electric field component along their direction of travel (in free space)?`, ans: R`No: in free space they are purely transverse.` } }
+      { check: { q: R`Can EM waves have an electric field component along their direction of travel (in free space)?`, ans: R`No: in free space they are purely transverse.` } },
+      { fig: D.row([
+          [D.svg(300, 140, (function () {
+            var out = [D.line(8, 70, 292, 70, { color: 'm', w: 0.8, dash: '3 3' })], k;
+            for (k = 0; k < 4; k++) { var a = k * Math.PI / 4, c = Math.cos(a) * 18, s = Math.sin(a) * 18; out.push(D.arrow(34 - c, 70 - s, 34 + c, 70 + s, { color: 'r', w: 1.3, head: 5, both: true })); }
+            out.push(D.rect(84, 28, 14, 84, { color: 'k', fill: 'soft', w: 1.2 }), D.line(91, 34, 91, 106, { color: 'k', w: 0.8 }), D.text(91, 20, 'polariser', { size: 10 }));
+            out.push(D.arrow(140, 92, 140, 48, { color: 'b', w: 1.6, head: 6, both: true }));
+            out.push(D.rect(184, 28, 14, 84, { color: 'k', fill: 'soft', w: 1.2 }), D.line(184, 98, 198, 42, { color: 'k', w: 0.8 }), D.text(191, 20, 'analyser at θ', { size: 10 }));
+            out.push(D.arrow(238, 86, 252, 54, { color: 'g', w: 1.6, head: 6, both: true }));
+            out.push(D.text(34, 128, 'I₀', { size: 11, color: 'r' }), D.text(140, 128, 'I₀/2', { size: 11, color: 'b' }), D.text(250, 128, '(I₀/2) cos²θ', { size: 11, color: 'g' }));
+            return out;
+          })(), 'polariser and analyser'), 'unpolarised → polarised → reduced'],
+          [D.plot({ w: 260, h: 150, x: [0, 190], y: [0, 1.15], xlabel: 'θ (°)', ylabel: 'I / I₁', mathLabels: false, xticks: [[90, '90'], [180, '180']], yticks: [[1, '1'], [0.5, '½']],
+            fns: [{ f: function (t) { return Math.pow(Math.cos(t * Math.PI / 180), 2); }, from: 0, to: 180, color: 'g', w: 2 }],
+            label: 'Malus law' }), 'Malus: I = I₁ cos²θ']
+        ]), cap: R`Ordinary light has its electric field pointing in all directions across the beam. A polaroid passes only the component along its axis, so half the intensity gets through and the light is now polarised. A second polaroid (the analyser) at angle θ passes the component E cos θ, so the intensity falls as cos²θ and is zero when the two are crossed. Only a transverse wave can be polarised: this is direct evidence that light is transverse.` },
+      { derive: R`Malus's law`, steps: [R`Light leaving the polariser has its field \(E_1\) along the polariser axis. The analyser passes only the component along its own axis, at angle θ: \(E_2 = E_1\cos\theta\).`, R`Intensity is proportional to the square of the amplitude: \(I_2 = I_1\cos^2\theta\).`, R`For unpolarised light falling on the first polaroid, θ takes all values equally, and the average of \(\cos^2\theta\) is ½: the polariser passes \(I_0/2\).`] },
+      { ex: { q: R`Unpolarised light of intensity I₀ passes through two polaroids whose axes are at 60°. Find the transmitted intensity. A third polaroid is then placed between them, at 30° to each. What is the new intensity?`,
+        steps: [R`Two polaroids: \(\dfrac{I_0}{2}\cos^2 60^\circ = \dfrac{I_0}{2} \times \dfrac{1}{4} = \dfrac{I_0}{8}\).`, R`Three: \(\dfrac{I_0}{2}\cos^2 30^\circ\cos^2 30^\circ = \dfrac{I_0}{2} \times \dfrac{3}{4} \times \dfrac{3}{4} = \dfrac{9I_0}{32}\). Adding a polaroid <i>increases</i> the light, because each step turns the field by a smaller angle.`],
+        ans: R`I₀/8; then 9I₀/32 ≈ 0.28 I₀` } }
     ] },
 
     { h: R`The electromagnetic spectrum`, t: [3], blocks: [
@@ -169,7 +220,11 @@ JEE.book('physics', 'em-waves', {
       { h3: R`A walk along the spectrum` },
       { points: [R`<b>Radio waves</b> are made by electrons oscillating in antennas. Long wavelengths bend round hills and buildings, which suits broadcasting.`, R`<b>Microwaves</b> (mm to cm) travel in straight beams and pass through the atmosphere, so they are used for radar and satellite links. Water molecules absorb them strongly, which is how a microwave oven heats food.`, R`<b>Infrared</b> is emitted by every warm object: you feel it as heat. Molecules absorb it by vibrating faster.`, R`<b>Visible light</b> is the narrow band our eyes detect, from violet (400 nm) to red (700 nm).`, R`<b>Ultraviolet</b> photons can break chemical bonds; they cause sunburn and kill germs. The ozone layer absorbs most solar UV.`, R`<b>X-rays</b> pass through soft tissue but are stopped by bone and metal, which makes shadow pictures possible.`, R`<b>Gamma rays</b> come from nuclei. They are the most penetrating and the most damaging to living cells.`] },
       { tip: R`Order of increasing frequency: <b>R</b>adio, <b>M</b>icrowave, <b>I</b>nfrared, <b>V</b>isible, <b>U</b>ltraviolet, <b>X</b>-ray, <b>G</b>amma ("Raging Martians Invaded Venus Using X-ray Guns"). Within visible light, red has the longest wavelength and violet the shortest (VIBGYOR).` },
-      { check: { q: R`Which travels faster in vacuum: X-rays or radio waves?`, ans: R`Neither: all EM waves travel at c in vacuum.` } }
+      { check: { q: R`Which travels faster in vacuum: X-rays or radio waves?`, ans: R`Neither: all EM waves travel at c in vacuum.` } },
+      { derive: R`Photon energy across the spectrum`, steps: [R`Each EM wave of frequency ν is absorbed and emitted in packets (photons) of energy \(E = h\nu = \dfrac{hc}{\lambda}\).`, R`With \(hc = 1240\) eV nm: \(E\,(\text{eV}) = \dfrac{1240}{\lambda\,(\text{nm})}\). Visible light (400–700 nm) has 1.8–3.1 eV; X-rays (0.1 nm) about 12 keV; FM radio (3 m) about \(4 \times 10^{-7}\) eV.`, R`Chemical bonds have energies of a few eV. So ultraviolet and shorter wavelengths can break bonds and ionise atoms (and damage living cells), while radio waves and microwaves only heat matter by shaking molecules.`] },
+      { ex: { q: R`Air molecules scatter light with an intensity proportional to 1/λ⁴ (Rayleigh scattering). How much more strongly is blue light (450 nm) scattered than red light (700 nm)?`,
+        steps: [R`Ratio \(= \left(\dfrac{700}{450}\right)^4 = 1.556^4\).`, R`\(1.556^2 = 2.42\), and \(2.42^2 = 5.9\).`],
+        ans: R`about 5.9 times: which is why the daytime sky is blue and the setting Sun red` } }
     ] },
 
     { h: R`Uses of electromagnetic waves`, t: [4], blocks: [
@@ -189,7 +244,23 @@ JEE.book('physics', 'em-waves', {
       { tip: R`Exam questions about uses are usually matching exercises. Remember one "signature" use for each band: radio for broadcasting, microwave for radar and ovens, infrared for remote controls and night vision, UV for sterilising, X-rays for bones and gamma rays for cancer treatment.` },
       { ex: { q: R`Name the part of the spectrum used in (a) the remote control of a TV (b) checking bone fractures (c) a car's radar speed trap.`,
         steps: [R`Match each use with the table.`], ans: R`(a) infrared (b) X-rays (c) microwaves` } },
-      { check: { q: R`Why do welders wear special goggles?`, ans: R`The welding arc gives off intense ultraviolet light, which can damage the eyes.` } }
+      { check: { q: R`Why do welders wear special goggles?`, ans: R`The welding arc gives off intense ultraviolet light, which can damage the eyes.` } },
+      { fig: D.svg(420, 200, (function () {
+          var cx = 210, cy = 560, Re = 420, Ri = 525;
+          function at(r, a) { return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; }
+          var out = [D.path('M0 196.3 A420 420 0 0 1 420 196.3 L420 200 L0 200 Z', { color: 'b', fill: 'soft', w: 1.6 }), D.path('M0 78.8 A525 525 0 0 1 420 78.8', { color: 'o', w: 2.2, dash: '7 5' })];
+          var t = at(Re, -0.36), r = at(Re, 0.36), top = at(Ri, 0);
+          out.push(D.line(t[0], t[1], t[0], t[1] - 18, { color: 'k', w: 2.4 }), D.line(r[0], r[1], r[0], r[1] - 18, { color: 'k', w: 2.4 }));
+          var g = []; for (var k = 0; k <= 20; k++) g.push(at(Re + 5, -0.34 + 0.3 * k / 20)); out.push(D.poly(g, { color: 'g', w: 1.8 }));
+          out.push(D.poly([[t[0], t[1] - 18], top, [r[0], r[1] - 18]], { color: 'r', w: 1.6 }));
+          out.push(D.line(t[0], t[1] - 18, 34, 20, { color: 'c', w: 1.6 }), D.rect(24, 6, 20, 12, { color: 'c', fill: 'soft', r: 2 }));
+          out.push(D.text(150, 126, 'ground wave', { size: 11, color: 'g' }), D.text(296, 86, 'sky wave', { size: 11, color: 'r', anchor: 'start' }), D.text(52, 14, 'space wave to a satellite', { size: 11, color: 'c', anchor: 'start' }), D.text(352, 40, 'ionosphere', { size: 11, color: 'o' }), D.text(210, 182, 'Earth', { size: 12, color: 'b' }));
+          return out;
+        })(), 'Three ways radio waves travel'), cap: R`Low-frequency waves (below about 2 MHz) follow the curve of the ground. Between about 2 and 30 MHz, waves are reflected back by the ionosphere (a layer of charged particles 80–400 km up), so short-wave radio can reach the other side of the world in hops. Above about 30 MHz (FM, TV, mobile phones) the waves pass straight through, so they need line of sight to the receiver or a satellite.` },
+      { derive: R`Range of a line-of-sight (space-wave) link`, steps: [R`A transmitting antenna of height h on an Earth of radius R sees the horizon at distance d, where the line of sight just touches the surface. The right triangle formed by the Earth's centre, the tangent point and the antenna top gives \((R + h)^2 = R^2 + d^2\).`, R`So \(d^2 = 2Rh + h^2 \approx 2Rh\) (since h ≪ R), and \(d = \sqrt{2Rh}\).`, R`If the receiving antenna has height \(h_R\), the two horizons add: the maximum distance between the antennas is \(d_m = \sqrt{2Rh_T} + \sqrt{2Rh_R}\).`] },
+      { ex: { q: R`A TV tower is 80 m high. How far can its signal reach a receiver at ground level? How far if the receiving antenna is 20 m high? (R = 6.4 × 10⁶ m)`,
+        steps: [R`\(d_T = \sqrt{2 \times 6.4 \times 10^{6} \times 80} = \sqrt{1.024 \times 10^{9}} = 3.2 \times 10^{4}\) m = 32 km.`, R`\(d_R = \sqrt{2 \times 6.4 \times 10^{6} \times 20} = 16\) km, so the range becomes 32 + 16 = 48 km.`],
+        ans: R`32 km; 48 km with a 20 m receiving antenna` } }
     ] }
   ],
   summary: [

@@ -79,7 +79,11 @@ JEE.book('chemistry', 'states-of-matter', {
       { ex: { q: R`A car tyre is at 2.0 atm at 27 °C. After a long drive its temperature is 57 °C. Find the new pressure (volume constant).`,
         steps: [R`Gay-Lussac: \(P_2 = P_1\dfrac{T_2}{T_1} = 2.0\times\dfrac{330}{300}\).`], ans: R`2.2 atm (this is why tyres can burst in summer)` } },
       R`Each law can be pictured with molecules. Squeeze a gas into half the volume and each molecule hits the walls twice as often: pressure doubles (Boyle). Heat it and the molecules move faster, hitting harder and more often: either the pressure rises (fixed volume) or the gas expands until the pressure is back to its old value (Charles).`,
-      { check: { q: R`Why must kelvin temperatures be used in gas laws?`, ans: R`Volume and pressure are proportional to absolute temperature, not to Celsius temperature (which can be zero or negative).` } }
+      { check: { q: R`Why must kelvin temperatures be used in gas laws?`, ans: R`Volume and pressure are proportional to absolute temperature, not to Celsius temperature (which can be zero or negative).` } },
+      { derive: R`Absolute zero from Charles's law`, steps: [R`Experiment shows that at constant pressure a gas expands by 1/273.15 of its volume at 0 °C for every degree rise: \(V_t = V_0\left(1 + \dfrac{t}{273.15}\right) = V_0\,\dfrac{273.15 + t}{273.15}\).`, R`Define a new temperature \(T = 273.15 + t\) (the kelvin scale). Then \(V_t = \dfrac{V_0}{273.15}\,T\), so \(V \propto T\) at constant P.`, R`Extrapolating the straight line to V = 0 gives t = −273.15 °C, the lowest conceivable temperature. In practice every gas liquefies before reaching it, but the kelvin scale built on it makes all the gas laws simple proportions.`] },
+      { ex: { q: R`A gas has volume 273 mL at 0 °C. Find its volume at 100 °C and at −100 °C, pressure constant.`,
+        steps: [R`In kelvin: 273 K, 373 K and 173 K. \(V \propto T\), so the volume in mL equals the temperature in K here.`, R`At 100 °C: 373 mL; at −100 °C: 173 mL.`],
+        ans: R`373 mL and 173 mL` } }
     ] },
 
     { h: R`The ideal gas equation`, t: [1], blocks: [
@@ -91,7 +95,18 @@ JEE.book('chemistry', 'states-of-matter', {
       { ex: { q: R`A gas has density 2.5 g/L at 27 °C and 1 atm. Find its molar mass. A 500 mL sample of a gas at 27 °C and 760 mm Hg is heated to 127 °C and the pressure lowered to 380 mm Hg; find its new volume.`,
         steps: [R`\(M = \dfrac{dRT}{P} = 2.5\times0.0821\times300\) ≈ 61.6 g/mol.`, R`\(V_2 = V_1\dfrac{P_1}{P_2}\dfrac{T_2}{T_1} = 500\times\dfrac{760}{380}\times\dfrac{400}{300}\).`], ans: R`≈ 61.6 g/mol; ≈ 1333 mL` } },
       { mistake: R`Mixing units of R. With P in atm and V in litres, use R = 0.0821 L atm K⁻¹ mol⁻¹; with SI units (Pa, m³), use 8.314 J K⁻¹ mol⁻¹. Using 8.314 with litres and atmospheres gives nonsense.` },
-      { check: { q: R`Which is denser at STP: CO₂ or N₂?`, ans: R`CO₂ (density ∝ M: 44 vs 28).` } }
+      { check: { q: R`Which is denser at STP: CO₂ or N₂?`, ans: R`CO₂ (density ∝ M: 44 vs 28).` } },
+      { fig: D.plot({ w: 380, h: 230, x: [0, 6], y: [0, 5.4], xlabel: 'V', ylabel: 'P', xticks: [], yticks: [],
+          fns: [{ f: function (v) { return 6 / v; }, from: 1.15, to: 5.8, color: 'b', w: 1.4, dash: '5 4' }, { f: function (v) { return 12 / v; }, from: 2.3, to: 5.8, color: 'r', w: 1.4, dash: '5 4' }, { f: function (v) { return 6 / v; }, from: 1.5, to: 2, color: 'b', w: 2.6 }],
+          segs: [{ x1: 2, y1: 3, x2: 3.92, y2: 3, color: 'o', w: 2.4, arrow: true }],
+          pts: [{ x: 1.5, y: 4, color: 'k', label: '1 (P₁, V₁, T₁)', pos: 'e' }, { x: 2, y: 3, color: 'k', label: 'x', pos: 'sw' }, { x: 4, y: 3, color: 'k', label: '2 (P₂, V₂, T₂)', pos: 'se' }],
+          texts: [{ x: 5.5, y: 0.75, s: 'T₁', size: 12, color: 'b' }, { x: 5.5, y: 1.75, s: 'T₂', size: 12, color: 'r' }, { x: 0.95, y: 3.1, s: 'Boyle', size: 11, color: 'b' }, { x: 3, y: 2.6, s: 'Charles', size: 11, color: 'o' }],
+          label: 'Reaching any state in two steps' }), cap: R`Any change from state 1 to state 2 can be split into two steps: first change the pressure at constant temperature T₁ (Boyle's law) to reach an intermediate state x, then change the temperature at constant pressure P₂ (Charles's law). Combining the two laws gives the combined gas equation.` },
+      { derive: R`The combined gas law and PV = nRT`, steps: [R`Step 1 (T₁ fixed, Boyle): \(P_1V_1 = P_2V_x\), so \(V_x = \dfrac{P_1V_1}{P_2}\).`, R`Step 2 (P₂ fixed, Charles): \(\dfrac{V_x}{T_1} = \dfrac{V_2}{T_2}\). Substitute \(V_x\): \(\dfrac{P_1V_1}{P_2T_1} = \dfrac{V_2}{T_2}\), that is \(\dfrac{P_1V_1}{T_1} = \dfrac{P_2V_2}{T_2}\).`, R`So PV/T is constant for a fixed amount of gas. Avogadro's law says that at fixed P and T the volume is proportional to n, so the constant is proportional to n: \(PV/T = nR\), or \(PV = nRT\). R is the same for every gas.`] },
+      { derive: R`Density and molar mass from the gas equation`, steps: [R`Write \(n = m/M\): \(PV = \dfrac{m}{M}RT\).`, R`Density \(d = m/V\), so \(d = \dfrac{PM}{RT}\) and \(M = \dfrac{dRT}{P}\).`, R`At fixed P and T, density is proportional to molar mass: this is why CO₂ (M = 44) sinks in air (average M ≈ 29) and helium (M = 4) rises.`] },
+      { ex: { q: R`Convert R = 0.0821 L atm K⁻¹ mol⁻¹ into J K⁻¹ mol⁻¹. (1 atm = 101 325 Pa, 1 L = 10⁻³ m³)`,
+        steps: [R`1 L atm = 101 325 × 10⁻³ Pa m³ = 101.3 J.`, R`R = 0.0821 × 101.3 = 8.31 J K⁻¹ mol⁻¹.`],
+        ans: R`8.31 J K⁻¹ mol⁻¹` } }
     ] },
 
     { h: R`Dalton's law of partial pressures`, t: [2], blocks: [
@@ -101,7 +116,22 @@ JEE.book('chemistry', 'states-of-matter', {
         steps: [R`\(p_{O_2} = 750 - 23.8\).`], ans: R`726.2 mm Hg` } },
       { ex: { q: R`8 g of O₂ and 4 g of H₂ are put in a 10 L flask at 300 K. Find the partial pressures and the total pressure.`,
         steps: [R`n(O₂) = 0.25 mol, n(H₂) = 2 mol. Each gas behaves as if alone: \(p = \dfrac{nRT}{V}\).`, R`p(O₂) = 0.25 × 0.0821 × 300/10 ≈ 0.62 atm; p(H₂) ≈ 4.93 atm.`], ans: R`0.62 atm, 4.93 atm; total ≈ 5.54 atm` } },
-      { check: { q: R`A mixture has 2 mol N₂ and 3 mol O₂ at a total pressure of 10 atm. What is the partial pressure of N₂?`, ans: R`(2/5) × 10 = 4 atm.` } }
+      { check: { q: R`A mixture has 2 mol N₂ and 3 mol O₂ at a total pressure of 10 atm. What is the partial pressure of N₂?`, ans: R`(2/5) × 10 = 4 atm.` } },
+      { fig: D.svg(440, 140, (function () {
+          var out = [], A = [[30, 50], [62, 85], [88, 60]], B = [[175, 45], [205, 80], [232, 52], [190, 100], [240, 98]], i;
+          out.push(D.rect(15, 30, 100, 82, { color: 'r', w: 1.6, r: 4 }), D.rect(160, 30, 100, 82, { color: 'b', w: 1.6, r: 4 }), D.rect(320, 30, 100, 82, { color: 'm', w: 1.6, r: 4 }));
+          A.forEach(function (q) { out.push(D.dot(q[0], q[1], { r: 5, color: 'r' })); });
+          [[345, 72], [378, 38], [408, 70]].forEach(function (q) { out.push(D.dot(q[0], q[1], { r: 5, color: 'r' })); });
+          B.forEach(function (q) { out.push(D.dot(q[0], q[1], { r: 5, color: 'b' }), D.dot(q[0] + 160, q[1], { r: 5, color: 'b' })); });
+          out.push(D.text(137, 74, '+', { size: 20, color: 'k' }), D.arrow(272, 71, 310, 71, { color: 'k', w: 1.6, head: 7 }));
+          out.push(D.text(65, 128, 'gas A alone: 0.3 atm', { size: 11, color: 'r' }), D.text(210, 128, 'gas B alone: 0.5 atm', { size: 11, color: 'b' }), D.text(370, 128, 'mixture: 0.8 atm', { size: 11, color: 'm', bold: true }));
+          out.push(D.text(220, 14, 'same volume V and temperature T in every box', { size: 11, color: 'k' }));
+          return out;
+        })(), 'Partial pressures add'), cap: R`Each gas in a mixture hits the walls as if the others were not there, because ideal-gas molecules do not attract or repel. The pressure of the mixture is simply the sum of the pressures each gas would exert alone in the same volume at the same temperature.` },
+      { derive: R`Partial pressure and mole fraction`, steps: [R`Each gas obeys the ideal gas equation on its own in the shared volume: \(p_i = \dfrac{n_iRT}{V}\).`, R`Adding: \(P = \sum p_i = \dfrac{(n_1 + n_2 + \dots)RT}{V} = \dfrac{n_{total}RT}{V}\).`, R`Divide the two: \(\dfrac{p_i}{P} = \dfrac{n_i}{n_{total}} = x_i\), so \(p_i = x_iP\). The partial pressure is the total pressure shared out in proportion to the number of moles.`] },
+      { ex: { q: R`Dry air is about 78 % N₂, 21 % O₂ and 1 % Ar by moles. Find the partial pressure of each at a total pressure of 1.00 atm. What is the partial pressure of oxygen at the top of a mountain where the total pressure is 0.60 atm?`,
+        steps: [R`\(p_i = x_iP\): N₂ 0.78 atm, O₂ 0.21 atm, Ar 0.01 atm.`, R`The composition does not change with height, so on the mountain \(p_{O_2} = 0.21 \times 0.60 = 0.13\) atm, which is why breathing is harder there.`],
+        ans: R`0.78, 0.21 and 0.01 atm; 0.13 atm of O₂ on the mountain` } }
     ] },
 
     { h: R`Graham's law of diffusion and effusion`, t: [3], blocks: [
@@ -112,7 +142,11 @@ JEE.book('chemistry', 'states-of-matter', {
       { ex: { q: R`An unknown gas effuses at one-quarter the rate of hydrogen under the same conditions. Find its molar mass.`,
         steps: [R`\(\dfrac{r_{H_2}}{r_x} = \sqrt{\dfrac{M_x}{2}} = 4\), so \(M_x = 2\times16\).`], ans: R`32 g/mol (oxygen)` } },
       { fig: figTube, cap: R`Cotton plugs soaked in NH₃ and HCl solutions are placed at the ends of a 1 m tube. NH₃ moves √(36.5/17) ≈ 1.47 times faster, so the white ring of NH₄Cl appears about 59 cm from the ammonia end.` },
-      { check: { q: R`Which diffuses faster: NH₃ or HCl? Where does the white ring of NH₄Cl form in a tube with the two gases released from opposite ends?`, ans: R`NH₃ (M = 17) diffuses faster than HCl (36.5), so the ring forms nearer the HCl end.` } }
+      { check: { q: R`Which diffuses faster: NH₃ or HCl? Where does the white ring of NH₄Cl form in a tube with the two gases released from opposite ends?`, ans: R`NH₃ (M = 17) diffuses faster than HCl (36.5), so the ring forms nearer the HCl end.` } },
+      { derive: R`Graham's law from kinetic theory`, steps: [R`At the same temperature every gas has the same average kinetic energy per molecule: \(\tfrac{1}{2}m_1\overline{u_1^2} = \tfrac{1}{2}m_2\overline{u_2^2}\).`, R`So \(\dfrac{u_{rms,1}}{u_{rms,2}} = \sqrt{\dfrac{m_2}{m_1}} = \sqrt{\dfrac{M_2}{M_1}}\).`, R`The rate of effusion through a tiny hole is proportional to how fast molecules arrive at it, that is to their average speed. Hence \(\dfrac{r_1}{r_2} = \sqrt{\dfrac{M_2}{M_1}} = \sqrt{\dfrac{d_2}{d_1}}\) at the same pressure and temperature.`] },
+      { ex: { q: R`50 mL of a gas A effuses through a pinhole in 20 s. The same volume of oxygen takes 25 s under the same conditions. Find the molar mass of A.`,
+        steps: [R`Rate = volume/time, so for equal volumes \(\dfrac{r_A}{r_{O_2}} = \dfrac{t_{O_2}}{t_A} = \dfrac{25}{20} = 1.25\).`, R`\(\dfrac{r_A}{r_{O_2}} = \sqrt{\dfrac{32}{M_A}}\), so \(M_A = \dfrac{32}{1.25^2} = 20.5\) g/mol.`],
+        ans: R`about 20.5 g/mol` } }
     ] },
 
     { h: R`Kinetic theory of gases`, t: [4], blocks: [
@@ -138,7 +172,9 @@ JEE.book('chemistry', 'states-of-matter', {
         steps: [R`\(u_{rms} = \sqrt{\dfrac{3\times8.314\times300}{0.028}}\).`, R`Equal speeds need equal T/M: \(T = 300\times\dfrac{32}{28}\).`], ans: R`≈ 517 m/s; ≈ 343 K` } },
       { ex: { q: R`Show that the rms speed of H₂ at 50 K equals that of O₂ at 800 K.`,
         steps: [R`\(u_{rms} \propto \sqrt{T/M}\): for H₂, √(50/2) = 5; for O₂, √(800/32) = 5.`], ans: R`Equal` } },
-      { check: { q: R`By what factor must T increase to double u_rms?`, ans: R`4.` } }
+      { check: { q: R`By what factor must T increase to double u_rms?`, ans: R`4.` } },
+      { derive: R`The three molecular speeds from the kinetic gas equation`, steps: [R`From \(PV = \tfrac{1}{3}mN\overline{u^2}\) and \(PV = nRT\), with \(mN = nM\): \(\overline{u^2} = \dfrac{3RT}{M}\), so \(u_{rms} = \sqrt{\dfrac{3RT}{M}}\).`, R`Averaging the Maxwell distribution gives \(u_{av} = \sqrt{\dfrac{8RT}{\pi M}}\), and its peak (the most probable speed) is at \(u_{mp} = \sqrt{\dfrac{2RT}{M}}\).`, R`Ratio: \(u_{mp} : u_{av} : u_{rms} = \sqrt{2} : \sqrt{8/\pi} : \sqrt{3} = 1 : 1.128 : 1.225\). All three scale as \(\sqrt{T/M}\).`] },
+      { mistake: R`Using M in g/mol in \(\sqrt{3RT/M}\) with R = 8.314 J K⁻¹ mol⁻¹. The joule is kg m² s⁻², so M must be in kg/mol (0.028 for N₂, not 28); otherwise the speed comes out about 32 times too large.` }
     ] },
 
     { h: R`Real gases: deviation from ideal behaviour`, t: [5], blocks: [
@@ -149,7 +185,11 @@ JEE.book('chemistry', 'states-of-matter', {
         steps: [R`\(Z = \dfrac{100\times0.2}{0.0821\times273}\).`], ans: R`Z ≈ 0.89 < 1: attractions dominate` } },
       { ex: { q: R`Why is Z for hydrogen greater than 1 at all pressures at room temperature, while for CO₂ it first falls below 1?`,
         steps: [R`H₂ molecules attract each other very weakly (small a), so the only important correction is their volume (b), which makes the gas harder to compress: Z > 1.`, R`CO₂ has strong attractions (large a). At moderate pressure these pull the molecules together (Z < 1); only at very high pressure does their own volume take over.`], ans: R`The balance between attraction (a) and size (b)` } },
-      { check: { q: R`Under what conditions do real gases behave most nearly ideally?`, ans: R`Low pressure and high temperature.` } }
+      { check: { q: R`Under what conditions do real gases behave most nearly ideally?`, ans: R`Low pressure and high temperature.` } },
+      { derive: R`Boyle temperature from the van der Waals equation`, steps: [R`For one mole at low pressure, expand the van der Waals equation: \(P = \dfrac{RT}{V - b} - \dfrac{a}{V^2} \approx \dfrac{RT}{V}\left(1 + \dfrac{b}{V}\right) - \dfrac{a}{V^2}\).`, R`So \(Z = \dfrac{PV}{RT} \approx 1 + \dfrac{1}{V}\left(b - \dfrac{a}{RT}\right)\).`, R`At low T the attraction term wins and Z < 1; at high T the size term wins and Z > 1. They balance, and the gas behaves ideally over a wide range of pressures, at the <b>Boyle temperature</b> \(T_B = \dfrac{a}{Rb}\).`] },
+      { ex: { q: R`Estimate the Boyle temperature of nitrogen (a = 1.39 L² atm mol⁻², b = 0.0391 L mol⁻¹).`,
+        steps: [R`\(T_B = \dfrac{a}{Rb} = \dfrac{1.39}{0.0821 \times 0.0391}\).`, R`\(= \dfrac{1.39}{3.21 \times 10^{-3}} = 433\) K.`],
+        ans: R`about 433 K (the measured value is about 327 K: the formula gives the right size, not exact values)` } }
     ] },
 
     { h: R`The van der Waals equation`, t: [5], blocks: [
@@ -164,7 +204,40 @@ JEE.book('chemistry', 'states-of-matter', {
       { ex: { q: R`The van der Waals constants are: NH₃ a = 4.17, b = 0.037; N₂ a = 1.39, b = 0.039 (L, atm, mol units). Which is more easily liquefied, and which has the larger molecules?`,
         steps: [R`a measures attraction: NH₃ (hydrogen bonding) has the larger a, so it liquefies more easily.`, R`b measures size: N₂ has the slightly larger b.`], ans: R`NH₃ liquefies more easily; N₂ molecules are slightly larger` } },
       R`Liquefaction of gases uses these ideas. Ammonia and carbon dioxide (large a, high T_c) are liquefied simply by compressing them at room temperature. Oxygen, nitrogen and hydrogen have critical temperatures far below room temperature, so they must first be cooled, for example by letting the compressed gas expand through a nozzle (the Joule–Thomson effect), before pressure can turn them into liquids.`,
-      { check: { q: R`Which gas has the larger value of a: NH₃ or He?`, ans: R`NH₃ (strong intermolecular forces, including hydrogen bonding).` } }
+      { check: { q: R`Which gas has the larger value of a: NH₃ or He?`, ans: R`NH₃ (strong intermolecular forces, including hydrogen bonding).` } },
+      { fig: D.row([
+          [D.svg(220, 140, [
+            D.line(200, 10, 200, 130, { color: 'k', w: 3 }), D.text(206, 120, 'wall', { size: 10, anchor: 'start' }),
+            D.circle(176, 70, 9, { color: 'r', fill: 'soft', w: 1.4 }), D.arrow(186, 70, 196, 70, { color: 'r', w: 1.6, head: 5 }),
+            D.circle(130, 40, 9, { color: 'b', fill: 'soft', w: 1.2 }), D.circle(122, 76, 9, { color: 'b', fill: 'soft', w: 1.2 }), D.circle(140, 106, 9, { color: 'b', fill: 'soft', w: 1.2 }), D.circle(60, 60, 9, { color: 'b', fill: 'soft', w: 1.2 }), D.circle(80, 100, 9, { color: 'b', fill: 'soft', w: 1.2 }), D.circle(90, 30, 9, { color: 'b', fill: 'soft', w: 1.2 }),
+            D.arrow(168, 64, 145, 50, { color: 'g', w: 1.3, head: 5 }), D.arrow(167, 72, 140, 75, { color: 'g', w: 1.3, head: 5 }), D.arrow(169, 77, 153, 98, { color: 'g', w: 1.3, head: 5 }),
+            D.text(70, 132, 'pulled back by neighbours', { size: 10, color: 'g' })
+          ], 'pressure correction'), 'P(real) is lower: add an²/V²'],
+          [D.svg(220, 140, [
+            D.circle(90, 70, 40, { color: 'o', w: 1.4, dash: '5 4', fill: 'soft' }),
+            D.circle(90, 70, 20, { color: 'r', fill: 'soft', w: 1.6 }), D.circle(130, 70, 20, { color: 'b', fill: 'soft', w: 1.6 }),
+            D.line(90, 70, 110, 70, { color: 'k', w: 1 }), D.text(100, 63, 'r', { size: 11 }),
+            D.arrow(90, 70, 62, 42, { color: 'o', w: 1.2, head: 5 }), D.text(64, 58, '2r', { size: 11, color: 'o', anchor: 'end' }),
+            D.text(160, 24, 'no other centre', { size: 10, color: 'o' }), D.text(160, 36, 'can enter here', { size: 10, color: 'o' })
+          ], 'excluded volume'), 'V(free) is less: subtract nb']
+        ]), cap: R`Left: a molecule about to hit the wall has neighbours only on one side, so it is pulled back and strikes more gently. The loss is proportional to the number of molecules hitting the wall and to the number pulling each back, both proportional to n/V, hence the correction an²/V². Right: two molecules of radius r cannot have their centres closer than 2r, so each pair shuts out a sphere of radius 2r. Per molecule that is four times the molecule's own volume, and b is this excluded volume per mole.` },
+      { derive: R`Critical constants from the van der Waals equation`, steps: [R`At the critical point the isotherm has a horizontal point of inflection: \(\dfrac{\partial P}{\partial V} = 0\) and \(\dfrac{\partial^2 P}{\partial V^2} = 0\), with \(P = \dfrac{RT}{V - b} - \dfrac{a}{V^2}\) for one mole.`, R`\(-\dfrac{RT}{(V - b)^2} + \dfrac{2a}{V^3} = 0\) and \(\dfrac{2RT}{(V - b)^3} - \dfrac{6a}{V^4} = 0\). Dividing one by the other gives \(\dfrac{V - b}{2} = \dfrac{V}{3}\), so \(V_c = 3b\).`, R`Substituting back: \(T_c = \dfrac{8a}{27Rb}\) and \(P_c = \dfrac{a}{27b^2}\). These give \(Z_c = \dfrac{P_cV_c}{RT_c} = \dfrac{3}{8} = 0.375\) for every van der Waals gas (real gases give about 0.29).`] },
+      { fig: D.plot({ w: 420, h: 250, x: [0.3, 4], y: [0, 1.75], xlabel: 'V', ylabel: 'P', xticks: [], yticks: [],
+          fns: (function () {
+            function vdw(t) { return function (v) { return 8 * t / (3 * v - 1) - 3 / (v * v); }; }
+            function sat(t, ps, vl, vg) { var f = vdw(t); return function (v) { return v < vl || v > vg ? f(v) : ps; }; }
+            return [{ f: vdw(1.2), from: 0.5, to: 4, color: 'r', w: 1.8 }, { f: vdw(1.0), from: 0.5, to: 4, color: 'o', w: 1.8 },
+              { f: sat(0.9, 0.647, 0.603, 2.349), from: 0.5, to: 4, color: 'b', w: 1.8, steps: 600 }, { f: sat(0.85, 0.504, 0.553, 3.128), from: 0.5, to: 4, color: 'c', w: 1.8, steps: 600 }];
+          })(),
+          extra: function (X, Y) {
+            var dome = [[0.553, 0.504], [0.603, 0.647], [0.69, 0.812], [1, 1], [1.6, 0.812], [2.349, 0.647], [3.128, 0.504]].map(function (p) { return [X(p[0]), Y(p[1])]; });
+            return [D.poly(dome, { color: 'm', w: 1, dash: '3 3' }), D.dot(X(1), Y(1), { r: 4, color: 'o' })];
+          },
+          texts: [{ x: 1.15, y: 1.1, s: 'critical point', size: 11, color: 'o', anchor: 'start' }, { x: 1.55, y: 0.36, s: 'liquid + vapour', size: 11, color: 'm' }, { x: 3.4, y: 1.05, s: 'T > Tc: gas only', size: 10, color: 'r' }, { x: 3.4, y: 0.25, s: 'T < Tc', size: 10, color: 'c' }, { x: 0.42, y: 1.55, s: 'liquid', size: 10, color: 'b', anchor: 'start' }],
+          label: 'Isotherms of a real gas near its critical point' }), cap: R`Andrews' isotherms (here drawn from the van der Waals equation in reduced units). Below the critical temperature, compressing the gas eventually starts condensation: the pressure stays constant (the flat part) while liquid and vapour coexist, then rises steeply once all is liquid. At the critical temperature the flat part shrinks to a single point; above it, no pressure can liquefy the gas.` },
+      { ex: { q: R`Estimate the critical temperature of CO₂ from its van der Waals constants (a = 3.59 L² atm mol⁻², b = 0.0427 L mol⁻¹).`,
+        steps: [R`\(T_c = \dfrac{8a}{27Rb} = \dfrac{8 \times 3.59}{27 \times 0.0821 \times 0.0427}\).`, R`\(= \dfrac{28.7}{0.0947} = 303\) K, close to the measured 304 K (31 °C).`],
+        ans: R`about 303 K: CO₂ cannot be liquefied by pressure alone above about 31 °C` } }
     ] },
 
     { h: R`Intermolecular forces`, t: [6], blocks: [
@@ -188,7 +261,11 @@ JEE.book('chemistry', 'states-of-matter', {
       R`<b>Boiling point:</b> the temperature at which the vapour pressure equals the external pressure. At 1 atm it is the normal boiling point (at 1 bar, the standard boiling point). At high altitude (lower pressure) water boils below 100 °C, so food takes longer to cook; in a pressure cooker (higher pressure) it boils above 100 °C, so food cooks faster.`,
       { ex: { q: R`Arrange acetone, ethanol and water in order of decreasing vapour pressure at 25 °C.`,
         steps: [R`Acetone has no O–H, so no hydrogen bonds between its molecules; ethanol has one O–H per molecule; water can form up to four hydrogen bonds per molecule.`], ans: R`Acetone > ethanol > water` } },
-      { check: { q: R`Which has the higher vapour pressure at room temperature: diethyl ether or water?`, ans: R`Diethyl ether (weaker intermolecular forces, lower boiling point).` } }
+      { check: { q: R`Which has the higher vapour pressure at room temperature: diethyl ether or water?`, ans: R`Diethyl ether (weaker intermolecular forces, lower boiling point).` } },
+      { derive: R`Why vapour pressure rises steeply with temperature`, steps: [R`Only molecules with kinetic energy above some threshold E can escape from the liquid surface. The fraction of molecules with that much energy is roughly proportional to \(e^{-E/RT}\) (per mole).`, R`Raising T increases this fraction exponentially, so evaporation speeds up sharply. The vapour pressure, set by the balance of evaporation and condensation, rises in the same way.`, R`Taking logarithms gives \(\ln p = -\dfrac{\Delta_{vap}H}{RT} + C\): a plot of ln p against 1/T is a straight line of slope \(-\Delta_{vap}H/R\). A liquid boils when its vapour pressure equals the external pressure.`] },
+      { ex: { q: R`Water boils at 100 °C at 1 atm. Why does it boil at about 70 °C at the top of Mount Everest, and why does a pressure cooker cook food faster?`,
+        steps: [R`On Everest the air pressure is about one-third of an atmosphere. Water's vapour pressure reaches that value at about 70 °C, so it boils there, and food cooks slowly at this lower temperature.`, R`A pressure cooker raises the pressure above the water to about 2 atm. Water must reach about 120 °C before its vapour pressure matches this, so food cooks at a higher temperature.`],
+        ans: R`boiling point is the temperature where vapour pressure equals the outside pressure` } }
     ] },
 
     { h: R`Surface tension and viscosity`, t: [7], blocks: [
@@ -200,7 +277,19 @@ JEE.book('chemistry', 'states-of-matter', {
       { ex: { q: R`Why is glycerol about 1500 times as viscous as water?`,
         steps: [R`Each glycerol molecule has three –OH groups, so it forms many hydrogen bonds with its neighbours. Its chains of molecules tangle and hold together strongly, resisting flow.`], ans: R`Extensive hydrogen bonding between large molecules` } },
       { tip: R`Both surface tension and viscosity fall as temperature rises, because faster-moving molecules escape each other's attractions more easily.` },
-      { check: { q: R`Why are falling raindrops nearly spherical?`, ans: R`Surface tension minimises the surface area, and a sphere has the smallest area for a given volume.` } }
+      { check: { q: R`Why are falling raindrops nearly spherical?`, ans: R`Surface tension minimises the surface area, and a sphere has the smallest area for a given volume.` } },
+      { fig: D.svg(380, 200, [
+          D.rect(40, 120, 200, 66, { color: 'b', fill: 'soft', w: 0.01 }), D.line(36, 100, 36, 188, { color: 'k', w: 1.6 }), D.line(244, 100, 244, 188, { color: 'k', w: 1.6 }), D.line(36, 188, 244, 188, { color: 'k', w: 1.6 }),
+          D.rect(131, 62, 18, 60, { color: 'b', fill: 'soft', w: 0.01 }),
+          D.line(130, 24, 130, 170, { color: 'k', w: 1.6 }), D.line(150, 24, 150, 170, { color: 'k', w: 1.6 }),
+          D.path('M131 58 Q140 72 149 58', { color: 'b', w: 1.6 }),
+          D.arrow(134, 66, 134, 40, { color: 'r', w: 1.6, head: 5 }), D.arrow(146, 66, 146, 40, { color: 'r', w: 1.6, head: 5 }), D.text(140, 34, 'γ', { size: 13, color: 'r', bold: true }),
+          D.arrow(140, 86, 140, 112, { color: 'g', w: 1.6, head: 5 }), D.text(124, 104, 'mg', { size: 11, color: 'g', anchor: 'end' }),
+          D.arrow(172, 120, 172, 62, { color: 'm', w: 1.2, head: 5, both: true }), D.text(180, 94, 'h', { size: 13, color: 'm', anchor: 'start' }),
+          D.text(258, 60, 'upward pull of the surface:', { size: 11, color: 'r', anchor: 'start' }), D.text(258, 76, '2πr γ cos θ', { size: 11, color: 'r', anchor: 'start' }),
+          D.text(258, 110, 'weight of the column:', { size: 11, color: 'g', anchor: 'start' }), D.text(258, 126, 'πr²h ρ g', { size: 11, color: 'g', anchor: 'start' })
+        ], 'Capillary rise'), cap: R`Water wets glass, so its surface curves up at the walls and the surface tension along the circle of contact pulls the liquid upwards. The column rises until the weight of the raised liquid balances this pull.` },
+      { derive: R`Height of capillary rise`, steps: [R`The surface meets the tube wall along a circle of length \(2\pi r\). The surface tension acts along the surface at the contact angle θ to the wall, so the upward force is \(2\pi r\gamma\cos\theta\).`, R`The raised column has volume \(\pi r^2h\) and weight \(\pi r^2h\rho g\).`, R`At equilibrium: \(2\pi r\gamma\cos\theta = \pi r^2h\rho g\), so \(h = \dfrac{2\gamma\cos\theta}{r\rho g}\). A narrower tube gives a higher rise; for mercury θ is greater than 90°, cos θ is negative, and the level is depressed.`] }
     ] }
   ],
   summary: [
