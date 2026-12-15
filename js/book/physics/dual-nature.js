@@ -62,7 +62,17 @@ JEE.book('physics', 'dual-nature', {
       R`<b>Planck's quantum idea.</b> A hot body glows red, then white, as it gets hotter. Wave theory predicted that it should pour out unlimited energy at short wavelengths, which is plainly false. Max Planck fixed this in 1900 by assuming that the oscillating charges in the body could only emit or absorb energy in whole packets of size hν. It seemed a mathematical trick at first; Einstein took it seriously and applied it to light itself.`,
       R`<b>Compton's experiment</b> (1923) clinched the particle picture: X-rays scattered by electrons came out with a <b>longer</b> wavelength, exactly as if a photon of momentum h/λ had collided with an electron like a billiard ball and lost some of its energy.`,
       { analogy: R`Think of energy arriving at a beach. A wave spreads its energy along the whole shore; a hail of pebbles delivers it in separate lumps, each lump hitting one spot. Light behaves like the wave when it travels and spreads, and like the pebbles when it is absorbed by a single electron.` },
-      { check: { q: R`Name one phenomenon that shows the wave nature of light and one that shows its particle nature.`, ans: R`Wave: interference (Young's experiment) or diffraction. Particle: the photoelectric effect (or Compton scattering).` } }
+      { check: { q: R`Name one phenomenon that shows the wave nature of light and one that shows its particle nature.`, ans: R`Wave: interference (Young's experiment) or diffraction. Particle: the photoelectric effect (or Compton scattering).` } },
+      { fig: D.svg(440, 128, (function () {
+          var out = [], names = ['radio', 'microwave', 'infrared', 'visible', 'ultraviolet', 'X-rays', 'γ rays'], E = ['10⁻⁶ eV', '10⁻³ eV', '0.1 eV', '2–3 eV', '10 eV', '10⁴ eV', '10⁶ eV'], cols = ['b', 'c', 'r', 'g', 'p', 'o', 'm'], i;
+          for (i = 0; i < 7; i++) { var x = 20 + i * 57; out.push(D.rect(x, 38, 57, 34, { color: cols[i], fill: 'soft', w: 1.2 }), D.text(x + 28.5, 56, names[i], { size: i === 4 ? 9 : 10, color: cols[i], math: false, bold: true }), D.text(x + 28.5, 88, E[i], { size: 10, math: false })); }
+          out.push(D.arrow(60, 22, 380, 22, { color: 'm', w: 1.3 }), D.text(220, 13, 'shorter wavelength, more energy per photon', { size: 11, color: 'm', math: false }));
+          out.push(D.text(220, 116, 'photon energy E = hc/λ for each region', { size: 11, color: 'k', math: false }));
+          return out;
+        })(), 'Photon energies across the electromagnetic spectrum'), cap: R`The same relation E = hc/λ covers the whole spectrum. Radio photons carry so little energy that only the wave picture is noticed; X-ray and γ-ray photons carry so much that each one behaves like a hard particle. Visible photons, 1.8 to 3.1 eV, are just enough to break chemical bonds and to free electrons from a few metals.` },
+      { derive: R`The shortcut E (eV) = 1240/λ (nm)`, steps: [R`\(E = h\nu = \dfrac{hc}{\lambda}\), with \(hc = 6.63 \times 10^{-34} \times 3.00 \times 10^{8} = 1.99 \times 10^{-25}\) J m.`, R`Convert joules to electron-volts by dividing by \(1.60 \times 10^{-19}\): \(hc = 1.24 \times 10^{-6}\) eV m = 1240 eV nm.`, R`So \(E\,(\text{eV}) = \dfrac{1240}{\lambda\,(\text{nm})}\), or equivalently \(\dfrac{12\,400}{\lambda\,(\text{Å})}\).`] },
+      { ex: { q: R`Find the energy of a photon of red light (700 nm) and of violet light (400 nm), in eV.`,
+        steps: [R`Red: 1240/700 = 1.77 eV. Violet: 1240/400 = 3.10 eV.`], ans: R`1.77 eV and 3.10 eV: the violet photon carries about 1.75 times the energy` } }
     ] },
 
     { h: R`Electron emission and work function`, t: [0], blocks: [
@@ -73,7 +83,18 @@ JEE.book('physics', 'dual-nature', {
       R`Why is there an energy barrier at all? Near the surface, an escaping electron leaves behind a positive charge that pulls it back, and the surface layer of ions acts like a fence. The work function depends on the metal and on the cleanliness of its surface; a thin layer of oxide or dirt can change it noticeably.`,
       { ex: { q: R`Find the threshold wavelength for caesium (φ₀ = 2.14 eV). Which metals in the table emit electrons when lit by green light of 500 nm?`,
         steps: [R`\(\lambda_0 = \dfrac{1240}{2.14}\) nm ≈ 579 nm.`, R`A 500 nm photon carries 1240/500 = 2.48 eV, more than the work functions of caesium (2.14 eV) and potassium (2.30 eV) but less than sodium's (2.75 eV).`], ans: R`≈ 579 nm; caesium and potassium only` } },
-      { check: { q: R`Why are alkali metals like caesium used in photocells for visible light?`, ans: R`Their work functions are low (≈ 2 eV), so even visible photons can eject electrons.` } }
+      { check: { q: R`Why are alkali metals like caesium used in photocells for visible light?`, ans: R`Their work functions are low (≈ 2 eV), so even visible photons can eject electrons.` } },
+      { fig: D.svg(400, 196, [
+          D.line(20, 48, 380, 48, { color: 'm', w: 1.4, dash: '6 4' }), D.text(375, 38, 'vacuum level: electron just free, at rest', { size: 11, color: 'm', anchor: 'end', math: false }),
+          D.rect(40, 92, 180, 84, { color: 'b', fill: 'soft', w: 1.4 }), D.line(40, 92, 220, 92, { color: 'b', w: 2.4 }),
+          D.line(48, 106, 212, 106, { color: 'b', w: 0.8 }), D.line(48, 120, 212, 120, { color: 'b', w: 0.8 }), D.line(48, 134, 212, 134, { color: 'b', w: 0.8 }), D.line(48, 148, 212, 148, { color: 'b', w: 0.8 }),
+          D.text(130, 163, 'filled electron levels in the metal', { size: 10, color: 'b', math: false }),
+          D.line(220, 92, 268, 92, { color: 'b', w: 1, dash: '3 3' }), D.text(225, 104, 'highest filled level', { size: 10, color: 'b', anchor: 'start', math: false }),
+          D.arrow(260, 92, 260, 50, { color: 'r', w: 1.8, both: true }), D.text(272, 72, 'φ₀: least energy to free the', { size: 11, color: 'r', anchor: 'start', math: false }), D.text(272, 86, 'topmost electron', { size: 11, color: 'r', anchor: 'start', math: false })
+        ], 'Work function as the depth of an energy well'), cap: R`The electrons of a metal sit in an energy "well". The work function φ₀ is the gap between the highest filled level and the vacuum level outside the metal. Electrons in lower levels need more than φ₀ to escape, which is why photoelectrons leave with a range of kinetic energies up to a maximum.` },
+      { ex: { q: R`The work function of sodium is 2.75 eV. Find its threshold frequency and threshold wavelength.`,
+        steps: [R`\(\nu_0 = \dfrac{\phi_0}{h} = \dfrac{2.75 \times 1.6 \times 10^{-19}}{6.63 \times 10^{-34}} = 6.6 \times 10^{14}\) Hz.`, R`\(\lambda_0 = \dfrac{1240}{2.75}\) nm.`], ans: R`ν₀ ≈ 6.6 × 10¹⁴ Hz, λ₀ ≈ 451 nm (blue light)` } },
+      R`The work function depends on the metal and also on the state of its surface: a thin layer of oxide or of adsorbed gas can change it noticeably. Alkali metals have the lowest values, because their single outer electron is loosely held, which is why caesium and potassium are used in photocells that must respond to visible light.`
     ] },
 
     { h: R`Hertz's and Lenard's observations`, t: [2], blocks: [
@@ -81,7 +102,10 @@ JEE.book('physics', 'dual-nature', {
       { fig: figSetup, cap: R`Light falls on the emitter C. Ejected electrons travel to the collector A, and the current is measured. The potential of A relative to C can be varied and even reversed.` },
       R`They found that when UV light fell on the emitter, a current flowed even with no battery, and that it stopped completely below a certain frequency of light, however bright the light. Lenard showed that the particles emitted were electrons (photoelectrons).`,
       R`A simple demonstration uses a negatively charged gold-leaf electroscope with a clean zinc plate on top. Shine ultraviolet light on the plate and the leaves fall together as the plate loses electrons. With visible light, however bright, nothing happens; and a <b>positively</b> charged plate does not discharge at all, because any electrons freed are pulled straight back.`,
-      { check: { q: R`Why must the tube be evacuated?`, ans: R`So that the photoelectrons are not stopped by collisions with gas molecules on their way to the collector.` } }
+      { check: { q: R`Why must the tube be evacuated?`, ans: R`So that the photoelectrons are not stopped by collisions with gas molecules on their way to the collector.` } },
+      R`The key qualitative observation of Hallwachs (following Hertz) can be done with a gold-leaf electroscope. A clean zinc plate on the electroscope is charged <b>negatively</b> and lit with ultraviolet light: the leaves collapse as the plate loses electrons. If the plate is charged <b>positively</b>, nothing happens, because any electrons knocked out are pulled straight back. If ordinary visible light is used, nothing happens either, however bright it is: the frequency is below the threshold for zinc.`,
+      { ex: { q: R`A negatively charged zinc plate is lit by (a) a bright red lamp (b) a weak UV lamp. In which case does it discharge, and why? (Work function of zinc about 4.3 eV.)`,
+        steps: [R`Red photons (about 1.8 eV) have less energy than 4.3 eV; no electron can be freed, whatever the number of photons.`, R`UV photons of, say, 250 nm carry 1240/250 ≈ 5 eV, more than the work function.`], ans: R`Only under UV light: emission depends on the energy of each photon, not on the brightness` } }
     ] },
 
     { h: R`Effect of intensity, potential and frequency`, t: [1], blocks: [
@@ -98,7 +122,10 @@ JEE.book('physics', 'dual-nature', {
       { ex: { q: R`The saturation photocurrent in a cell is 2.0 μA. How many photoelectrons reach the collector each second? If the lamp is moved to half its distance from the cell, what happens to the current and to the stopping potential?`,
         steps: [R`n = I/e = 2.0 × 10⁻⁶ / 1.6 × 10⁻¹⁹ ≈ 1.25 × 10¹³ per second.`, R`Halving the distance makes the intensity 4 times larger (inverse-square law), so 4 times as many photons arrive per second. Each photon still has the same energy.`], ans: R`1.25 × 10¹³ s⁻¹; the current becomes 8 μA, the stopping potential is unchanged` } },
       { mistake: R`Thinking that brighter light gives faster photoelectrons. Intensity controls how many photons arrive (the current), not how much energy each one carries (the stopping potential).` },
-      { check: { q: R`If the intensity of light is doubled (frequency unchanged), what happens to the stopping potential and the saturation current?`, ans: R`The stopping potential is unchanged; the saturation current doubles.` } }
+      { check: { q: R`If the intensity of light is doubled (frequency unchanged), what happens to the stopping potential and the saturation current?`, ans: R`The stopping potential is unchanged; the saturation current doubles.` } },
+      { derive: R`Photocurrent and the number of photons`, steps: [R`A beam of power P and frequency ν carries \(N = \dfrac{P}{h\nu}\) photons per second.`, R`If a fraction η of these photons each releases an electron that reaches the collector, the saturation current is \(i_s = \eta N e = \dfrac{\eta P e}{h\nu}\).`, R`So at a fixed frequency the saturation current is proportional to the intensity. At the same power, light of higher frequency has fewer photons and gives a <b>smaller</b> saturation current, even though each electron leaves faster.`] },
+      { ex: { q: R`Monochromatic light of 400 nm and power 2 mW falls on a photocell. If 1 photon in 100 releases a photoelectron that reaches the collector, find the saturation current.`,
+        steps: [R`Photon energy 3.1 eV = 4.96 × 10⁻¹⁹ J; N = 2 × 10⁻³/4.96 × 10⁻¹⁹ = 4.0 × 10¹⁵ s⁻¹.`, R`i = 0.01 × 4.0 × 10¹⁵ × 1.6 × 10⁻¹⁹ A.`], ans: R`about 6.4 μA` } }
     ] },
 
     { h: R`Einstein's photoelectric equation`, t: [3], blocks: [
@@ -116,7 +143,18 @@ JEE.book('physics', 'dual-nature', {
       { fig: figTwoMetals, cap: R`Kₘₐₓ against ν for caesium (φ₀ = 2.14 eV) and copper (φ₀ = 4.65 eV). The lines are parallel because the slope is h for every metal; each cuts the frequency axis at its own threshold, and the extended lines meet the K axis at −φ₀.` },
       { tip: R`Use \(hc = 1240\) eV nm: the photon energy in eV is 1240 divided by the wavelength in nm. It saves a lot of arithmetic.` },
       R`<b>Photocells</b> put the effect to work. A photosensitive surface and a collector in a vacuum tube give a current that switches on and off with the light: they were used in burglar alarms, automatic doors, light meters and for reading the sound track of old films. Modern devices use semiconductor photodiodes and solar cells, which rely on the same idea of one photon freeing one electron.`,
-      { check: { q: R`For a given metal, what does the slope of the V₀–ν graph depend on?`, ans: R`Nothing about the metal: it is h/e, a universal constant.` } }
+      { check: { q: R`For a given metal, what does the slope of the V₀–ν graph depend on?`, ans: R`Nothing about the metal: it is h/e, a universal constant.` } },
+      { fig: D.svg(380, 200, [
+          D.line(40, 170, 220, 170, { color: 'b', w: 2.4 }), D.text(44, 184, 'highest filled level in the metal', { size: 10, color: 'b', anchor: 'start', math: false }),
+          D.line(40, 74, 220, 74, { color: 'm', w: 1.4, dash: '6 4' }), D.text(44, 66, 'vacuum level', { size: 10, color: 'm', anchor: 'start', math: false }),
+          D.arrow(110, 170, 110, 40, { color: 'p', w: 2.2 }), D.text(100, 36, 'hν = 3.1 eV', { size: 11, color: 'p', anchor: 'end', math: false, bold: true }),
+          D.arrow(170, 170, 170, 76, { color: 'r', w: 1.6, both: true }), D.arrow(170, 74, 170, 40, { color: 'o', w: 1.6, both: true }),
+          D.text(182, 124, 'φ₀ = 2.3 eV (used to escape)', { size: 11, color: 'r', anchor: 'start', math: false }), D.text(182, 58, 'Kₘₐₓ = 0.8 eV (left over)', { size: 11, color: 'o', anchor: 'start', math: false }),
+          D.line(100, 40, 180, 40, { color: 'k', w: 0.8, dash: '3 3' })
+        ], 'Energy bookkeeping in the photoelectric effect'), cap: R`A 400 nm photon (3.1 eV) is absorbed by one of the most loosely bound electrons. 2.3 eV of it pays the work function, and the remaining 0.8 eV is the electron's kinetic energy outside: Kₘₐₓ = hν − φ₀. An electron from a deeper level would come out with less.` },
+      { derive: R`Einstein's equation as conservation of energy`, steps: [R`A photon is absorbed whole by a single electron, giving it energy hν. There is no way to absorb half a photon, and two photons almost never act on the same electron at once.`, R`To leave the metal the electron must give up at least φ₀; the most loosely bound electrons need exactly φ₀. Whatever is left becomes kinetic energy outside the metal.`, R`So \(K_{max} = h\nu - \phi_0\). A reverse potential V₀ that just stops the fastest electrons takes away eV₀ of kinetic energy, giving \(eV_0 = h\nu - \phi_0\). Emission needs \(K_{max} \ge 0\), that is \(\nu \ge \nu_0 = \phi_0/h\).`] },
+      { ex: { q: R`Photons of 5 eV eject electrons from a metal of work function 2 eV. Find the stopping potential. If the photon energy is doubled, is the stopping potential doubled?`,
+        steps: [R`\(K_{max} = 5 - 2 = 3\) eV, so V₀ = 3 V.`, R`With 10 eV photons: \(K_{max} = 10 - 2 = 8\) eV, so V₀ = 8 V.`], ans: R`3 V; no, it becomes 8 V, not 6 V, because φ₀ is subtracted, not scaled` } }
     ] },
 
     { h: R`The photon: energy and momentum`, t: [4], blocks: [
@@ -136,7 +174,11 @@ JEE.book('physics', 'dual-nature', {
       { ex: { q: R`Sunlight delivers about 1000 W/m² at the ground. Taking an average wavelength of 550 nm, how many photons fall on each square metre per second? Also find the momentum of an X-ray photon of wavelength 0.1 nm.`,
         steps: [R`Energy per photon \(= \dfrac{hc}{\lambda} = 3.61\times10^{-19}\) J, so n = 1000/(3.61 × 10⁻¹⁹).`, R`\(p = h/\lambda = 6.63\times10^{-34}/10^{-10}\).`], ans: R`≈ 2.8 × 10²¹ photons m⁻² s⁻¹; ≈ 6.6 × 10⁻²⁴ kg m/s` } },
       R`The huge photon numbers explain why light usually looks continuous: we see the average of billions of tiny packets. Only with very dim light and very sensitive detectors does the "graininess" of light show up, as individual clicks or dots on a screen.`,
-      { check: { q: R`Which has more energy per photon: red light or blue light?`, ans: R`Blue (higher frequency).` } }
+      { check: { q: R`Which has more energy per photon: red light or blue light?`, ans: R`Blue (higher frequency).` } },
+      { derive: R`Momentum of a photon p = h/λ`, steps: [R`Relativity relates energy and momentum by \(E^2 = p^2c^2 + m_0^2c^4\), where m₀ is the rest mass.`, R`A photon has zero rest mass and travels at c, so \(E = pc\).`, R`With \(E = h\nu = hc/\lambda\): \(p = \dfrac{E}{c} = \dfrac{h\nu}{c} = \dfrac{h}{\lambda}\). This is the relation de Broglie later turned round and applied to particles.`] },
+      { ex: { q: R`A 1 mW laser beam is fully absorbed by a surface. Find the force on the surface. What would it be if the surface reflected the beam straight back?`,
+        steps: [R`Force = rate of momentum delivered = (photons per second) × (h/λ) = (P/hν)(hν/c) = P/c.`, R`P/c = 10⁻³/(3 × 10⁸) = 3.3 × 10⁻¹² N. Reflection reverses each photon's momentum, doubling the change.`], ans: R`3.3 × 10⁻¹² N absorbed; 6.7 × 10⁻¹² N reflected` } },
+      R`These forces are tiny for ordinary lamps, but they are real. They push the tails of comets away from the Sun, they are used to slow and trap atoms in laser cooling, and solar sails use the steady pressure of sunlight, about 5 × 10⁻⁶ N per square metre for a reflecting sail near the Earth, to propel spacecraft without fuel.`
     ] },
 
     { h: R`Wave nature of particles`, t: [5], blocks: [
@@ -147,7 +189,15 @@ JEE.book('physics', 'dual-nature', {
       { ex: { q: R`Find the de Broglie wavelength of an electron moving at 3 × 10⁶ m/s (1% of the speed of light).`,
         steps: [R`\(\lambda = \dfrac{h}{m_ev} = \dfrac{6.63\times10^{-34}}{9.11\times10^{-31}\times3\times10^6}\).`], ans: R`≈ 0.24 nm, comparable to atomic spacings` } },
       R`So whether wave effects are noticeable depends on comparing λ with the size of whatever the wave meets. A 0.24 nm electron wave meeting rows of atoms 0.2 nm apart diffracts strongly; a ball's 10⁻³⁴ m wave meeting a 1 m gap does nothing measurable.`,
-      { check: { q: R`Why do we not see wave effects for a moving cricket ball?`, ans: R`Its de Broglie wavelength is about 10⁻³⁴ m, vastly smaller than any slit or obstacle.` } }
+      { check: { q: R`Why do we not see wave effects for a moving cricket ball?`, ans: R`Its de Broglie wavelength is about 10⁻³⁴ m, vastly smaller than any slit or obstacle.` } },
+      { fig: D.plot({ w: 340, h: 210, x: [0, 220], y: [0, 0.45], xlabel: 'V (volts)', ylabel: 'λ (nm)', mathLabels: false, noOrigin: true,
+          xticks: [[54, '54'], [100, '100'], [150, '150']], yticks: [[0.1, '0.1'], [0.2, '0.2'], [0.3, '0.3'], [0.4, '0.4']],
+          fns: [{ f: function (v) { return 1.227 / Math.sqrt(v); }, from: 8, to: 220, color: 'b', w: 2 }],
+          pts: [{ x: 54, y: 0.167, color: 'o', label: '54 V: 0.167 nm', pos: 'ne', math: false }, { x: 100, y: 0.1227, color: 'g', label: '100 V: 0.123 nm', pos: 'ne', math: false }],
+          label: 'de Broglie wavelength of an electron against accelerating voltage' }), cap: R`An electron accelerated through V volts has λ = 1.227/√V nm. For tens to hundreds of volts this is 0.1 to 0.2 nm, the same size as the spacing of atoms in a crystal, which is why crystals diffract electrons just as they diffract X-rays.` },
+      R`Why do we never see a cricket ball diffract? Its de Broglie wavelength is around 10⁻³⁴ m, far smaller than any slit, atom or even nucleus (about 10⁻¹⁵ m). Wave effects become noticeable only when the wavelength is comparable to the size of the obstacles, and that happens only for very light particles such as electrons, neutrons and small atoms moving at modest speeds.`,
+      { ex: { q: R`Find the de Broglie wavelength of a dust particle of mass 1 mg moving at 1 mm/s.`,
+        steps: [R`\(\lambda = \dfrac{h}{mv} = \dfrac{6.63 \times 10^{-34}}{10^{-6} \times 10^{-3}}\).`], ans: R`6.6 × 10⁻²⁵ m: hopelessly small to detect` } }
     ] },
 
     { h: R`The de Broglie relation and matter waves`, t: [6], blocks: [
@@ -171,7 +221,24 @@ JEE.book('physics', 'dual-nature', {
       R`<b>Electron microscopes.</b> A light microscope cannot show details much smaller than the wavelength of light, about 500 nm. Electrons accelerated through tens of thousands of volts have wavelengths below 0.01 nm, so an electron microscope, which focuses electron beams with magnetic "lenses", can show viruses and even rows of atoms.`,
       { adv: R`<b>Thermal neutrons</b> at temperature T have \(K = \frac32k_BT\), so \(\lambda = \dfrac{h}{\sqrt{3mk_BT}}\) ≈ 0.145 nm at 300 K: ideal for diffraction by crystals. <b>Heisenberg's uncertainty principle</b>, \(\Delta x\,\Delta p \geq \dfrac{h}{4\pi}\), follows from the wave nature of particles: a wave confined to a small region must contain a spread of wavelengths (momenta).` },
       { tip: R`For a photon λ = hc/E, but for a particle λ = h/√(2mK). So a photon and an electron with the same energy have very different wavelengths: at 100 eV the photon's is about 12.4 nm and the electron's about 0.12 nm.` },
-      { check: { q: R`If an electron's speed is doubled (non-relativistic), what happens to its de Broglie wavelength?`, ans: R`It halves (λ ∝ 1/v).` } }
+      { check: { q: R`If an electron's speed is doubled (non-relativistic), what happens to its de Broglie wavelength?`, ans: R`It halves (λ ∝ 1/v).` } },
+      { derive: R`λ = h/√(2mK), and its special cases`, steps: [R`For a slow (non-relativistic) particle, \(K = \dfrac{p^2}{2m}\), so \(p = \sqrt{2mK}\) and \(\lambda = \dfrac{h}{p} = \dfrac{h}{\sqrt{2mK}}\).`, R`A charge q accelerated from rest through a potential difference V gains K = qV: \(\lambda = \dfrac{h}{\sqrt{2mqV}}\).`, R`A particle in thermal equilibrium at temperature T has average kinetic energy \(\frac32 kT\): \(\lambda = \dfrac{h}{\sqrt{3mkT}}\).`] },
+      { ex: { q: R`Find the de Broglie wavelength of a thermal neutron at 300 K (m = 1.675 × 10⁻²⁷ kg, k = 1.38 × 10⁻²³ J/K).`,
+        steps: [R`3mkT = 3 × 1.675 × 10⁻²⁷ × 1.38 × 10⁻²³ × 300 = 2.08 × 10⁻⁴⁷.`, R`√(3mkT) = 4.56 × 10⁻²⁴ kg m/s; λ = 6.63 × 10⁻³⁴/4.56 × 10⁻²⁴.`], ans: R`about 0.145 nm, which is why slow neutrons are used to study crystal structures` } },
+      { fig: D.svg(400, 206, (function () {
+          function ring(cx, cy, R0, a, n, laps, col, dash) {
+            var d = '', k, N = 360 * laps;
+            for (k = 0; k <= N; k++) { var th = 2 * Math.PI * laps * k / N, r = R0 + a * Math.sin(n * th); d += (k ? 'L' : 'M') + (cx + r * Math.cos(th)).toFixed(1) + ',' + (cy - r * Math.sin(th)).toFixed(1); }
+            return D.path(d, { color: col, w: 1.8, dash: dash });
+          }
+          return [D.circle(100, 92, 62, { color: 'm', w: 0.8, dash: '3 3' }), D.dot(100, 92, { r: 4, color: 'r' }), ring(100, 92, 62, 9, 4, 1, 'b'),
+            D.text(100, 180, '2πr = 4λ: the wave joins itself', { size: 11, color: 'g', math: false }), D.text(100, 196, 'allowed orbit', { size: 11, color: 'g', math: false, bold: true }),
+            D.circle(300, 92, 62, { color: 'm', w: 0.8, dash: '3 3' }), D.dot(300, 92, { r: 4, color: 'r' }), ring(300, 92, 62, 9, 4.5, 1, 'b'), ring(300, 92, 62, 9, 4.5, 1, 'o', '4 3'),
+            D.text(300, 180, '2πr = 4.5λ: next lap is out of step', { size: 11, color: 'r', math: false }), D.text(300, 196, 'waves cancel: not allowed', { size: 11, color: 'r', math: false, bold: true })];
+        })(), 'Electron standing waves on Bohr orbits'), cap: R`De Broglie's explanation of Bohr's rule. An electron wave going round the nucleus must join smoothly onto itself after one lap. That works only if a whole number of wavelengths fits the circumference, 2πr = nλ (left). With a fractional number (right), each lap is out of step with the one before (blue and orange) and the wave destroys itself.` },
+      { derive: R`Bohr's quantum condition from de Broglie waves`, steps: [R`A stable orbit must hold a whole number of wavelengths: \(2\pi r = n\lambda\), n = 1, 2, 3, …`, R`Substitute \(\lambda = \dfrac{h}{mv}\): \(2\pi r = \dfrac{nh}{mv}\).`, R`Rearranged: \(mvr = \dfrac{nh}{2\pi}\). The angular momentum is quantised in units of h/2π, which is exactly the postulate Bohr had assumed without a reason.`] },
+      { ex: { q: R`The radius of the first Bohr orbit of hydrogen is 0.529 Å. Find the de Broglie wavelength of the electron in this orbit.`,
+        steps: [R`For n = 1 the circumference holds exactly one wavelength: λ = 2πr = 2π × 0.529 Å.`], ans: R`3.32 Å (0.332 nm)` } }
     ] }
   ],
   summary: [
