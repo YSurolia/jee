@@ -60,10 +60,10 @@ var figOrbit = D.svg(320, 240, [
 
 var figSatE = D.plot({
   w: 420, h: 230, x: [0.8, 4.5], y: [-1.15, 0.65], xlabel: 'r', ylabel: 'energy', noOrigin: true,
-  xticks: [[1, 'R'], [2, '2R'], [3, '3R'], [4, '4R']],
+  xticks: [[1, 'R'], [2, '2R']],
   fns: [{ f: function (r) { return 0.5 / r; }, from: 1, color: 'g', label: 'K = GMm/2r', lx: 1.3, ly: 0.52 },
     { f: function (r) { return -1 / r; }, from: 1, color: 'r', label: 'U = −GMm/r', lx: 2.0, ly: -0.78 },
-    { f: function (r) { return -0.5 / r; }, from: 1, color: 'b', label: 'E = −GMm/2r', lx: 2.6, ly: -0.08 }],
+    { f: function (r) { return -0.5 / r; }, from: 1, color: 'b', label: 'E = −GMm/2r', lx: 3.3, ly: -0.07 }],
   label: 'Kinetic, potential and total energy of a satellite against orbit radius'
 });
 
@@ -87,7 +87,15 @@ JEE.book('physics', 'gravitation', {
       { ex: { q: R`Find the gravitational force between two 100 kg spheres whose centres are 1 m apart.`,
         steps: [R`\(F = \dfrac{6.67\times10^{-11}\times100\times100}{1^2}\).`], ans: R`\(6.67\times10^{-7}\) N, less than the weight of a grain of dust` } },
       { mistake: R`Thinking that the Earth pulls an apple harder than the apple pulls the Earth. The forces are equal (third law); the apple accelerates far more because its mass is tiny.` },
-      { check: { q: R`If the distance between two masses is halved, how does the force change?`, ans: R`It becomes 4 times larger (inverse square law).` } }
+      { check: { q: R`If the distance between two masses is halved, how does the force change?`, ans: R`It becomes 4 times larger (inverse square law).` } },
+      { derive: R`Why the force must fall off as 1/r² (Newton's argument from Kepler's third law)`, steps: [R`For a planet of mass m on a circular orbit of radius r and period T, the force towards the Sun supplies the centripetal force: \(F = m\omega^2 r = m\dfrac{4\pi^2 r}{T^2}\).`, R`Kepler's third law says \(T^2 = k r^3\) with the same k for every planet. Substitute: \(F = m\dfrac{4\pi^2 r}{k r^3} = \dfrac{4\pi^2}{k}\cdot\dfrac{m}{r^2}\).`, R`So the pull on each planet is proportional to its own mass and to \(1/r^2\). By Newton's third law the planet pulls the Sun with an equal force, so the force must also be proportional to the Sun's mass. Both together give \(F = \dfrac{GMm}{r^2}\).`, R`The same law explains the Moon: its centripetal acceleration \(4\pi^2 r/T^2 \approx 2.7 \times 10^{-3}\) m/s² is \(g/3600\), and the Moon is 60 Earth radii away, and \(60^2 = 3600\). This was Newton's famous "Moon test".`] },
+      R`Gravitational forces obey the <b>principle of superposition</b>: the force on a mass due to several others is the vector sum of the forces each would exert alone. The presence of a third body does not change the pull between the first two. This is what lets us find the force from any shape: split it into small pieces, find the pull of each, and add the vectors.`,
+      { ex: { q: R`Four equal masses m sit at the corners of a square of side a. Find the net gravitational force on a fifth mass m₀ at the centre. What happens if one corner mass is removed?`,
+        steps: [R`Each corner is at distance \(a/\sqrt{2}\) from the centre. Opposite corners pull with equal and opposite forces, so with all four present the net force is <b>zero</b>.`, R`Removing one mass is the same as adding a mass −m at that corner on top of the full, balanced set. So the net force equals the pull of the diagonally opposite mass alone: \(F = \dfrac{Gmm_0}{(a/\sqrt{2})^2} = \dfrac{2Gmm_0}{a^2}\), directed towards the corner opposite the missing one.`],
+        ans: R`zero with all four; \(2Gmm_0/a^2\) towards the corner opposite the removed mass` } },
+      { ex: { q: R`Three point masses, each m, sit at the corners of an equilateral triangle of side a. Find the net force on any one of them.`,
+        steps: [R`Each of the other two pulls with \(F = Gm^2/a^2\), and the two forces are 60° apart.`, R`Resultant: \(\sqrt{F^2 + F^2 + 2F^2\cos 60^\circ} = \sqrt{3}\,F\).`],
+        ans: R`\(\sqrt{3}\,Gm^2/a^2\), directed towards the centroid of the triangle` } }
     ] },
 
     { h: R`The gravitational field`, t: [0], blocks: [
@@ -95,7 +103,12 @@ JEE.book('physics', 'gravitation', {
       { fig: figField, cap: R`Gravitational field lines around the Earth point radially inward. They are closer together where the field is stronger.` },
       { ex: { q: R`Two bodies of masses M and 4M are a distance d apart. Where, on the line joining them, is the gravitational field zero?`,
         steps: [R`At distance x from M: \(\dfrac{GM}{x^2} = \dfrac{G(4M)}{(d - x)^2}\), so d − x = 2x.`], ans: R`x = d/3 from the smaller mass` } },
-      { check: { q: R`What is the gravitational field intensity at the Earth's surface?`, ans: R`About 9.8 N/kg, which equals g.` } }
+      { check: { q: R`What is the gravitational field intensity at the Earth's surface?`, ans: R`About 9.8 N/kg, which equals g.` } },
+      { derive: R`Field on the axis of a uniform ring`, steps: [R`Take a ring of mass M and radius a, and a point P on its axis at distance x from the centre. Every small piece dm of the ring is at the same distance \(\sqrt{a^2 + x^2}\) from P.`, R`Each piece produces a field \(dE = \dfrac{G\,dm}{a^2 + x^2}\) along the line to the piece. The components perpendicular to the axis cancel in pairs (pieces on opposite sides of the ring), so only the axial components add.`, R`The axial component is \(dE\cos\theta\) with \(\cos\theta = \dfrac{x}{\sqrt{a^2 + x^2}}\). Adding over the ring: \(E = \dfrac{GMx}{(a^2 + x^2)^{3/2}}\), directed towards the centre of the ring.`, R`At the centre (x = 0) the field is zero; far away (x ≫ a) it becomes \(GM/x^2\), as for a point mass. Setting \(dE/dx = 0\) gives the maximum at \(x = a/\sqrt{2}\).`] },
+      { ex: { q: R`A ring of mass M and radius a is fixed. Find the maximum value of the gravitational field on its axis.`,
+        steps: [R`The maximum is at \(x = a/\sqrt{2}\), where \(a^2 + x^2 = \tfrac{3}{2}a^2\).`, R`\(E_{max} = \dfrac{GM(a/\sqrt{2})}{(3a^2/2)^{3/2}} = \dfrac{GM a/\sqrt{2}}{(3\sqrt{3}/(2\sqrt{2}))a^3} = \dfrac{2GM}{3\sqrt{3}\,a^2}\).`],
+        ans: R`\(E_{max} = \dfrac{2GM}{3\sqrt{3}\,a^2} \approx 0.385\,GM/a^2\), at a distance \(a/\sqrt{2}\) from the centre` } },
+      { tip: R`The field at the centre of any symmetric arrangement (a ring, a regular polygon of equal masses, a uniform spherical shell) is zero, because every piece is balanced by an equal piece on the opposite side. Look for this symmetry before you start any integration.` }
     ] },
 
     { h: R`Gravity of spherical shells and spheres`, t: [0], blocks: [
@@ -106,21 +119,48 @@ JEE.book('physics', 'gravitation', {
       { adv: R`JEE Advanced uses these results for spherical shells and spheres, including cavities: a sphere with a spherical cavity can be treated as the full sphere minus a smaller sphere of negative mass. Inside such a cavity the field turns out to be uniform.` },
       { ex: { q: R`Find the gravitational field at a distance R/2 from the centre of the Earth and at a height R above its surface, in terms of g.`,
         steps: [R`Inside: \(E = \dfrac{GMr}{R^3} = g\dfrac rR = \dfrac g2\) at r = R/2.`, R`Outside at r = 2R: \(E = \dfrac{GM}{4R^2} = \dfrac g4\).`], ans: R`g/2 and g/4` } },
-      { check: { q: R`What is the gravitational force on a body at the centre of the Earth?`, ans: R`Zero.` } }
+      { check: { q: R`What is the gravitational force on a body at the centre of the Earth?`, ans: R`Zero.` } },
+      { derive: R`Field inside a uniform solid sphere`, steps: [R`Take a point at distance r < R from the centre of a uniform sphere of mass M. Divide the sphere into thin concentric shells.`, R`The shells outside radius r enclose the point, so by the shell theorem their net pull is zero. Only the inner sphere of radius r pulls, and it acts as if its mass were at the centre.`, R`Its mass is \(M' = M\dfrac{r^3}{R^3}\) (mass is proportional to volume). So \(E = \dfrac{GM'}{r^2} = \dfrac{GM r}{R^3}\).`, R`The field grows linearly from zero at the centre to \(GM/R^2\) at the surface, and then falls as \(1/r^2\) outside. The maximum is at the surface.`] },
+      { ex: { q: R`At what two distances from the centre of the Earth is the gravitational field equal to g/2?`,
+        steps: [R`Inside: \(g\,r/R = g/2\), so \(r = R/2\).`, R`Outside: \(gR^2/r^2 = g/2\), so \(r = \sqrt{2}\,R\).`],
+        ans: R`r = R/2 (inside) and r = √2 R ≈ 1.41R (outside, at height 0.41R)` } }
     ] },
 
     { h: R`Acceleration due to gravity at the surface`, t: [1], blocks: [
       R`A body of mass m at the Earth's surface feels \(\dfrac{GMm}{R^2} = mg\), so \[g = \frac{GM}{R^2} = \frac43\pi G\rho R\] where ρ is the Earth's mean density. g does not depend on the mass of the falling body, which is why all bodies fall with the same acceleration (ignoring air).`,
       { ex: { q: R`Estimate the mass of the Earth from g = 9.8 m/s², R = 6.37 × 10⁶ m and G = 6.67 × 10⁻¹¹ N m² kg⁻².`,
         steps: [R`\(M = \dfrac{gR^2}{G} = \dfrac{9.8\times(6.37\times10^6)^2}{6.67\times10^{-11}}\).`], ans: R`≈ 6.0 × 10²⁴ kg` } },
-      { check: { q: R`On a planet with twice the Earth's mass and twice its radius, what is g?`, ans: R`\(g' = \dfrac{G(2M)}{(2R)^2} = \dfrac g2\).` } }
+      { check: { q: R`On a planet with twice the Earth's mass and twice its radius, what is g?`, ans: R`\(g' = \dfrac{G(2M)}{(2R)^2} = \dfrac g2\).` } },
+      { derive: R`g = GM/R² and its form in terms of density`, steps: [R`A body of mass m at the surface feels a pull \(F = \dfrac{GMm}{R^2}\), the Earth acting as a point mass at its centre. Its weight is also \(mg\).`, R`Equate the two: \(mg = \dfrac{GMm}{R^2}\), so \(g = \dfrac{GM}{R^2}\). The mass m cancels, which is why all bodies fall with the same acceleration.`, R`Write \(M = \tfrac{4}{3}\pi R^3 \rho\) for a planet of mean density ρ: \(g = \tfrac{4}{3}\pi G\rho R\). For planets of equal density, g is proportional to the radius.`] },
+      { fig: D.svg(360, 230, [
+          D.line(180, 12, 180, 216, { color: 'm', w: 1, dash: '4 4' }), D.arrow(180, 30, 180, 12, { color: 'm', w: 1.2, head: 6 }), D.text(192, 20, 'ω (axis)', { size: 11, color: 'm', anchor: 'start' }),
+          D.circle(180, 120, 85, { color: 'b', fill: 'soft', w: 2 }),
+          D.line(85, 120, 275, 120, { color: 'b', w: 1, dash: '3 3' }), D.text(295, 124, 'equator', { size: 11, color: 'b', anchor: 'start' }),
+          D.line(180, 120, 245.1, 65.4, { color: 'k', w: 1.2 }), D.text(206, 112, 'λ', { size: 13, color: 'k' }),
+          D.line(180, 65.4, 245.1, 65.4, { color: 'o', w: 1.4, dash: '5 3' }), D.text(212, 58, 'R cos λ', { size: 11, color: 'o' }),
+          D.dot(245.1, 65.4, { r: 4, color: 'k' }),
+          D.arrow(245.1, 65.4, 214.5, 91.1, { color: 'r', w: 1.8, head: 7 }), D.text(222, 100, 'g', { size: 13, color: 'r', bold: true }),
+          D.arrow(245.1, 65.4, 300, 65.4, { color: 'g', w: 1.8, head: 7 }), D.text(304, 60, 'ω²R cos λ', { size: 11, color: 'g', anchor: 'start' })
+        ], 'Effect of the Earth\'s rotation at latitude λ'), cap: R`A point at latitude λ moves in a circle of radius R cos λ about the Earth's axis. Part of the true pull mg is used up in providing the centripetal force mω²R cos λ, so a spring balance reads less than mg. The reduction is largest at the equator (cos λ = 1) and zero at the poles.` },
+      { derive: R`Effective g at latitude λ`, steps: [R`In the rotating frame of the Earth a body at latitude λ feels the true gravity g (towards the centre) and a centrifugal acceleration \(\omega^2 R\cos\lambda\) (outwards, perpendicular to the axis).`, R`The angle between them is λ, so the component of the centrifugal term along the radius is \(\omega^2 R\cos\lambda\cdot\cos\lambda\). To first order in the small quantity \(\omega^2 R\): \(g' = g - \omega^2 R\cos^2\lambda\).`, R`At the equator \(g' = g - \omega^2 R\); at the poles \(g' = g\). With \(\omega = 7.27 \times 10^{-5}\) rad/s and \(R = 6.4 \times 10^6\) m, \(\omega^2 R = 0.034\) m/s², about 0.35 per cent of g.`] },
+      { ex: { q: R`A planet has the same mean density as the Earth but twice its radius. What is g on its surface? What would a 60 kg person weigh there?`,
+        steps: [R`\(g = \tfrac{4}{3}\pi G\rho R\), so with ρ fixed, g is proportional to R: \(g' = 2g = 19.6\) m/s².`, R`Weight \(= 60 \times 19.6 = 1176\) N, twice the weight on the Earth.`],
+        ans: R`g' = 2g = 19.6 m/s²; weight ≈ 1176 N` } },
+      { ex: { q: R`How fast would the Earth have to spin for g' at latitude 60° to be zero? (g = 10 m/s², R = 6.4 × 10⁶ m)`,
+        steps: [R`\(g' = g - \omega^2 R\cos^2 60^\circ = 0\), so \(\omega^2 = \dfrac{g}{R/4} = \dfrac{4g}{R}\).`, R`\(\omega = \sqrt{\dfrac{40}{6.4 \times 10^{6}}} = 2.5 \times 10^{-3}\) rad/s, which is about 2.0 times the speed needed to make bodies at the equator weightless (\(\sqrt{g/R} = 1.25 \times 10^{-3}\) rad/s).`],
+        ans: R`ω = 2√(g/R) = 2.5 × 10⁻³ rad/s, a day of about 42 minutes` } }
     ] },
 
     { h: R`Variation of g with altitude`, t: [1], blocks: [
       R`At a height h above the surface, the distance from the centre is R + h: \[g_h = \frac{GM}{(R + h)^2} = \frac{g}{(1 + h/R)^2}\] For heights much smaller than R, the binomial approximation gives \(g_h \approx g\left(1 - \dfrac{2h}{R}\right)\).`,
       { ex: { q: R`By what percentage does g decrease at a height of 64 km? At what height is g one quarter of its surface value? (R = 6400 km)`,
         steps: [R`\(\dfrac{2h}{R} = \dfrac{128}{6400} = 0.02\), a 2% decrease.`, R`\(\dfrac{g}{(1 + h/R)^2} = \dfrac g4\) gives \(1 + h/R = 2\), so h = R.`], ans: R`About 2%; at h = R = 6400 km` } },
-      { check: { q: R`Why do astronauts in orbit 400 km up feel weightless, even though g there is about 89% of g at the surface?`, ans: R`Because they and their spacecraft are in free fall together (see the last section), not because gravity is absent.` } }
+      { check: { q: R`Why do astronauts in orbit 400 km up feel weightless, even though g there is about 89% of g at the surface?`, ans: R`Because they and their spacecraft are in free fall together (see the last section), not because gravity is absent.` } },
+      { derive: R`g at height h, exact and approximate`, steps: [R`At height h the distance from the centre is R + h, so \(g_h = \dfrac{GM}{(R + h)^2}\). Divide by \(g = GM/R^2\): \(\dfrac{g_h}{g} = \dfrac{R^2}{(R + h)^2} = \left(1 + \dfrac{h}{R}\right)^{-2}\).`, R`For h ≪ R use the binomial expansion \((1 + x)^{-2} \approx 1 - 2x\): \(g_h \approx g\left(1 - \dfrac{2h}{R}\right)\).`, R`The fractional decrease is \(\dfrac{\Delta g}{g} \approx \dfrac{2h}{R}\). The approximate form is good only while h is a few per cent of R; beyond that, use the exact form.`] },
+      { ex: { q: R`A body weighs 72 N on the surface of the Earth. What does it weigh at a height equal to half the radius of the Earth?`,
+        steps: [R`\(\dfrac{W_h}{W} = \dfrac{R^2}{(R + R/2)^2} = \dfrac{1}{(3/2)^2} = \dfrac{4}{9}\).`, R`\(W_h = 72 \times \dfrac{4}{9} = 32\) N. The approximate formula would give \(72(1 - 1) = 0\), which is badly wrong: h here is not small compared with R.`],
+        ans: R`32 N` } },
+      { mistake: R`Using g(1 − 2h/R) when h is comparable with R. At h = R the approximation gives −g, which is meaningless; the exact answer is g/4. Check whether h/R is below about 0.05 before using the short form.` }
     ] },
 
     { h: R`Variation of g with depth`, t: [1], blocks: [
@@ -131,7 +171,21 @@ JEE.book('physics', 'gravitation', {
       R`<b>Effect of the Earth's rotation.</b> A body at latitude λ moves in a circle of radius R cos λ, and part of gravity supplies the centripetal force. The effective value is \(g' = g - \omega^2R\cos^2\lambda\). At the poles (λ = 90°) there is no change; at the equator g is smaller by ω²R ≈ 0.034 m/s². The Earth's bulge at the equator lowers g there a little more.`,
       { ex: { q: R`How short would a day have to be for objects at the equator to feel weightless? (g = 9.8 m/s², R = 6.4 × 10⁶ m)`,
         steps: [R`Weightless when ω²R = g: \(\omega = \sqrt{g/R} = 1.24\times10^{-3}\) rad/s.`, R`T = 2π/ω ≈ 5080 s.`], ans: R`About 1.4 hours instead of 24` } },
-      { check: { q: R`Is g larger at the bottom of a mine or at the top of a mountain of the same "height"?`, ans: R`At the bottom of the mine (g falls more slowly with depth than with height).` } }
+      { check: { q: R`Is g larger at the bottom of a mine or at the top of a mountain of the same "height"?`, ans: R`At the bottom of the mine (g falls more slowly with depth than with height).` } },
+      { fig: D.svg(420, 230, [
+          D.circle(150, 118, 96, { color: 'b', fill: 'soft', w: 2 }),
+          D.circle(150, 118, 62, { color: 'c', fill: 'soft', w: 1.6 }),
+          D.arrow(150, 118, 54, 118, { color: 'b', w: 1.2, head: 6, label: 'R', ly: -9 }),
+          D.arrow(150, 118, 106.2, 161.8, { color: 'c', w: 1.2, head: 6 }), D.text(112, 140, 'R − d', { size: 11, color: 'c', anchor: 'end' }),
+          D.arrow(162, 22, 162, 56, { color: 'o', w: 1.2, head: 5, both: true }), D.text(170, 42, 'd', { size: 13, color: 'o', anchor: 'start' }),
+          D.dot(150, 56, { r: 4.5, color: 'r' }), D.arrow(150, 60, 150, 96, { color: 'r', w: 1.8, head: 6 }), D.text(141, 84, 'g_d', { size: 11, color: 'r', anchor: 'end', math: true }),
+          D.line(205, 128, 262, 110, { color: 'c', w: 0.8 }), D.text(266, 106, 'inner sphere, radius R − d:', { size: 11, color: 'c', anchor: 'start' }), D.text(266, 122, 'pulls like a point mass', { size: 11, color: 'c', anchor: 'start' }),
+          D.line(225, 180, 262, 186, { color: 'b', w: 0.8 }), D.text(266, 184, 'outer shell, thickness d:', { size: 11, color: 'b', anchor: 'start' }), D.text(266, 200, 'no net pull inside it', { size: 11, color: 'b', anchor: 'start' })
+        ], 'Only the sphere below you pulls you at depth d'), cap: R`At depth d you are inside the outer shell of thickness d, which exerts no net force on you. Only the inner sphere of radius R − d pulls, and its mass is the fraction (1 − d/R)³ of the whole. Less mass and a shorter distance compete, and the mass effect wins, so g falls linearly to zero at the centre.` },
+      { derive: R`g at depth d`, steps: [R`At depth d the distance from the centre is R − d. Only the inner sphere of radius R − d pulls; its mass is \(M' = M\dfrac{(R - d)^3}{R^3}\) for a uniform Earth.`, R`\(g_d = \dfrac{GM'}{(R - d)^2} = \dfrac{GM(R - d)}{R^3} = \dfrac{GM}{R^2}\cdot\dfrac{R - d}{R}\).`, R`So \(g_d = g\left(1 - \dfrac{d}{R}\right)\), exact for a uniform Earth at any depth. At the centre (d = R), \(g_d = 0\).`] },
+      { ex: { q: R`At what depth below the surface is g reduced by 25 per cent? Compare with the height at which g is reduced by the same amount. (R = 6400 km)`,
+        steps: [R`Depth: \(1 - d/R = 0.75\), so \(d = R/4 = 1600\) km.`, R`Height (exact): \((1 + h/R)^{-2} = 0.75\), so \(1 + h/R = 1/\sqrt{0.75} = 1.155\) and \(h = 0.155R \approx 990\) km.`],
+        ans: R`d = 1600 km; h ≈ 990 km (going up reduces g faster than going down)` } }
     ] },
 
     { h: R`Kepler's laws of planetary motion`, t: [2], blocks: [
@@ -145,7 +199,14 @@ JEE.book('physics', 'gravitation', {
       { ex: { q: R`Mars orbits the Sun at about 1.52 times the Earth–Sun distance. Estimate the length of a Martian year.`,
         steps: [R`\(T_{Mars} = T_E\left(\dfrac{a_{Mars}}{a_E}\right)^{3/2} = 1\times(1.52)^{1.5}\).`], ans: R`≈ 1.87 Earth years` } },
       { derive: R`Kepler's second law from angular momentum`, steps: [R`In a short time dt, the line from the Sun to the planet sweeps a thin triangle of area \(dA = \frac12r\cdot v\,dt\sin\theta = \frac12|\vec r\times\vec v|\,dt\).`, R`So the areal speed is \(\dfrac{dA}{dt} = \dfrac{L}{2m}\), where L = m|r × v| is the planet's angular momentum.`, R`Gravity points along r (a central force), so it exerts no torque about the Sun: L is constant, and so is the areal speed.`] },
-      { check: { q: R`If a planet's orbit radius were 4 times larger, how would its period change?`, ans: R`\(T \propto a^{3/2}\): 8 times longer.` } }
+      { check: { q: R`If a planet's orbit radius were 4 times larger, how would its period change?`, ans: R`\(T \propto a^{3/2}\): 8 times longer.` } },
+      { derive: R`Kepler's third law for a circular orbit`, steps: [R`For a planet of mass m on a circular orbit of radius r about the Sun (mass M), gravity supplies the centripetal force: \(\dfrac{GMm}{r^2} = m\omega^2 r = m\dfrac{4\pi^2}{T^2}r\).`, R`Rearrange: \(T^2 = \dfrac{4\pi^2}{GM}\,r^3\). The constant \(4\pi^2/GM\) depends only on the central body, so \(T^2/r^3\) is the same for every planet of the Sun (and, with M = mass of Earth, the same for every satellite of the Earth).`, R`For an elliptical orbit the same law holds with r replaced by the semi-major axis a, the average of the nearest and farthest distances.`] },
+      { ex: { q: R`The Moon goes round the Earth once in 27.3 days at a distance of 3.84 × 10⁵ km. Estimate the mass of the Earth. (G = 6.67 × 10⁻¹¹ N m² kg⁻²)`,
+        steps: [R`\(T = 27.3 \times 86\,400 = 2.36 \times 10^{6}\) s; \(r = 3.84 \times 10^{8}\) m, so \(r^3 = 5.66 \times 10^{25}\) m³.`, R`\(M = \dfrac{4\pi^2 r^3}{GT^2} = \dfrac{39.5 \times 5.66 \times 10^{25}}{6.67 \times 10^{-11} \times 5.56 \times 10^{12}} = 6.0 \times 10^{24}\) kg.`],
+        ans: R`about 6.0 × 10²⁴ kg, in agreement with the value from g` } },
+      { ex: { q: R`A planet's distance from the Sun varies between 1.0 × 10¹¹ m (perihelion) and 1.5 × 10¹¹ m (aphelion). Its speed at perihelion is 3.0 × 10⁴ m/s. Find its speed at aphelion.`,
+        steps: [R`At these two points the velocity is perpendicular to the radius, so angular momentum conservation gives \(m v_1 r_1 = m v_2 r_2\).`, R`\(v_2 = \dfrac{v_1 r_1}{r_2} = \dfrac{3.0 \times 10^4 \times 1.0}{1.5} = 2.0 \times 10^{4}\) m/s.`],
+        ans: R`2.0 × 10⁴ m/s` } }
     ] },
 
     { h: R`Gravitational potential energy`, t: [3], blocks: [
@@ -159,7 +220,11 @@ JEE.book('physics', 'gravitation', {
       R`For a system of several particles, add the potential energy of every pair: \(U = -\sum_{pairs}\dfrac{Gm_im_j}{r_{ij}}\).`,
       { ex: { q: R`How much energy is needed to lift a 1000 kg satellite from the Earth's surface to a height equal to R? (g = 9.8 m/s², R = 6.4 × 10⁶ m)`,
         steps: [R`\(\Delta U = -\dfrac{GMm}{2R} - \left(-\dfrac{GMm}{R}\right) = \dfrac{GMm}{2R} = \dfrac{mgR}{2}\).`, R`\(= \dfrac{1000\times9.8\times6.4\times10^6}{2}\).`], ans: R`≈ 3.1 × 10¹⁰ J (only half of mgR, because g weakens with height)` } },
-      { check: { q: R`Three equal masses m sit at the corners of an equilateral triangle of side a. What is the potential energy of the system?`, ans: R`Three pairs: \(U = -\dfrac{3Gm^2}{a}\).` } }
+      { check: { q: R`Three equal masses m sit at the corners of an equilateral triangle of side a. What is the potential energy of the system?`, ans: R`Three pairs: \(U = -\dfrac{3Gm^2}{a}\).` } },
+      { derive: R`Why mgh is a special case of −GMm/r`, steps: [R`Raise a body from the surface (r = R) to height h. The change in potential energy is \(\Delta U = -\dfrac{GMm}{R + h} - \left(-\dfrac{GMm}{R}\right) = GMm\left(\dfrac{1}{R} - \dfrac{1}{R + h}\right)\).`, R`Simplify: \(\Delta U = \dfrac{GMm\,h}{R(R + h)} = \dfrac{mgh}{1 + h/R}\), using \(GM = gR^2\).`, R`For h ≪ R the denominator is almost 1, and \(\Delta U \approx mgh\). The familiar formula is the near-surface limit; it overestimates the work when h is a sizeable fraction of R.`] },
+      { ex: { q: R`Three particles, each of mass m, sit at the corners of an equilateral triangle of side a. Find the gravitational potential energy of the system and the work needed to pull them apart to infinite separation.`,
+        steps: [R`Potential energy is a sum over pairs. There are three pairs, each at separation a: \(U = 3 \times \left(-\dfrac{Gm^2}{a}\right) = -\dfrac{3Gm^2}{a}\).`, R`The work needed to separate them completely is \(0 - U = \dfrac{3Gm^2}{a}\).`],
+        ans: R`\(U = -3Gm^2/a\); work needed \(= 3Gm^2/a\)` } }
     ] },
 
     { h: R`Gravitational potential`, t: [3], blocks: [
@@ -171,7 +236,11 @@ JEE.book('physics', 'gravitation', {
       { adv: R`Inside a shell the potential is constant, so the field \(-dV/dr\) is zero, consistent with the shell theorem. At the centre of a solid sphere the potential is 1.5 times its surface value.` },
       { ex: { q: R`Find the gravitational potential at a height h = R above the Earth's surface, and the work needed to move 1 kg from the surface to that height.`,
         steps: [R`At r = 2R: V = −GM/2R; at the surface V = −GM/R.`, R`Work per kg = ΔV = GM/R − GM/2R = GM/2R = gR/2.`], ans: R`V = −GM/2R; work = gR/2 ≈ 3.1 × 10⁷ J/kg` } },
-      { check: { q: R`Where is the gravitational potential of the Earth lowest?`, ans: R`At its centre (−3GM/2R).` } }
+      { check: { q: R`Where is the gravitational potential of the Earth lowest?`, ans: R`At its centre (−3GM/2R).` } },
+      { derive: R`V = −GM/r and the link E = −dV/dr`, steps: [R`Potential is the work done per unit mass in bringing a test mass from infinity to the point. The field pulls inwards, so the external agent does negative work: \(V = -\displaystyle\int_\infty^r \dfrac{GM}{x^2}\,dx = -\dfrac{GM}{r}\).`, R`Differentiate: \(-\dfrac{dV}{dr} = -\dfrac{GM}{r^2}\). The minus sign says the field points towards decreasing r, that is, towards the mass, with magnitude \(GM/r^2\).`, R`So the field is the negative slope of the potential. Where V is flat (the centre of a ring, the inside of a shell), the field is zero.`] },
+      { ex: { q: R`Find the gravitational potential at the centre of a uniform ring of mass M and radius a, and at a point on its axis at distance x.`,
+        steps: [R`Potential is a scalar, so add contributions without worrying about direction. Every piece dm is at the same distance from the point.`, R`At the centre: \(V = -\dfrac{GM}{a}\). On the axis: \(V = -\dfrac{GM}{\sqrt{a^2 + x^2}}\).`, R`Check: \(-dV/dx = -\dfrac{GMx}{(a^2 + x^2)^{3/2}}\), matching the axial field found earlier (minus sign: towards the ring).`],
+        ans: R`\(-GM/a\) at the centre; \(-GM/\sqrt{a^2 + x^2}\) on the axis` } }
     ] },
 
     { h: R`Escape velocity`, t: [4], blocks: [
@@ -185,7 +254,26 @@ JEE.book('physics', 'gravitation', {
       R`The escape velocity does not depend on the direction of launch or on the mass of the body. The Moon has no atmosphere because many gas molecules, warmed by the Sun, move fast enough to escape its weak gravity.`,
       R`<b>Why the Moon has no atmosphere.</b> At the Moon's surface temperature, the rms speeds of gas molecules (about 0.5–2 km/s) are a sizeable fraction of its escape velocity (2.4 km/s). Over millions of years enough molecules in the fast tail of the speed distribution escape that the atmosphere is lost. On the Earth (v_e = 11.2 km/s) only the lightest gases, hydrogen and helium, leak away.`,
       { tip: R`Escape velocity is √2 times the orbital speed just above the surface: v_e = √(2gR), v_o = √(gR). So a satellite skimming the surface needs only about 41% more speed to escape.` },
-      { check: { q: R`If the radius of a planet is doubled at the same density, what happens to its escape velocity?`, ans: R`\(v_e = \sqrt{2gR}\) with \(g \propto \rho R\), so \(v_e \propto R\): it doubles.` } }
+      { check: { q: R`If the radius of a planet is doubled at the same density, what happens to its escape velocity?`, ans: R`\(v_e = \sqrt{2gR}\) with \(g \propto \rho R\), so \(v_e \propto R\): it doubles.` } },
+      { fig: D.svg(420, 300, [
+          D.text(12, 20, 'v < v₀ : falls back', { size: 11, color: 'r', anchor: 'start' }),
+          D.text(12, 37, 'v = v₀ : circular orbit', { size: 11, color: 'g', anchor: 'start' }),
+          D.text(12, 54, 'v₀ < v < vₑ : ellipse', { size: 11, color: 'o', anchor: 'start' }),
+          D.text(12, 71, 'v ≥ vₑ : escapes', { size: 11, color: 'm', anchor: 'start' }),
+          D.ellipse(210, 180, 95.4, 100, { color: 'o', w: 1.6, dash: '6 4' }),
+          D.circle(210, 150, 70, { color: 'g', w: 1.6 }),
+          D.path('M210 80 C 300 80, 370 118, 414 200', { color: 'm', w: 1.8 }),
+          D.circle(210, 150, 60, { color: 'b', fill: 'soft', w: 2 }), D.text(210, 154, 'Earth', { size: 12, color: 'b' }),
+          D.path('M210 80 Q 236 80 248 104', { color: 'r', w: 1.8 }),
+          D.poly([[202, 92], [210, 79], [218, 92]], { closed: true, color: 'k', fill: 'soft', w: 1 }),
+          D.dot(210, 80, { r: 3, color: 'k' })
+        ], 'Launching horizontally from a high mountain at increasing speeds'), cap: R`Newton's thought experiment. A slow projectile curves down and hits the ground. At exactly the orbital speed v₀ the ground curves away as fast as the body falls, and it circles for ever. Faster still, it swings out on an ellipse with the launch point as the nearest point. At the escape speed vₑ = √2 v₀ the ellipse opens into a parabola and the body never returns.` },
+      { ex: { q: R`A planet has twice the radius of the Earth and the same mean density. Find its escape velocity. (vₑ for the Earth = 11.2 km/s)`,
+        steps: [R`\(v_e = \sqrt{\dfrac{2GM}{R}}\) with \(M = \tfrac{4}{3}\pi R^3\rho\) gives \(v_e = R\sqrt{\tfrac{8}{3}\pi G\rho}\), proportional to R at fixed density.`, R`So \(v_e' = 2 \times 11.2 = 22.4\) km/s.`],
+        ans: R`22.4 km/s` } },
+      { ex: { q: R`A body is projected upwards from the Earth's surface with speed 2vₑ. What is its speed far away from the Earth?`,
+        steps: [R`Energy conservation: \(\tfrac{1}{2}mv^2 - \dfrac{GMm}{R} = \tfrac{1}{2}mv_\infty^2\). Since \(\dfrac{GMm}{R} = \tfrac{1}{2}mv_e^2\), this gives \(v_\infty^2 = v^2 - v_e^2\).`, R`\(v_\infty^2 = 4v_e^2 - v_e^2 = 3v_e^2\), so \(v_\infty = \sqrt{3}\,v_e \approx 19.4\) km/s.`],
+        ans: R`√3 vₑ ≈ 19.4 km/s` } }
     ] },
 
     { h: R`Satellites: orbital velocity and period`, t: [5, 6], blocks: [
@@ -197,7 +285,12 @@ JEE.book('physics', 'gravitation', {
       { ex: { q: R`Two satellites orbit the Earth at radii r and 4r. Compare their speeds and periods.`,
         steps: [R`\(v_0 \propto r^{-1/2}\): the outer one is \(\sqrt4 = 2\) times slower.`, R`\(T \propto r^{3/2}\): the outer one takes \(4^{3/2} = 8\) times longer.`], ans: R`Speeds 2 : 1; periods 1 : 8` } },
       { tip: R`Useful link: \(v_e = \sqrt2\,v_0\) for an orbit near the surface. A satellite already orbiting needs its speed multiplied by \(\sqrt2\) (an increase of about 41%) to escape.` },
-      { check: { q: R`Do heavier satellites need to move faster to stay in the same orbit?`, ans: R`No. Orbital speed depends only on M and r, not on the satellite's mass.` } }
+      { check: { q: R`Do heavier satellites need to move faster to stay in the same orbit?`, ans: R`No. Orbital speed depends only on M and r, not on the satellite's mass.` } },
+      { derive: R`Orbital speed and period of a satellite`, steps: [R`For a satellite of mass m on a circular orbit of radius r = R + h, gravity supplies the centripetal force: \(\dfrac{GMm}{r^2} = \dfrac{mv_o^2}{r}\).`, R`So \(v_o = \sqrt{\dfrac{GM}{r}} = \sqrt{\dfrac{gR^2}{R + h}}\). The mass of the satellite cancels: a feather and a space station at the same height move at the same speed.`, R`The period is circumference over speed: \(T = \dfrac{2\pi r}{v_o} = 2\pi\sqrt{\dfrac{r^3}{GM}}\). Close to the surface (h ≪ R): \(v_o = \sqrt{gR} \approx 7.9\) km/s and \(T = 2\pi\sqrt{R/g} \approx 84\) min.`] },
+      { ex: { q: R`Find the speed and period of a satellite orbiting at a height equal to the Earth's radius. (g = 9.8 m/s², R = 6.4 × 10⁶ m)`,
+        steps: [R`r = 2R, so \(v_o = \sqrt{\dfrac{gR^2}{2R}} = \sqrt{\dfrac{gR}{2}} = \sqrt{\dfrac{9.8 \times 6.4 \times 10^{6}}{2}} = 5.6 \times 10^{3}\) m/s.`, R`\(T = \dfrac{2\pi r}{v_o} = \dfrac{2\pi \times 1.28 \times 10^{7}}{5.6 \times 10^{3}} = 1.44 \times 10^{4}\) s, about 4 hours.`],
+        ans: R`5.6 km/s and about 4.0 h` } },
+      { check: { q: R`Why does a satellite in a lower orbit overtake one in a higher orbit?`, ans: R`Orbital speed falls as \(1/\sqrt{r}\) and the path is shorter, so the lower satellite has both a smaller circle and a higher speed: its period is shorter, as T² ∝ r³ requires.` } }
     ] },
 
     { h: R`Energy of an orbiting satellite`, t: [5, 6], blocks: [
@@ -209,7 +302,11 @@ JEE.book('physics', 'gravitation', {
         steps: [R`r = 2R. \(E = -\dfrac{GMm}{2(2R)} = -\dfrac{gR^2m}{4R} = -\dfrac{mgR}{4}\).`, R`\(= -\dfrac{1000\times9.8\times6.4\times10^6}{4}\).`], ans: R`E ≈ −1.57 × 10¹⁰ J; binding energy ≈ 1.57 × 10¹⁰ J` } },
       { ex: { q: R`How much extra energy must be given to a satellite of mass m orbiting at radius r so that it escapes the Earth completely?`,
         steps: [R`Its total energy is \(-\dfrac{GMm}{2r}\); to escape it needs total energy 0.`], ans: R`\(\dfrac{GMm}{2r}\), its binding energy` } },
-      { check: { q: R`A satellite loses energy because of air drag. Does it speed up or slow down?`, ans: R`It speeds up: losing energy moves it to a lower orbit, where \(v_0 = \sqrt{GM/r}\) is larger.` } }
+      { check: { q: R`A satellite loses energy because of air drag. Does it speed up or slow down?`, ans: R`It speeds up: losing energy moves it to a lower orbit, where \(v_0 = \sqrt{GM/r}\) is larger.` } },
+      { derive: R`Energy of a satellite on a circular orbit`, steps: [R`From \(\dfrac{mv^2}{r} = \dfrac{GMm}{r^2}\): \(K = \tfrac{1}{2}mv^2 = \dfrac{GMm}{2r}\).`, R`The potential energy is \(U = -\dfrac{GMm}{r}\). So \(K = -\tfrac{1}{2}U\), and the total is \(E = K + U = -\dfrac{GMm}{2r}\).`, R`Three handy facts follow: \(E = -K\), \(U = 2E\), and the binding energy (the energy needed to free the satellite) is \(\dfrac{GMm}{2r}\). Lowering the orbit makes E more negative while K increases: a satellite that loses energy to air drag speeds up.`] },
+      { ex: { q: R`How much work is needed to move a satellite of mass m from a circular orbit of radius 2R to one of radius 3R about the Earth? (Write the answer in terms of m, g and R.)`,
+        steps: [R`\(E = -\dfrac{GMm}{2r}\), so \(W = E_{3R} - E_{2R} = -\dfrac{GMm}{6R} + \dfrac{GMm}{4R} = \dfrac{GMm}{12R}\).`, R`With \(GM = gR^2\): \(W = \dfrac{mgR}{12}\).`],
+        ans: R`mgR/12` } }
     ] },
 
     { h: R`Geostationary and polar satellites`, t: [5], blocks: [
@@ -229,7 +326,14 @@ JEE.book('physics', 'gravitation', {
     { h: R`Weightlessness`, t: [5], blocks: [
       R`What we feel as weight is the push of the floor (the normal force) on us. Inside an orbiting satellite, both the astronaut and the spacecraft are falling freely towards the Earth with the same acceleration (the local g). The floor does not need to push the astronaut at all, so the normal force is zero: the astronaut feels <b>weightless</b>.`,
       R`Gravity has not disappeared; it is exactly what keeps them in orbit. The same feeling happens in a freely falling lift, as we saw in Laws of Motion. In this state a pendulum does not swing and water does not pour from a tilted glass.`,
-      { check: { q: R`Would a simple pendulum keep time inside an orbiting spacecraft?`, ans: R`No: with zero effective g, it would not oscillate at all.` } }
+      { check: { q: R`Would a simple pendulum keep time inside an orbiting spacecraft?`, ans: R`No: with zero effective g, it would not oscillate at all.` } },
+      R`Weightlessness is not the absence of gravity. At the height of the International Space Station (about 400 km) gravity is still about 89 per cent of its surface value. The crew feel weightless because they and the station fall together, with the same acceleration; the floor never has to push on them, so no reaction force (which is what a weighing scale reads) appears.`,
+      { ex: { q: R`Find g at a height of 400 km, where the International Space Station orbits. (R = 6400 km)`,
+        steps: [R`\(\dfrac{g_h}{g} = \left(\dfrac{6400}{6800}\right)^2 = 0.886\).`, R`\(g_h = 0.886 \times 9.8 = 8.7\) m/s².`],
+        ans: R`about 8.7 m/s², 89 per cent of the surface value: gravity is far from zero` } },
+      { ex: { q: R`A person of mass 60 kg stands on a weighing scale in a lift. What does the scale read when the lift (a) accelerates up at 2 m/s², (b) falls freely? (g = 10 m/s²)`,
+        steps: [R`The scale reads the normal force N. (a) \(N - mg = ma\), so \(N = 60(10 + 2) = 720\) N.`, R`(b) In free fall a = g downwards: \(mg - N = mg\), so N = 0. The person is weightless, just like an astronaut.`],
+        ans: R`(a) 720 N (72 kg on the dial); (b) zero` } }
     ] }
   ],
   summary: [

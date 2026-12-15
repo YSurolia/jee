@@ -126,7 +126,12 @@ JEE.book('physics', 'electronic-devices', {
       R`At room temperature, thermal energy (about 0.025 eV per particle on average, but much more for a few) lifts some electrons across the small gap of a semiconductor, so it conducts a little. Heating it frees more electrons: unlike a metal, a semiconductor's resistance <b>falls</b> as it gets hotter.`,
       { ex: { q: R`What is the longest wavelength of light that can create an electron–hole pair in silicon (E_g = 1.1 eV)? Could visible light do it?`,
         steps: [R`\(\lambda_{max} = \dfrac{hc}{E_g} = \dfrac{1240}{1.1}\) nm.`, R`Visible light (400–700 nm) has photons of 1.8–3.1 eV, more than 1.1 eV.`], ans: R`≈ 1130 nm (near infrared); yes, all visible light can` } },
-      { check: { q: R`Why is diamond an insulator but silicon a semiconductor, though both have the same crystal structure?`, ans: R`Diamond's band gap (5.4 eV) is far too large for thermal energy to bridge; silicon's (1.1 eV) is small enough for some electrons to cross.` } }
+      { check: { q: R`Why is diamond an insulator but silicon a semiconductor, though both have the same crystal structure?`, ans: R`Diamond's band gap (5.4 eV) is far too large for thermal energy to bridge; silicon's (1.1 eV) is small enough for some electrons to cross.` } },
+      R`Band theory explains why resistance behaves so differently in the three classes. In a metal, raising the temperature does not add carriers (there are already about 10²⁸ free electrons per m³), but it makes the lattice vibrate harder, so electrons collide more often and resistance rises. In a semiconductor, heating frees many more electrons across the gap; the number of carriers grows roughly as \(e^{-E_g/2kT}\), far faster than the extra collisions, so resistance falls. This is why a semiconductor has a <b>negative temperature coefficient of resistance</b>.`,
+      { derive: R`Conductivity from carrier numbers and mobilities`, steps: [R`Current in a wire of cross-section A carried by electrons of density \(n_e\) drifting with speed \(v_e\): \(I = n_e e A v_e\). Holes moving the other way carry current in the same direction, so add \(n_h e A v_h\).`, R`Mobility is drift speed per unit field: \(v = \mu E\). So the current density is \(j = I/A = e(n_e\mu_e + n_h\mu_h)E\).`, R`Comparing with Ohm's law \(j = \sigma E\): \(\sigma = e(n_e\mu_e + n_h\mu_h)\) and \(\rho = 1/\sigma\). In a metal only the electron term exists; in a semiconductor both terms count.`] },
+      { ex: { q: R`Copper has about 8.5 × 10²⁸ free electrons per m³ with mobility 4.3 × 10⁻³ m² V⁻¹ s⁻¹. Find its resistivity and compare with pure silicon (about 2.3 × 10³ Ω m).`,
+        steps: [R`\(\sigma = n e\mu = 8.5 \times 10^{28} \times 1.6 \times 10^{-19} \times 4.3 \times 10^{-3} = 5.8 \times 10^{7}\) S/m.`, R`\(\rho = 1/\sigma = 1.7 \times 10^{-8}\) Ω m. Silicon's resistivity is about \(10^{11}\) times larger, almost entirely because it has about \(10^{12}\) times fewer carriers.`],
+        ans: R`ρ ≈ 1.7 × 10⁻⁸ Ω m, about 10¹¹ times smaller than for pure silicon` } }
     ] },
 
     { h: R`Intrinsic semiconductors`, t: [0], blocks: [
@@ -135,7 +140,11 @@ JEE.book('physics', 'electronic-devices', {
       R`The conductivity of a semiconductor is \(\sigma = e(n_e\mu_e + n_h\mu_h)\), where μ is the <b>mobility</b> (drift speed per unit field). Electrons are more mobile than holes, because a hole moves only when bound electrons hop from bond to bond.`,
       { ex: { q: R`Find the conductivity and resistivity of pure silicon at room temperature (nᵢ = 1.5 × 10¹⁶ m⁻³, μ_e = 0.135 and μ_h = 0.048 m² V⁻¹ s⁻¹).`,
         steps: [R`\(\sigma = 1.6\times10^{-19}\times1.5\times10^{16}\times(0.135 + 0.048)\) ≈ 4.4 × 10⁻⁴ S/m.`, R`ρ = 1/σ.`], ans: R`σ ≈ 4.4 × 10⁻⁴ S/m; ρ ≈ 2.3 × 10³ Ω m (about 10¹¹ times that of copper)` } },
-      { check: { q: R`In an intrinsic semiconductor, which is greater: the number of free electrons or the number of holes?`, ans: R`They are equal.` } }
+      { check: { q: R`In an intrinsic semiconductor, which is greater: the number of free electrons or the number of holes?`, ans: R`They are equal.` } },
+      { derive: R`Why electrons and holes are equal in number in a pure semiconductor`, steps: [R`In a pure crystal the only way to create a free electron is to break a covalent bond, and each broken bond leaves exactly one hole behind.`, R`Each recombination removes one electron and one hole together. So electrons and holes are always created and destroyed in pairs, and their numbers stay equal: \(n_e = n_h = n_i\).`, R`\(n_i\) depends only on the material and the temperature. Raising T, or using a material with a smaller gap, increases it sharply (germanium, 0.7 eV, has a far larger \(n_i\) than silicon, 1.1 eV).`] },
+      { ex: { q: R`In a sample of pure germanium, 2.4 × 10¹⁹ electron–hole pairs per m³ exist at room temperature. If the electron and hole mobilities are 0.39 and 0.19 m² V⁻¹ s⁻¹, find the conductivity.`,
+        steps: [R`\(\sigma = e n_i(\mu_e + \mu_h) = 1.6 \times 10^{-19} \times 2.4 \times 10^{19} \times (0.39 + 0.19)\).`, R`\(= 3.84 \times 0.58 = 2.2\) S/m, so \(\rho \approx 0.45\) Ω m.`],
+        ans: R`σ ≈ 2.2 S/m (ρ ≈ 0.45 Ω m)` } }
     ] },
 
     { h: R`Extrinsic semiconductors: n-type and p-type`, t: [0], blocks: [
@@ -152,7 +161,11 @@ JEE.book('physics', 'electronic-devices', {
       { ex: { q: R`Germanium (4.4 × 10²⁸ atoms/m³, nᵢ = 2.4 × 10¹⁹ m⁻³) is doped with one boron atom per million germanium atoms. Find the hole and electron concentrations.`,
         steps: [R`Acceptors = 4.4 × 10²⁸ / 10⁶ = 4.4 × 10²² m⁻³, so n_h ≈ 4.4 × 10²² m⁻³.`, R`\(n_e = n_i^2/n_h = (2.4\times10^{19})^2/4.4\times10^{22}\).`], ans: R`n_h ≈ 4.4 × 10²² m⁻³; n_e ≈ 1.3 × 10¹⁶ m⁻³ (p-type)` } },
       R`Why does such a tiny amount of impurity matter so much? Pure germanium has only one free carrier for every billion atoms. One impurity atom per million therefore supplies about a thousand times as many carriers as the pure crystal has, so the conductivity rises enormously and is set by the doping, not by temperature.`,
-      { check: { q: R`Is an n-type semiconductor negatively charged?`, ans: R`No. It is neutral: the extra electrons are balanced by positive donor ions.` } }
+      { check: { q: R`Is an n-type semiconductor negatively charged?`, ans: R`No. It is neutral: the extra electrons are balanced by positive donor ions.` } },
+      { derive: R`The mass-action law nₑnₕ = nᵢ²`, steps: [R`Pairs are generated by heat at a rate G that depends only on the temperature and the material, not on the doping.`, R`An electron and a hole recombine when they meet, so the recombination rate is proportional to both densities: \(R = r\,n_e n_h\).`, R`In equilibrium \(G = R\), so \(n_e n_h = G/r\), a constant at a given temperature. For the pure crystal \(n_e = n_h = n_i\), so the constant is \(n_i^2\).`, R`Doping therefore trades one carrier for the other: adding donors raises \(n_e\), and the extra electrons mop up holes until the product is back to \(n_i^2\).`] },
+      { ex: { q: R`A silicon sample (nᵢ = 1.5 × 10¹⁶ m⁻³) is doped with 5 × 10²² m⁻³ donors and 2 × 10²² m⁻³ acceptors. Find the electron and hole concentrations. Is it n-type or p-type?`,
+        steps: [R`Acceptors capture as many of the donated electrons as they can (compensation), so \(n_e \approx N_D - N_A = 3 \times 10^{22}\) m⁻³.`, R`\(n_h = \dfrac{n_i^2}{n_e} = \dfrac{2.25 \times 10^{32}}{3 \times 10^{22}} = 7.5 \times 10^{9}\) m⁻³.`],
+        ans: R`n_e ≈ 3 × 10²² m⁻³, n_h ≈ 7.5 × 10⁹ m⁻³: n-type` } }
     ] },
 
     { h: R`The p–n junction diode`, t: [1], blocks: [
@@ -160,7 +173,23 @@ JEE.book('physics', 'electronic-devices', {
       { fig: figPN, cap: R`The depletion region contains no free carriers, only fixed ions. Their field opposes further diffusion, creating the barrier potential \(V_B\).` },
       { points: [R`This layer, empty of mobile carriers, is the <b>depletion region</b> (about 1 μm thick).`, R`The ions create an electric field from the n-side to the p-side, and a <b>potential barrier</b> \(V_B\) (about 0.7 V for Si, 0.3 V for Ge) that stops further diffusion. In equilibrium, the diffusion current is balanced by a drift current.`, R`The device made from such a junction, with metal contacts, is a <b>semiconductor diode</b>. Its symbol is an arrow (the p-side, anode) pointing to a bar (the n-side, cathode), in the direction of easy current flow.`] },
       { analogy: R`Picture two crowded rooms, one full of electrons (n) and one full of holes (p), with the door between them opened. People rush across and pair off near the door, leaving a strip with no free people but with the "furniture" (fixed ions) still charged. That charged strip then pushes back on anyone else trying to cross: the barrier.` },
-      { check: { q: R`Why is the depletion region so called?`, ans: R`It is depleted of free charge carriers (electrons and holes), containing only fixed ions.` } }
+      { check: { q: R`Why is the depletion region so called?`, ans: R`It is depleted of free charge carriers (electrons and holes), containing only fixed ions.` } },
+      { fig: D.row([
+          [D.plot({ w: 200, h: 150, x: [-2, 2], y: [-1.4, 1.4], xlabel: 'x', ylabel: 'ρ', xticks: [], yticks: [],
+            fns: [{ f: function (x) { return x < -1 || x > 1 ? 0 : (x < 0 ? -1 : 1); }, from: -2, to: 2, color: 'm', steps: 400 }],
+            texts: [{ x: -1.5, y: 0.6, s: 'p', size: 13, color: 'r' }, { x: 1.5, y: -0.6, s: 'n', size: 13, color: 'b' }, { x: -0.55, y: -0.7, s: '−', size: 14, color: 'r' }, { x: 0.55, y: 0.7, s: '+', size: 14, color: 'b' }],
+            label: 'Charge density across the junction' }), 'charge: − ions on p side, + on n side'],
+          [D.plot({ w: 200, h: 150, x: [-2, 2], y: [0, 1.3], xlabel: 'x', ylabel: '|E|', xticks: [], yticks: [],
+            fns: [{ f: function (x) { return Math.max(0, 1 - Math.abs(x)); }, from: -2, to: 2, color: 'g', steps: 400 }],
+            label: 'Electric field across the junction' }), 'field: largest at the junction, n → p'],
+          [D.plot({ w: 200, h: 150, x: [-2, 2], y: [0, 1.3], xlabel: 'x', ylabel: 'V', xticks: [], yticks: [[1, 'V₀']],
+            fns: [{ f: function (x) { return x < -1 ? 0 : x < 0 ? (x + 1) * (x + 1) / 2 : x < 1 ? 1 - (1 - x) * (1 - x) / 2 : 1; }, from: -2, to: 2, color: 'c', steps: 400 }],
+            label: 'Potential across the junction' }), 'potential: a step of V₀']
+        ]), cap: R`Inside the depletion region the fixed ions form two slabs of charge, negative on the p side and positive on the n side. The field they make is largest at the junction itself and points from n to p, and the potential rises smoothly by V₀ (about 0.7 V for silicon, 0.3 V for germanium) from the p side to the n side. That step is the barrier a majority carrier must climb to cross.` },
+      { derive: R`Why a barrier forms and then stops growing`, steps: [R`When p and n regions meet, electrons diffuse from the n side (where they are plentiful) into the p side, and holes diffuse the other way. Each one that crosses leaves behind an uncovered ion.`, R`The uncovered ions set up a field pointing from n to p. This field pushes electrons back towards n and holes back towards p: a <b>drift</b> current opposite to the diffusion current.`, R`Diffusion widens the depletion region and strengthens the field; the stronger field increases the drift. Growth stops when the two currents are equal and opposite, with zero net current. The potential difference across the region at that point is the barrier potential V₀.`] },
+      { ex: { q: R`The barrier potential of a silicon junction is 0.7 V and the depletion region is 1.0 μm wide. Estimate the average electric field in it, and the minimum energy an electron from the n side needs to cross it.`,
+        steps: [R`Average field \(= V_0/d = 0.7/(1.0 \times 10^{-6}) = 7 \times 10^{5}\) V/m, a huge field across a tiny distance.`, R`The electron must climb a potential energy step of \(eV_0\), that is 0.7 eV, or \(1.1 \times 10^{-19}\) J.`],
+        ans: R`about 7 × 10⁵ V/m; 0.7 eV` } }
     ] },
 
     { h: R`Forward and reverse bias: I–V characteristics`, t: [1], blocks: [
@@ -176,7 +205,9 @@ JEE.book('physics', 'electronic-devices', {
         steps: [R`(a) The diode takes about 0.7 V, leaving 4.3 V across the resistor: I = 4.3/1000.`, R`(b) A reverse-biased diode blocks current (only a few μA of leakage).`], ans: R`(a) ≈ 4.3 mA (b) ≈ 0` } },
       { mistake: R`Applying Ohm's law to a diode as if it had a fixed resistance. Its resistance depends on where it is working on its I–V curve; in circuit problems, use a constant voltage drop (≈ 0.7 V for Si) in forward bias.` },
       { tip: R`A diode is forward biased when its p-side (anode) is at a higher potential than its n-side (cathode). Check the potentials, not just the direction of the battery.` },
-      { check: { q: R`What happens to the width of the depletion region in reverse bias?`, ans: R`It increases.` } }
+      { check: { q: R`What happens to the width of the depletion region in reverse bias?`, ans: R`It increases.` } },
+      R`The forward characteristic follows the diode equation \(I = I_0\left(e^{eV/\eta kT} - 1\right)\), where \(I_0\) is the tiny reverse saturation current and η is between 1 and 2. At room temperature \(kT/e \approx 26\) mV, so each extra 60 mV or so multiplies the current by about ten. That is why the curve looks like a sharp "knee": below about 0.6 V (silicon) the current is negligible, and just above it the current shoots up.`,
+      { derive: R`Static and dynamic resistance`, steps: [R`Static (DC) resistance at an operating point is the ratio \(R = V/I\). It changes from point to point, because the characteristic is not a straight line.`, R`Dynamic (AC) resistance is the inverse slope of the curve: \(r_d = \dfrac{\Delta V}{\Delta I}\). It governs how a small signal riding on the DC level is passed.`, R`From the diode equation, \(\dfrac{dI}{dV} \approx \dfrac{eI}{\eta kT}\), so \(r_d \approx \dfrac{\eta \times 26\text{ mV}}{I}\): about 26 Ω at 1 mA and 2.6 Ω at 10 mA, falling as the current rises.`] }
     ] },
 
     { h: R`The diode as a rectifier`, t: [2], blocks: [
@@ -189,7 +220,14 @@ JEE.book('physics', 'electronic-devices', {
       R`Both halves of each cycle are used, so the output pulses come at twice the input frequency (100 Hz from 50 Hz mains) and the efficiency is higher. A <b>bridge rectifier</b> with four diodes does the same without a centre-tapped transformer. A <b>capacitor filter</b> across the load charges at each peak and discharges slowly in between, smoothing the pulsating output into nearly steady DC.`,
       { ex: { q: R`A half-wave rectifier is fed with 12 V (rms) AC. Find the peak output voltage for a silicon diode, and the output frequency for 50 Hz mains.`,
         steps: [R`Peak input = 12√2 ≈ 17.0 V; subtract the diode drop of 0.7 V.`, R`Half-wave: one pulse per input cycle.`], ans: R`≈ 16.3 V; 50 Hz` } },
-      { check: { q: R`For 50 Hz input, what is the frequency of the ripple in the output of a full-wave rectifier?`, ans: R`100 Hz.` } }
+      { check: { q: R`For 50 Hz input, what is the frequency of the ripple in the output of a full-wave rectifier?`, ans: R`100 Hz.` } },
+      { derive: R`Average (DC) output of half-wave and full-wave rectifiers`, steps: [R`The output of a half-wave rectifier is \(V_m\sin\omega t\) for half the cycle and zero for the other half. Its average over a full period T is \(\dfrac{1}{T}\displaystyle\int_0^{T/2} V_m\sin\omega t\,dt = \dfrac{V_m}{\omega T}\left[-\cos\omega t\right]_0^{T/2} = \dfrac{2V_m}{2\pi} = \dfrac{V_m}{\pi}\).`, R`A full-wave rectifier passes both halves, so its average is twice as large: \(\dfrac{2V_m}{\pi}\).`, R`The output repeats once per input cycle for half-wave (ripple frequency f) and twice per cycle for full-wave (ripple frequency 2f). A higher ripple frequency is much easier to smooth with a capacitor.`] },
+      { ex: { q: R`A full-wave rectifier gives a peak output of 15 V. Find the average output voltage. What would a half-wave rectifier give from the same peak?`,
+        steps: [R`Full-wave: \(V_{dc} = 2V_m/\pi = 2 \times 15/3.14 = 9.55\) V.`, R`Half-wave: \(V_{dc} = V_m/\pi = 4.77\) V, half as much.`],
+        ans: R`9.55 V (full-wave); 4.77 V (half-wave)` } },
+      { ex: { q: R`A bridge rectifier uses four silicon diodes and is fed with 9 V (rms) AC at 50 Hz. Find the peak output voltage and the ripple frequency.`,
+        steps: [R`Peak input \(= 9\sqrt{2} = 12.7\) V. In a bridge, current flows through two diodes in each half cycle, so the drop is 2 × 0.7 = 1.4 V.`, R`Peak output \(= 12.7 - 1.4 = 11.3\) V. Full-wave, so the ripple frequency is 2 × 50 = 100 Hz.`],
+        ans: R`about 11.3 V; 100 Hz` } }
     ] },
 
     { h: R`LED, photodiode and solar cell`, t: [3], blocks: [
@@ -205,7 +243,11 @@ JEE.book('physics', 'electronic-devices', {
       { ex: { q: R`A solar cell has an open-circuit voltage of 0.6 V and a short-circuit current of 3 A. If its fill factor (P_max/V_oc I_sc) is 0.75, find its maximum power output.`,
         steps: [R`\(P_{max} = 0.75\times0.6\times3\).`], ans: R`1.35 W` } },
       { tip: R`Remember the biasing: LED forward biased (emits light), photodiode reverse biased (detects light), solar cell unbiased (makes power), Zener reverse biased in breakdown (holds voltage).` },
-      { check: { q: R`A photodiode has a band gap of 2.8 eV. What is the longest wavelength it can detect?`, ans: R`1240/2.8 ≈ 443 nm (violet); longer wavelengths cannot create electron–hole pairs.` } }
+      { check: { q: R`A photodiode has a band gap of 2.8 eV. What is the longest wavelength it can detect?`, ans: R`1240/2.8 ≈ 443 nm (violet); longer wavelengths cannot create electron–hole pairs.` } },
+      { derive: R`Wavelength emitted or detected from the band gap`, steps: [R`An electron dropping from the bottom of the conduction band to the top of the valence band releases energy equal to the gap: one photon of energy \(h\nu = E_g\).`, R`So \(\lambda = \dfrac{hc}{E_g}\), or in convenient units \(\lambda\,(\text{nm}) = \dfrac{1240}{E_g\,(\text{eV})}\).`, R`A photodiode works the same way in reverse: a photon is absorbed only if \(h\nu \ge E_g\), so the longest wavelength it can detect is \(1240/E_g\) nm. Shorter wavelengths are detected; longer ones pass through unnoticed.`] },
+      { ex: { q: R`Three photodiodes have band gaps of 1.4 eV, 2.2 eV and 2.8 eV. Which of them can detect light of wavelength 600 nm?`,
+        steps: [R`Photon energy \(= 1240/600 = 2.07\) eV.`, R`Only a diode with \(E_g \le 2.07\) eV can absorb it: the 1.4 eV diode.`],
+        ans: R`only the 1.4 eV photodiode` } }
     ] },
 
     { h: R`The Zener diode`, t: [4], blocks: [
@@ -215,7 +257,11 @@ JEE.book('physics', 'electronic-devices', {
       { ex: { q: R`An unregulated supply varies from 10 V to 15 V. A 6 V Zener with a 450 Ω series resistor feeds a 1 kΩ load. Find the Zener current at both input voltages.`,
         steps: [R`Load current \(I_L = 6/1000 = 6\) mA (fixed).`, R`At 15 V: \(I = (15 - 6)/450 = 20\) mA, so \(I_Z = 14\) mA.`, R`At 10 V: \(I = 4/450 \approx 8.9\) mA, so \(I_Z \approx 2.9\) mA.`], ans: R`14 mA and ≈ 2.9 mA; the output stays at 6 V` } },
       R`Why does a Zener break down so sharply? Heavy doping makes its depletion region very thin, so even a few volts produce an enormous electric field (about 10⁷ V/m) across it. This field pulls electrons straight out of their bonds (the Zener effect), and the current rises suddenly at a well-defined voltage. Lightly doped diodes break down at higher voltages by a different process, avalanche multiplication.`,
-      { check: { q: R`Why is a Zener diode connected in reverse bias in a regulator?`, ans: R`Its useful property, a constant voltage over a wide range of current, appears only in reverse breakdown.` } }
+      { check: { q: R`Why is a Zener diode connected in reverse bias in a regulator?`, ans: R`Its useful property, a constant voltage over a wide range of current, appears only in reverse breakdown.` } },
+      { derive: R`Designing a Zener regulator`, steps: [R`With the Zener conducting, the output is held at \(V_Z\). The series resistor R drops the rest: \(I_R = \dfrac{V_{in} - V_Z}{R}\).`, R`The load takes \(I_L = V_Z/R_L\), and the Zener takes whatever is left: \(I_Z = I_R - I_L\).`, R`For regulation \(I_Z\) must stay above a small minimum (so the diode stays in breakdown) at the lowest input and heaviest load, and below the maximum allowed by its power rating \(P = V_Z I_Z\) at the highest input and lightest load.`] },
+      { ex: { q: R`A 5.0 V Zener is to supply a load drawing 10 mA from a 9.0 V source. The Zener needs at least 5 mA to stay in breakdown. Find the largest series resistance that can be used, and the Zener current if the load is disconnected.`,
+        steps: [R`Minimum current through R: \(I_R = 10 + 5 = 15\) mA. So \(R = \dfrac{9.0 - 5.0}{0.015} = 267\) Ω.`, R`With no load, all 15 mA flows through the Zener: power \(= 5.0 \times 0.015 = 75\) mW, which the diode must be rated for.`],
+        ans: R`R ≈ 267 Ω; with no load I_Z = 15 mA (75 mW)` } }
     ] },
 
     { h: R`Logic gates`, t: [5], blocks: [
@@ -233,7 +279,29 @@ JEE.book('physics', 'electronic-devices', {
       { ex: { q: R`Write the truth table of Y = A·B̄ + Ā·B. What is this gate called?`,
         steps: [R`(0, 0): 0 + 0 = 0; (0, 1): 0 + 1 = 1; (1, 0): 1 + 0 = 1; (1, 1): 0 + 0 = 0.`], ans: R`0, 1, 1, 0: the exclusive-OR (XOR) gate, output 1 when the inputs differ` } },
       R`Gates are built from transistors working as switches, and millions of them combine into adders, memories and processors. An adder for two binary digits, for example, needs an XOR gate for the sum and an AND gate for the carry.`,
-      { check: { q: R`For what inputs is the output of a NOR gate 1?`, ans: R`Only when both inputs are 0.` } }
+      { check: { q: R`For what inputs is the output of a NOR gate 1?`, ans: R`Only when both inputs are 0.` } },
+      { fig: D.row([
+          [D.svg(210, 130, (function () {
+            function sw(x, y, lab) { return [D.dot(x, y, { r: 2.5 }), D.dot(x + 30, y, { r: 2.5 }), D.line(x, y, x + 27, y - 13, { w: 1.6 }), D.text(x + 14, y - 20, lab, { size: 12, bold: true })]; }
+            var p = [D.line(20, 40, 50, 40, {}), D.line(80, 40, 110, 40, {}), D.line(140, 40, 185, 40, {}), D.line(185, 40, 185, 70, {}), D.line(185, 90, 185, 115, {}), D.line(20, 115, 185, 115, {}), D.line(20, 40, 20, 70, {}), D.line(20, 78, 20, 115, {})];
+            p.push(D.line(8, 70, 32, 70, { w: 2 }), D.line(13, 78, 27, 78, { w: 3 }));
+            p.push(D.circle(185, 80, 10, { color: 'o', fill: 'soft' }), D.line(178, 73, 192, 87, { color: 'o' }), D.line(192, 73, 178, 87, { color: 'o' }), D.text(170, 84, 'Y', { size: 12, color: 'o', bold: true, anchor: 'end' }));
+            return p.concat(sw(50, 40, 'A'), sw(110, 40, 'B'));
+          })(), 'AND as switches in series'), 'AND: series, both must close'],
+          [D.svg(210, 130, (function () {
+            function sw(x, y, lab) { return [D.dot(x, y, { r: 2.5 }), D.dot(x + 30, y, { r: 2.5 }), D.line(x, y, x + 27, y - 13, { w: 1.6 }), D.text(x + 14, y - 18, lab, { size: 12, bold: true })]; }
+            var p = [D.line(20, 40, 65, 40, {}), D.line(95, 40, 140, 40, {}), D.line(140, 40, 185, 40, {}), D.line(50, 40, 50, 75, {}), D.line(140, 40, 140, 75, {}), D.line(50, 75, 65, 75, {}), D.line(95, 75, 140, 75, {}),
+              D.line(185, 40, 185, 70, {}), D.line(185, 90, 185, 115, {}), D.line(20, 115, 185, 115, {}), D.line(20, 40, 20, 70, {}), D.line(20, 78, 20, 115, {})];
+            p.push(D.line(8, 70, 32, 70, { w: 2 }), D.line(13, 78, 27, 78, { w: 3 }));
+            p.push(D.circle(185, 80, 10, { color: 'o', fill: 'soft' }), D.line(178, 73, 192, 87, { color: 'o' }), D.line(192, 73, 178, 87, { color: 'o' }), D.text(170, 84, 'Y', { size: 12, color: 'o', bold: true, anchor: 'end' }));
+            return p.concat(sw(65, 40, 'A'), sw(65, 75, 'B'));
+          })(), 'OR as switches in parallel'), 'OR: parallel, either may close']
+        ]), cap: R`Boolean algebra is the arithmetic of switches. Let 1 mean "closed" (or "lamp on") and 0 mean "open" (or "lamp off"). Two switches in series light the lamp only if A and B are both closed: Y = A·B. Two in parallel light it if either is closed: Y = A + B. A relay whose contact opens when its coil is energised gives NOT. Transistor gates in a chip do exactly this, with voltage levels in place of switch positions.` },
+      { derive: R`De Morgan's theorems and the NAND/NOR formulas`, steps: [R`NAND is AND followed by NOT: \(Y = \overline{A\cdot B}\). NOR is OR followed by NOT: \(Y = \overline{A + B}\).`, R`Check \(\overline{A\cdot B} = \bar A + \bar B\) row by row: for A = B = 1 both sides are 0; for any other input at least one of \(\bar A, \bar B\) is 1 and \(A\cdot B = 0\), so both sides are 1.`, R`Similarly \(\overline{A + B} = \bar A\cdot\bar B\): both sides are 1 only when A = B = 0.`, R`So a NAND is an OR with inverted inputs, and a NOR is an AND with inverted inputs. This is how the earlier examples could be identified without writing out every row.`] },
+      { derive: R`NAND is a universal gate`, steps: [R`<b>NOT:</b> join both inputs of a NAND to A: \(\overline{A\cdot A} = \bar A\).`, R`<b>AND:</b> follow a NAND with a NAND-wired-as-NOT: \(\overline{\overline{A\cdot B}} = A\cdot B\) (two gates).`, R`<b>OR:</b> invert each input with a NAND, then NAND the results: \(\overline{\bar A\cdot\bar B} = A + B\) by De Morgan (three gates).`, R`Since AND, OR and NOT can build any logic function, NAND alone can too. The same argument works for NOR (NOT: inputs joined; OR: NOR then NOT; AND: NOR of inverted inputs).`] },
+      { ex: { q: R`How many NOR gates are needed to make an AND gate? Show the circuit in Boolean form.`,
+        steps: [R`Invert A and B with one NOR each (inputs joined): \(\bar A\) and \(\bar B\).`, R`Feed them into a third NOR: \(\overline{\bar A + \bar B} = A\cdot B\) by De Morgan.`],
+        ans: R`three NOR gates` } }
     ] }
   ],
   summary: [

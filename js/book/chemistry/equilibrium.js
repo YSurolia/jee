@@ -58,7 +58,15 @@ JEE.book('chemistry', 'equilibrium', {
       { points: [R`<b>Solid ⇌ liquid:</b> ice and water at 0 °C and 1 atm (the normal melting point); the amounts stay constant.`, R`<b>Liquid ⇌ vapour:</b> water in a closed vessel reaches a constant vapour pressure.`, R`<b>Solid ⇌ vapour:</b> iodine or camphor in a closed vessel (sublimation).`, R`<b>Solid ⇌ solution:</b> a saturated sugar solution with excess sugar; radioactive sugar added to it spreads into both phases, proving the exchange continues.`, R`<b>Gas ⇌ solution:</b> CO₂ dissolved in soda under pressure (Henry's law).`] },
       R`<b>General features:</b> equilibrium is possible only in a closed system at a given temperature; both opposing processes occur at the same rate; all measurable properties are constant; and at equilibrium some quantity has a fixed value at a given temperature (vapour pressure, solubility, the ratio [gas in solution]/[gas above]).`,
       R`Other physical equilibria work the same way. At 0 °C and 1 atm, ice and water coexist: melting and freezing happen at equal rates. In a saturated sugar solution, sugar dissolves and crystallises at equal rates. A soda bottle holds CO₂ in equilibrium between the gas above and the solution below; opening it upsets the balance and the gas escapes.`,
-      { check: { q: R`Why does the level of water in a sealed bottle stay constant though evaporation never stops?`, ans: R`Condensation occurs at the same rate as evaporation: a dynamic equilibrium.` } }
+      { check: { q: R`Why does the level of water in a sealed bottle stay constant though evaporation never stops?`, ans: R`Condensation occurs at the same rate as evaporation: a dynamic equilibrium.` } },
+      { fig: D.plot({ w: 360, h: 200, x: [0, 10], y: [0, 1.25], xlabel: 'time', ylabel: 'rate', mathLabels: false, xticks: [], yticks: [],
+          fns: [{ f: function () { return 1; }, color: 'b', w: 2, label: 'evaporation', lx: 1.6, ly: 1.1, math: false }, { f: function (t) { return 1 - Math.exp(-0.8 * t); }, color: 'o', w: 2, label: 'condensation', lx: 2.8, ly: 0.5, math: false }],
+          segs: [{ x1: 5.5, y1: 0, x2: 5.5, y2: 1.18, color: 'm', w: 1, dash: '4 3' }],
+          texts: [{ x: 7.8, y: 0.72, s: 'rates equal:', size: 11, color: 'm' }, { x: 7.8, y: 0.6, s: 'dynamic equilibrium', size: 11, color: 'm' }],
+          label: 'Evaporation and condensation rates in a closed vessel' }), cap: R`Water is placed in a closed, evacuated flask. Evaporation starts at a steady rate; condensation starts at zero and grows as vapour builds up. When the two rates become equal, the amount of vapour stops changing: the vapour pressure has reached its equilibrium value, although molecules are still passing both ways.` },
+      R`The equilibrium is <b>dynamic</b>, not static. This can be shown with isotopes: if a little D₂O is added to H₂O in equilibrium with its vapour, deuterium soon appears in the vapour as well, even though the total amounts in each phase stay the same. The same holds for a saturated solution in contact with undissolved solid: radioactive solid added to the mixture soon makes the solution radioactive.`,
+      { ex: { q: R`A saturated solution of sugar in water is in contact with excess solid sugar. A few crystals of sugar containing radioactive ¹⁴C are added. What will be observed after some time, and what does it show?`,
+        steps: [R`The concentration of the solution does not change, because it is already saturated.`, R`But radioactivity appears in the solution, and the radioactive crystals change shape.`], ans: R`Dissolution and crystallisation continue at equal rates: the equilibrium is dynamic` } }
     ] },
 
     { h: R`The law of chemical equilibrium`, t: [1], blocks: [
@@ -69,7 +77,10 @@ JEE.book('chemistry', 'equilibrium', {
       { ex: { q: R`1 mol each of H₂ and I₂ are heated in a 1 L flask; K_c = 50 for H₂ + I₂ ⇌ 2HI. Find the equilibrium amount of HI.`,
         steps: [R`At equilibrium: H₂ = I₂ = 1 − x, HI = 2x: \(\dfrac{(2x)^2}{(1 - x)^2} = 50\).`, R`Square root: \(\dfrac{2x}{1 - x} = 7.07\), so x = 0.78.`], ans: R`≈ 1.56 mol of HI` } },
       { points: [R`Reversing a reaction inverts K: K′ = 1/K.`, R`Multiplying the equation by n raises K to the power n: halving it gives √K.`, R`Adding two reactions multiplies their constants: K = K₁K₂.`, R`K depends only on temperature, not on starting amounts, pressure or catalysts.`] },
-      { check: { q: R`For N₂ + 3H₂ ⇌ 2NH₃, K = 0.5. What is K for 2NH₃ ⇌ N₂ + 3H₂?`, ans: R`1/0.5 = 2.` } }
+      { check: { q: R`For N₂ + 3H₂ ⇌ 2NH₃, K = 0.5. What is K for 2NH₃ ⇌ N₂ + 3H₂?`, ans: R`1/0.5 = 2.` } },
+      { derive: R`Equilibrium constants of related reactions`, steps: [R`Reverse the reaction: products and reactants swap places in the expression, so \(K' = \dfrac1K\).`, R`Multiply every coefficient by n: every concentration term is raised to the power n, so \(K' = K^n\). For example, halving the equation gives \(\sqrt K\).`, R`Add two reactions: the expressions multiply, so \(K = K_1K_2\). (Subtracting reactions divides the constants.)`] },
+      { ex: { q: R`For N₂ + 3H₂ ⇌ 2NH₃, K_c = K. Write K_c for (a) 2NH₃ ⇌ N₂ + 3H₂ (b) ½N₂ + 3/2 H₂ ⇌ NH₃ (c) NH₃ ⇌ ½N₂ + 3/2 H₂.`,
+        steps: [R`(a) reversed: \(1/K\). (b) halved: \(K^{1/2}\). (c) halved and reversed: \(K^{-1/2}\).`], ans: R`(a) 1/K (b) √K (c) 1/√K` } }
     ] },
 
     { h: R`Kp and Kc`, t: [1], blocks: [
@@ -77,7 +88,8 @@ JEE.book('chemistry', 'equilibrium', {
       { ex: { q: R`For N₂O₄(g) ⇌ 2NO₂(g), K_c = 4.6 × 10⁻³ at 298 K. Find K_p.`,
         steps: [R`Δn_g = 2 − 1 = 1: K_p = 4.6 × 10⁻³ × 0.0821 × 298.`], ans: R`K_p ≈ 0.113` } },
       { derive: R`Relation between Kp and Kc`, steps: [R`For an ideal gas, p = (n/V)RT = [X]RT.`, R`Substitute each partial pressure into Kp: every concentration term brings a factor RT, raised to its coefficient.`, R`The factors collect to \((RT)^{\Delta n_g}\), where Δn_g = moles of gaseous products − moles of gaseous reactants: \(K_p = K_c(RT)^{\Delta n_g}\).`] },
-      { check: { q: R`For which of these is K_p = K_c: H₂ + I₂ ⇌ 2HI, or PCl₅ ⇌ PCl₃ + Cl₂?`, ans: R`H₂ + I₂ ⇌ 2HI (Δn_g = 0).` } }
+      { check: { q: R`For which of these is K_p = K_c: H₂ + I₂ ⇌ 2HI, or PCl₅ ⇌ PCl₃ + Cl₂?`, ans: R`H₂ + I₂ ⇌ 2HI (Δn_g = 0).` } },
+      R`Since \(\Delta n_g\) is the change in the number of moles of gas (products minus reactants), \(K_p = K_c\) whenever the number of gas molecules does not change, as in H₂ + I₂ ⇌ 2HI. When Δn_g is positive, K_p is larger than K_c (at temperatures where RT > 1 in the chosen units), and when it is negative, smaller. Always use R = 0.0821 L atm mol⁻¹ K⁻¹ when K_p is in atm and K_c in mol/L.`
     ] },
 
     { h: R`Homogeneous and heterogeneous equilibria`, t: [1], blocks: [
@@ -85,7 +97,10 @@ JEE.book('chemistry', 'equilibrium', {
       { points: [R`CaCO₃(s) ⇌ CaO(s) + CO₂(g): \(K_p = p_{CO_2}\).`, R`H₂O(l) ⇌ H₂O(g): \(K_p = p_{H_2O}\) (the vapour pressure).`, R`Ni(s) + 4CO(g) ⇌ Ni(CO)₄(g): \(K_c = \dfrac{[Ni(CO)_4]}{[CO]^4}\).`] },
       { ex: { q: R`Write K_p for CaCO₃(s) ⇌ CaO(s) + CO₂(g). What does it tell you?`,
         steps: [R`Pure solids are left out of the expression.`], ans: R`K_p = p(CO₂): at a given temperature the CO₂ pressure over the mixture has one fixed value, whatever the amounts of the solids` } },
-      { check: { q: R`Write K_c for Ag₂O(s) + 2HNO₃(aq) ⇌ 2AgNO₃(aq) + H₂O(l).`, ans: R`\(K_c = [AgNO_3]^2/[HNO_3]^2\).` } }
+      { check: { q: R`Write K_c for Ag₂O(s) + 2HNO₃(aq) ⇌ 2AgNO₃(aq) + H₂O(l).`, ans: R`\(K_c = [AgNO_3]^2/[HNO_3]^2\).` } },
+      { ex: { q: R`Write K_p for 3Fe(s) + 4H₂O(g) ⇌ Fe₃O₄(s) + 4H₂(g) and for NH₄HS(s) ⇌ NH₃(g) + H₂S(g).`,
+        steps: [R`Pure solids have constant "concentration" and are left out of the expression.`], ans: R`\(K_p = \dfrac{p_{H_2}^4}{p_{H_2O}^4}\); \(K_p = p_{NH_3}\,p_{H_2S}\)` } },
+      R`The second case is a useful one: if solid NH₄HS alone decomposes, NH₃ and H₂S are formed in equal amounts, so each has half the total pressure P and \(K_p = (P/2)^2 = P^2/4\).`
     ] },
 
     { h: R`Applications of equilibrium constants`, t: [1], blocks: [
@@ -93,7 +108,10 @@ JEE.book('chemistry', 'equilibrium', {
       { tip: R`ICE tables: write the initial amounts, the changes in the ratio of the coefficients (−x, −x, +2x…), and the equilibrium amounts; then substitute into K. If K is very small, x ≪ initial amounts and the algebra simplifies.` },
       { ex: { q: R`PCl₅ ⇌ PCl₃ + Cl₂ is 50% dissociated at a total pressure of 1 atm. Find K_p.`,
         steps: [R`Start with 1 mol PCl₅: at equilibrium 1 − α, α, α; total 1 + α.`, R`\(K_p = \dfrac{\left(\frac{\alpha}{1+\alpha}P\right)^2}{\frac{1-\alpha}{1+\alpha}P} = \dfrac{\alpha^2P}{1 - \alpha^2} = \dfrac{0.25}{0.75}\).`], ans: R`K_p = 1/3 atm` } },
-      { check: { q: R`K for a reaction is 10⁻³⁰. Will you get much product?`, ans: R`No: the reaction hardly proceeds.` } }
+      { check: { q: R`K for a reaction is 10⁻³⁰. Will you get much product?`, ans: R`No: the reaction hardly proceeds.` } },
+      R`The size of K tells us how far a reaction goes but nothing about how fast. A very large K (above about 10³) means the mixture at equilibrium is mostly products; a very small K (below about 10⁻³) means mostly reactants; values in between give appreciable amounts of both. The reaction of H₂ and O₂ has an enormous K at room temperature, yet a mixture of the two gases can be kept for years without reacting, because the rate is negligible without a spark or catalyst.`,
+      { ex: { q: R`For 2SO₂ + O₂ ⇌ 2SO₃, K_c = 1.7 × 10²⁶ at 300 K. For N₂ + O₂ ⇌ 2NO, K_c = 4.8 × 10⁻³¹ at 298 K. What do these values tell us?`,
+        steps: [R`The first K is huge: at equilibrium, SO₂ is almost completely converted to SO₃.`, R`The second is tiny: N₂ and O₂ in air hardly form any NO at room temperature.`], ans: R`The first lies far to the right, the second far to the left (though neither value says how fast equilibrium is reached)` } }
     ] },
 
     { h: R`The reaction quotient`, t: [2], blocks: [
@@ -102,7 +120,8 @@ JEE.book('chemistry', 'equilibrium', {
       { ex: { q: R`For N₂ + 3H₂ ⇌ 2NH₃, K_c = 0.061 at 500 K. A mixture has [N₂] = 2, [H₂] = 1 and [NH₃] = 1 mol/L. Which way will it react?`,
         steps: [R`\(Q = \dfrac{1^2}{2\times1^3} = 0.5\).`, R`Q > K.`], ans: R`Backward: some NH₃ decomposes` } },
       R`Think of Q as a snapshot and K as the destination. Comparing them tells you which way the system must travel: if Q is smaller than K, there are too few products, so the forward reaction runs until Q grows to K; if Q is larger, the reverse reaction runs.`,
-      { check: { q: R`If Q < K, which way does the reaction go?`, ans: R`Forward (towards products).` } }
+      { check: { q: R`If Q < K, which way does the reaction go?`, ans: R`Forward (towards products).` } },
+      R`The reaction quotient Q has exactly the same form as K, but it uses the concentrations at any moment, not just at equilibrium. As a reaction proceeds, Q changes and approaches K. Comparing Q with K therefore predicts the direction: if Q < K there are too few products and the reaction moves forward; if Q > K there are too many and it moves backward; if Q = K nothing changes.`
     ] },
 
     { h: R`ΔG, ΔG° and equilibrium`, t: [2], blocks: [
@@ -112,7 +131,17 @@ JEE.book('chemistry', 'equilibrium', {
         steps: [R`\(\log K = \dfrac{5740}{2.303\times8.314\times300} = 1.0\).`], ans: R`K = 10` } },
       { ex: { q: R`A reaction has K = 10 at 298 K. Find ΔG°.`,
         steps: [R`ΔG° = −2.303RT log K = −2.303 × 8.314 × 298 × 1 J/mol.`], ans: R`≈ −5.7 kJ/mol (K > 1 means ΔG° < 0)` } },
-      { check: { q: R`At equilibrium, what is ΔG?`, ans: R`Zero.` } }
+      { check: { q: R`At equilibrium, what is ΔG?`, ans: R`Zero.` } },
+      { fig: D.plot({ w: 360, h: 220, x: [0, 1], y: [0.3, 1.02], xlabel: 'extent of reaction', ylabel: 'G', mathLabels: false, noOrigin: true, xticks: [], yticks: [],
+          fns: [{ f: function (x) { return 0.9 * (1 - x) + 0.6 * x + 0.25 * (x * Math.log(x) + (1 - x) * Math.log(1 - x)); }, from: 0.003, to: 0.997, color: 'b', w: 2.2 }],
+          pts: [{ x: 0.769, y: 0.534, color: 'r' }],
+          segs: [{ x1: 0.769, y1: 0.3, x2: 0.769, y2: 0.534, color: 'r', w: 1, dash: '3 3' }],
+          texts: [{ x: 0.02, y: 0.95, s: 'pure reactants', size: 11, anchor: 'start' }, { x: 0.99, y: 0.66, s: 'pure products', size: 11, anchor: 'end' }, { x: 0.36, y: 0.47, s: 'Q < K: G falls going forward', size: 11, color: 'g' }, { x: 0.76, y: 0.43, s: 'minimum G', size: 11, color: 'r', anchor: 'end' }],
+          label: 'Gibbs energy of a reaction mixture against extent of reaction' }), cap: R`The Gibbs energy of the mixture is lowest at an intermediate composition, the equilibrium point. From either side the mixture moves downhill in G towards it. The minimum is not at pure products because mixing reactants with products itself lowers G.` },
+      { derive: R`ΔG = ΔG° + RT ln Q and ΔG° = −RT ln K`, steps: [R`For an ideal gas the Gibbs energy depends on pressure as \(G = G° + RT\ln p\) (p in bar). Applying this to every reactant and product of a reaction gives \(\Delta G = \Delta G° + RT\ln Q\).`, R`At equilibrium the reaction has no tendency to go either way, so ΔG = 0, and Q = K.`, R`Hence \(0 = \Delta G° + RT\ln K\), that is \(\Delta G° = -RT\ln K = -2.303RT\log K\). Combining the two: \(\Delta G = RT\ln\dfrac QK\), negative when Q < K (forward) and positive when Q > K (backward).`] },
+      R`So ΔG° and ΔG mean different things. ΔG° is a fixed number for the reaction at a given temperature, telling us where the equilibrium lies (it fixes K). ΔG depends on the actual composition and tells us which way the mixture will move from where it is now. A reaction with positive ΔG° still goes forward a little from pure reactants, because at the start Q = 0 and ΔG is very negative.`,
+      { ex: { q: R`For a reaction at 298 K, K = 100. Find ΔG when Q = 10 and when Q = 1000.`,
+        steps: [R`\(\Delta G = 2.303RT\log\dfrac QK\), with 2.303RT = 2.303 × 8.314 × 298 = 5.71 kJ/mol.`, R`Q = 10: log(0.1) = −1, ΔG = −5.71 kJ/mol. Q = 1000: log 10 = 1, ΔG = +5.71 kJ/mol.`], ans: R`−5.7 kJ/mol (goes forward); +5.7 kJ/mol (goes backward)` } }
     ] },
 
     { h: R`Le Chatelier's principle`, t: [3], blocks: [
@@ -124,7 +153,10 @@ JEE.book('chemistry', 'equilibrium', {
       R`<b>Haber process</b> (N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ): high pressure (about 200 atm) favours ammonia (fewer moles); low temperature would too, but the rate would be too slow, so a compromise of about 700 K with an iron catalyst is used, and NH₃ is removed as it forms.`,
       { ex: { q: R`For N₂ + 3H₂ ⇌ 2NH₃ (ΔH = −92 kJ/mol), predict the effect on the amount of NH₃ of (a) raising the temperature (b) raising the pressure (c) adding argon at constant volume (d) adding argon at constant pressure (e) adding a catalyst.`,
         steps: [R`(a) The forward reaction is exothermic: heating favours the backward reaction. (b) 4 mol of gas become 2: pressure favours the forward reaction.`, R`(c) At constant volume the partial pressures do not change, so nothing shifts. (d) At constant pressure the volume grows, lowering the partial pressures: the side with more moles (reactants) is favoured. (e) A catalyst only speeds up reaching equilibrium.`], ans: R`(a) less (b) more (c) no change (d) less (e) no change` } },
-      { check: { q: R`How does increasing pressure affect H₂ + I₂ ⇌ 2HI?`, ans: R`No shift: both sides have 2 mol of gas.` } }
+      { check: { q: R`How does increasing pressure affect H₂ + I₂ ⇌ 2HI?`, ans: R`No shift: both sides have 2 mol of gas.` } },
+      R`Adding an inert gas (one that does not react) has different effects depending on the conditions. At constant volume, the partial pressures of the reacting gases are unchanged, so the equilibrium does not shift. At constant total pressure, the vessel must expand, the partial pressures of all reacting gases fall, and the equilibrium shifts towards the side with more moles of gas, just as if the pressure had been lowered.`,
+      { ex: { q: R`Argon is added to an equilibrium mixture of PCl₅, PCl₃ and Cl₂ (PCl₅ ⇌ PCl₃ + Cl₂). What happens (a) at constant volume (b) at constant pressure?`,
+        steps: [R`(a) Partial pressures of the three gases do not change: no shift.`, R`(b) The volume increases and their partial pressures drop: the reaction shifts towards more gas moles.`], ans: R`(a) No change (b) more PCl₅ dissociates` } }
     ] },
 
     { h: R`Acids and bases`, t: [4], blocks: [
@@ -134,7 +166,17 @@ JEE.book('chemistry', 'equilibrium', {
         [R`Brønsted–Lowry`, R`proton donor`, R`proton acceptor`, R`NH₃ + H₂O ⇌ NH₄⁺ + OH⁻`],
         [R`Lewis`, R`electron-pair acceptor`, R`electron-pair donor`, R`BF₃ + :NH₃ → F₃B←NH₃`]] } },
       R`<b>Conjugate pairs</b> (Brønsted): an acid and the base formed from it by losing a proton (HCl/Cl⁻, NH₄⁺/NH₃, H₂O/OH⁻). The stronger the acid, the weaker its conjugate base. Water is <b>amphoteric</b>: it acts as an acid with NH₃ and as a base with HCl.`,
-      { check: { q: R`What is the conjugate base of HSO₄⁻, and the conjugate acid of HSO₄⁻?`, ans: R`SO₄²⁻; H₂SO₄.` } }
+      { check: { q: R`What is the conjugate base of HSO₄⁻, and the conjugate acid of HSO₄⁻?`, ans: R`SO₄²⁻; H₂SO₄.` } },
+      { fig: D.svg(440, 134, [
+          D.text(60, 60, 'CH₃COOH', { size: 14, math: false, bold: true, color: 'b' }), D.text(118, 60, '+', { size: 14, math: false }), D.text(165, 60, 'H₂O', { size: 14, math: false, bold: true, color: 'o' }), D.text(215, 60, '⇌', { size: 16, math: false }),
+          D.text(265, 60, 'H₃O⁺', { size: 14, math: false, bold: true, color: 'o' }), D.text(312, 60, '+', { size: 14, math: false }), D.text(375, 60, 'CH₃COO⁻', { size: 14, math: false, bold: true, color: 'b' }),
+          D.text(60, 82, 'acid', { size: 11, math: false, color: 'b' }), D.text(165, 82, 'base', { size: 11, math: false, color: 'o' }), D.text(265, 82, 'conjugate acid', { size: 11, math: false, color: 'o' }), D.text(375, 82, 'conjugate base', { size: 11, math: false, color: 'b' }),
+          D.path('M60,44 L60,26 L375,26 L375,44', { color: 'b', w: 1.4 }), D.text(217, 16, 'conjugate pair: differ by one H⁺', { size: 11, math: false, color: 'b' }),
+          D.path('M165,94 L165,110 L265,110 L265,94', { color: 'o', w: 1.4 }), D.text(215, 126, 'conjugate pair', { size: 11, math: false, color: 'o' })
+        ], 'Conjugate acid–base pairs'), cap: R`In a Brønsted–Lowry reaction a proton passes from the acid to the base. Each acid becomes its conjugate base by losing H⁺, and each base becomes its conjugate acid by gaining H⁺. The stronger an acid, the weaker its conjugate base.` },
+      { ex: { q: R`Give the conjugate base of H₂SO₄, HCO₃⁻ and H₂O, and the conjugate acid of NH₃, HCO₃⁻ and H₂O.`,
+        steps: [R`Conjugate base: remove one H⁺. Conjugate acid: add one H⁺.`], ans: R`Bases: HSO₄⁻, CO₃²⁻, OH⁻. Acids: NH₄⁺, H₂CO₃, H₃O⁺. HCO₃⁻ and H₂O can do both: they are amphiprotic` } },
+      R`The Lewis definition is wider still: an acid is an electron-pair acceptor and a base an electron-pair donor. It includes substances with no proton at all: BF₃, AlCl₃ and metal ions such as Co³⁺ are Lewis acids, and NH₃, H₂O and F⁻ are Lewis bases that donate lone pairs to them.`
     ] },
 
     { h: R`Ionisation constants of weak acids and bases`, t: [4], blocks: [
@@ -146,7 +188,15 @@ JEE.book('chemistry', 'equilibrium', {
       R`Polyprotic acids ionise in steps, each with its own constant: H₂S ⇌ H⁺ + HS⁻ (K_{a1} = 9.1 × 10⁻⁸), HS⁻ ⇌ H⁺ + S²⁻ (K_{a2} = 1.2 × 10⁻¹³). Always \(K_{a1} > K_{a2} > K_{a3}\) (it is harder to remove H⁺ from a negative ion), so [H⁺] comes almost entirely from the first step.`,
       { ex: { q: R`Find the pH of 0.01 M NH₄OH (K_b = 1.8 × 10⁻⁵).`,
         steps: [R`\([OH^-] = \sqrt{K_bc} = \sqrt{1.8\times10^{-7}} = 4.24\times10^{-4}\) M; pOH = 3.37.`], ans: R`pH ≈ 10.63` } },
-      { check: { q: R`Diluting a weak acid: does α increase or decrease?`, ans: R`Increases (α = √(K_a/c)), though [H⁺] decreases.` } }
+      { check: { q: R`Diluting a weak acid: does α increase or decrease?`, ans: R`Increases (α = √(K_a/c)), though [H⁺] decreases.` } },
+      { derive: R`Ostwald's dilution law: α = √(K/C) and [H⁺] = √(KₐC)`, steps: [R`For HA ⇌ H⁺ + A⁻ with initial concentration C and degree of ionisation α, the equilibrium concentrations are C(1 − α), Cα, Cα.`, R`\(K_a = \dfrac{(C\alpha)(C\alpha)}{C(1-\alpha)} = \dfrac{C\alpha^2}{1-\alpha}\).`, R`For a weak acid α is small, so 1 − α ≈ 1: \(K_a \approx C\alpha^2\), giving \(\alpha = \sqrt{K_a/C}\) and \([\text{H}^+] = C\alpha = \sqrt{K_aC}\). The same steps for a weak base give \([\text{OH}^-] = \sqrt{K_bC}\).`] },
+      { fig: D.plot({ w: 340, h: 210, x: [0, 0.1], y: [0, 0.22], xlabel: 'C (mol/L)', ylabel: 'α', mathLabels: false, noOrigin: true,
+          xticks: [[0.02, '0.02'], [0.05, '0.05'], [0.08, '0.08']], yticks: [[0.05, '0.05'], [0.1, '0.10'], [0.2, '0.20']],
+          fns: [{ f: function (c) { var K = 1.8e-5; return (-K + Math.sqrt(K * K + 4 * K * c)) / (2 * c); }, from: 0.0004, to: 0.1, color: 'b', w: 2.2, steps: 300 }],
+          pts: [{ x: 0.001, y: 0.1255, color: 'o', label: '0.001 M: 12.5%', pos: 'e', math: false }, { x: 0.1, y: 0.0134, color: 'g', label: '0.1 M: 1.3%', pos: 'n', math: false }],
+          label: 'Degree of ionisation of acetic acid against concentration' }), cap: R`The degree of ionisation of acetic acid (Kₐ = 1.8 × 10⁻⁵) rises steeply on dilution: about 1.3% at 0.1 M but 12.5% at 0.001 M. Diluting a weak acid lowers [H⁺], but less than in proportion, because a larger fraction of the acid ionises.` },
+      { ex: { q: R`Find the degree of ionisation of 0.001 M acetic acid (Kₐ = 1.8 × 10⁻⁵). Is the approximation 1 − α ≈ 1 reliable here?`,
+        steps: [R`Approximate: \(\alpha = \sqrt{1.8 \times 10^{-5}/10^{-3}} = \sqrt{0.018} = 0.134\).`, R`Exact, from Cα² + Kₐα − Kₐ = 0: α = 0.125. The approximation is 7% too high.`], ans: R`About 12.5%; the shortcut is only rough when α exceeds about 5%` } }
     ] },
 
     { h: R`The ionic product of water and the pH scale`, t: [5], blocks: [
@@ -157,7 +207,10 @@ JEE.book('chemistry', 'equilibrium', {
         steps: [R`(a) [H⁺] = 10⁻²: pH 2. (b) [OH⁻] = 10⁻³: pOH 3, pH 11.`, R`(c) Not pH 8! Water's own 10⁻⁷ M H⁺ dominates: [H⁺] ≈ 1.05 × 10⁻⁷.`], ans: R`(a) 2 (b) 11 (c) ≈ 6.98 (slightly acidic)` } },
       { ex: { q: R`50 mL of 0.1 M HCl is mixed with 50 mL of 0.2 M NaOH. Find the pH.`,
         steps: [R`H⁺: 0.005 mol; OH⁻: 0.010 mol; excess OH⁻ = 0.005 mol in 0.100 L = 0.05 M.`, R`pOH = 1.30.`], ans: R`pH ≈ 12.7` } },
-      { check: { q: R`Is pure water at 80 °C acidic, since its pH is about 6.3?`, ans: R`No: [H⁺] = [OH⁻], so it is neutral; K_w is larger at higher temperature.` } }
+      { check: { q: R`Is pure water at 80 °C acidic, since its pH is about 6.3?`, ans: R`No: [H⁺] = [OH⁻], so it is neutral; K_w is larger at higher temperature.` } },
+      { derive: R`pH + pOH = 14 at 25 °C`, steps: [R`Water ionises slightly: H₂O ⇌ H⁺ + OH⁻, with \(K_w = [\text{H}^+][\text{OH}^-] = 1.0 \times 10^{-14}\) at 25 °C.`, R`Take −log of both sides: \(-\log[\text{H}^+] - \log[\text{OH}^-] = -\log K_w\).`, R`So pH + pOH = pK_w = 14. At other temperatures pK_w is different (K_w grows with temperature, since ionisation is endothermic), and neutral water has pH = pK_w/2.`] },
+      { ex: { q: R`At 60 °C, K_w = 9.6 × 10⁻¹⁴. Find the pH of pure water at this temperature. Is it acidic?`,
+        steps: [R`In pure water [H⁺] = [OH⁻] = √(9.6 × 10⁻¹⁴) = 3.1 × 10⁻⁷ M.`, R`pH = −log(3.1 × 10⁻⁷).`], ans: R`pH ≈ 6.51, but the water is still neutral, since [H⁺] = [OH⁻]` } }
     ] },
 
     { h: R`The common-ion effect`, t: [6], blocks: [
@@ -165,7 +218,10 @@ JEE.book('chemistry', 'equilibrium', {
       { ex: { q: R`Find [H⁺] in a solution 0.1 M in acetic acid and 0.1 M in sodium acetate (K_a = 1.8 × 10⁻⁵).`,
         steps: [R`The acetate from the salt suppresses ionisation, so [A⁻] ≈ 0.1 and [HA] ≈ 0.1.`, R`[H⁺] = K_a[HA]/[A⁻] = K_a.`], ans: R`1.8 × 10⁻⁵ M (pH 4.74), much lower than 1.34 × 10⁻³ M without acetate` } },
       R`It is used in qualitative analysis: H₂S is passed in acidic solution (HCl provides H⁺, which suppresses S²⁻), so only the very insoluble sulphides of group II precipitate.`,
-      { check: { q: R`Why is NH₄Cl added along with NH₄OH in group III analysis?`, ans: R`The common ion NH₄⁺ suppresses the ionisation of NH₄OH, keeping [OH⁻] low so only the group III hydroxides precipitate.` } }
+      { check: { q: R`Why is NH₄Cl added along with NH₄OH in group III analysis?`, ans: R`The common ion NH₄⁺ suppresses the ionisation of NH₄OH, keeping [OH⁻] low so only the group III hydroxides precipitate.` } },
+      R`The common-ion effect is Le Chatelier's principle applied to ionisation. Adding acetate ions to acetic acid increases a product of HA ⇌ H⁺ + A⁻, so the equilibrium shifts left and the acid ionises even less. A strong acid added to a weak acid suppresses the weak acid's ionisation in the same way.`,
+      { ex: { q: R`Find [CH₃COO⁻] in a solution that is 0.1 M in acetic acid and 0.1 M in HCl (Kₐ = 1.8 × 10⁻⁵).`,
+        steps: [R`HCl is fully ionised, so [H⁺] ≈ 0.1 M; acetic acid adds almost nothing.`, R`\([\text{A}^-] = \dfrac{K_a[\text{HA}]}{[\text{H}^+]} = \dfrac{1.8 \times 10^{-5} \times 0.1}{0.1}\).`], ans: R`1.8 × 10⁻⁵ M, compared with 1.34 × 10⁻³ M without HCl: about 75 times smaller` } }
     ] },
 
     { h: R`Hydrolysis of salts`, t: [7], blocks: [
@@ -179,7 +235,9 @@ JEE.book('chemistry', 'equilibrium', {
         steps: [R`Acetate: pH = 7 + 2.37 + ½(−1) = 8.87.`, R`NH₄Cl: pH = 7 − 2.37 − ½(−1) = 5.13.`], ans: R`≈ 8.87 (basic); ≈ 5.13 (acidic)` } },
       { ex: { q: R`Find the pH of 0.1 M ammonium acetate (pK_a of acetic acid = pK_b of ammonia = 4.74).`,
         steps: [R`For a salt of a weak acid and a weak base: \(pH = 7 + \frac12(pK_a - pK_b)\), independent of concentration.`], ans: R`pH = 7 (both ions hydrolyse equally)` } },
-      { check: { q: R`Is a solution of sodium carbonate acidic or basic?`, ans: R`Basic: CO₃²⁻ (from the weak acid H₂CO₃) hydrolyses to give OH⁻.` } }
+      { check: { q: R`Is a solution of sodium carbonate acidic or basic?`, ans: R`Basic: CO₃²⁻ (from the weak acid H₂CO₃) hydrolyses to give OH⁻.` } },
+      { derive: R`Hydrolysis constant and pH of a salt of a weak acid and a strong base`, steps: [R`The anion reacts with water: A⁻ + H₂O ⇌ HA + OH⁻, with \(K_h = \dfrac{[\text{HA}][\text{OH}^-]}{[\text{A}^-]}\).`, R`Multiply top and bottom by [H⁺]: \(K_h = \dfrac{[\text{HA}]}{[\text{H}^+][\text{A}^-]} \cdot [\text{H}^+][\text{OH}^-] = \dfrac{K_w}{K_a}\).`, R`As for a weak base, \([\text{OH}^-] = \sqrt{K_hC}\). Taking logs: \(\text{pH} = 7 + \tfrac12\text{p}K_a + \tfrac12\log C\) at 25 °C. For a salt of a weak base and a strong acid, \(\text{pH} = 7 - \tfrac12\text{p}K_b - \tfrac12\log C\).`] },
+      R`The rule of thumb follows directly: a salt is acidic or basic according to the stronger of its parent acid and base. Sodium acetate (weak acid, strong base) is basic; ammonium chloride (weak base, strong acid) is acidic; sodium chloride is neutral; and for a salt of a weak acid and a weak base the pH depends only on pKₐ − pK_b: \(\text{pH} = 7 + \tfrac12(\text{p}K_a - \text{p}K_b)\).`
     ] },
 
     { h: R`Buffer solutions`, t: [8], blocks: [
@@ -192,7 +250,10 @@ JEE.book('chemistry', 'equilibrium', {
       { fig: figSpecies, cap: R`At pH = pKₐ (4.74), acetic acid and acetate are present in equal amounts. Within about one pH unit either side, both forms are present in large amounts: this is where the mixture works as a buffer.` },
       { ex: { q: R`What mass of NH₄Cl must be added to 1 L of 0.1 M NH₃ to make a buffer of pH 9.0 (pK_b = 4.74)?`,
         steps: [R`pOH = 5.0 = 4.74 + log([NH₄⁺]/[NH₃]), so [NH₄⁺]/[NH₃] = 10^{0.26} = 1.82.`, R`[NH₄⁺] = 0.182 M; mass = 0.182 × 53.5 g.`], ans: R`≈ 9.7 g` } },
-      { check: { q: R`Does diluting a buffer change its pH?`, ans: R`Practically no: the ratio [salt]/[acid] stays the same.` } }
+      { check: { q: R`Does diluting a buffer change its pH?`, ans: R`Practically no: the ratio [salt]/[acid] stays the same.` } },
+      { derive: R`The Henderson–Hasselbalch equation`, steps: [R`For HA ⇌ H⁺ + A⁻: \([\text{H}^+] = K_a\,\dfrac{[\text{HA}]}{[\text{A}^-]}\).`, R`In a buffer of a weak acid and its salt, the salt is fully ionised and suppresses the acid's ionisation, so \([\text{A}^-] \approx [\text{salt}]\) and \([\text{HA}] \approx [\text{acid}]\).`, R`Taking −log: \[\text{pH} = \text{p}K_a + \log\frac{[\text{salt}]}{[\text{acid}]}\] When [salt] = [acid], pH = pKₐ. For a basic buffer: \(\text{pOH} = \text{p}K_b + \log\dfrac{[\text{salt}]}{[\text{base}]}\).`] },
+      { ex: { q: R`A buffer is 0.10 M in acetic acid and 0.10 M in sodium acetate (pKₐ = 4.74). Find its pH before and after adding 0.01 mol of HCl to 1 L of it.`,
+        steps: [R`Before: pH = 4.74 + log 1 = 4.74.`, R`HCl converts acetate to acetic acid: salt 0.09 M, acid 0.11 M. pH = 4.74 + log(0.09/0.11) = 4.74 − 0.09.`], ans: R`4.74 before, 4.65 after (the same HCl in pure water would give pH 2)` } }
     ] },
 
     { h: R`Solubility product`, t: [9], blocks: [
@@ -206,7 +267,19 @@ JEE.book('chemistry', 'equilibrium', {
         steps: [R`K_sp = 4s³: s = (3.9 × 10⁻¹¹/4)^{1/3}.`], ans: R`≈ 2.1 × 10⁻⁴ M` } },
       { ex: { q: R`Find the solubility of Mg(OH)₂ (K_sp = 1.2 × 10⁻¹¹), and the pH at which it starts to precipitate from 0.1 M Mg²⁺ solution.`,
         steps: [R`K_sp = s(2s)² = 4s³, so s = (3 × 10⁻¹²)^{1/3} ≈ 1.44 × 10⁻⁴ M.`, R`Precipitation begins when [Mg²⁺][OH⁻]² = K_sp: [OH⁻] = √(1.2 × 10⁻¹⁰) ≈ 1.1 × 10⁻⁵ M, pOH ≈ 4.96.`], ans: R`s ≈ 1.4 × 10⁻⁴ mol/L; pH ≈ 9.0` } },
-      { check: { q: R`Equal volumes of 10⁻⁴ M AgNO₃ and 10⁻⁴ M NaCl are mixed. Does AgCl precipitate (K_sp = 1.8 × 10⁻¹⁰)?`, ans: R`After mixing each is 5 × 10⁻⁵ M; Q = 2.5 × 10⁻⁹ > K_sp, so yes.` } }
+      { check: { q: R`Equal volumes of 10⁻⁴ M AgNO₃ and 10⁻⁴ M NaCl are mixed. Does AgCl precipitate (K_sp = 1.8 × 10⁻¹⁰)?`, ans: R`After mixing each is 5 × 10⁻⁵ M; Q = 2.5 × 10⁻⁹ > K_sp, so yes.` } },
+      { derive: R`Kₛₚ in terms of the solubility s`, steps: [R`AB ⇌ A⁺ + B⁻: a solubility of s mol/L gives [A⁺] = [B⁻] = s, so \(K_{sp} = s^2\).`, R`AB₂ ⇌ A²⁺ + 2B⁻: [A²⁺] = s, [B⁻] = 2s, so \(K_{sp} = s(2s)^2 = 4s^3\).`, R`In general, \(A_xB_y \rightleftharpoons xA^{y+} + yB^{x-}\) gives \(K_{sp} = (xs)^x(ys)^y = x^xy^y\,s^{x+y}\). For example, A₂B₃ gives \(108\,s^5\).`] },
+      { fig: D.svg(420, 116, [
+          D.rect(30, 40, 185, 32, { color: 'b', fill: 'soft', w: 1 }), D.rect(215, 40, 180, 32, { color: 'r', fill: 'soft', w: 1 }),
+          D.arrow(30, 56, 405, 56, { color: 'k', w: 1.4 }), D.line(215, 34, 215, 78, { color: 'g', w: 2.4 }),
+          D.text(122, 30, 'Q < Kₛₚ: unsaturated', { size: 11, color: 'b', math: false, bold: true }), D.text(122, 90, 'more solid can dissolve', { size: 11, color: 'b', math: false }),
+          D.text(305, 30, 'Q > Kₛₚ: supersaturated', { size: 11, color: 'r', math: false, bold: true }), D.text(305, 90, 'precipitate forms', { size: 11, color: 'r', math: false }),
+          D.text(215, 108, 'Q = Kₛₚ: saturated, in equilibrium', { size: 11, color: 'g', math: false })
+        ], 'Ionic product compared with the solubility product'), cap: R`The ionic product Q is calculated like Kₛₚ but from the actual ion concentrations. Precipitation happens only when Q exceeds Kₛₚ; it then continues until Q has fallen back to Kₛₚ.` },
+      { ex: { q: R`Equal volumes of 2 × 10⁻⁴ M AgNO₃ and 2 × 10⁻⁴ M NaCl are mixed. Will AgCl precipitate? (Kₛₚ = 1.8 × 10⁻¹⁰)`,
+        steps: [R`Mixing halves each concentration: [Ag⁺] = [Cl⁻] = 1 × 10⁻⁴ M.`, R`Q = (10⁻⁴)(10⁻⁴) = 10⁻⁸, which is greater than 1.8 × 10⁻¹⁰.`], ans: R`Yes, AgCl precipitates` } },
+      { ex: { q: R`Find the solubility of Ag₂CrO₄ (Kₛₚ = 1.1 × 10⁻¹²) in mol/L.`,
+        steps: [R`Ag₂CrO₄ ⇌ 2Ag⁺ + CrO₄²⁻: Kₛₚ = (2s)²s = 4s³.`, R`s³ = 2.75 × 10⁻¹³, so s = 6.5 × 10⁻⁵ M.`], ans: R`6.5 × 10⁻⁵ mol/L (more soluble in mol/L than AgCl, 1.3 × 10⁻⁵, despite its smaller Kₛₚ)` } }
     ] }
   ],
   summary: [
