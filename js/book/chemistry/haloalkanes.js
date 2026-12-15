@@ -69,7 +69,14 @@ JEE.book('chemistry', 'haloalkanes', {
         [R`C–F`, R`139`, R`452`, R`1.847`], [R`C–Cl`, R`178`, R`351`, R`1.860`], [R`C–Br`, R`193`, R`293`, R`1.830`], [R`C–I`, R`214`, R`234`, R`1.636`]] } },
       R`So the reactivity of R–X in substitution is <b>R–I > R–Br > R–Cl > R–F</b> (the weakest bond breaks most easily). CH₃Cl has a slightly higher dipole moment than CH₃F: the C–F bond is more polar, but much shorter, and dipole moment = charge × distance.`,
       R`Polarity and reactivity point in opposite directions. The C–F bond is the most polar, but it is also the strongest (about 485 kJ/mol), so fluoroalkanes hardly react; the C–I bond is the least polar but the weakest (about 240 kJ/mol), so iodoalkanes react fastest. In substitution, bond strength (how easily X⁻ leaves) matters more than polarity.`,
-      { check: { q: R`Why is CH₃I more reactive than CH₃Cl towards nucleophiles?`, ans: R`The C–I bond is longer and weaker, and I⁻ is a better leaving group.` } }
+      { check: { q: R`Why is CH₃I more reactive than CH₃Cl towards nucleophiles?`, ans: R`The C–I bond is longer and weaker, and I⁻ is a better leaving group.` } },
+      { derive: R`Why the reactivity order is R–I > R–Br > R–Cl > R–F`, steps: [
+        R`Down the group, the halogen atom gets larger, so its orbital overlap with carbon gets poorer and the C–X bond gets longer and weaker. Bond enthalpies (kJ mol⁻¹) are roughly C–F 485, C–Cl 338, C–Br 285, C–I 213.`,
+        R`In both SN1 and SN2 the C–X bond must break in the slow step, so the weakest bond breaks fastest.`,
+        R`The leaving group also matters: I⁻ is the conjugate base of the strongest acid (HI), so it is the weakest base and the most stable as a free ion. It is also the most polarisable, so it is the best leaving group.`,
+        R`Polarity points the other way (C–F is the most polar), but bond strength and leaving-group ability dominate. That is why fluoroalkanes are almost inert in substitution while iodoalkanes react fastest.`
+      ], open: true },
+      R`The large C–F bond energy explains why fluorocarbons such as Teflon and the freons are so unreactive, and why the freons survive long enough to drift into the stratosphere. There, ultraviolet light, which has much more energy than ordinary chemical reactions supply, finally breaks the weaker C–Cl bond and releases ozone-destroying chlorine atoms.`
     ] },
 
     { h: R`Preparation from alcohols and hydrocarbons`, t: [0], blocks: [
@@ -79,7 +86,13 @@ JEE.book('chemistry', 'haloalkanes', {
       { points: [R`Free-radical halogenation of alkanes (gives mixtures): CH₃CH₂CH₂CH₃ + Cl₂ (hν) → 1-chlorobutane + 2-chlorobutane.`, R`Addition of HX to alkenes (Markovnikov; peroxide effect with HBr) and of X₂ (vicinal dihalides).`] },
       { ex: { q: R`Give the main product of propene with HBr (a) in the dark, without peroxide (b) in the presence of benzoyl peroxide.`,
         steps: [R`(a) Ionic addition: H⁺ adds to give the more stable secondary carbocation (Markovnikov).`, R`(b) Peroxide: Br• adds first to the terminal carbon to give the more stable secondary radical (anti-Markovnikov, Kharasch effect). This works only with HBr.`], ans: R`(a) 2-bromopropane (b) 1-bromopropane` } },
-      { check: { q: R`Why is thionyl chloride preferred for converting alcohols into alkyl chlorides?`, ans: R`The by-products SO₂ and HCl are gases and escape, leaving a pure product.` } }
+      { check: { q: R`Why is thionyl chloride preferred for converting alcohols into alkyl chlorides?`, ans: R`The by-products SO₂ and HCl are gases and escape, leaving a pure product.` } },
+      R`<b>Why the reagents differ.</b> Thionyl chloride is the preferred reagent for converting alcohols to chloroalkanes because both by-products, SO₂ and HCl, are gases that escape and leave a fairly pure product: ROH + SOCl₂ → RCl + SO₂↑ + HCl↑. With HCl itself, anhydrous ZnCl₂ is needed for primary and secondary alcohols. Zn²⁺ is a Lewis acid that coordinates to the oxygen and turns –OH into a better leaving group. Tertiary alcohols react with concentrated HCl alone because they form a stable carbocation easily.`,
+      { derive: R`Peroxide effect works only with HBr`, steps: [
+        R`In the presence of a peroxide, HBr adds to an alkene by a free-radical chain. Br• adds to the alkene first, at the end that gives the more stable (more substituted) radical, so Br ends up on the <b>less</b> substituted carbon (anti-Markovnikov).`,
+        R`Both propagation steps must be exothermic for the chain to run. For HBr they are: Br• + alkene and RH–Br abstraction are both downhill.`,
+        R`For HCl the H–Cl bond (431 kJ mol⁻¹) is too strong to be broken by the carbon radical. For HI the I• radical is too unreactive to add to the alkene. So only HBr shows the peroxide (Kharasch) effect.`
+      ] }
     ] },
 
     { h: R`Halogen exchange: Finkelstein and Swarts reactions`, t: [0], blocks: [
@@ -87,7 +100,12 @@ JEE.book('chemistry', 'haloalkanes', {
       R`<b>Swarts reaction:</b> alkyl fluorides are made by heating alkyl chlorides or bromides with a metallic fluoride such as AgF, Hg₂F₂, CoF₂ or SbF₃: CH₃Br + AgF → CH₃F + AgBr.`,
       { ex: { q: R`Complete: (a) CH₃CH₂Br + NaI (dry acetone) → ? (b) CH₃Br + AgF → ?`,
         steps: [R`(a) Finkelstein: halogen exchange driven by precipitation of NaBr.`, R`(b) Swarts: metallic fluorides (AgF, Hg₂F₂, CoF₂, SbF₃) replace Cl or Br by F.`], ans: R`(a) CH₃CH₂I + NaBr↓ (b) CH₃F + AgBr` } },
-      { check: { q: R`Why is dry acetone used in the Finkelstein reaction?`, ans: R`NaI dissolves in it but NaCl/NaBr do not, so they precipitate and drive the reaction forward.` } }
+      { check: { q: R`Why is dry acetone used in the Finkelstein reaction?`, ans: R`NaI dissolves in it but NaCl/NaBr do not, so they precipitate and drive the reaction forward.` } },
+      { derive: R`Driving force of the Finkelstein reaction`, steps: [
+        R`R–Cl + NaI ⇌ R–I + NaCl is an equilibrium in which the forward and backward reactions are both SN2.`,
+        R`In dry acetone, NaI is soluble but NaCl (and NaBr) are not, so the NaCl precipitates as it forms.`,
+        R`Removing a product shifts the equilibrium forward (Le Chatelier's principle), so the iodoalkane forms in high yield even though the C–I bond is weaker than the C–Cl bond.`
+      ] }
     ] },
 
     { h: R`Preparation of haloarenes`, t: [0], blocks: [
@@ -110,7 +128,9 @@ JEE.book('chemistry', 'haloalkanes', {
       ] },
       { ex: { q: R`Arrange in order of increasing boiling point: (a) CH₃Cl, CH₃I, CH₃Br (b) 1-bromobutane, 2-bromo-2-methylpropane, 2-bromobutane.`,
         steps: [R`(a) Larger halogens make bigger, more polarisable molecules with stronger London forces.`, R`(b) For isomers, branching makes the molecule more compact (smaller surface), weakening London forces.`], ans: R`(a) CH₃Cl < CH₃Br < CH₃I (b) 2-bromo-2-methylpropane < 2-bromobutane < 1-bromobutane` } },
-      { check: { q: R`Why does p-dichlorobenzene have a higher melting point than its ortho and meta isomers?`, ans: R`Its symmetrical structure fits better in the crystal lattice.` } }
+      { check: { q: R`Why does p-dichlorobenzene have a higher melting point than its ortho and meta isomers?`, ans: R`Its symmetrical structure fits better in the crystal lattice.` } },
+      R`<b>Trends explained.</b> For the same alkyl group, the boiling point rises in the order RF < RCl < RBr < RI because the larger, more polarisable halogen atoms give stronger van der Waals (dispersion) forces. Among isomers, boiling point falls with branching: a more spherical molecule has a smaller surface for contact with its neighbours. Haloalkanes are only slightly soluble in water: the energy needed to break the hydrogen bonds between water molecules is not repaid by the weaker attractions formed with the haloalkane.`,
+      R`<b>Density.</b> Bromo, iodo and polychloro compounds are denser than water (CH₂Cl₂ 1.33, CHCl₃ 1.49, CCl₄ 1.59 g mL⁻¹), so they form the lower layer when shaken with water. Density rises with the number and the mass of the halogen atoms.`
     ] },
 
     { h: R`SN2 mechanism and inversion of configuration`, t: [2], blocks: [
@@ -122,7 +142,13 @@ JEE.book('chemistry', 'haloalkanes', {
         steps: [R`Rate = k[R–X][OH⁻] → 2 × 3 = 6 times.`], ans: R`The rate becomes 6 times` } },
       { ex: { q: R`(R)-2-Bromobutane reacts with aqueous NaOH by the SN2 mechanism. What is the product?`,
         steps: [R`OH⁻ attacks from the side opposite to Br; the other three groups flip over like an umbrella in the wind (Walden inversion).`, R`Here the priority order of the groups is the same before and after (OH and Br are both highest priority), so inversion changes R to S.`], ans: R`(S)-butan-2-ol` } },
-      { check: { q: R`Arrange CH₃Br, (CH₃)₃CBr, CH₃CH₂Br and (CH₃)₂CHBr in order of SN2 reactivity.`, ans: R`CH₃Br > CH₃CH₂Br > (CH₃)₂CHBr > (CH₃)₃CBr.` } }
+      { check: { q: R`Arrange CH₃Br, (CH₃)₃CBr, CH₃CH₂Br and (CH₃)₂CHBr in order of SN2 reactivity.`, ans: R`CH₃Br > CH₃CH₂Br > (CH₃)₂CHBr > (CH₃)₃CBr.` } },
+      { derive: R`Rate law and substrate order for SN2`, steps: [
+        R`In SN2 the nucleophile attacks as the leaving group departs, in one step. Both species are in the slow (only) step, so rate = k[RX][Nu⁻]: second-order overall.`,
+        R`The nucleophile must reach the carbon from the side opposite the halogen. Bulky groups on that carbon block the approach and crowd the five-coordinate transition state.`,
+        R`So the reactivity falls as alkyl groups are added: CH₃X > 1° > 2° ≫ 3°. Tertiary halides practically do not react by SN2.`
+      ] },
+      R`Good SN2 conditions are a strong nucleophile (I⁻, CN⁻, RS⁻, OH⁻), a primary substrate and a polar <b>aprotic</b> solvent such as acetone, DMF or DMSO. Protic solvents (water, alcohols) surround the anionic nucleophile with hydrogen bonds and slow it down, while aprotic solvents leave it "naked" and reactive.`
     ] },
 
     { h: R`SN1 mechanism, carbocation rearrangements and racemisation`, t: [2], blocks: [
@@ -133,7 +159,16 @@ JEE.book('chemistry', 'haloalkanes', {
       { tip: R`Benzylic and allylic halides can react by both SN1 and SN2; 1° benzylic/allylic halides are very reactive in SN2 too, because the π system stabilises the transition state.` },
       { ex: { q: R`The hydrolysis of 2-bromo-2-methylpropane is first order. What happens to the rate if [OH⁻] is doubled? If [R–X] is halved?`,
         steps: [R`Rate = k[R–X]; OH⁻ does not appear in the rate law (it reacts after the slow step).`], ans: R`Doubling [OH⁻]: no change. Halving [R–X]: rate halves.` } },
-      { check: { q: R`Why do tertiary halides react by SN1 rather than SN2?`, ans: R`They form stable tertiary carbocations, and the bulky groups block backside attack.` } }
+      { check: { q: R`Why do tertiary halides react by SN1 rather than SN2?`, ans: R`They form stable tertiary carbocations, and the bulky groups block backside attack.` } },
+      { derive: R`Rate law and substrate order for SN1`, steps: [
+        R`In SN1 the slow step is ionisation, R–X → R⁺ + X⁻. The nucleophile joins only in the fast second step, so it does not appear in the rate law: rate = k[RX], first-order.`,
+        R`The rate depends on how easily the carbocation forms, which depends on how stable it is. Alkyl groups stabilise a positive centre by their +I effect and by hyperconjugation.`,
+        R`So the order is 3° > 2° > 1° > CH₃. Benzylic and allylic halides also react fast by SN1 because their cations are stabilised by resonance.`
+      ] },
+      R`SN1 is helped by a polar <b>protic</b> solvent (water, aqueous ethanol, methanoic acid). It stabilises both the carbocation and the departing halide ion by solvation, lowering the energy of the first transition state. Because the cation is planar, the nucleophile can attack it from either face, which is why an optically active substrate gives a largely racemic product, usually with a slight excess of inversion because the leaving halide briefly shields one face.`,
+      { ex: { q: R`Arrange in order of increasing SN1 reactivity: CH₃CH₂Br, (CH₃)₃CBr, C₆H₅CH₂Br, (CH₃)₂CHBr.`,
+        steps: [R`SN1 follows carbocation stability.`, R`Ethyl (1°) < isopropyl (2°) < tert-butyl (3°) ≈ benzyl (resonance); benzyl and tert-butyl cations are both highly stabilised, and the benzyl cation is generally placed at least as stable.`],
+        ans: R`CH₃CH₂Br < (CH₃)₂CHBr < (CH₃)₃CBr ≤ C₆H₅CH₂Br` } }
     ] },
 
     { h: R`Stereochemical aspects of nucleophilic substitution`, t: [2], blocks: [
@@ -152,7 +187,17 @@ JEE.book('chemistry', 'haloalkanes', {
       R`Ease of dehydrohalogenation: 3° > 2° > 1° haloalkane, and R–I > R–Br > R–Cl. Elimination may go by <b>E2</b> (one step, strong base, anti-periplanar H and X) or <b>E1</b> (via the carbocation, for 3° halides in weakly basic conditions).`,
       { ex: { q: R`Give the main product of 2-bromo-3-methylbutane with alcoholic KOH.`,
         steps: [R`β-hydrogens can be removed from C1 or C3. Removing H from C3 gives the more substituted alkene.`], ans: R`2-Methylbut-2-ene, (CH₃)₂C=CHCH₃ (Saytzeff product)` } },
-      { check: { q: R`What is the main product of 2-bromobutane with alcoholic KOH?`, ans: R`But-2-ene (Saytzeff product).` } }
+      { check: { q: R`What is the main product of 2-bromobutane with alcoholic KOH?`, ans: R`But-2-ene (Saytzeff product).` } },
+      { derive: R`Why Saytzeff's rule holds`, steps: [
+        R`In elimination, a C–H bond on a carbon next to C–X breaks together with C–X, forming a C=C bond. If there are several such β-carbons, more than one alkene can form.`,
+        R`An alkene is stabilised by hyperconjugation with the C–H bonds of alkyl groups attached to its double bond. The more alkyl groups (the more substituted the alkene), the more stable it is.`,
+        R`Heats of hydrogenation confirm this: but-1-ene releases about 127 kJ mol⁻¹, but trans-but-2-ene only about 116 kJ mol⁻¹, so the more substituted but-2-ene is lower in energy.`,
+        R`The transition state for elimination already has partial double-bond character, so the path to the more stable alkene has the lower activation energy and is faster. The more substituted alkene is the major product.`
+      ], open: true },
+      R`A bulky base such as potassium tert-butoxide is an exception. It cannot easily reach the inner β-hydrogens, so it removes the more exposed hydrogen on the terminal CH₃ and gives mainly the less substituted (Hofmann) alkene. Trans alkenes are also preferred over cis when both can form, because the groups are further apart.`,
+      { ex: { q: R`Predict the major product when 2-bromopentane is heated with alcoholic KOH.`,
+        steps: [R`β-Hydrogens are on C1 (gives pent-1-ene) and on C3 (gives pent-2-ene).`, R`Pent-2-ene is disubstituted, pent-1-ene monosubstituted; trans is more stable than cis.`],
+        ans: R`trans-pent-2-ene (major)` } }
     ] },
 
     { h: R`Elimination versus substitution`, t: [3], blocks: [
@@ -163,7 +208,15 @@ JEE.book('chemistry', 'haloalkanes', {
         [R`Solvent`, R`aqueous (KOH(aq))`, R`alcoholic (KOH(alc))`],
         [R`Temperature`, R`lower`, R`higher`]] } },
       { tip: R`Aqueous KOH → alcohol (substitution); alcoholic KOH → alkene (elimination). The alkoxide RO⁻ in alcohol is a stronger base than OH⁻ in water.` },
-      { check: { q: R`What does (CH₃)₃CBr give with sodium ethoxide in ethanol?`, ans: R`Mainly 2-methylpropene (elimination), since the tertiary carbon is too hindered for SN2.` } }
+      { check: { q: R`What does (CH₃)₃CBr give with sodium ethoxide in ethanol?`, ans: R`Mainly 2-methylpropene (elimination), since the tertiary carbon is too hindered for SN2.` } },
+      { derive: R`Why aqueous KOH substitutes but alcoholic KOH eliminates`, steps: [
+        R`In water, OH⁻ is heavily hydrogen-bonded (solvated). This lowers its basicity more than its ability to attack carbon, so it acts mainly as a <b>nucleophile</b> and gives the alcohol.`,
+        R`In ethanol, the equilibrium OH⁻ + C₂H₅OH ⇌ C₂H₅O⁻ + H₂O produces ethoxide, a stronger and bulkier base that is less solvated. It removes a β-hydrogen more readily than it attacks the crowded carbon.`,
+        R`Elimination also has a larger, positive entropy change (one molecule becomes three: alkene + water + halide). Heating, which is always used with alcoholic KOH, makes the −TΔS term more negative and favours elimination further.`
+      ], open: true },
+      { ex: { q: R`Give the main product of (a) 2-bromopropane + aqueous KOH and (b) 2-bromopropane + alcoholic KOH, heat.`,
+        steps: [R`(a) Substitution: Br replaced by OH.`, R`(b) Elimination of HBr.`],
+        ans: R`(a) propan-2-ol; (b) propene` } }
     ] },
 
     { h: R`Grignard reagents and their reactions`, t: [0], blocks: [
@@ -174,7 +227,14 @@ JEE.book('chemistry', 'haloalkanes', {
         steps: [R`CH₃MgI + H₂O → CH₄ + Mg(OH)I; 1.42/166 = 0.00855 mol CH₄ × 22.4 L = 0.19 L.`, R`(CH₃)₂C=O + CH₃MgI → (CH₃)₃C–OMgI → (H₃O⁺) (CH₃)₃C–OH.`], ans: R`≈ 0.19 L CH₄; 2-methylpropan-2-ol (a 3° alcohol)` } },
       { ex: { q: R`What does CH₃MgBr give (after hydrolysis) with (a) methanal (b) CO₂ (c) ethanal?`,
         steps: [R`The CH₃⁻ part attacks the carbonyl carbon; hydrolysis converts the –OMgBr to –OH (or –COOMgBr to –COOH).`], ans: R`(a) ethanol (1°) (b) ethanoic acid (c) propan-2-ol (2°)` } },
-      { check: { q: R`Why are Grignard reagents prepared in dry ether?`, ans: R`They react with water (even moisture) to form alkanes; ether also stabilises the reagent by coordinating to Mg.` } }
+      { check: { q: R`Why are Grignard reagents prepared in dry ether?`, ans: R`They react with water (even moisture) to form alkanes; ether also stabilises the reagent by coordinating to Mg.` } },
+      { derive: R`Why a Grignard reagent behaves as a carbanion`, steps: [
+        R`Magnesium is much less electronegative than carbon (1.2 against 2.5), so in R–MgX the C–Mg bond is polarised with carbon negative: \(\overset{\delta-}{R}\)–\(\overset{\delta+}{MgX}\).`,
+        R`The alkyl carbon therefore acts as a strong base and a strong nucleophile, like R⁻.`,
+        R`As a base it removes even the weakly acidic H of water, alcohols, amines or terminal alkynes, giving the alkane R–H. This is why the reagent must be made and used in perfectly dry ether.`,
+        R`As a nucleophile it attacks the δ+ carbon of a C=O group, forming a new C–C bond. Hydrolysis then gives the alcohol.`
+      ] },
+      R`The class of alcohol formed depends on the carbonyl compound: methanal gives a primary alcohol, any other aldehyde a secondary alcohol, and a ketone a tertiary alcohol. With CO₂ (dry ice), followed by acid, a Grignard reagent gives a carboxylic acid with one more carbon atom: RMgX + CO₂ → RCOOMgX → RCOOH.`
     ] },
 
     { h: R`Wurtz, Fittig and Wurtz–Fittig reactions`, t: [0], blocks: [
@@ -186,7 +246,11 @@ JEE.book('chemistry', 'haloalkanes', {
       { mol: [['C1=CC=C(C=C1)C1=CC=CC=C1', 'biphenyl (Fittig)'], ['CC1=CC=CC=C1', 'toluene (Wurtz–Fittig)']], w: 170, h: 110, cap: R`Sodium joins two halide molecules by removing the halogens.` },
       { ex: { q: R`What products form when a mixture of CH₃Br and C₂H₅Br is treated with sodium in dry ether?`,
         steps: [R`The Wurtz reaction joins any two alkyl groups: CH₃ + CH₃, CH₃ + C₂H₅ and C₂H₅ + C₂H₅.`], ans: R`Ethane, propane and butane: a mixture, so the Wurtz reaction is used only for symmetrical alkanes (even number of carbons)` } },
-      { check: { q: R`Which reaction converts bromobenzene and bromoethane into ethylbenzene?`, ans: R`The Wurtz–Fittig reaction (Na, dry ether).` } }
+      { check: { q: R`Which reaction converts bromobenzene and bromoethane into ethylbenzene?`, ans: R`The Wurtz–Fittig reaction (Na, dry ether).` } },
+      R`<b>Limitation of the Wurtz reaction.</b> With two different alkyl halides, R–X and R′–X, three alkanes form (R–R, R–R′ and R′–R′), and they are hard to separate because their boiling points are close. So the Wurtz reaction is used only to make symmetrical alkanes with an even number of carbon atoms. Methane cannot be made by it, since the product always has at least two carbon atoms.`,
+      { ex: { q: R`Which alkanes form when a mixture of CH₃Br and C₂H₅Br is treated with sodium in dry ether?`,
+        steps: [R`Possible couplings: CH₃–CH₃, CH₃–C₂H₅, C₂H₅–C₂H₅.`],
+        ans: R`ethane, propane and butane` } }
     ] },
 
     { h: R`Nucleophilic substitution in haloarenes`, t: [2], blocks: [
@@ -197,13 +261,28 @@ JEE.book('chemistry', 'haloalkanes', {
       { fig: figSNAr, cap: R`Each extra ortho/para nitro group makes the substitution easier.` },
       { ex: { q: R`Explain why chlorobenzene is much less reactive than chloromethane towards nucleophiles.`,
         steps: [R`A lone pair on Cl is delocalised into the ring, giving the C–Cl bond partial double-bond character; it is shorter and stronger.`, R`The carbon is sp² (more electronegative, holding the bond electrons tighter); the electron-rich ring repels the nucleophile; and backside attack is blocked by the ring. The phenyl cation is very unstable, so SN1 fails too.`], ans: R`Resonance, sp² carbon and the ring block both SN1 and SN2` } },
-      { check: { q: R`Why does p-nitrochlorobenzene react with NaOH more easily than chlorobenzene?`, ans: R`The para –NO₂ group withdraws electrons and stabilises the negatively charged intermediate by resonance.` } }
+      { check: { q: R`Why does p-nitrochlorobenzene react with NaOH more easily than chlorobenzene?`, ans: R`The para –NO₂ group withdraws electrons and stabilises the negatively charged intermediate by resonance.` } },
+      { derive: R`Why haloarenes resist nucleophilic substitution`, steps: [
+        R`<b>Resonance:</b> a lone pair on Cl is delocalised into the ring, giving the C–Cl bond partial double-bond character. It is shorter (169 pm against 177 pm in CH₃Cl) and harder to break.`,
+        R`<b>Hybridisation:</b> the carbon is sp² and holds its electrons more tightly (more s-character), so the bond is less polar and stronger.`,
+        R`<b>No SN1:</b> the phenyl cation would be very unstable, as its empty orbital lies in the plane of the ring and cannot be stabilised by resonance.`,
+        R`<b>No SN2:</b> the electron-rich ring blocks a nucleophile approaching from the back, and inversion at a ring carbon is impossible.`
+      ], open: true },
+      R`Electron-withdrawing groups at the ortho and para positions change this. A nitro group there stabilises the negatively charged intermediate (the Meisenheimer complex) by delocalising the negative charge onto its oxygen atoms. That is why 2,4,6-trinitrochlorobenzene is hydrolysed by warm water alone. A nitro group at the meta position cannot take part in this delocalisation and has much less effect.`
     ] },
 
     { h: R`Electrophilic substitution in haloarenes`, t: [2], blocks: [
       R`Halogens are <b>deactivating</b> (strong −I) but <b>ortho/para-directing</b> (+R). So haloarenes undergo electrophilic substitution more slowly than benzene, and the products are mixtures of ortho and para isomers (para usually major for steric reasons):`,
       { points: [R`Halogenation (FeCl₃): chlorobenzene → 1,2- and 1,4-dichlorobenzene.`, R`Nitration (HNO₃ + H₂SO₄): → 1-chloro-2-nitrobenzene + 1-chloro-4-nitrobenzene (major).`, R`Sulphonation (conc. H₂SO₄): → 2- and 4-chlorobenzenesulphonic acid (major).`, R`Friedel–Crafts alkylation and acylation: → 2- and 4-chlorotoluene; 2- and 4-chloroacetophenone.`] },
-      { check: { q: R`What is the main product of nitrating chlorobenzene?`, ans: R`1-Chloro-4-nitrobenzene (para), with some ortho isomer.` } }
+      { check: { q: R`What is the main product of nitrating chlorobenzene?`, ans: R`1-Chloro-4-nitrobenzene (para), with some ortho isomer.` } },
+      { derive: R`Halogens deactivate the ring yet direct ortho and para`, steps: [
+        R`The halogen withdraws electron density from the ring through the σ bond (−I effect). This lowers the electron density of the whole ring, so electrophilic substitution is slower than in benzene: the ring is <b>deactivated</b>.`,
+        R`The halogen also donates a lone pair into the ring by resonance (+R effect), which raises the electron density at the ortho and para positions more than at meta.`,
+        R`For halogens, −I outweighs +R overall (deactivation), but +R decides where the electrophile goes, since the arenium ion from ortho or para attack has an extra resonance form with a positive charge on the halogen. So substitution is slow but ortho/para.`
+      ] },
+      { ex: { q: R`Give the major products of the nitration of chlorobenzene.`,
+        steps: [R`Cl is o/p-directing. The para product is favoured because the ortho positions are hindered by the Cl atom.`],
+        ans: R`1-chloro-4-nitrobenzene (major) and 1-chloro-2-nitrobenzene (minor)` } }
     ] },
 
     { h: R`Polyhalogen compounds`, t: [4], blocks: [
@@ -217,7 +296,8 @@ JEE.book('chemistry', 'haloalkanes', {
       { mol: [['ClC1=CC=C(C=C1)C(C1=CC=C(Cl)C=C1)C(Cl)(Cl)Cl', 'DDT']], w: 240, h: 150, cap: R`DDT: two p-chlorophenyl groups and a CCl₃ group on one carbon.` },
       { ex: { q: R`How is chloroform tested for purity before use as an anaesthetic, and what does it give with concentrated HNO₃?`,
         steps: [R`Impure (oxidised) chloroform contains phosgene and HCl; adding AgNO₃ solution gives a white AgCl precipitate if HCl is present.`, R`CHCl₃ + HNO₃ → CCl₃NO₂ (chloropicrin) + H₂O.`], ans: R`AgNO₃ test for HCl; chloropicrin (a tear gas and insecticide)` } },
-      { check: { q: R`Why is chloroform stored in closed, dark bottles filled to the brim?`, ans: R`To prevent its oxidation by air in light to poisonous phosgene (COCl₂).` } }
+      { check: { q: R`Why is chloroform stored in closed, dark bottles filled to the brim?`, ans: R`To prevent its oxidation by air in light to poisonous phosgene (COCl₂).` } },
+      R`<b>Why chloroform is stored in dark bottles.</b> In light and air, chloroform is slowly oxidised to the very poisonous gas phosgene: 2CHCl₃ + O₂ → 2COCl₂ + 2HCl. It is therefore kept in dark-coloured bottles filled to the top (to keep out air), and about 1% ethanol is added. The ethanol converts any phosgene formed into harmless diethyl carbonate: COCl₂ + 2C₂H₅OH → (C₂H₅O)₂CO + 2HCl.`
     ] }
   ],
   summary: [

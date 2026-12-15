@@ -96,7 +96,22 @@ JEE.book('chemistry', 'basic-concepts', {
       { fig: figPrecision, cap: R`Precision is how close repeated measurements are to each other; accuracy is how close they are to the true value.` },
       { ex: { q: R`Give the answers with the correct number of significant figures: (a) 2.5 × 1.25 (b) 12.11 + 18.0 + 1.012.`,
         steps: [R`(a) 3.125, but 2.5 has only 2 significant figures: 3.1.`, R`(b) 31.122, but 18.0 has only 1 decimal place: 31.1.`], ans: R`(a) 3.1 (b) 31.1` } },
-      { check: { q: R`How many significant figures are there in 0.00500?`, ans: R`Three (5, 0, 0).` } }
+      { check: { q: R`How many significant figures are there in 0.00500?`, ans: R`Three (5, 0, 0).` } },
+      { fig: D.svg(440, 150, (function () {
+        var o = [D.rect(40, 66, 360, 40, { color: 'k', fill: 'soft', w: 1.4 }), D.rect(14, 38, 40 + 0.47 * 360 - 14, 24, { color: 'o', fill: 'soft', w: 1.4 }), D.text(70, 50, 'object', { size: 10, math: false, color: 'o' })];
+        for (var k = 0; k <= 10; k++) { var x = 40 + k * 36; o.push(D.line(x, 66, x, k % 5 === 0 ? 86 : 78, { color: 'k', w: k % 5 === 0 ? 1.6 : 1 })); }
+        o.push(D.text(40, 98, '2 cm', { size: 10, math: false }), D.text(400, 98, '3 cm', { size: 10, math: false }));
+        var xe = 40 + 0.47 * 360;
+        o.push(D.line(xe, 34, xe, 70, { color: 'r', w: 1.4, dash: '3 3' }), D.text(xe + 6, 30, 'ends between 2.4 and 2.5 cm', { size: 10, math: false, color: 'r', anchor: 'start' }));
+        o.push(D.text(220, 124, 'reading 2.47 cm: "2" and "4" are certain, "7" is estimated', { size: 10.5, math: false }), D.text(220, 142, 'three significant figures; uncertainty about ±0.01 cm', { size: 10, math: false, color: 'm' }));
+        return o;
+      })(), 'Reading a scale: certain and estimated digits'),
+        cap: R`A measurement is recorded with all the digits that are known for certain plus one estimated digit. These are its significant figures. On a millimetre scale the reading 2.47 cm has three: the tenth of a millimetre is a careful guess.` },
+      { derive: R`Rules for significant figures in calculations`, steps: [
+        R`<b>Adding or subtracting:</b> the absolute uncertainties add, so the answer cannot be more precise than the least precise term. Keep as many <b>decimal places</b> as the term with the fewest: 12.11 + 18.0 + 1.012 = 31.122 → 31.1.`,
+        R`<b>Multiplying or dividing:</b> the relative (percentage) uncertainties add, so the answer has about the same relative uncertainty as the least precise factor. Keep as many <b>significant figures</b> as the factor with the fewest: 2.5 × 1.25 = 3.125 → 3.1.`,
+        R`Exact numbers (counted objects, defined conversion factors such as 1 L = 1000 mL) have unlimited significant figures and never limit the answer.`
+      ] }
     ] },
 
     { h: R`Dalton's atomic theory`, t: [1], blocks: [
@@ -117,7 +132,23 @@ JEE.book('chemistry', 'basic-concepts', {
         steps: [R`In CO, 12 g C combines with 16 g O; in CO₂, 12 g C combines with 32 g O.`, R`Ratio of oxygen masses for fixed carbon = 16 : 32.`], ans: R`1 : 2, a simple whole-number ratio` } },
       { ex: { q: R`When 10 g of CaCO₃ is heated completely, 5.6 g of CaO is left. What mass of CO₂ is given off?`,
         steps: [R`Conservation of mass: 10 = 5.6 + mass of CO₂.`], ans: R`4.4 g` } },
-      { check: { q: R`Does the law of definite proportions hold for compounds containing different isotopes?`, ans: R`Not exactly: water made with deuterium (D₂O) has a different mass percentage of hydrogen. This is one limitation.` } }
+      { check: { q: R`Does the law of definite proportions hold for compounds containing different isotopes?`, ans: R`Not exactly: water made with deuterium (D₂O) has a different mass percentage of hydrogen. This is one limitation.` } },
+      { fig: D.svg(440, 200, (function () {
+        var o = [D.text(220, 16, 'mass of oxygen combining with 1.00 g of nitrogen', { size: 11, math: false, bold: true })];
+        [['N₂O', 0.571, 1], ['NO', 1.143, 2], ['N₂O₃', 1.714, 3], ['NO₂', 2.286, 4], ['N₂O₅', 2.857, 5]].forEach(function (r, i) {
+          var y = 32 + i * 32;
+          o.push(D.text(64, y + 12, r[0], { size: 11, math: false, anchor: 'end', bold: true }), D.rect(72, y, r[2] * 52, 22, { color: 'r', fill: 'soft', w: 1.3 }),
+            D.text(78 + r[2] * 52, y + 12, r[1].toFixed(2) + ' g (×' + r[2] + ')', { size: 10, math: false, anchor: 'start', color: 'r' }));
+        });
+        o.push(D.text(220, 196, 'ratio 1 : 2 : 3 : 4 : 5, small whole numbers', { size: 10.5, math: false, color: 'm' }));
+        return o;
+      })(), 'Law of multiple proportions in the oxides of nitrogen'),
+        cap: R`For a fixed mass of nitrogen, the masses of oxygen in the five oxides are in the ratio 1 : 2 : 3 : 4 : 5. Dalton explained this neatly: atoms combine only in whole numbers, so the extra oxygen always comes in whole extra atoms.` },
+      { derive: R`Why multiple proportions follow from atoms`, steps: [
+        R`If matter is made of atoms of fixed mass, a compound of N and O contains a whole number of O atoms (say b) for every whole number of N atoms (say a).`,
+        R`The mass of O per gram of N is then \(\dfrac{b \times 16}{a \times 14}\).`,
+        R`Comparing two oxides, the ratio of these masses is \(\dfrac{b_1/a_1}{b_2/a_2}\), a ratio of small whole numbers. A continuous (non-atomic) theory of matter gives no reason for such simple ratios, which is why this law was strong early evidence for atoms.`
+      ] }
     ] },
 
     { h: R`Gay-Lussac's law and Avogadro's law`, t: [2], blocks: [
@@ -134,7 +165,20 @@ JEE.book('chemistry', 'basic-concepts', {
       R`Most elements occur as a mixture of <b>isotopes</b>, so their atomic mass is a weighted <b>average atomic mass</b>: \[\bar A = \frac{\sum(\%\text{ abundance}\times\text{isotopic mass})}{100}\]`,
       { ex: { q: R`Chlorine is 75.77% ³⁵Cl (34.969 u) and 24.23% ³⁷Cl (36.966 u). Find its average atomic mass.`,
         steps: [R`\(\bar A = 0.7577\times34.969 + 0.2423\times36.966\).`], ans: R`≈ 35.45 u` } },
-      { check: { q: R`Why is the atomic mass of chlorine not a whole number?`, ans: R`It is an average over its isotopes, weighted by their natural abundances.` } }
+      { check: { q: R`Why is the atomic mass of chlorine not a whole number?`, ans: R`It is an average over its isotopes, weighted by their natural abundances.` } },
+      { fig: D.plot({ w: 360, h: 210, x: [33.6, 38.6], y: [0, 95], xlabel: 'mass number', ylabel: 'abundance (%)', mathLabels: false, noOrigin: true, xticks: [[35, '35'], [37, '37']], yticks: [[75.77, '75.8'], [24.23, '24.2']],
+        segs: [{ x1: 35, y1: 0, x2: 35, y2: 75.77, color: 'b', w: 7 }, { x1: 37, y1: 0, x2: 37, y2: 24.23, color: 'o', w: 7 }, { x1: 35.45, y1: 0, x2: 35.45, y2: 88, color: 'r', w: 1.4, dash: '5 4' }],
+        texts: [{ x: 35.6, y: 85, s: 'average 35.45 u', color: 'r', size: 10.5, anchor: 'start' }, { x: 34.85, y: 70, s: '³⁵Cl', color: 'b', size: 11, anchor: 'end' }, { x: 37.2, y: 22, s: '³⁷Cl', color: 'o', size: 11, anchor: 'start' }],
+        label: 'Isotopes of chlorine and their average atomic mass' }),
+        cap: R`Natural chlorine is about three-quarters ³⁵Cl and one-quarter ³⁷Cl. Its average atomic mass, 35.45 u, is not the mass of any real chlorine atom: it lies closer to 35 because that isotope is more abundant.` },
+      { derive: R`Average atomic mass as a weighted mean`, steps: [
+        R`In a large sample, a fraction \(f_i\) of the atoms are isotope i, of mass \(m_i\). The total mass of N atoms is \(N\sum f_i m_i\).`,
+        R`Dividing by N gives the mass of an "average" atom: \[\bar{m} = \sum f_i m_i = \frac{\sum (\%_i)\, m_i}{100}.\]`,
+        R`For chlorine: \(\bar m = 0.7577 \times 34.97 + 0.2423 \times 36.97 = 26.50 + 8.96 = 35.45\) u.`
+      ] },
+      { ex: { q: R`Boron has two isotopes, ¹⁰B (10.01 u) and ¹¹B (11.01 u), and an average atomic mass of 10.81 u. Find the percentage of ¹⁰B.`,
+        steps: [R`Let the fraction of ¹⁰B be x. Then 10.01x + 11.01(1 − x) = 10.81.`, R`11.01 − 1.00x = 10.81, so x = 0.20.`],
+        ans: R`20% ¹⁰B (80% ¹¹B)` } }
     ] },
 
     { h: R`Molecular mass and formula mass`, t: [3], blocks: [
@@ -150,7 +194,14 @@ JEE.book('chemistry', 'basic-concepts', {
       R`\[n = \frac{N}{N_A}\qquad(\text{number of moles} = \frac{\text{number of particles}}{6.022\times10^{23}})\]`,
       { ex: { q: R`How many molecules are there in 9 g of water? How many atoms in total?`,
         steps: [R`n = 9/18 = 0.5 mol, so N = 0.5 × 6.022 × 10²³ ≈ 3.01 × 10²³ molecules.`, R`Each molecule has 3 atoms.`], ans: R`≈ 3.01 × 10²³ molecules; ≈ 9.03 × 10²³ atoms` } },
-      { check: { q: R`How many electrons are in 1 mol of electrons? What is their total charge?`, ans: R`6.022 × 10²³; about 96 500 C (one faraday).` } }
+      { check: { q: R`How many electrons are in 1 mol of electrons? What is their total charge?`, ans: R`6.022 × 10²³; about 96 500 C (one faraday).` } },
+      { derive: R`The three routes to the number of moles`, steps: [
+        R`<b>From mass:</b> the molar mass M is the mass of one mole, so a mass m contains \(n = \dfrac{m}{M}\) moles.`,
+        R`<b>From particles:</b> one mole contains \(N_A = 6.022 \times 10^{23}\) particles, so N particles make \(n = \dfrac{N}{N_A}\) moles.`,
+        R`<b>From gas volume:</b> by the ideal gas equation \(pV = nRT\), one mole at 273.15 K and 1 atm occupies \(V = \dfrac{RT}{p} = \dfrac{0.08206 \times 273.15}{1} = 22.41\) L. So \(n = \dfrac{V}{22.4\ \text{L}}\) at STP.`,
+        R`Putting them together: \[n = \frac{m}{M} = \frac{N}{N_A} = \frac{V_{\text{STP}}}{22.4\ \text{L}}.\]`
+      ], open: true },
+      R`Note that the molar volume depends on the conditions chosen. At the older STP (273.15 K, 1 atm) it is 22.4 L. IUPAC now defines standard pressure as 1 bar, which gives 22.7 L at 273.15 K. At room conditions (298 K, 1 atm) it is about 24.5 L. Always check which value a question intends.`
     ] },
 
     { h: R`Molar mass and molar volume`, t: [4], blocks: [
@@ -177,7 +228,17 @@ JEE.book('chemistry', 'basic-concepts', {
       { ex: { q: R`A compound contains 40.0% C, 6.67% H and 53.3% O. Its molar mass is 180 g/mol. Find its empirical and molecular formulae.`,
         steps: [R`Moles: C 40/12 = 3.33, H 6.67/1 = 6.67, O 53.3/16 = 3.33.`, R`Divide by 3.33: C 1, H 2, O 1, so the empirical formula is CH₂O (mass 30).`, R`n = 180/30 = 6.`], ans: R`Empirical CH₂O; molecular C₆H₁₂O₆ (glucose)` } },
       { mistake: R`Rounding too early. A ratio like 1 : 1.33 means 3 : 4, and 1 : 1.5 means 2 : 3; rounding 1.33 to 1 gives the wrong formula.` },
-      { check: { q: R`Benzene is C₆H₆. What is its empirical formula?`, ans: R`CH.` } }
+      { check: { q: R`Benzene is C₆H₆. What is its empirical formula?`, ans: R`CH.` } },
+      { fig: D.svg(440, 125, (function () {
+        var o = [], boxes = [['mass % of each', 'element (take 100 g)'], ['moles = mass ÷', 'atomic mass'], ['divide by the', 'smallest number'], ['multiply to get', 'whole numbers']], cols = ['b', 'g', 'o', 'r'];
+        boxes.forEach(function (b, i) { var x = 6 + i * 109; o.push(D.rect(x, 20, 96, 50, { color: cols[i], fill: 'soft', w: 1.4, r: 6 }), D.text(x + 48, 39, b[0], { size: 9.5, math: false }), D.text(x + 48, 54, b[1], { size: 9.5, math: false })); if (i < 3) o.push(D.arrow(x + 97, 45, x + 108, 45, { color: 'k', w: 1.4, head: 5 })); });
+        o.push(D.text(220, 94, 'gives the empirical formula; then n = molar mass ÷ empirical-formula mass', { size: 10, math: false, color: 'm' }), D.text(220, 112, 'molecular formula = (empirical formula)ₙ', { size: 10.5, math: false, bold: true }));
+        return o;
+      })(), 'Steps from percentage composition to molecular formula'),
+        cap: R`Every empirical-formula problem follows the same four steps. Round only at the very end, and if a ratio comes out near 1.5 or 1.33, multiply every number by 2 or 3 rather than rounding.` },
+      { ex: { q: R`A compound contains 40.0% C, 6.7% H and 53.3% O, and its molar mass is 180 g mol⁻¹. Find its molecular formula.`,
+        steps: [R`In 100 g: C 40.0/12 = 3.33 mol, H 6.7/1 = 6.7 mol, O 53.3/16 = 3.33 mol.`, R`Divide by 3.33: C 1, H 2, O 1, so the empirical formula is CH₂O (mass 30).`, R`n = 180/30 = 6.`],
+        ans: R`C₆H₁₂O₆` } }
     ] },
 
     { h: R`Balancing chemical equations`, t: [7], blocks: [
@@ -195,7 +256,8 @@ JEE.book('chemistry', 'basic-concepts', {
         steps: [R`n(CH₄) = 8/16 = 0.5 mol.`, R`n(H₂O) = 2 × 0.5 = 1 mol, mass = 18 g.`], ans: R`18 g` } },
       { ex: { q: R`What volume of hydrogen (STP) is released when 6.5 g of zinc reacts with excess HCl? Zn + 2HCl → ZnCl₂ + H₂ (Zn = 65).`,
         steps: [R`n(Zn) = 0.1 mol, so 0.1 mol of H₂.`, R`V = 0.1 × 22.4.`], ans: R`2.24 L` } },
-      { check: { q: R`In 2SO₂ + O₂ → 2SO₃, what volume of O₂ reacts with 10 L of SO₂ (same conditions)?`, ans: R`5 L.` } }
+      { check: { q: R`In 2SO₂ + O₂ → 2SO₃, what volume of O₂ reacts with 10 L of SO₂ (same conditions)?`, ans: R`5 L.` } },
+      R`<b>Why the coefficients give mole ratios.</b> A balanced equation counts particles: 2H₂ + O₂ → 2H₂O means 2 molecules of hydrogen react with 1 molecule of oxygen. Multiplying every term by \(N_A\) keeps the ratio, so it also means 2 mol of H₂ reacts with 1 mol of O₂. The coefficients are therefore mole ratios, not mass ratios. To use them, always convert the given masses or volumes to moles first, apply the ratio, then convert back.`
     ] },
 
     { h: R`Limiting reagent and percentage yield`, t: [8], blocks: [
@@ -207,7 +269,15 @@ JEE.book('chemistry', 'basic-concepts', {
       R`<b>Percentage yield</b> = (actual yield ÷ theoretical yield) × 100. Real reactions rarely give 100%, because of side reactions, incomplete reaction or losses during purification.`,
       { ex: { q: R`In the reaction above, only 63 g of water is actually collected. Find the percentage yield.`,
         steps: [R`63/72 × 100.`], ans: R`87.5%` } },
-      { check: { q: R`Is the reactant present in the smaller mass always the limiting reagent?`, ans: R`No: compare moles divided by coefficients, not masses.` } }
+      { check: { q: R`Is the reactant present in the smaller mass always the limiting reagent?`, ans: R`No: compare moles divided by coefficients, not masses.` } },
+      { derive: R`Finding the limiting reagent`, steps: [
+        R`For a reaction aA + bB → products, divide the moles of each reactant by its coefficient: \(\dfrac{n_A}{a}\) and \(\dfrac{n_B}{b}\).`,
+        R`These numbers say how many "units" of the reaction each reactant could supply on its own. The reaction can run only as many times as the smaller of them allows.`,
+        R`So the reactant with the <b>smaller</b> value of n/coefficient is limiting, and all product amounts are calculated from it.`
+      ] },
+      { ex: { q: R`3.0 g of H₂ reacts with 29.0 g of O₂ to form water. Which is limiting, and what mass of water forms?`,
+        steps: [R`n(H₂) = 1.5 mol, n/2 = 0.75; n(O₂) = 0.906 mol, n/1 = 0.906.`, R`H₂ has the smaller value, so it is limiting.`, R`2H₂ → 2H₂O, so 1.5 mol H₂O = 27 g. O₂ left over: 0.906 − 0.75 = 0.156 mol (5.0 g).`],
+        ans: R`H₂ is limiting; 27 g of water forms` } }
     ] },
 
     { h: R`Calculations involving redox, neutralisation and displacement`, t: [7], blocks: [
@@ -229,7 +299,37 @@ JEE.book('chemistry', 'basic-concepts', {
       { ex: { q: R`5.85 g of NaCl is dissolved to make 500 mL of solution. Find its molarity. Separately, 9 g of glucose is dissolved in 100 g of water; find the molality.`,
         steps: [R`n(NaCl) = 5.85/58.5 = 0.1 mol; M = 0.1/0.5.`, R`n(glucose) = 9/180 = 0.05 mol; m = 0.05/0.1.`], ans: R`0.2 M; 0.5 mol/kg` } },
       { tip: R`Dilution: moles of solute stay the same, so \(M_1V_1 = M_2V_2\). Mixing two solutions of the same solute: \(M = \dfrac{M_1V_1 + M_2V_2}{V_1 + V_2}\).` },
-      { check: { q: R`Why is molality preferred over molarity in experiments where temperature changes?`, ans: R`Molality uses mass, which does not change with temperature; molarity uses volume, which does.` } }
+      { check: { q: R`Why is molality preferred over molarity in experiments where temperature changes?`, ans: R`Molality uses mass, which does not change with temperature; molarity uses volume, which does.` } },
+      { fig: D.svg(440, 200, (function () {
+        var o = [D.circle(110, 128, 48, { color: 'b', fill: 'soft', w: 1.8 }), D.rect(100, 30, 20, 56, { color: 'b', w: 1.8 }), D.line(94, 46, 126, 46, { color: 'r', w: 2 }), D.text(132, 46, '1 L mark', { size: 10, math: false, color: 'r', anchor: 'start' }),
+          D.text(110, 132, '1 mol solute', { size: 10, math: false, bold: true }), D.text(110, 192, 'made up to 1 L of solution: 1 M', { size: 10.5, math: false, color: 'b', bold: true }),
+          D.rect(270, 70, 120, 98, { color: 'o', w: 1.8 }), D.rect(272, 92, 116, 74, { color: 'o', fill: 'soft', w: 0.01 }), D.text(330, 120, '1 mol solute', { size: 10, math: false, bold: true }), D.text(330, 138, '+ 1.000 kg water', { size: 10, math: false }),
+          D.line(255, 172, 405, 172, { color: 'k', w: 2.4 }), D.text(330, 192, 'mass of solvent fixed: 1 m', { size: 10.5, math: false, color: 'o', bold: true }),
+          D.text(330, 30, 'volume changes with temperature;', { size: 10, math: false, color: 'm' }), D.text(330, 46, 'mass does not', { size: 10, math: false, color: 'm' })];
+        return o;
+      })(), 'Molarity compared with molality'),
+        cap: R`A 1 M solution has 1 mol of solute in 1 L of <b>solution</b>; a 1 m solution has 1 mol of solute in 1 kg of <b>solvent</b>. Molarity changes slightly with temperature because the solution expands; molality, being based on masses, does not, which is why it is used for colligative properties.` },
+      { derive: R`Converting molarity to molality`, steps: [
+        R`Take 1 L of a solution of molarity M and density d (g mL⁻¹). Its mass is 1000d g, and it contains M mol of solute of molar mass \(M_2\), i.e. \(M M_2\) g of solute.`,
+        R`The mass of solvent is \((1000d - MM_2)\) g = \(\dfrac{1000d - MM_2}{1000}\) kg.`,
+        R`Molality = moles of solute ÷ kg of solvent: \[m = \frac{1000M}{1000d - MM_2}.\] For dilute aqueous solutions (d ≈ 1, \(MM_2\) small), m ≈ M.`
+      ] },
+      { derive: R`Mole fraction and its link to molality`, steps: [
+        R`For a two-component mixture, \(x_A = \dfrac{n_A}{n_A + n_B}\) and \(x_B = \dfrac{n_B}{n_A + n_B}\), so \(x_A + x_B = 1\). Mole fractions have no units and do not depend on temperature.`,
+        R`For a solution of molality m in a solvent of molar mass \(M_A\) (g mol⁻¹), 1 kg of solvent is \(\dfrac{1000}{M_A}\) mol, so \[x_B = \frac{m}{m + 1000/M_A}.\]`,
+        R`For a 1 m aqueous solution: \(x_B = \dfrac{1}{1 + 55.5} = 0.0177\).`
+      ] },
+      { derive: R`Dilution: M₁V₁ = M₂V₂`, steps: [
+        R`Adding solvent does not change the number of moles of solute, only the volume it is spread through.`,
+        R`Moles before = moles after: \(n = M_1V_1 = M_2V_2\).`,
+        R`For <b>mixing</b> two solutions of the same solute, the moles add: \(M_{\text{mix}} = \dfrac{M_1V_1 + M_2V_2}{V_1 + V_2}\) (assuming the volumes are additive).`
+      ], open: true },
+      { ex: { q: R`What volume of 12.0 M HCl is needed to make 500 mL of 0.30 M HCl?`,
+        steps: [R`\(V_1 = \dfrac{M_2V_2}{M_1} = \dfrac{0.30 \times 500}{12.0}\).`],
+        ans: R`12.5 mL, diluted to 500 mL` } },
+      { ex: { q: R`200 mL of 0.5 M NaOH is mixed with 300 mL of 1.0 M NaOH. Find the molarity of the mixture.`,
+        steps: [R`Moles = 0.5 × 0.2 + 1.0 × 0.3 = 0.1 + 0.3 = 0.4 mol.`, R`Total volume = 0.5 L.`],
+        ans: R`0.80 M` } }
     ] },
 
     { h: R`Equivalent mass and normality`, t: [4], blocks: [
