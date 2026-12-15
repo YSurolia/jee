@@ -110,7 +110,13 @@ JEE.book('physics', 'work-energy-power', {
       { points: [R`It is commutative: \(\vec A\cdot\vec B = \vec B\cdot\vec A\), and distributive: \(\vec A\cdot(\vec B + \vec C) = \vec A\cdot\vec B + \vec A\cdot\vec C\).`, R`\(\hat i\cdot\hat i = \hat j\cdot\hat j = \hat k\cdot\hat k = 1\) and \(\hat i\cdot\hat j = \hat j\cdot\hat k = \hat k\cdot\hat i = 0\).`, R`In components: \(\vec A\cdot\vec B = A_xB_x + A_yB_y + A_zB_z\).`, R`\(\vec A\cdot\vec B = 0\) for perpendicular vectors; \(\vec A\cdot\vec A = A^2\).`] },
       { ex: { q: R`Find the angle between \(\vec A = \hat i + 2\hat j + 2\hat k\) and \(\vec B = 2\hat i - \hat j + 2\hat k\).`,
         steps: [R`\(\vec A\cdot\vec B = 2 - 2 + 4 = 4\); \(A = B = 3\).`, R`\(\cos\theta = \dfrac{4}{9}\).`], ans: R`θ = cos⁻¹(4/9) ≈ 63.6°` } },
-      { check: { q: R`What is \(\hat i\cdot(\hat i + \hat j)\)?`, ans: R`1.` } }
+      { check: { q: R`What is \(\hat i\cdot(\hat i + \hat j)\)?`, ans: R`1.` } },
+      { derive: R`Dot product in components`, steps: [
+        R`Write \(\vec A = A_x\hat i + A_y\hat j + A_z\hat k\) and \(\vec B = B_x\hat i + B_y\hat j + B_z\hat k\).`,
+        R`The unit vectors are mutually perpendicular and of unit length, so \(\hat i\cdot\hat i = \hat j\cdot\hat j = \hat k\cdot\hat k = 1\) and \(\hat i\cdot\hat j = \hat j\cdot\hat k = \hat k\cdot\hat i = 0\).`,
+        R`Expanding the product term by term, only the like terms survive: \[\vec A\cdot\vec B = A_xB_x + A_yB_y + A_zB_z.\]`,
+        R`Comparing with \(AB\cos\theta\) gives a quick way to find the angle between two vectors: \(\cos\theta = \dfrac{A_xB_x + A_yB_y + A_zB_z}{AB}\).`
+      ] }
     ] },
 
     { h: R`Work done by a constant force`, t: [0], blocks: [
@@ -119,7 +125,15 @@ JEE.book('physics', 'work-energy-power', {
       R`Work is a scalar. Its SI unit is the <b>joule</b>: 1 J = 1 N × 1 m. Other units: 1 erg = 10⁻⁷ J; 1 electron volt (eV) = 1.6 × 10⁻¹⁹ J; 1 kilowatt-hour = 3.6 × 10⁶ J.`,
       { ex: { q: R`A child pulls a sled 10 m with a rope at 60° to the ground, with a force of 50 N. How much work does the child do?`,
         steps: [R`\(W = Fd\cos\theta = 50\times10\times\cos60^\circ\).`], ans: R`250 J` } },
-      { check: { q: R`You hold a heavy bag still for 10 minutes. How much work do you do on it?`, ans: R`Zero: there is no displacement (even though your muscles get tired).` } }
+      { check: { q: R`You hold a heavy bag still for 10 minutes. How much work do you do on it?`, ans: R`Zero: there is no displacement (even though your muscles get tired).` } },
+      { derive: R`Why only the component along the displacement does work`, steps: [
+        R`Resolve the force into a part along the displacement, \(F\cos\theta\), and a part perpendicular to it, \(F\sin\theta\).`,
+        R`The perpendicular part does not change the speed along the path; it only changes the direction of motion or presses the body against a surface. It transfers no energy.`,
+        R`So only \(F\cos\theta\) does work over the distance s: \(W = (F\cos\theta)s = \vec F\cdot\vec s\). The same result is obtained by multiplying the force by the component of displacement along the force, \(F(s\cos\theta)\).`
+      ], open: true },
+      { ex: { q: R`A force \(\vec F = (3\hat i + 4\hat j)\) N moves a particle from (1, 2) m to (4, 6) m. Find the work done.`,
+        steps: [R`Displacement \(\vec s = (3\hat i + 4\hat j)\) m.`, R`\(W = \vec F\cdot\vec s = 3 \times 3 + 4 \times 4 = 25\) J.`],
+        ans: R`25 J` } }
     ] },
 
     { h: R`Positive, negative and zero work`, t: [0], blocks: [
@@ -134,7 +148,15 @@ JEE.book('physics', 'work-energy-power', {
       { fig: figVarForce, cap: R`The force rises from 0 to 10 N over the first 2 m and then stays at 10 N up to 5 m. Work = area of the triangle (10 J) + area of the rectangle (30 J) = 40 J.` },
       { ex: { q: R`A force \(F = 3x^2\) N acts on a body along the x-axis. Find the work done from x = 0 to x = 2 m.`,
         steps: [R`\(W = \int_0^2 3x^2\,dx = [x^3]_0^2\).`], ans: R`8 J` } },
-      { check: { q: R`On an F–x graph, how does work done by a force against the motion show up?`, ans: R`As area below the x-axis (negative F), which counts as negative work.` } }
+      { check: { q: R`On an F–x graph, how does work done by a force against the motion show up?`, ans: R`As area below the x-axis (negative F), which counts as negative work.` } },
+      { derive: R`Work by a variable force as an integral`, steps: [
+        R`Divide the path into many small displacements \(\Delta\vec s\). Over each one the force is nearly constant, so the work done is \(\Delta W \approx \vec F\cdot\Delta\vec s\).`,
+        R`Adding up all the pieces: \(W \approx \sum \vec F\cdot\Delta\vec s\).`,
+        R`In the limit of infinitely small steps the sum becomes an integral: \[W = \int_{\text{A}}^{\text{B}}\vec F\cdot d\vec s.\] In one dimension this is \(\int F\,dx\), the area under the force–displacement graph.`
+      ], open: true },
+      { ex: { q: R`A force F = (2x + 3) N acts along the x-axis. Find the work done as the body moves from x = 1 m to x = 3 m.`,
+        steps: [R`\(W = \displaystyle\int_1^3(2x + 3)\,dx = [x^2 + 3x]_1^3\).`, R`= (9 + 9) − (1 + 3) = 14 J.`],
+        ans: R`14 J` } }
     ] },
 
     { h: R`Kinetic energy and the work–energy theorem`, t: [2], blocks: [
@@ -149,7 +171,15 @@ JEE.book('physics', 'work-energy-power', {
       { ex: { q: R`Two bodies have equal momentum. Which has more kinetic energy: the heavier or the lighter one?`,
         steps: [R`\(K = p^2/2m\): with equal p, smaller m gives larger K.`], ans: R`The lighter one` } },
       { tip: R`The work–energy theorem is often the fastest route when a question gives distances and speeds but not times. It works even when forces vary along the path.` },
-      { check: { q: R`If the speed of a car doubles, what happens to its kinetic energy and its braking distance (same braking force)?`, ans: R`Both become four times larger.` } }
+      { check: { q: R`If the speed of a car doubles, what happens to its kinetic energy and its braking distance (same braking force)?`, ans: R`Both become four times larger.` } },
+      { derive: R`Kinetic energy in terms of momentum`, steps: [
+        R`Momentum p = mv, so v = p/m.`,
+        R`Substituting into \(K = \tfrac12mv^2\): \(K = \tfrac12m\dfrac{p^2}{m^2} = \dfrac{p^2}{2m}\), or equivalently \(p = \sqrt{2mK}\).`,
+        R`<b>Consequences:</b> for the same momentum, the lighter body has more kinetic energy (K ∝ 1/m); for the same kinetic energy, the heavier body has more momentum (p ∝ √m).`
+      ], open: true },
+      { ex: { q: R`If the momentum of a body increases by 20%, by what percentage does its kinetic energy increase?`,
+        steps: [R`K ∝ p², so K′/K = (1.2)² = 1.44.`],
+        ans: R`44%` } }
     ] },
 
     { h: R`Potential energy`, t: [1], blocks: [
@@ -158,7 +188,8 @@ JEE.book('physics', 'work-energy-power', {
       { ex: { q: R`A 2 kg book is lifted from the floor to a 5 m high shelf. Find the increase in its potential energy. (g = 10 m/s²)`,
         steps: [R`\(\Delta U = mgh = 2\times10\times5\).`], ans: R`100 J` } },
       R`In general, potential energy is defined only for a <b>conservative force</b> (next section): the change in U is the negative of the work done by that force: \[\Delta U = -W_{conservative} = -\int\vec F\cdot d\vec r\]`,
-      { check: { q: R`Can potential energy be negative?`, ans: R`Yes; its value depends on the chosen zero level. Only differences in U have physical meaning.` } }
+      { check: { q: R`Can potential energy be negative?`, ans: R`Yes; its value depends on the chosen zero level. Only differences in U have physical meaning.` } },
+      R`Potential energy is defined only for <b>conservative</b> forces, and only differences in it have physical meaning. The zero can be put wherever it is convenient: at the ground for a ball near the Earth's surface, at infinity for gravitation between planets, or at the natural length for a spring. Choosing a different zero adds the same constant to every value of U, which changes nothing in ΔU, in the forces, or in any prediction about motion.`
     ] },
 
     { h: R`Conservative and non-conservative forces`, t: [6], blocks: [
@@ -180,7 +211,12 @@ JEE.book('physics', 'work-energy-power', {
       { fig: figU, cap: R`For \(U = 3x^2 - 2x^3\): x = 0 is a stable equilibrium (a valley) and x = 1 is unstable (a hilltop).` },
       { ex: { q: R`For \(U(x) = 3x^2 - 2x^3\) (in joules, x in metres), find the equilibrium points and their nature, and the force at x = 2 m.`,
         steps: [R`\(F = -\dfrac{dU}{dx} = -(6x - 6x^2)\). F = 0 at x = 0 and x = 1.`, R`\(\dfrac{d^2U}{dx^2} = 6 - 12x\): +6 at x = 0 (stable), −6 at x = 1 (unstable).`, R`At x = 2: \(F = -(12 - 24) = 12\) N.`], ans: R`x = 0 stable, x = 1 unstable; F(2) = +12 N` } },
-      { check: { q: R`On a U–x graph, where is the force largest?`, ans: R`Where the graph is steepest.` } }
+      { check: { q: R`On a U–x graph, where is the force largest?`, ans: R`Where the graph is steepest.` } },
+      { derive: R`Force from potential energy`, steps: [
+        R`For a conservative force, the work done in a small displacement dx equals the decrease in potential energy: \(F\,dx = -dU\).`,
+        R`Dividing by dx: \[F = -\frac{dU}{dx}.\] In three dimensions, \(\vec F = -\left(\dfrac{\partial U}{\partial x}\hat i + \dfrac{\partial U}{\partial y}\hat j + \dfrac{\partial U}{\partial z}\hat k\right)\).`,
+        R`The force points "downhill" on the potential-energy graph. At a point where \(\dfrac{dU}{dx} = 0\), the force is zero: an equilibrium position. It is stable if U is a minimum there (\(\dfrac{d^2U}{dx^2} > 0\)) and unstable if U is a maximum.`
+      ] }
     ] },
 
     { h: R`Potential energy of a spring`, t: [4], blocks: [
@@ -229,7 +265,16 @@ JEE.book('physics', 'work-energy-power', {
       { ex: { q: R`A car's engine provides a driving force of 2000 N while the car moves at a steady 25 m/s. Find the power.`,
         steps: [R`\(P = Fv = 2000\times25\).`], ans: R`50 kW` } },
       { mistake: R`Calling the kilowatt-hour a unit of power. It is a unit of energy (power × time).` },
-      { check: { q: R`A 100 W bulb is on for 10 hours. How many units (kWh) does it use?`, ans: R`0.1 kW × 10 h = 1 kWh.` } }
+      { check: { q: R`A 100 W bulb is on for 10 hours. How many units (kWh) does it use?`, ans: R`0.1 kW × 10 h = 1 kWh.` } },
+      { derive: R`Instantaneous power P = F · v`, steps: [
+        R`Power is the rate of doing work: \(P = \dfrac{dW}{dt}\).`,
+        R`In a small time dt, the force does work \(dW = \vec F\cdot d\vec s\).`,
+        R`Dividing by dt: \[P = \vec F\cdot\frac{d\vec s}{dt} = \vec F\cdot\vec v = Fv\cos\theta.\]`,
+        R`This explains why a car needs a low gear on a steep hill: at a fixed maximum power, the driving force F = P/v is larger when the speed is lower.`
+      ], open: true },
+      { ex: { q: R`A car of mass 1000 kg moves at a constant 20 m s⁻¹ up a slope of sin θ = 1/20. Ignoring friction, find the power of the engine (g = 10 m s⁻²).`,
+        steps: [R`At constant speed, the driving force balances the component of weight along the slope: F = mg sin θ = 1000 × 10/20 = 500 N.`, R`P = Fv = 500 × 20 = 10 000 W.`],
+        ans: R`10 kW` } }
     ] },
 
     { h: R`Motion in a vertical circle`, t: [7], blocks: [
@@ -257,7 +302,8 @@ JEE.book('physics', 'work-energy-power', {
       R`The <b>coefficient of restitution</b> e measures how "bouncy" a collision is: \[e = \frac{\text{speed of separation}}{\text{speed of approach}} = \frac{v_2 - v_1}{u_1 - u_2}\] e = 1 for elastic, 0 < e < 1 for inelastic and e = 0 for perfectly inelastic collisions.`,
       { ex: { q: R`A ball dropped from 5 m bounces off the floor with e = 0.6. How high does it rise?`,
         steps: [R`Speed just before impact \(\sqrt{2gh}\); just after, \(e\sqrt{2gh}\).`, R`New height \(= e^2h = 0.36\times5\).`], ans: R`1.8 m` } },
-      { check: { q: R`In a perfectly inelastic collision, is momentum conserved?`, ans: R`Yes. Momentum is conserved in every collision; only kinetic energy is lost.` } }
+      { check: { q: R`In a perfectly inelastic collision, is momentum conserved?`, ans: R`Yes. Momentum is conserved in every collision; only kinetic energy is lost.` } },
+      R`In every collision of an isolated system, <b>linear momentum is conserved</b>, because the forces the bodies exert on each other are equal and opposite (Newton's third law) and act for the same time, so their impulses cancel. Kinetic energy, however, is conserved only in elastic collisions. In others some of it becomes heat, sound or the energy of permanent deformation. The coefficient of restitution measures how much: \(e = \dfrac{\text{speed of separation}}{\text{speed of approach}}\), with e = 1 for an elastic collision and e = 0 for a perfectly inelastic one.`
     ] },
 
     { h: R`Elastic collisions in one dimension`, t: [8], blocks: [
@@ -282,7 +328,21 @@ JEE.book('physics', 'work-energy-power', {
         steps: [R`\(v = \dfrac{2\times6}{3} = 4\) m/s.`, R`KE after = ½ × 3 × 16 = 24 J, so the loss = 36 − 24 = 12 J. Check: \(\dfrac{2\times1}{2\times3}\times36 = 12\) J. ✓`], ans: R`4 m/s; 12 J lost` } },
       { adv: [R`<b>Ballistic pendulum.</b> A 10 g bullet is fired into a 0.99 kg block hanging on strings. The block (with the bullet inside) swings up by 20 cm. How fast was the bullet?`,
         R`After the collision, energy is conserved: \(v = \sqrt{2gh} = \sqrt{2\times10\times0.2} = 2\) m/s. During the collision, momentum is conserved: \(0.01\,u = 1.00\times2\), so u = 200 m/s. Note the two stages: momentum for the collision, energy for the swing. Using energy conservation across the collision would be wrong, because the collision is perfectly inelastic.`] },
-      { check: { q: R`In which type of collision is the loss of kinetic energy greatest?`, ans: R`Perfectly inelastic (the bodies stick together).` } }
+      { check: { q: R`In which type of collision is the loss of kinetic energy greatest?`, ans: R`Perfectly inelastic (the bodies stick together).` } },
+      { derive: R`Kinetic energy lost in a perfectly inelastic collision`, steps: [
+        R`The bodies stick together, so momentum conservation gives the common velocity: \(v = \dfrac{m_1u_1 + m_2u_2}{m_1 + m_2}\).`,
+        R`Loss \(\Delta K = \tfrac12m_1u_1^2 + \tfrac12m_2u_2^2 - \tfrac12(m_1 + m_2)v^2\).`,
+        R`Substituting v and simplifying (the cross terms combine into a square): \[\Delta K = \frac{m_1m_2}{2(m_1 + m_2)}(u_1 - u_2)^2.\]`,
+        R`The factor \(\mu = \dfrac{m_1m_2}{m_1 + m_2}\) is the <b>reduced mass</b>. So the loss is \(\tfrac12\mu u_{\text{rel}}^2\): the kinetic energy of relative motion is all lost, while the kinetic energy of the centre of mass, which momentum conservation protects, is kept.`
+      ], open: true },
+      { ex: { q: R`A 2 kg ball moving at 6 m s⁻¹ hits a 4 kg ball at rest and they stick together. Find the kinetic energy lost.`,
+        steps: [R`\(\mu = \dfrac{2 \times 4}{6} = \dfrac43\) kg; relative speed 6 m s⁻¹.`, R`\(\Delta K = \tfrac12 \times \tfrac43 \times 36 = 24\) J (of the initial 36 J).`],
+        ans: R`24 J` } },
+      { derive: R`Velocities after a collision with coefficient of restitution e`, steps: [
+        R`Momentum: \(m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2\). Restitution: \(v_2 - v_1 = e(u_1 - u_2)\).`,
+        R`Solving the two equations: \(v_1 = \dfrac{(m_1 - em_2)u_1 + (1 + e)m_2u_2}{m_1 + m_2}\) and \(v_2 = \dfrac{(m_2 - em_1)u_2 + (1 + e)m_1u_1}{m_1 + m_2}\).`,
+        R`With e = 1 these reduce to the elastic results; with e = 0 both become the common velocity of a perfectly inelastic collision.`
+      ] }
     ] },
 
     { h: R`Collisions in two dimensions`, t: [8], blocks: [
@@ -293,7 +353,8 @@ JEE.book('physics', 'work-energy-power', {
       { points: [R`<b>Equal masses, elastic, one at rest:</b> the two balls always move off at right angles to each other (\(\theta_1 + \theta_2 = 90^\circ\)). Snooker players use this!`] },
       { ex: { q: R`A 1 kg ball at 10 m/s strikes an identical ball at rest elastically. The first ball moves off at 30° to its original direction. Find the speeds after the collision.`,
         steps: [R`Equal masses, elastic: the second ball moves at 60° on the other side.`, R`x: \(10 = v_1\cos30^\circ + v_2\cos60^\circ\); y: \(v_1\sin30^\circ = v_2\sin60^\circ\), so \(v_1 = \sqrt3\,v_2\).`, R`Then \(10 = \frac32v_2 + \frac12v_2 = 2v_2\): \(v_2 = 5\) m/s, \(v_1 = 5\sqrt3 \approx 8.66\) m/s.`], ans: R`8.66 m/s at 30° and 5 m/s at 60°` } },
-      { check: { q: R`In the example, check that kinetic energy is conserved.`, ans: R`Before: ½ × 100 = 50 J. After: ½(75) + ½(25) = 50 J. ✓` } }
+      { check: { q: R`In the example, check that kinetic energy is conserved.`, ans: R`Before: ½ × 100 = 50 J. After: ½(75) + ½(25) = 50 J. ✓` } },
+      R`For an <b>elastic oblique collision of equal masses</b> with one at rest, the two bodies move off at right angles to each other. Momentum conservation gives \(\vec u = \vec v_1 + \vec v_2\) (masses cancel), and energy conservation gives \(u^2 = v_1^2 + v_2^2\). Squaring the first, \(u^2 = v_1^2 + v_2^2 + 2\vec v_1\cdot\vec v_2\), so \(\vec v_1\cdot\vec v_2 = 0\). This is why, in snooker, the cue ball and the struck ball separate at 90° (if the cue ball has no spin).`
     ] }
   ],
   summary: [

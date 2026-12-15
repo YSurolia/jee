@@ -188,7 +188,16 @@ JEE.book('physics', 'magnetism', {
       { fig: figLoopGraph, cap: R`The field is largest at the centre of the loop and falls off on either side.` },
       { ex: { q: R`A coil of 50 turns, radius 10 cm, carries 2 A. Find the field at its centre.`,
         steps: [R`\(B = \dfrac{\mu_0NI}{2R} = \dfrac{4\pi\times10^{-7}\times50\times2}{0.2}\).`], ans: R`≈ 6.3 × 10⁻⁴ T` } },
-      { check: { q: R`A wire bent into a semicircle of radius R carries current I, with long straight leads along the diameter line. What is the field at the centre from the straight parts?`, ans: R`Zero: the centre lies on the line of the straight parts.` } }
+      { check: { q: R`A wire bent into a semicircle of radius R carries current I, with long straight leads along the diameter line. What is the field at the centre from the straight parts?`, ans: R`Zero: the centre lies on the line of the straight parts.` } },
+      { derive: R`Field at the centre of a loop or an arc`, steps: [
+        R`Every current element \(I\,dl\) of a circular loop of radius R is at distance R from the centre and perpendicular to the line joining it to the centre, so sin θ = 1 in the Biot–Savart law.`,
+        R`Each element gives \(dB = \dfrac{\mu_0}{4\pi}\dfrac{I\,dl}{R^2}\), all in the same direction (along the axis).`,
+        R`Adding over the whole circumference \(2\pi R\): \(B = \dfrac{\mu_0 I}{4\pi R^2} \cdot 2\pi R = \dfrac{\mu_0 I}{2R}\). This also follows from the axial formula with x = 0.`,
+        R`For an arc subtending angle φ (in radians) at the centre, only the length Rφ contributes: \(B = \dfrac{\mu_0 I\varphi}{4\pi R}\). A semicircle (φ = π) gives \(\dfrac{\mu_0 I}{4R}\).`
+      ], open: true },
+      { ex: { q: R`A long wire is bent into a hairpin: two long straight parallel parts joined by a semicircle of radius R. Find the field at the centre of the semicircle.`,
+        steps: [R`Each straight part is a semi-infinite wire ending level with the centre: \(B = \dfrac{\mu_0 I}{4\pi R}\) each, in the same direction as the semicircle's field.`, R`Semicircle: \(\dfrac{\mu_0 I}{4R}\).`, R`Total: \(\dfrac{\mu_0 I}{4\pi R}(2 + \pi)\).`],
+        ans: R`\(B = \dfrac{\mu_0 I}{4\pi R}(\pi + 2)\)` } }
     ] },
 
     { h: R`Ampère's circuital law`, t: [1], blocks: [
@@ -239,7 +248,13 @@ JEE.book('physics', 'magnetism', {
         steps: [R`\(r = \dfrac{mv}{eB} = \dfrac{9.1\times10^{-31}\times10^6}{1.6\times10^{-19}\times10^{-3}}\).`, R`\(T = \dfrac{2\pi m}{eB}\).`], ans: R`r ≈ 5.7 mm; T ≈ 3.6 × 10⁻⁸ s` } },
       { ex: { q: R`A proton and an alpha particle enter the same field with the same kinetic energy. Compare their radii.`,
         steps: [R`\(r = \sqrt{2mK}/qB\propto\sqrt m/q\).`, R`Alpha: mass 4m, charge 2e: \(\sqrt4/2 = 1\).`], ans: R`Equal radii` } },
-      { check: { q: R`Doubling the speed of a charge in a uniform field does what to its period?`, ans: R`Nothing: the radius doubles but the period stays the same.` } }
+      { check: { q: R`Doubling the speed of a charge in a uniform field does what to its period?`, ans: R`Nothing: the radius doubles but the period stays the same.` } },
+      { derive: R`Helical path and its pitch`, steps: [
+        R`If the velocity makes an angle θ with \(\vec B\), split it into \(v_\parallel = v\cos\theta\) along the field and \(v_\perp = v\sin\theta\) across it.`,
+        R`The magnetic force \(q\vec v\times\vec B\) depends only on \(v_\perp\), so the motion across the field is a circle of radius \(r = \dfrac{mv\sin\theta}{qB}\) and period \(T = \dfrac{2\pi m}{qB}\).`,
+        R`Along the field there is no force, so \(v_\parallel\) stays constant. The two motions together make a helix of <b>pitch</b> \[p = v_\parallel T = \frac{2\pi mv\cos\theta}{qB}.\]`
+      ] },
+      R`Notice that the period \(T = \dfrac{2\pi m}{qB}\) does not depend on the speed or the radius: a faster particle moves in a larger circle but takes exactly the same time to go round. This speed-independence is what makes the cyclotron work. Also, because the magnetic force is always perpendicular to the velocity, it does no work, and the particle's speed and kinetic energy never change; only its direction does.`
     ] },
 
     { h: R`Charges in combined electric and magnetic fields`, t: [2], blocks: [
@@ -248,7 +263,12 @@ JEE.book('physics', 'magnetism', {
       { ex: { q: R`Crossed fields of E = 10⁴ V/m and B = 0.02 T are used as a velocity selector. What speed passes undeflected?`,
         steps: [R`v = E/B = 10⁴/0.02.`], ans: R`5 × 10⁵ m/s` } },
       { adv: R`<b>Cyclotron.</b> Ions spiral outward between two hollow D-shaped electrodes in a uniform B, getting a kick from an alternating voltage each time they cross the gap. This works because the cyclotron frequency \(\nu = qB/2\pi m\) does not depend on speed. The maximum kinetic energy, at the outer radius R, is \(K = \dfrac{q^2B^2R^2}{2m}\). For protons with B = 1 T and R = 0.5 m: ν ≈ 15 MHz and K ≈ 12 MeV.` },
-      { check: { q: R`In a velocity selector, a slightly faster particle is deflected towards which force?`, ans: R`Towards the magnetic force direction (qvB grows with v while qE stays fixed).` } }
+      { check: { q: R`In a velocity selector, a slightly faster particle is deflected towards which force?`, ans: R`Towards the magnetic force direction (qvB grows with v while qE stays fixed).` } },
+      { derive: R`Cyclotron frequency and maximum energy`, steps: [
+        R`Inside each "dee" the ion moves in a semicircle, taking half a period \(\dfrac{\pi m}{qB}\), whatever its speed.`,
+        R`If the alternating voltage across the gap reverses every half period, the ion is accelerated each time it crosses. The required frequency is \(\nu = \dfrac{qB}{2\pi m}\) (the cyclotron frequency).`,
+        R`The ion leaves when its radius reaches the dee radius R, with \(v = \dfrac{qBR}{m}\), so its maximum kinetic energy is \(K = \dfrac{q^2B^2R^2}{2m}\).`
+      ] }
     ] },
 
     { h: R`Force on a current-carrying conductor`, t: [3], blocks: [
@@ -297,7 +317,13 @@ JEE.book('physics', 'magnetism', {
       { fig: figGalvo, cap: R`Moving-coil galvanometer: the radial field makes the torque independent of the coil's angle, so the scale is linear.` },
       R`A spring (or suspension fibre) supplies a restoring torque kφ, where φ is the deflection. At equilibrium \(NIAB = k\phi\), so \[\phi = \frac{NAB}{k}I\] The deflection is proportional to the current: the scale is linear.`,
       { points: [R`<b>Current sensitivity:</b> deflection per unit current, \(\dfrac\phi I = \dfrac{NAB}{k}\).`, R`<b>Voltage sensitivity:</b> deflection per unit voltage, \(\dfrac\phi V = \dfrac{NAB}{kG}\), where G is the galvanometer's resistance.`, R`Increasing N raises current sensitivity, but also raises G, so voltage sensitivity need not increase.`] },
-      { check: { q: R`Why is a soft-iron core placed inside the coil?`, ans: R`It concentrates the field (making it stronger) and makes it radial, so the torque does not depend on the coil's angle.` } }
+      { check: { q: R`Why is a soft-iron core placed inside the coil?`, ans: R`It concentrates the field (making it stronger) and makes it radial, so the torque does not depend on the coil's angle.` } },
+      { derive: R`Current and voltage sensitivity of a galvanometer`, steps: [
+        R`In equilibrium the magnetic torque NIAB balances the restoring torque kφ of the spring: \(NIAB = k\varphi\), so \(\varphi = \dfrac{NAB}{k}I\).`,
+        R`Current sensitivity (deflection per unit current): \(\dfrac{\varphi}{I} = \dfrac{NAB}{k}\).`,
+        R`Voltage sensitivity (deflection per unit voltage): \(\dfrac{\varphi}{V} = \dfrac{\varphi}{IG} = \dfrac{NAB}{kG}\), where G is the coil resistance.`,
+        R`Doubling N doubles the current sensitivity, but it also roughly doubles G (twice the length of wire), so the voltage sensitivity hardly changes.`
+      ] }
     ] },
 
     { h: R`Conversion into an ammeter and a voltmeter`, t: [6], blocks: [
@@ -325,7 +351,16 @@ JEE.book('physics', 'magnetism', {
       ] },
       { ex: { q: R`In hydrogen, the electron orbits at 2.19 × 10⁶ m/s at radius 0.529 × 10⁻¹⁰ m. Find its magnetic moment.`,
         steps: [R`\[\mu = \frac{evr}{2} = \frac{1.6\times10^{-19}\times2.19\times10^6\times0.529\times10^{-10}}{2}\]`], ans: R`≈ 9.27 × 10⁻²⁴ A m² (one Bohr magneton)` } },
-      { check: { q: R`The magnetic moment of an orbiting electron points which way relative to its angular momentum?`, ans: R`Opposite, because the electron's charge is negative.` } }
+      { check: { q: R`The magnetic moment of an orbiting electron points which way relative to its angular momentum?`, ans: R`Opposite, because the electron's charge is negative.` } },
+      { derive: R`Potential energy of a magnetic dipole`, steps: [
+        R`A dipole of moment M at angle θ to \(\vec B\) feels a torque \(\tau = MB\sin\theta\) that tends to turn it into line with the field.`,
+        R`The work needed to turn it slowly from θ₁ to θ₂ is \(W = \displaystyle\int_{\theta_1}^{\theta_2} MB\sin\theta\,d\theta = MB(\cos\theta_1 - \cos\theta_2)\).`,
+        R`Taking U = 0 at θ = 90°: \[U = -\vec M\cdot\vec B = -MB\cos\theta.\]`,
+        R`U is least (−MB) at θ = 0, the stable equilibrium, and greatest (+MB) at θ = 180°, the unstable one. The work to flip a dipole from stable to unstable equilibrium is 2MB.`
+      ], open: true },
+      { ex: { q: R`A coil of 100 turns, area 0.01 m², carries 2 A in a field of 0.5 T. Find the work needed to turn it from θ = 0 to θ = 90°.`,
+        steps: [R`M = NIA = 100 × 2 × 0.01 = 2 A m².`, R`W = MB(cos 0 − cos 90°) = 2 × 0.5 × 1 = 1 J.`],
+        ans: R`1 J` } }
     ] },
 
     { h: R`The bar magnet`, t: [8], blocks: [
@@ -357,7 +392,14 @@ JEE.book('physics', 'magnetism', {
       R`Materials with high retentivity and coercivity (steel, alnico) make <b>permanent magnets</b>. Materials with low coercivity and a narrow loop (soft iron) make <b>electromagnets</b> and transformer cores, where little energy is lost per cycle.`,
       { ex: { q: R`A paramagnetic salt has χ = 3 × 10⁻⁴ at 200 K. Find its susceptibility at 300 K.`,
         steps: [R`χ ∝ 1/T: \(\chi = 3\times10^{-4}\times\dfrac{200}{300}\).`], ans: R`2 × 10⁻⁴` } },
-      { check: { q: R`A superconductor expels magnetic fields completely. What is its susceptibility?`, ans: R`χ = −1 (a perfect diamagnet, the Meissner effect).` } }
+      { check: { q: R`A superconductor expels magnetic fields completely. What is its susceptibility?`, ans: R`χ = −1 (a perfect diamagnet, the Meissner effect).` } },
+      { derive: R`Relations between B, H, M, susceptibility and permeability`, steps: [
+        R`Inside a magnetised material, the field is produced partly by the free currents (described by H) and partly by the material's own magnetisation M: \(\vec B = \mu_0(\vec H + \vec M)\).`,
+        R`For most materials M is proportional to H: \(\vec M = \chi\vec H\), where χ is the magnetic susceptibility.`,
+        R`Then \(B = \mu_0(1 + \chi)H = \mu H\), so the relative permeability is \(\mu_r = 1 + \chi\).`,
+        R`Diamagnets have small negative χ (μᵣ slightly below 1), paramagnets small positive χ (μᵣ slightly above 1), and ferromagnets very large positive χ (μᵣ in the hundreds or thousands).`
+      ] },
+      R`<b>Curie's law.</b> In a paramagnet the atomic dipoles are aligned by the field but jostled out of line by thermal motion. The hotter the material, the poorer the alignment, so the susceptibility falls as the temperature rises: \(\chi = \dfrac{C}{T}\). A ferromagnet loses its spontaneous magnetisation above its <b>Curie temperature</b> (1043 K for iron) and then behaves as a paramagnet with \(\chi = \dfrac{C}{T - T_C}\).`
     ] }
   ],
   summary: [

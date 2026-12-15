@@ -164,7 +164,12 @@ JEE.book('chemistry', 'solid-state', {
         steps: [R`\(a = 2\sqrt2\,r = 2.828\times144\).`], ans: R`≈ 407 pm` } },
       { ex: { q: R`Find the distance between nearest neighbours in sodium (bcc, a = 429 pm).`,
         steps: [R`Nearest neighbours are a corner atom and the body-centre atom, half the body diagonal apart: \(\dfrac{\sqrt3a}{2}\).`], ans: R`≈ 372 pm (= 2r)` } },
-      { check: { q: R`Which wastes more space: bcc or simple cubic?`, ans: R`Simple cubic (52% filled vs 68%).` } }
+      { check: { q: R`Which wastes more space: bcc or simple cubic?`, ans: R`Simple cubic (52% filled vs 68%).` } },
+      { derive: R`Atomic radius from edge length in bcc and fcc`, steps: [
+        R`<b>bcc:</b> the atoms touch along the body diagonal, which passes through a corner atom, the body-centre atom and the opposite corner atom. The body diagonal of a cube of edge a is \(\sqrt3a\), and it spans 4r: \(\sqrt3a = 4r\), so \(r = \dfrac{\sqrt3}{4}a\).`,
+        R`<b>fcc:</b> the atoms touch along a face diagonal, which passes through two corner atoms and the face-centre atom. The face diagonal is \(\sqrt2a\) and spans 4r: \(\sqrt2a = 4r\), so \(r = \dfrac{a}{2\sqrt2}\).`,
+        R`<b>Simple cubic:</b> the atoms touch along an edge, so a = 2r.`
+      ], open: true }
     ] },
 
     { h: R`Density of a unit cell`, t: [3], blocks: [
@@ -177,7 +182,13 @@ JEE.book('chemistry', 'solid-state', {
         steps: [R`\[Z = \frac{d\,a^3N_A}{M} = \frac{2.70\times(4.05\times10^{-8})^3\times6.022\times10^{23}}{27.0}\]`, R`This gives Z ≈ 4.0.`], ans: R`Z = 4: face-centred cubic` } },
       R`The density formula works in four directions: given any three of d, Z, M and a, you can find the fourth. JEE often hides one of them, for example asking for Avogadro's number from X-ray data, or for the type of cell (Z = 1, 2 or 4) from a measured density.`,
       { tip: R`Convert pm to cm: 1 pm = 10⁻¹⁰ cm. Many errors in density problems come from units.` },
-      { check: { q: R`If the edge length doubles with the same Z and M, what happens to the density?`, ans: R`It becomes 1/8.` } }
+      { check: { q: R`If the edge length doubles with the same Z and M, what happens to the density?`, ans: R`It becomes 1/8.` } },
+      { derive: R`Density of a unit cell`, steps: [
+        R`A unit cell contains Z formula units (atoms or ion pairs). Each has mass \(\dfrac{M}{N_A}\), so the mass of the cell is \(\dfrac{ZM}{N_A}\).`,
+        R`For a cubic cell of edge a, the volume is \(a^3\).`,
+        R`Density = mass ÷ volume: \[\rho = \frac{ZM}{a^3N_A}.\] Take care with units: with M in g mol⁻¹ and a in cm (1 pm = 10⁻¹⁰ cm), ρ comes out in g cm⁻³.`,
+        R`Because the unit cell repeats throughout the crystal, its density is the density of the whole crystal (for a perfect crystal).`
+      ], open: true }
     ] },
 
     { h: R`Voids in close-packed structures`, t: [4], blocks: [
@@ -191,7 +202,12 @@ JEE.book('chemistry', 'solid-state', {
       { ex: { q: R`In the mineral spinel, O²⁻ ions form ccp, Mg²⁺ ions occupy one-eighth of the tetrahedral voids and Al³⁺ ions occupy half of the octahedral voids. Find its formula.`,
         steps: [R`Take 4 O²⁻ (one fcc cell): 8 tetrahedral voids and 4 octahedral voids.`, R`Mg²⁺ = 8 × ⅛ = 1; Al³⁺ = 4 × ½ = 2. Charge check: +2 + 6 = 8 = 4 × 2 ✓.`], ans: R`MgAl₂O₄` } },
       R`<b>Where are the voids in an fcc cell?</b> Each of the 8 small cubes (one-eighth of the cell) has a tetrahedral void at its centre, on a body diagonal a quarter of the way in from a corner. The octahedral voids sit at the body centre of the cell and at the midpoint of each of the 12 edges (each shared by 4 cells): 1 + 12 × ¼ = 4.`,
-      { check: { q: R`In a ccp array of 100 atoms, how many tetrahedral and octahedral voids are there?`, ans: R`200 tetrahedral and 100 octahedral.` } }
+      { check: { q: R`In a ccp array of 100 atoms, how many tetrahedral and octahedral voids are there?`, ans: R`200 tetrahedral and 100 octahedral.` } },
+      { derive: R`Counting voids in a close-packed structure`, steps: [
+        R`In ccp (fcc) the unit cell has 4 atoms. Its octahedral voids are at the body centre (1, wholly inside) and at the 12 edge centres (each shared by 4 cells, giving 3): 4 in all, one per atom.`,
+        R`The tetrahedral voids lie at the centres of the 8 small cubes (one-eighth of the cell): 8 in all, two per atom.`,
+        R`So for N close-packed spheres there are N octahedral and 2N tetrahedral voids, whether the packing is ccp or hcp.`
+      ] }
     ] },
 
     { h: R`Coordination number and the radius ratio rule`, t: [4], blocks: [
@@ -204,7 +220,27 @@ JEE.book('chemistry', 'solid-state', {
         steps: [R`r₊/r₋ = 102/181 = 0.56, in the octahedral range: coordination number 6.`, R`In NaCl, ions touch along the edge: a = 2(r₊ + r₋) = 2(283).`], ans: R`6; a ≈ 566 pm (measured 564 pm)` } },
       { ex: { q: R`What is the radius of the largest sphere that fits into an octahedral void of a ccp lattice of spheres of radius 100 pm? And a tetrahedral void?`,
         steps: [R`Octahedral: r = 0.414R; tetrahedral: r = 0.225R.`], ans: R`≈ 41.4 pm and ≈ 22.5 pm` } },
-      { check: { q: R`What coordination number is expected for a radius ratio of 0.8?`, ans: R`8 (cubic).` } }
+      { check: { q: R`What coordination number is expected for a radius ratio of 0.8?`, ans: R`8 (cubic).` } },
+      { fig: D.svg(440, 150, (function () {
+        var o = [], X = function (r) { return 30 + r * 380; }, cuts = [[0.155, ''], [0.225, ''], [0.414, ''], [0.732, ''], [1, '']], zones = [[0.155, 0.225, '3', 'triangular', 'b'], [0.225, 0.414, '4', 'tetrahedral', 'g'], [0.414, 0.732, '6', 'octahedral', 'o'], [0.732, 1, '8', 'cubic', 'r']];
+        o.push(D.line(X(0), 80, X(1) + 4, 80, { color: 'k', w: 1.4 }));
+        zones.forEach(function (z) { o.push(D.rect(X(z[0]), 58, X(z[1]) - X(z[0]), 22, { color: z[4], fill: 'soft', w: 1.2 }), D.text((X(z[0]) + X(z[1])) / 2, 69, 'CN ' + z[2], { size: 10.5, math: false, bold: true, color: z[4] }), D.text((X(z[0]) + X(z[1])) / 2, z[2] === '3' ? 33 : 46, z[3], { size: 9.5, math: false, color: z[4] })); });
+        cuts.forEach(function (c) { o.push(D.line(X(c[0]), 76, X(c[0]), 88, { color: 'k', w: 1 }), D.text(X(c[0]), c[0] === 0.225 ? 111 : 100, String(c[0]), { size: 9.5, math: false })); });
+        o.push(D.text(X(0), 100, '0', { size: 9.5, math: false }), D.text(260, 122, 'radius ratio r₊ / r₋', { size: 10.5, math: false, color: 'm' }),
+          D.text(X(0.414) + 2, 140, 'NaCl 0.52', { size: 9.5, math: false, color: 'o', anchor: 'start' }), D.text(X(0.732) + 2, 140, 'CsCl 0.93', { size: 9.5, math: false, color: 'r', anchor: 'start' }), D.text(X(0.225) + 2, 140, 'ZnS 0.40', { size: 9.5, math: false, color: 'g', anchor: 'start' }));
+        return o;
+      })(), 'Radius ratio ranges and coordination numbers'),
+        cap: R`As the cation gets larger relative to the anion, more anions can fit around it without the anions touching each other. Each critical ratio marks the point where the next larger coordination number becomes possible.` },
+      { derive: R`The limit 0.225 for a tetrahedral site`, steps: [
+        R`Place four anions of radius R at alternate corners of a cube of edge a; they form a tetrahedron and touch along the face diagonals: \(\sqrt2a = 2R\).`,
+        R`The cation of radius r sits at the centre of the cube. The distance from the centre to a corner is half the body diagonal: \(\dfrac{\sqrt3a}{2} = r + R\).`,
+        R`Dividing: \(\dfrac{r + R}{2R} = \dfrac{\sqrt3}{2\sqrt2}\), so \(\dfrac{r}{R} = \sqrt{\dfrac32} - 1 = 1.225 - 1 = 0.225\).`
+      ] },
+      { derive: R`The limit 0.732 for a cubic (CN 8) site`, steps: [
+        R`Eight anions sit at the corners of a cube of edge a and touch along the edges: a = 2R.`,
+        R`The cation at the body centre touches all eight along the body diagonal: \(\sqrt3a = 2(r + R)\).`,
+        R`So \(\sqrt3 \times 2R = 2(r + R)\), giving \(\dfrac rR = \sqrt3 - 1 = 0.732\).`
+      ] }
     ] },
 
     { h: R`Simple ionic structures`, t: [4], blocks: [
@@ -236,7 +272,11 @@ JEE.book('chemistry', 'solid-state', {
       { mistake: R`Saying that Frenkel defects are found in alkali halides like NaCl. NaCl shows Schottky defects (similar-sized ions). Frenkel defects need a much smaller cation that can squeeze into an interstitial gap, as in AgCl, AgBr and ZnS.` },
       { ex: { q: R`Which defect (a) lowers the density of a crystal (b) leaves the density unchanged? Give one example of each.`,
         steps: [R`Schottky: ions are missing from the crystal, so its mass falls while the volume stays the same.`, R`Frenkel: ions only move to interstitial sites, so the mass and volume are unchanged.`], ans: R`(a) Schottky, e.g. NaCl (b) Frenkel, e.g. AgCl` } },
-      { check: { q: R`Why does a Frenkel defect not change the density?`, ans: R`No ions leave the crystal; one just moves to a different position.` } }
+      { check: { q: R`Why does a Frenkel defect not change the density?`, ans: R`No ions leave the crystal; one just moves to a different position.` } },
+      R`<b>Effect of defects on density.</b> A Schottky defect removes ions from the lattice without adding any elsewhere, so the mass falls while the volume stays the same: the density <b>decreases</b>. A Frenkel defect only moves an ion from its normal site into an interstitial site, so the mass and volume are unchanged and the density stays the same. Both kinds increase the electrical conductivity of an ionic solid, because ions can hop into the vacancies.`,
+      { ex: { q: R`Why does AgBr show both Schottky and Frenkel defects?`,
+        steps: [R`The ions are of moderately different size, and the lattice has both cation and anion vacancies (Schottky).`, R`The Ag⁺ ion is small and polarisable enough to squeeze into interstitial sites (Frenkel).`],
+        ans: R`it meets the conditions for both: moderate size difference (Schottky) and a small, mobile Ag⁺ (Frenkel)` } }
     ] },
 
     { h: R`Impurity defects`, t: [5], blocks: [
@@ -246,7 +286,21 @@ JEE.book('chemistry', 'solid-state', {
         steps: [R`10⁻³ mol% = 10⁻⁵ mol of Sr²⁺ per mol NaCl; each creates one vacancy.`, R`Vacancies = 10⁻⁵ × 6.022 × 10²³.`], ans: R`≈ 6.02 × 10¹⁸ per mole` } },
       { ex: { q: R`Why does NaCl crystal turn yellow when heated in sodium vapour?`,
         steps: [R`Na atoms deposit on the surface and lose electrons to become Na⁺; Cl⁻ ions move out to the surface to combine with them, leaving anion vacancies.`, R`The released electrons fill these vacancies (F-centres) and absorb part of visible light, so the crystal looks yellow.`], ans: R`Metal-excess defect: electrons trapped in anion vacancies (F-centres)` } },
-      { check: { q: R`Why does adding CaCl₂ to NaCl create cation vacancies?`, ans: R`Each Ca²⁺ replaces two Na⁺ to keep the crystal neutral, leaving one cation site empty.` } }
+      { check: { q: R`Why does adding CaCl₂ to NaCl create cation vacancies?`, ans: R`Each Ca²⁺ replaces two Na⁺ to keep the crystal neutral, leaving one cation site empty.` } },
+      { fig: D.svg(440, 190, (function () {
+        var o = [], s = 34, x0 = 120, y0 = 30;
+        for (var i = 0; i < 5; i++) for (var j = 0; j < 5; j++) {
+          var x = x0 + i * s, y = y0 + j * s, cl = (i + j) % 2 === 0;
+          if (i === 2 && j === 2) { o.push(D.rect(x - 13, y - 13, 26, 26, { color: 'p', w: 1.4, dash: '3 3' }), D.circle(x, y, 4, { color: 'p', fill: 'soft', w: 1.4 }), D.text(x, y - 0.5, 'e', { size: 9, math: false, color: 'p', bold: true })); continue; }
+          o.push(D.circle(x, y, cl ? 13 : 8, { color: cl ? 'g' : 'b', fill: 'soft', w: 1.2 }), D.text(x, y, cl ? 'Cl⁻' : 'Na⁺', { size: cl ? 8.5 : 7.5, math: false }));
+        }
+        o.push(D.text(290, 84, 'centre square (purple):', { size: 10, math: false, color: 'p', anchor: 'start' }), D.text(290, 100, 'anion vacancy holding', { size: 10, math: false, color: 'p', anchor: 'start' }), D.text(290, 116, 'an electron (F-centre)', { size: 10, math: false, color: 'p', anchor: 'start', bold: true }));
+        return o;
+      })(), 'An F-centre in sodium chloride'),
+        cap: R`When NaCl is heated in sodium vapour, Na atoms deposit on the surface and ionise; Cl⁻ ions diffuse out to join them, and the released electrons occupy the anion vacancies left behind. These trapped electrons absorb visible light, giving the crystal a yellow colour. The crystal now has slightly more sodium than chlorine.` },
+      { ex: { q: R`Analysis shows that a sample of iron oxide has the formula Fe₀.₉₃O. What fraction of the iron is present as Fe³⁺?`,
+        steps: [R`Let x of the 0.93 Fe be Fe³⁺ and (0.93 − x) be Fe²⁺. Charge balance with one O²⁻: 3x + 2(0.93 − x) = 2.`, R`x + 1.86 = 2, so x = 0.14.`, R`Fraction = 0.14/0.93 ≈ 0.15.`],
+        ans: R`about 15% of the iron is Fe³⁺` } }
     ] }
   ],
   summary: [

@@ -141,7 +141,21 @@ JEE.book('chemistry', 'atomic-structure', {
       R`When light of high enough frequency strikes a metal surface (e.g. potassium, caesium), electrons are ejected immediately. Below a <b>threshold frequency</b> ν₀, no electrons come out however bright the light; above it, their maximum kinetic energy grows with frequency, not intensity. Einstein explained this with photons: \[h\nu = h\nu_0 + \frac12m_ev^2\] where \(h\nu_0 = W_0\) is the work function. Brighter light means more photons and more electrons, not faster ones.`,
       { ex: { q: R`Light of frequency 1.0 × 10¹⁵ Hz falls on a metal with threshold frequency 7.0 × 10¹⁴ Hz. Find the maximum kinetic energy of the photoelectrons.`,
         steps: [R`\(K = h(\nu - \nu_0) = 6.626\times10^{-34}\times3\times10^{14}\).`], ans: R`≈ 1.99 × 10⁻¹⁹ J (≈ 1.24 eV)` } },
-      { check: { q: R`Doubling the intensity of light (above threshold) does what to the kinetic energy of photoelectrons?`, ans: R`Nothing; it doubles their number.` } }
+      { check: { q: R`Doubling the intensity of light (above threshold) does what to the kinetic energy of photoelectrons?`, ans: R`Nothing; it doubles their number.` } },
+      { fig: D.plot({ w: 400, h: 220, x: [0, 10], y: [-3.2, 4.2], xlabel: 'ν', ylabel: 'KEmax', mathLabels: false, noOrigin: true, xticks: [[2.5, 'ν₀ (A)'], [5, 'ν₀ (B)']], yticks: [],
+        fns: [{ f: function (v) { return 0.6 * (v - 2.5); }, from: 2.5, to: 9.5, color: 'b', w: 2.2 }, { f: function (v) { return 0.6 * (v - 5); }, from: 5, to: 9.8, color: 'o', w: 2.2 },
+          { f: function (v) { return 0.6 * (v - 2.5); }, from: 0, to: 2.5, color: 'b', w: 1, dash: '4 4' }, { f: function (v) { return 0.6 * (v - 5); }, from: 0, to: 5, color: 'o', w: 1, dash: '4 4' }],
+        texts: [{ x: 5.0, y: 2.6, s: 'metal A', size: 10.5, color: 'b', anchor: 'end' }, { x: 8.0, y: 0.6, s: 'metal B', size: 10.5, color: 'o', anchor: 'start' }, { x: 0.15, y: -1.2, s: '−φ(A)', size: 10, color: 'b', anchor: 'start' }, { x: 0.15, y: -2.75, s: '−φ(B)', size: 10, color: 'o', anchor: 'start' }, { x: 6.9, y: 3.4, s: 'slope = h', size: 10, color: 'm', anchor: 'end' }],
+        label: 'Maximum kinetic energy of photoelectrons against frequency' }),
+        cap: R`The maximum kinetic energy of photoelectrons rises linearly with frequency. Every metal gives a line of the same slope, h, but each starts at its own threshold frequency ν₀. Extended backwards, the line cuts the energy axis at −φ, minus the work function.` },
+      { derive: R`Einstein's photoelectric equation`, steps: [
+        R`Light consists of photons, each of energy hν. One photon gives all its energy to one electron.`,
+        R`Part of this energy, the work function \(\varphi = h\nu_0\), is used to free the electron from the metal surface. The rest appears as kinetic energy of the electron (a maximum for electrons freed from the surface itself).`,
+        R`So \[h\nu = h\nu_0 + \tfrac12mv_{\max}^2.\] No electrons are emitted below ν₀, however bright the light, because no single photon has enough energy. Brighter light means more photons and so more electrons, not faster ones.`
+      ], open: true },
+      { ex: { q: R`Light of wavelength 300 nm falls on a metal with work function 2.0 eV. Find the maximum kinetic energy of the photoelectrons.`,
+        steps: [R`Photon energy = 1240/300 = 4.13 eV.`, R`KEmax = 4.13 − 2.0 = 2.13 eV.`],
+        ans: R`about 2.1 eV (3.4 × 10⁻¹⁹ J)` } }
     ] },
 
     { h: R`Emission and absorption spectra`, t: [2], blocks: [
@@ -159,7 +173,19 @@ JEE.book('chemistry', 'atomic-structure', {
       { tip: R`For hydrogen-like ions (He⁺, Li²⁺) multiply by Z²: \(\bar\nu = R_HZ^2\left(\frac1{n_1^2} - \frac1{n_2^2}\right)\). The maximum number of lines from level n to the ground state is n(n − 1)/2.` },
       { ex: { q: R`Find the wavelength of the first line of the Balmer series of hydrogen (R = 1.097 × 10⁷ m⁻¹), and the number of spectral lines possible when electrons fall from n = 5 to the ground state.`,
         steps: [R`First Balmer line: n = 3 → 2: \(\dfrac1\lambda = R\left(\dfrac14 - \dfrac19\right) = \dfrac{5R}{36}\).`, R`Lines from level n: \(\dfrac{n(n - 1)}{2}\) = 10 for n = 5.`], ans: R`≈ 656 nm (red H-α line); 10 lines` } },
-      { check: { q: R`In which region does the Lyman series lie?`, ans: R`Ultraviolet.` } }
+      { check: { q: R`In which region does the Lyman series lie?`, ans: R`Ultraviolet.` } },
+      { fig: D.svg(440, 230, (function () {
+        var o = [], E = [-13.6, -3.4, -1.51, -0.85, -0.54];
+        var ys = [205, 112, 70, 48, 34];
+        E.forEach(function (e, i) { o.push(D.line(60, ys[i], 375, ys[i], { color: 'k', w: 1.4 }), D.text(54, ys[i], 'n = ' + (i + 1), { size: 10, math: false, anchor: 'end' }), D.text(380, ys[i], e + ' eV', { size: 9.5, math: false, anchor: 'start', color: 'm' })); });
+        o.push(D.line(60, 18, 375, 18, { color: 'k', w: 1, dash: '4 3' }), D.text(54, 18, 'n = ∞', { size: 10, math: false, anchor: 'end' }));
+        [1, 2, 3, 4].forEach(function (j, k) { o.push(D.arrow(85 + k * 22, ys[j], 85 + k * 22, ys[0], { color: 'p', w: 1.4, head: 5 })); });
+        [2, 3, 4].forEach(function (j, k) { o.push(D.arrow(200 + k * 22, ys[j], 200 + k * 22, ys[1], { color: 'r', w: 1.4, head: 5 })); });
+        [3, 4].forEach(function (j, k) { o.push(D.arrow(310 + k * 22, ys[j], 310 + k * 22, ys[2], { color: 'o', w: 1.4, head: 5 })); });
+        o.push(D.text(118, 222, 'Lyman (UV)', { size: 10, math: false, color: 'p', bold: true }), D.text(222, 150, 'Balmer (visible)', { size: 10, math: false, color: 'r', bold: true }), D.text(321, 90, 'Paschen (IR)', { size: 10, math: false, color: 'o', bold: true }));
+        return o;
+      })(), 'Energy levels of hydrogen and the spectral series'),
+        cap: R`Each spectral series is a family of jumps ending on one level: Lyman on n = 1 (ultraviolet), Balmer on n = 2 (visible), Paschen on n = 3 (infrared). The levels crowd together towards n = ∞, the ionisation limit, so the lines of each series crowd together towards a series limit.` }
     ] },
 
     { h: R`Bohr's model of the hydrogen atom`, t: [3], blocks: [
@@ -179,7 +205,12 @@ JEE.book('chemistry', 'atomic-structure', {
       R`When the electron drops from level \(n_2\) to \(n_1\), it emits a photon with \[\Delta E = 2.18\times10^{-18}\left(\frac1{n_1^2} - \frac1{n_2^2}\right)\text{ J}\] Dividing by hc gives exactly Rydberg's formula, with \(R_H = 2.18\times10^{-18}/hc = 109\,677\) cm⁻¹. This explanation of the hydrogen spectrum was Bohr's great success.`,
       R`<b>Limitations:</b>`,
       { points: [R`It fails for atoms with more than one electron.`, R`It cannot explain the fine structure (closely spaced lines) of the hydrogen spectrum, nor the splitting of lines in magnetic fields (Zeeman effect) and electric fields (Stark effect).`, R`It contradicts the dual nature of electrons and the uncertainty principle: it assumes the electron has a definite path (orbit) with definite position and momentum.`, R`It cannot explain the shapes of molecules or chemical bonding.`] },
-      { check: { q: R`Why can Bohr's model not be correct according to Heisenberg?`, ans: R`It gives the electron a precisely defined orbit (exact position and momentum together), which the uncertainty principle forbids.` } }
+      { check: { q: R`Why can Bohr's model not be correct according to Heisenberg?`, ans: R`It gives the electron a precisely defined orbit (exact position and momentum together), which the uncertainty principle forbids.` } },
+      { derive: R`Number of spectral lines from level n`, steps: [
+        R`Every pair of distinct levels among 1, 2, … , n can give one line when the electron jumps from the higher to the lower.`,
+        R`The number of ways of choosing 2 levels from n is \(^nC_2 = \dfrac{n(n - 1)}{2}\).`,
+        R`From n = 5 this gives 10 lines (4 Lyman, 3 Balmer, 2 Paschen, 1 Brackett). For a <b>single</b> atom, at most n − 1 lines appear, since the electron can follow only one path down.`
+      ], open: true }
     ] },
 
     { h: R`Dual nature of matter`, t: [4], blocks: [
@@ -187,7 +218,13 @@ JEE.book('chemistry', 'atomic-structure', {
       { ex: { q: R`Find the de Broglie wavelength of an electron moving at 1.0 × 10⁶ m/s.`,
         steps: [R`\(\lambda = \dfrac{6.626\times10^{-34}}{9.11\times10^{-31}\times10^6}\).`], ans: R`≈ 7.3 × 10⁻¹⁰ m = 0.73 nm` } },
       R`de Broglie's idea also explains Bohr's quantisation: an electron wave fits round an orbit only if the circumference is a whole number of wavelengths, \(2\pi r = n\lambda\), which gives \(mvr = nh/2\pi\).`,
-      { check: { q: R`Why don't we notice the wave nature of a moving car?`, ans: R`Its mass is so large that its wavelength (≈ 10⁻³⁸ m) is far too small to detect.` } }
+      { check: { q: R`Why don't we notice the wave nature of a moving car?`, ans: R`Its mass is so large that its wavelength (≈ 10⁻³⁸ m) is far too small to detect.` } },
+      { derive: R`de Broglie's relation`, steps: [
+        R`For a photon, Einstein's \(E = mc^2\) and Planck's \(E = h\nu = \dfrac{hc}{\lambda}\) together give \(mc^2 = \dfrac{hc}{\lambda}\), so \(\lambda = \dfrac{h}{mc} = \dfrac{h}{p}\).`,
+        R`De Broglie proposed that the same relation holds for any moving particle of momentum p = mv: \[\lambda = \frac{h}{mv} = \frac{h}{p}.\]`,
+        R`For an electron accelerated through V volts, \(p = \sqrt{2meV}\), so \(\lambda = \dfrac{h}{\sqrt{2meV}} \approx \dfrac{12.27}{\sqrt V}\) Å.`,
+        R`For everyday objects, m is so large that λ is far too small to detect, which is why we never notice the wave nature of a cricket ball.`
+      ], open: true }
     ] },
 
     { h: R`Heisenberg's uncertainty principle`, t: [5], blocks: [
@@ -195,7 +232,13 @@ JEE.book('chemistry', 'atomic-structure', {
       R`<b>Significance:</b> to "see" an electron we must hit it with light of very short wavelength, whose photons are energetic enough to change its momentum. So electrons cannot have definite orbits; we can only speak of the <b>probability</b> of finding an electron in a region. For everyday objects the uncertainties are negligible.`,
       { ex: { q: R`An electron's position is known within 0.1 nm (about the size of an atom). Find the minimum uncertainty in its velocity.`,
         steps: [R`\(\Delta v = \dfrac{h}{4\pi m\Delta x} = \dfrac{6.626\times10^{-34}}{4\pi\times9.11\times10^{-31}\times10^{-10}}\).`], ans: R`≈ 5.8 × 10⁵ m/s, comparable to its speed in the atom: so its orbit cannot be defined` } },
-      { check: { q: R`Does the uncertainty principle matter for a 0.1 kg ball located within 1 mm?`, ans: R`No: Δv ≥ h/(4πmΔx) ≈ 5 × 10⁻³¹ m/s, utterly negligible.` } }
+      { check: { q: R`Does the uncertainty principle matter for a 0.1 kg ball located within 1 mm?`, ans: R`No: Δv ≥ h/(4πmΔx) ≈ 5 × 10⁻³¹ m/s, utterly negligible.` } },
+      R`<b>What the principle means.</b> To locate an electron precisely we must hit it with light of very short wavelength, and such a photon carries a large momentum, which it transfers unpredictably to the electron. The more exactly we fix the position, the more we disturb the momentum. This is not a weakness of our instruments: it is a basic property of matter. It rules out Bohr's sharply defined orbits, in which both the radius and the speed of the electron are exactly known at every instant.`,
+      { derive: R`Uncertainty in velocity`, steps: [
+        R`Since p = mv, \(\Delta p = m\Delta v\), so \(\Delta x \cdot m\Delta v \ge \dfrac{h}{4\pi}\), giving \[\Delta v \ge \frac{h}{4\pi m\,\Delta x}.\]`,
+        R`For an electron (m = 9.1 × 10⁻³¹ kg) confined to an atom (Δx ≈ 10⁻¹⁰ m): \(\Delta v \ge \dfrac{6.63 \times 10^{-34}}{4\pi \times 9.1 \times 10^{-31} \times 10^{-10}} \approx 5.8 \times 10^5\) m s⁻¹, comparable to its speed in the atom.`,
+        R`For a 1 g particle located to 1 μm, Δv is about 10⁻²⁶ m s⁻¹, utterly negligible.`
+      ] }
     ] },
 
     { h: R`The quantum mechanical model of the atom`, t: [6], blocks: [
@@ -233,7 +276,12 @@ JEE.book('chemistry', 'atomic-structure', {
       { ex: { q: R`Which sets of quantum numbers are not allowed? (a) n = 2, l = 2, m = 0 (b) n = 3, l = 1, m = −1 (c) n = 1, l = 0, m = 1`,
         steps: [R`(a) l must be less than n: not allowed. (b) allowed (a 3p orbital). (c) for l = 0, m must be 0: not allowed.`], ans: R`(a) and (c) are not allowed` } },
       { tip: R`Quick counts: a shell n has n subshells, n² orbitals and 2n² electrons; a subshell l has 2l + 1 orbitals and 2(2l + 1) electrons.` },
-      { check: { q: R`How many electrons can have n = 3?`, ans: R`2n² = 18.` } }
+      { check: { q: R`How many electrons can have n = 3?`, ans: R`2n² = 18.` } },
+      { derive: R`Maximum electrons: 2(2l + 1) per subshell and 2n² per shell`, steps: [
+        R`For a given l, the magnetic quantum number takes the values −l, … , 0, … , +l: that is \(2l + 1\) orbitals. Each orbital holds two electrons of opposite spin (Pauli principle), so a subshell holds \(2(2l + 1)\): 2 for s, 6 for p, 10 for d, 14 for f.`,
+        R`In shell n, l runs from 0 to n − 1, so the number of orbitals is \(\sum_{l=0}^{n-1}(2l + 1) = n^2\) (the sum of the first n odd numbers).`,
+        R`So a shell holds at most \(2n^2\) electrons: 2, 8, 18, 32 for n = 1, 2, 3, 4.`
+      ], open: true }
     ] },
 
     { h: R`Shapes of s, p and d orbitals`, t: [7], blocks: [
@@ -271,7 +319,15 @@ JEE.book('chemistry', 'atomic-structure', {
       { ex: { q: R`How many unpaired electrons are there in O (Z = 8) and Fe (Z = 26)?`,
         steps: [R`O: 1s² 2s² 2p⁴; four electrons in three p orbitals give one pair and two singles.`, R`Fe: [Ar] 3d⁶ 4s²; six d electrons in five d orbitals give one pair and four singles.`], ans: R`O: 2; Fe: 4` } },
       R`Hund's rule follows from repulsion: electrons spread out into separate orbitals of a subshell before pairing, and with parallel spins they keep further apart, which lowers the energy.`,
-      { check: { q: R`What is the maximum number of electrons in an f subshell?`, ans: R`14.` } }
+      { check: { q: R`What is the maximum number of electrons in an f subshell?`, ans: R`14.` } },
+      { derive: R`Spin-only magnetic moment`, steps: [
+        R`Each unpaired electron behaves as a tiny magnet. With n unpaired electrons, the total spin quantum number is \(S = \dfrac n2\).`,
+        R`The spin magnetic moment is \(\mu = 2\sqrt{S(S + 1)}\) BM, which becomes \[\mu = \sqrt{n(n + 2)}\ \text{BM}.\]`,
+        R`So 1, 2, 3, 4 and 5 unpaired electrons give 1.73, 2.83, 3.87, 4.90 and 5.92 BM. Substances with unpaired electrons are paramagnetic (attracted into a magnetic field); those with all electrons paired are diamagnetic.`
+      ], open: true },
+      { ex: { q: R`Calculate the spin-only magnetic moment of Fe³⁺ and of Zn²⁺.`,
+        steps: [R`Fe (Z = 26): [Ar]3d⁶4s². Fe³⁺: [Ar]3d⁵, with 5 unpaired electrons (Hund's rule): μ = √35 = 5.92 BM.`, R`Zn²⁺: [Ar]3d¹⁰, all paired: μ = 0.`],
+        ans: R`Fe³⁺ 5.92 BM (paramagnetic); Zn²⁺ 0 (diamagnetic)` } }
     ] },
 
     { h: R`Electronic configurations of atoms`, t: [10], blocks: [
@@ -283,7 +339,8 @@ JEE.book('chemistry', 'atomic-structure', {
       R`Half-filled (p³, d⁵, f⁷) and completely filled (p⁶, d¹⁰, f¹⁴) subshells are especially stable, because of their <b>symmetrical distribution</b> of electrons and their large <b>exchange energy</b> (stabilisation from electrons with parallel spins exchanging places; the more such pairs, the greater the stability). This explains why Cr is 3d⁵ 4s¹ and Cu is 3d¹⁰ 4s¹, and why Fe³⁺ (d⁵) is more stable than Fe²⁺ (d⁶).`,
       { ex: { q: R`Write the configurations of Mn (Z = 25) and Mn²⁺.`,
         steps: [R`Mn: [Ar] 3d⁵ 4s².`, R`Mn²⁺ loses the two 4s electrons.`], ans: R`[Ar] 3d⁵ 4s²; Mn²⁺ = [Ar] 3d⁵ (half-filled, stable)` } },
-      { check: { q: R`How many exchange pairs are there in a d⁵ configuration?`, ans: R`5C2 = 10 (every pair of the five parallel electrons).` } }
+      { check: { q: R`How many exchange pairs are there in a d⁵ configuration?`, ans: R`5C2 = 10 (every pair of the five parallel electrons).` } },
+      R`<b>Why Cr and Cu are exceptions.</b> Chromium is [Ar]3d⁵4s¹ rather than 3d⁴4s², and copper is [Ar]3d¹⁰4s¹ rather than 3d⁹4s². Half-filled and completely filled subshells are especially stable for two reasons: they have a symmetrical distribution of electrons, and they have the largest possible <b>exchange energy</b>, the stabilisation gained from pairs of electrons with parallel spins in degenerate orbitals. In the d⁵ arrangement every pair of the five electrons can exchange, giving 10 exchanges, compared with only 6 in d⁴.`
     ] }
   ],
   summary: [
