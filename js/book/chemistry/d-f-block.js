@@ -83,7 +83,10 @@ JEE.book('chemistry', 'd-f-block', {
       { mistake: R`Writing Fe²⁺ as 3d⁴4s². Electrons leave the 4s orbital first, so Fe²⁺ is 3d⁶.` },
       { ex: { q: R`Write the electronic configurations of Cr, Cu, Fe³⁺ and Mn²⁺ (Z = 24, 29, 26, 25).`,
         steps: [R`Cr and Cu take one 4s electron into 3d to reach a half-filled or full 3d subshell.`, R`Transition-metal ions lose their 4s electrons first.`], ans: R`Cr [Ar]3d⁵4s¹; Cu [Ar]3d¹⁰4s¹; Fe³⁺ [Ar]3d⁵; Mn²⁺ [Ar]3d⁵` } },
-      { check: { q: R`Why is zinc not considered a transition element?`, ans: R`It has a completely filled 3d¹⁰ subshell both in the atom and in its only ion Zn²⁺.` } }
+      { check: { q: R`Why is zinc not considered a transition element?`, ans: R`It has a completely filled 3d¹⁰ subshell both in the atom and in its only ion Zn²⁺.` } },
+      { ex: { q: R`Why are Zn, Cd and Hg not usually regarded as transition elements, though they are in the d-block?`,
+        steps: [R`A transition element has an incompletely filled d subshell in the atom or in a common ion.`, R`Zn, Cd and Hg have the configuration (n−1)d¹⁰ns² in the atom, and their only common ions (M²⁺) are d¹⁰.`],
+        ans: R`their d subshell is full in both the atom and the common ion` } }
     ] },
 
     { h: R`Occurrence and general characteristics`, t: [1], blocks: [
@@ -123,7 +126,22 @@ JEE.book('chemistry', 'd-f-block', {
       { tip: R`In the 4d and 5d series, the higher oxidation states are more stable (MoO₃, WO₃ are stable; CrO₃ is a strong oxidant), the opposite of the p-block trend.` },
       { ex: { q: R`Find the oxidation state of the metal in (a) K₂Cr₂O₇ (b) KMnO₄ (c) [Fe(CN)₆]³⁻ (d) CrO₅ (which contains two peroxide groups).`,
         steps: [R`(a) 2(+1) + 2x + 7(−2) = 0 → x = +6. (b) +1 + x − 8 = 0 → +7. (c) x + 6(−1) = −3 → +3.`, R`(d) One O is oxide (−2) and four are peroxide (−1 each): x − 2 − 4 = 0.`], ans: R`(a) +6 (b) +7 (c) +3 (d) +6 (not +10)` } },
-      { check: { q: R`Why does Mn show the maximum number of oxidation states in the 3d series?`, ans: R`It has 5 unpaired 3d electrons plus 2 4s electrons, all of which can be involved in bonding (+2 to +7).` } }
+      { check: { q: R`Why does Mn show the maximum number of oxidation states in the 3d series?`, ans: R`It has 5 unpaired 3d electrons plus 2 4s electrons, all of which can be involved in bonding (+2 to +7).` } },
+      { fig: D.svg(440, 220, (function () {
+        var o = [], els = ['Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn'],
+          st = [[3], [2, 3, 4], [2, 3, 4, 5], [2, 3, 4, 5, 6], [2, 3, 4, 5, 6, 7], [2, 3, 4, 6], [2, 3, 4], [2, 3, 4], [1, 2], [2]],
+          common = [[3], [4], [4, 5], [3, 6], [2, 4, 7], [2, 3], [2, 3], [2], [2], [2]];
+        var X = function (i) { return 80 + i * 36; }, Y = function (s) { return 196 - s * 24; };
+        for (var s = 1; s <= 7; s++) o.push(D.text(48, Y(s), '+' + s, { size: 10, math: false, anchor: 'end' }), D.line(56, Y(s), 418, Y(s), { color: 'k', w: 0.4, dash: '2 4' }));
+        els.forEach(function (e, i) { o.push(D.text(X(i), 206, e, { size: 11, math: false, bold: true }));
+          st[i].forEach(function (s) { var c = common[i].indexOf(s) >= 0; o.push(D.circle(X(i), Y(s), c ? 7 : 4.5, { color: c ? 'r' : 'b', fill: 'soft', w: c ? 1.6 : 1.2 })); }); });
+        o.push(D.circle(300, 10, 7, { color: 'r', fill: 'soft', w: 1.6 }), D.text(312, 10, 'common / important', { size: 9.5, math: false, anchor: 'start' }), D.circle(80, 10, 4.5, { color: 'b', fill: 'soft', w: 1.2 }), D.text(90, 10, 'known', { size: 9.5, math: false, anchor: 'start' }));
+        return o;
+      })(), 'Oxidation states of the 3d elements'),
+        cap: R`The number of oxidation states rises to a maximum at manganese, which can use all seven of its 4s and 3d electrons (+7 in MnO₄⁻). After Mn the d electrons are increasingly paired and held more tightly, so the highest states disappear and +2 dominates. Zn shows only +2.` },
+      { ex: { q: R`E°(Cr³⁺/Cr²⁺) = −0.41 V and E°(Mn³⁺/Mn²⁺) = +1.57 V. Which ion is a reducing agent and which an oxidising agent? Explain using configurations.`,
+        steps: [R`Cr²⁺ (d⁴) → Cr³⁺ (d³) gives the stable half-filled t₂g³ set, so Cr²⁺ is easily oxidised: it is a reducing agent.`, R`Mn³⁺ (d⁴) → Mn²⁺ (d⁵) gives the very stable half-filled d⁵, so Mn³⁺ is easily reduced: it is an oxidising agent.`],
+        ans: R`Cr²⁺ is reducing; Mn³⁺ is oxidising` } }
     ] },
 
     { h: R`Standard electrode potentials`, t: [2], blocks: [
@@ -161,7 +179,8 @@ JEE.book('chemistry', 'd-f-block', {
       { table: { head: [R`Catalyst`, R`Process`], rows: [
         [R`Fe (with Mo promoter)`, R`Haber process for NH₃`], [R`V₂O₅`, R`Contact process for H₂SO₄`], [R`Ni (finely divided)`, R`hydrogenation of oils`], [R`Pt/Rh`, R`Ostwald process (NH₃ → NO)`], [R`TiCl₄ + Al(CH₃)₃ (Ziegler–Natta)`, R`polymerisation of ethene and propene`], [R`Pd (Wacker process)`, R`ethene → ethanal`], [R`Fe³⁺`, R`reaction of I⁻ with S₂O₈²⁻`]] } },
       R`Example of changing oxidation state: Fe³⁺ catalyses 2I⁻ + S₂O₈²⁻ → I₂ + 2SO₄²⁻ by 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂, then 2Fe²⁺ + S₂O₈²⁻ → 2Fe³⁺ + 2SO₄²⁻. Two negative ions repel, so the direct reaction is slow; the positive catalyst avoids this.`,
-      { check: { q: R`Give two reasons why transition metals are good catalysts.`, ans: R`Variable oxidation states (forming intermediates) and a large surface for adsorption using d electrons.` } }
+      { check: { q: R`Give two reasons why transition metals are good catalysts.`, ans: R`Variable oxidation states (forming intermediates) and a large surface for adsorption using d electrons.` } },
+      R`Transition metals are good catalysts for two reasons. They can use their variable oxidation states to take part in electron transfer: in the Contact process V₂O₅ oxidises SO₂ to SO₃ and becomes V₂O₄, which is then reoxidised by O₂. And their surfaces, with partly filled d orbitals, can adsorb reactant molecules and weaken their bonds, as when nickel catalyses the hydrogenation of oils. In homogeneous catalysis, Fe³⁺ catalyses the reaction between I⁻ and S₂O₈²⁻ by cycling between Fe³⁺ and Fe²⁺.`
     ] },
 
     { h: R`Complex formation, interstitial compounds and alloys`, t: [2], blocks: [
@@ -180,7 +199,11 @@ JEE.book('chemistry', 'd-f-block', {
       R`<b>Uses:</b> primary standard in volumetric analysis (not hygroscopic, unlike Na₂Cr₂O₇), leather tanning, chrome alum, oxidising agent in organic chemistry. The <b>chromyl chloride test</b> for Cl⁻ gives red CrO₂Cl₂ vapour.`,
       { ex: { q: R`What mass of K₂Cr₂O₇ (M = 294) is needed to oxidise 1 mol of FeSO₄ in acidic solution?`,
         steps: [R`Cr₂O₇²⁻ gains 6e⁻; each Fe²⁺ loses 1e⁻, so 1 mol dichromate oxidises 6 mol Fe²⁺.`, R`1/6 mol × 294 = 49 g.`], ans: R`49 g` } },
-      { check: { q: R`What colour change is seen when a chromate solution is acidified?`, ans: R`Yellow (CrO₄²⁻) to orange (Cr₂O₇²⁻).` } }
+      { check: { q: R`What colour change is seen when a chromate solution is acidified?`, ans: R`Yellow (CrO₄²⁻) to orange (Cr₂O₇²⁻).` } },
+      R`The orange dichromate and yellow chromate ions are in equilibrium, which can be shifted by changing the pH: \(2\text{CrO}_4^{2-} + 2\text{H}^+ \rightleftharpoons \text{Cr}_2\text{O}_7^{2-} + \text{H}_2\text{O}\). Adding acid turns a yellow chromate solution orange; adding alkali turns orange dichromate yellow. Chromium is +6 in both, so this is not a redox change.`,
+      { ex: { q: R`How many moles of Fe²⁺ are oxidised by one mole of K₂Cr₂O₇ in acid solution?`,
+        steps: [R`Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O: each dichromate takes 6 electrons.`, R`Fe²⁺ → Fe³⁺ + e⁻: each Fe²⁺ gives 1.`],
+        ans: R`6 mol: Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O` } }
     ] },
 
     { h: R`Potassium permanganate`, t: [3], blocks: [
@@ -194,7 +217,23 @@ JEE.book('chemistry', 'd-f-block', {
       R`Titrations with KMnO₄ need no indicator (it is its own indicator: the first excess drop gives a pink colour). HCl is not used to acidify because it is oxidised to Cl₂; dilute H₂SO₄ is used. Uses: oxidant in analysis and organic synthesis, disinfectant, bleaching wool and cotton.`,
       { ex: { q: R`What volume of 0.02 M KMnO₄ is needed to oxidise 3.92 g of Mohr's salt, FeSO₄·(NH₄)₂SO₄·6H₂O (M = 392), in acid?`,
         steps: [R`n(Fe²⁺) = 3.92/392 = 0.01 mol; MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O.`, R`n(MnO₄⁻) = 0.01/5 = 0.002 mol; V = 0.002/0.02 = 0.1 L.`], ans: R`100 mL` } },
-      { check: { q: R`Why is HCl not used to acidify KMnO₄ in titrations?`, ans: R`KMnO₄ oxidises HCl to Cl₂, so part of it would be consumed and the result would be wrong.` } }
+      { check: { q: R`Why is HCl not used to acidify KMnO₄ in titrations?`, ans: R`KMnO₄ oxidises HCl to Cl₂, so part of it would be consumed and the result would be wrong.` } },
+      { derive: R`Balancing the permanganate half-equation`, steps: [
+        R`Mn goes from +7 in MnO₄⁻ to +2 in Mn²⁺: 5 electrons are gained. \(\text{MnO}_4^- + 5e^- \rightarrow \text{Mn}^{2+}\).`,
+        R`Balance oxygen with water: the 4 O atoms become 4H₂O. \(\text{MnO}_4^- + 5e^- \rightarrow \text{Mn}^{2+} + 4\text{H}_2\text{O}\).`,
+        R`Balance hydrogen with H⁺: 8H⁺ on the left. Check charge: left −1 + 8 − 5 = +2, right +2. \[\text{MnO}_4^- + 8\text{H}^+ + 5e^- \rightarrow \text{Mn}^{2+} + 4\text{H}_2\text{O}.\]`,
+        R`So in acid one MnO₄⁻ accepts 5 electrons, and the equivalent mass of KMnO₄ is M/5 = 158/5 = 31.6.`
+      ], open: true },
+      { fig: D.svg(440, 175, (function () {
+        var o = [D.rect(10, 66, 90, 34, { color: 'p', fill: 'soft', w: 1.6, r: 6 }), D.text(55, 83, 'MnO₄⁻ (+7)', { size: 11, math: false, bold: true, color: 'p' })],
+          rows = [[26, 'Mn²⁺ (+2), nearly colourless', 'acidic: gains 5e⁻', 'r'], [85, 'MnO₂ (+4), brown precipitate', 'neutral or weakly alkaline: 3e⁻', 'o'], [144, 'MnO₄²⁻ (+6), green', 'strongly alkaline: 1e⁻', 'g']];
+        rows.forEach(function (r) { o.push(D.arrow(100, 83, 236, r[0], { color: r[3], w: 1.6, head: 6 }), D.rect(240, r[0] - 21, 194, 42, { color: r[3], fill: 'soft', w: 1.4, r: 6 }), D.text(337, r[0] - 7, r[1], { size: 10, math: false, bold: true, color: r[3] }), D.text(337, r[0] + 10, r[2], { size: 9.5, math: false, color: r[3] })); });
+        return o;
+      })(), 'Products of permanganate reduction in different media'),
+        cap: R`The product of permanganate reduction depends on the medium. In acid it gains five electrons to give Mn²⁺, which is why KMnO₄ titrations are done in dilute H₂SO₄ (not HCl, which it would oxidise to Cl₂). In neutral or weakly alkaline solution it gains three to give brown MnO₂; in strong alkali, only one, to give green manganate.` },
+      { ex: { q: R`What volume of 0.02 M KMnO₄ is needed to oxidise 25 mL of 0.1 M oxalic acid in acid solution?`,
+        steps: [R`2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O: MnO₄⁻ : C₂O₄²⁻ = 2 : 5.`, R`Moles of oxalate = 0.1 × 0.025 = 2.5 × 10⁻³; moles of MnO₄⁻ = (2/5) × 2.5 × 10⁻³ = 1.0 × 10⁻³.`, R`Volume = 1.0 × 10⁻³ / 0.02 = 0.050 L.`],
+        ans: R`50 mL` } }
     ] },
 
     { h: R`Lanthanoids: configuration and oxidation states`, t: [4], blocks: [
@@ -211,7 +250,10 @@ JEE.book('chemistry', 'd-f-block', {
       R`The atomic and ionic radii of the lanthanoids <b>decrease steadily</b> from La to Lu. This is the <b>lanthanoid contraction</b>. Each added 4f electron shields the outer electrons imperfectly (f orbitals are diffuse), so the effective nuclear charge rises and pulls the electron cloud in.`,
       { fig: figLn, cap: R`Ln³⁺ radii (coordination number 6) shrink steadily from La³⁺ to Lu³⁺.` },
       { points: [R`<b>Similar radii of 4d and 5d elements:</b> Zr 160 pm and Hf 159 pm; Nb and Ta; Mo and W. These pairs occur together and are very hard to separate.`, R`<b>Basicity of Ln(OH)₃ decreases</b> from La(OH)₃ to Lu(OH)₃, as the smaller cation holds OH⁻ more covalently.`, R`<b>Separation of lanthanoids is difficult</b> because their sizes and chemistry are so similar (they are separated by ion exchange).`, R`Higher density and higher ionisation enthalpies of the 5d metals compared with the 4d metals; this makes gold, platinum and mercury so unreactive.`] },
-      { check: { q: R`Give two consequences of the lanthanoid contraction.`, ans: R`Zr and Hf (and Nb–Ta, Mo–W) have nearly equal radii and similar chemistry; basicity of Ln(OH)₃ decreases from La to Lu.` } }
+      { check: { q: R`Give two consequences of the lanthanoid contraction.`, ans: R`Zr and Hf (and Nb–Ta, Mo–W) have nearly equal radii and similar chemistry; basicity of Ln(OH)₃ decreases from La to Lu.` } },
+      { ex: { q: R`Why are zirconium and hafnium so similar in properties that they are hard to separate?`,
+        steps: [R`Normally radii increase down a group, from the 4d to the 5d series.`, R`Between them, Hf follows the fourteen lanthanoids, whose poorly shielding 4f electrons cause a steady contraction.`, R`This lanthanoid contraction cancels the expected increase, so Zr (160 pm) and Hf (159 pm) have almost the same radius and very similar chemistry.`],
+        ans: R`the lanthanoid contraction makes their atomic radii nearly equal` } }
     ] },
 
     { h: R`Actinoids: configuration and oxidation states`, t: [5], blocks: [
@@ -232,7 +274,8 @@ JEE.book('chemistry', 'd-f-block', {
         [R`Oxocations`, R`do not form`, R`form UO₂²⁺, PuO₂²⁺`],
         [R`Shielding by f electrons`, R`poor`, R`even poorer (5f more diffuse)`]] } },
       R`Actinoid metals are silvery and highly reactive, especially when finely divided: they react with boiling water to give oxide and hydride, combine with most non-metals, and are attacked by HCl but only slightly by HNO₃ (protective oxide). Their magnetic properties are more complex than those of the lanthanoids.`,
-      { check: { q: R`Why is the actinoid contraction greater than the lanthanoid contraction?`, ans: R`5f electrons shield the outer electrons even less effectively than 4f electrons.` } }
+      { check: { q: R`Why is the actinoid contraction greater than the lanthanoid contraction?`, ans: R`5f electrons shield the outer electrons even less effectively than 4f electrons.` } },
+      R`<b>Why actinoids show more oxidation states than lanthanoids.</b> The 5f, 6d and 7s orbitals of the actinoids are close in energy, and the 5f orbitals extend further from the nucleus than the 4f orbitals do in lanthanoids. So 5f electrons are less tightly held and can take part in bonding, giving uranium, neptunium and plutonium oxidation states up to +6 or +7. In lanthanoids the 4f electrons are buried deep inside the atom, and +3 dominates almost everywhere.`
     ] },
 
     { h: R`Applications of d- and f-block elements`, t: [1], blocks: [

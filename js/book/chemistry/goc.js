@@ -93,7 +93,16 @@ JEE.book('chemistry', 'goc', {
         [R`Alkene / alkyne`, R`C=C / C≡C`, R`CH₂=CH₂, HC≡CH`], [R`Haloalkane`, R`–X`, R`CH₃Cl`], [R`Alcohol`, R`–OH`, R`C₂H₅OH`], [R`Ether`, R`–O–`, R`CH₃OCH₃`],
         [R`Aldehyde`, R`–CHO`, R`CH₃CHO`], [R`Ketone`, R`>C=O`, R`CH₃COCH₃`], [R`Carboxylic acid`, R`–COOH`, R`CH₃COOH`], [R`Ester`, R`–COOR`, R`CH₃COOC₂H₅`],
         [R`Acid chloride / amide`, R`–COCl / –CONH₂`, R`CH₃COCl, CH₃CONH₂`], [R`Amine`, R`–NH₂`, R`CH₃NH₂`], [R`Nitrile`, R`–C≡N`, R`CH₃CN`], [R`Nitro compound`, R`–NO₂`, R`C₆H₅NO₂`], [R`Sulphonic acid / thiol`, R`–SO₃H / –SH`, R`C₆H₅SO₃H, C₂H₅SH`]] } },
-      { check: { q: R`Is cyclohexane aromatic?`, ans: R`No. It is alicyclic: a saturated carbocyclic ring with no delocalised π system.` } }
+      { check: { q: R`Is cyclohexane aromatic?`, ans: R`No. It is alicyclic: a saturated carbocyclic ring with no delocalised π system.` } },
+      { derive: R`Degree of unsaturation`, steps: [
+        R`A saturated, open-chain compound \(\text{C}_C\text{H}_{2C+2}\) has \(2C + 2\) hydrogens. Each ring or π bond removes two hydrogens, so the degree of unsaturation (DoU) is the number of missing H pairs: \(\dfrac{(2C + 2) - H}{2}\).`,
+        R`A halogen, like H, forms one bond, so it counts as an H.`,
+        R`A trivalent nitrogen brings one extra bonding position: each N allows one more H in the saturated formula, so add N to the saturated count: \(\dfrac{(2C + 2 + N) - (H + X)}{2}\).`,
+        R`Oxygen (divalent) can be inserted into any chain without changing the H count, so it is ignored. Rearranging: \[\text{DoU} = C - \frac{H + X}{2} + \frac{N}{2} + 1.\]`
+      ], open: true },
+      { ex: { q: R`Find the degree of unsaturation of (a) C₆H₆, (b) C₅H₅N (pyridine), (c) C₂H₃Cl.`,
+        steps: [R`(a) 6 − 3 + 0 + 1 = 4: one ring and three π bonds.`, R`(b) 5 − 2.5 + 0.5 + 1 = 4: one ring and three π bonds.`, R`(c) 2 − 2 + 1 = 1: one C=C.`],
+        ans: R`(a) 4; (b) 4; (c) 1` } }
     ] },
 
     { h: R`Homologous series`, t: [1], blocks: [
@@ -166,7 +175,8 @@ JEE.book('chemistry', 'goc', {
       { mol: [['OC(=O)[C@@H](O)[C@H](O)C(=O)O', 'meso-tartaric acid'], ['OC(=O)[C@@H](O)[C@@H](O)C(=O)O', '(+)/(−)-tartaric acid (one enantiomer)']], w: 200, h: 130, cap: R`The meso form has a plane of symmetry between C-2 and C-3; the other two forms are a pair of enantiomers.` },
       { ex: { q: R`How many stereoisomers does CH₃CH(OH)CH(Cl)CH₃ have?`,
         steps: [R`Two different chiral centres (C-2 with OH, C-3 with Cl); the ends differ, so no meso form.`, R`2² = 4 (two pairs of enantiomers).`], ans: R`4` } },
-      { check: { q: R`Why is meso-tartaric acid optically inactive?`, ans: R`It has an internal plane of symmetry: the rotation by one half cancels that of the other.` } }
+      { check: { q: R`Why is meso-tartaric acid optically inactive?`, ans: R`It has an internal plane of symmetry: the rotation by one half cancels that of the other.` } },
+      R`<b>Counting stereoisomers.</b> A molecule with n different chiral centres can have at most \(2^n\) stereoisomers. If the molecule has a symmetrical structure, some of these are meso forms (with an internal mirror plane) and the count is smaller. Tartaric acid has two chiral centres but only three stereoisomers: the (+) and (−) enantiomers and the optically inactive meso form.`
     ] },
 
     { h: R`Covalent bond fission`, t: [3], blocks: [
@@ -198,7 +208,10 @@ JEE.book('chemistry', 'goc', {
       { tip: R`Carbocations rearrange (1,2-hydride or 1,2-methyl shift) whenever this gives a more stable cation. Watch for this in SN1, E1 and alkene addition questions.` },
       { ex: { q: R`Arrange these carbanions in order of stability: CH₃⁻, (CH₃)₃C⁻, (CH₃)₂CH⁻, C₆H₅CH₂⁻.`,
         steps: [R`A carbanion carries extra negative charge, so electron-releasing alkyl groups destabilise it (the reverse of carbocations).`, R`The benzyl anion is stabilised by resonance, spreading the charge into the ring.`], ans: R`(CH₃)₃C⁻ < (CH₃)₂CH⁻ < CH₃⁻ < C₆H₅CH₂⁻` } },
-      { check: { q: R`Arrange in order of stability: CH₃⁺, (CH₃)₃C⁺, (CH₃)₂CH⁺, C₆H₅CH₂⁺.`, ans: R`CH₃⁺ < (CH₃)₂CH⁺ < (CH₃)₃C⁺ ≈ C₆H₅CH₂⁺ (benzyl is resonance-stabilised; with tertiary alkyl it is comparable).` } }
+      { check: { q: R`Arrange in order of stability: CH₃⁺, (CH₃)₃C⁺, (CH₃)₂CH⁺, C₆H₅CH₂⁺.`, ans: R`CH₃⁺ < (CH₃)₂CH⁺ < (CH₃)₃C⁺ ≈ C₆H₅CH₂⁺ (benzyl is resonance-stabilised; with tertiary alkyl it is comparable).` } },
+      { ex: { q: R`Arrange in order of increasing stability: CH₃⁺, (CH₃)₃C⁺, (CH₃)₂CH⁺, CH₃CH₂⁺, C₆H₅CH₂⁺.`,
+        steps: [R`Alkyl groups stabilise a carbocation by +I and hyperconjugation: more alkyl groups, more stable.`, R`The benzyl cation is stabilised by resonance with the ring; it is roughly as stable as the tert-butyl cation and is usually placed at least as high.`],
+        ans: R`CH₃⁺ < CH₃CH₂⁺ < (CH₃)₂CH⁺ < (CH₃)₃C⁺ ≲ C₆H₅CH₂⁺` } }
     ] },
 
     { h: R`Electrophiles and nucleophiles`, t: [5], blocks: [
@@ -220,7 +233,18 @@ JEE.book('chemistry', 'goc', {
       { table: { head: [R`Acid`, R`pKa`], rows: [[R`CH₃COOH`, R`4.76`], [R`ClCH₂COOH`, R`2.86`], [R`Cl₂CHCOOH`, R`1.29`], [R`Cl₃CCOOH`, R`0.65`], [R`FCH₂COOH`, R`2.59`], [R`HCOOH`, R`3.75`]] } },
       { ex: { q: R`Arrange in order of increasing acid strength: CH₃COOH, ClCH₂COOH, Cl₂CHCOOH, FCH₂COOH.`,
         steps: [R`Electron-withdrawing halogens (−I) stabilise the carboxylate ion; more halogens and more electronegative halogens increase acidity.`], ans: R`CH₃COOH < ClCH₂COOH < FCH₂COOH < Cl₂CHCOOH` } },
-      { check: { q: R`Why is formic acid stronger than acetic acid?`, ans: R`The +I effect of CH₃ destabilises the acetate ion; formate has no such donating group.` } }
+      { check: { q: R`Why is formic acid stronger than acetic acid?`, ans: R`The +I effect of CH₃ destabilises the acetate ion; formate has no such donating group.` } },
+      { derive: R`Why the −I order is −NO₂ > −CN > −COOH > −F > −Cl > −Br > −I`, steps: [
+        R`The −I effect is the pull of electrons through σ bonds towards an electronegative atom or group.`,
+        R`Among halogens it follows electronegativity: F (4.0) > Cl (3.0) > Br (2.8) > I (2.5).`,
+        R`−NO₂, −CN and −COOH are stronger still because the atom attached to carbon carries a positive or strongly δ+ charge: in –N⁺(=O)O⁻ nitrogen bears a formal positive charge, and in –C≡N and –COOH the carbon is bonded to very electronegative atoms by multiple bonds.`,
+        R`The effect is confirmed by acid strengths: the pKa of substituted ethanoic acids falls in the same order (O₂NCH₂COOH 1.7, NCCH₂COOH 2.5, FCH₂COOH 2.6, ClCH₂COOH 2.9, BrCH₂COOH 2.9, ICH₂COOH 3.2, CH₃COOH 4.8).`
+      ], open: true },
+      { derive: R`Why the +I order is −C(CH₃)₃ > −CH(CH₃)₂ > −CH₂CH₃ > −CH₃`, steps: [
+        R`Carbon in an sp³ C–H bond is slightly more electronegative than H, so each C–H bond pushes a little electron density onto carbon. Replacing H by an alkyl group therefore pushes electron density towards the rest of the molecule (+I).`,
+        R`The more alkyl groups on the attached carbon, the more electron density it releases. So tert-butyl (three CH₃) > isopropyl (two) > ethyl (one) > methyl (none).`,
+        R`This order is seen in the acidity of carboxylic acids, which falls as the +I effect grows: HCOOH (3.75) > CH₃COOH (4.76) > CH₃CH₂COOH (4.87) > (CH₃)₃CCOOH (5.03).`
+      ] }
     ] },
 
     { h: R`Electromeric effect`, t: [6], blocks: [
@@ -236,7 +260,8 @@ JEE.book('chemistry', 'goc', {
       R`The <b>resonance (mesomeric) effect (R or M)</b> is the polarity produced by delocalisation of π electrons or lone pairs through a conjugated system:`,
       { points: [R`<b>+R groups</b> donate electrons into the ring or double bond (they have a lone pair on the atom attached): –OH, –OR, –NH₂, –NHR, –NHCOCH₃, halogens. They increase electron density at ortho and para positions.`, R`<b>−R groups</b> withdraw electrons by resonance: –NO₂, –CN, –CHO, –COR, –COOH, –SO₃H. They decrease electron density, especially at ortho and para positions.`] },
       { mistake: R`Thinking resonance structures are real and that the molecule flips between them. Only the hybrid exists; the contributing structures are just pictures for bookkeeping.` },
-      { check: { q: R`Is –NO₂ a +R or −R group?`, ans: R`−R (it withdraws electrons from the π system).` } }
+      { check: { q: R`Is –NO₂ a +R or −R group?`, ans: R`−R (it withdraws electrons from the π system).` } },
+      R`<b>When resonance and induction disagree.</b> A group can withdraw electrons by induction but donate them by resonance. –OH, –OR and –NH₂ are −I (electronegative O and N) but strongly +R (lone pairs delocalised into a π system); resonance wins, so they activate a benzene ring. Halogens are −I and +R too, but for them induction wins (poor overlap of the larger p orbitals of Cl, Br and I with carbon's 2p), so they deactivate the ring while still directing ortho and para.`
     ] },
 
     { h: R`Hyperconjugation`, t: [6], blocks: [
@@ -268,7 +293,10 @@ JEE.book('chemistry', 'goc', {
         [R`Benzoic acid`, R`4.20`, R`carboxylate: charge on two equivalent O atoms`],
         [R`Acetic acid`, R`4.76`, R`+I of CH₃`]] } },
       { points: [R`Order: carboxylic acids > phenols > water > alcohols. Carboxylic acids react with NaHCO₃ (releasing CO₂); phenol does not (except strongly substituted ones like picric acid).`, R`Electron-donating groups (–CH₃, –OCH₃ at para) decrease the acidity of phenols and benzoic acids; electron-withdrawing groups (–NO₂, –CN, halogens) increase it.`, R`Alcohols: 1° > 2° > 3° in acidity (in solution), as more alkyl groups destabilise the alkoxide.`, R`<b>Ortho effect:</b> almost all ortho-substituted benzoic acids are stronger than benzoic acid (steric inhibition of resonance twists –COOH out of the ring plane).`] },
-      { check: { q: R`Arrange in increasing acidity: phenol, ethanol, acetic acid, p-nitrophenol.`, ans: R`Ethanol < phenol < p-nitrophenol < acetic acid.` } }
+      { check: { q: R`Arrange in increasing acidity: phenol, ethanol, acetic acid, p-nitrophenol.`, ans: R`Ethanol < phenol < p-nitrophenol < acetic acid.` } },
+      { ex: { q: R`Arrange in order of increasing acidity: phenol, ethanol, ethanoic acid, 4-nitrophenol, water.`,
+        steps: [R`Acid strength follows the stability of the conjugate base.`, R`Ethoxide is destabilised by +I of C₂H₅ (less acidic than water); phenoxide is resonance-stabilised; 4-nitrophenoxide is further stabilised by −R of NO₂; ethanoate has its charge shared equally over two oxygen atoms.`],
+        ans: R`ethanol < water < phenol < 4-nitrophenol < ethanoic acid` } }
     ] },
 
     { h: R`Basicity of amines`, t: [6], blocks: [
@@ -280,7 +308,10 @@ JEE.book('chemistry', 'goc', {
         R`Amides (RCONH₂) are almost neutral: the lone pair is delocalised onto the carbonyl oxygen.`
       ] },
       { table: { head: [R`Base`, R`pKb`], rows: [[R`NH₃`, R`4.75`], [R`CH₃NH₂`, R`3.38`], [R`(CH₃)₂NH`, R`3.27`], [R`(CH₃)₃N`, R`4.22`], [R`(C₂H₅)₂NH`, R`3.00`], [R`C₆H₅NH₂ (aniline)`, R`9.38`]] } },
-      { check: { q: R`Why is aniline a weaker base than methylamine?`, ans: R`Aniline's lone pair is delocalised into the benzene ring, so it is less available; methyl's +I effect increases availability in methylamine.` } }
+      { check: { q: R`Why is aniline a weaker base than methylamine?`, ans: R`Aniline's lone pair is delocalised into the benzene ring, so it is less available; methyl's +I effect increases availability in methylamine.` } },
+      { ex: { q: R`Arrange in order of increasing basicity in water: NH₃, CH₃NH₂, (CH₃)₂NH, C₆H₅NH₂.`,
+        steps: [R`In aniline the lone pair is delocalised into the ring, so it is the weakest base.`, R`Alkyl groups (+I) increase basicity, and in water (CH₃)₂NH is the strongest because its cation is still well solvated by hydrogen bonding.`],
+        ans: R`C₆H₅NH₂ < NH₃ < CH₃NH₂ < (CH₃)₂NH` } }
     ] },
 
     { h: R`Common types of organic reactions`, t: [7], blocks: [

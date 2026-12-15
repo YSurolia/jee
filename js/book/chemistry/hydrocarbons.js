@@ -82,7 +82,10 @@ JEE.book('chemistry', 'hydrocarbons', {
     { h: R`Physical properties of alkanes; effect of branching`, t: [0], blocks: [
       R`Alkanes are non-polar; their molecules are held only by weak van der Waals (dispersion) forces. C₁–C₄ are gases, C₅–C₁₇ liquids and higher ones waxy solids. They are insoluble in water but soluble in non-polar solvents ("like dissolves like").`,
       { points: [R`<b>Boiling point</b> increases with molar mass (larger surface area, stronger dispersion forces), by about 20–30 K per CH₂.`, R`<b>Branching lowers the boiling point</b>: the molecule becomes more spherical, so the surface area and contact between molecules decrease. Pentane (309 K) > 2-methylbutane (301 K) > 2,2-dimethylpropane (282.5 K).`, R`<b>Melting point</b> depends also on packing: highly symmetrical molecules pack well, so neopentane melts at a higher temperature than its isomers. Even-carbon alkanes pack better than odd-carbon ones (alternation).`, R`Density increases with molar mass but stays below 1 g/cm³.`] },
-      { check: { q: R`Why does neopentane have a lower boiling point than n-pentane?`, ans: R`It is nearly spherical, so it has a smaller surface area and weaker van der Waals forces.` } }
+      { check: { q: R`Why does neopentane have a lower boiling point than n-pentane?`, ans: R`It is nearly spherical, so it has a smaller surface area and weaker van der Waals forces.` } },
+      { ex: { q: R`Arrange in order of increasing boiling point: n-pentane, isopentane (2-methylbutane), neopentane (2,2-dimethylpropane).`,
+        steps: [R`All three are C₅H₁₂ with the same molar mass, so the difference comes from surface area.`, R`More branching makes the molecule more compact and spherical, so it has less surface contact with its neighbours and weaker van der Waals forces.`],
+        ans: R`neopentane (282.5 K) < isopentane (301 K) < n-pentane (309 K)` } }
     ] },
 
     { h: R`Preparation of alkanes`, t: [0], blocks: [
@@ -95,7 +98,21 @@ JEE.book('chemistry', 'hydrocarbons', {
         steps: [R`CH₃COONa (82 g/mol) → CH₄; 8.2/82 = 0.1 mol.`, R`0.1 × 22.4 = 2.24 L.`], ans: R`2.24 L` } },
       { ex: { q: R`What volume of ethane (STP) can be made by the Wurtz reaction from 9.5 g of bromomethane?`,
         steps: [R`2CH₃Br + 2Na → C₂H₆ + 2NaBr; 9.5/95 = 0.1 mol CH₃Br → 0.05 mol C₂H₆.`, R`0.05 × 22.4 = 1.12 L.`], ans: R`1.12 L` } },
-      { check: { q: R`Which method of preparing alkanes reduces the number of carbon atoms by one?`, ans: R`Decarboxylation of sodium carboxylates with soda lime.` } }
+      { check: { q: R`Which method of preparing alkanes reduces the number of carbon atoms by one?`, ans: R`Decarboxylation of sodium carboxylates with soda lime.` } },
+      { derive: R`Kolbe's electrolysis: electrode reactions`, steps: [
+        R`In solution: \(2\text{RCOONa} \rightarrow 2\text{RCOO}^- + 2\text{Na}^+\).`,
+        R`At the anode, each carboxylate ion loses an electron to give a radical, which loses CO₂: \(\text{RCOO}^- \rightarrow \text{RCOO}^\bullet + e^-\), then \(\text{RCOO}^\bullet \rightarrow \text{R}^\bullet + \text{CO}_2\).`,
+        R`Two alkyl radicals couple: \(2\text{R}^\bullet \rightarrow \text{R–R}\). At the cathode, water is reduced: \(2\text{H}_2\text{O} + 2e^- \rightarrow \text{H}_2 + 2\text{OH}^-\).`,
+        R`Because two R groups join, the alkane has twice as many carbon atoms as R. Methane cannot be made this way: sodium ethanoate gives ethane.`
+      ], open: true },
+      { derive: R`Wurtz reaction`, steps: [
+        R`Sodium transfers an electron to the alkyl halide, giving an alkyl radical, which takes a second electron to form a carbanion-like organosodium species: \(\text{R–X} + 2\text{Na} \rightarrow \text{R}^-\text{Na}^+ + \text{NaX}\).`,
+        R`This strong nucleophile displaces halide from a second molecule of R–X: \(\text{R}^- + \text{R–X} \rightarrow \text{R–R} + \text{X}^-\).`,
+        R`Overall: \(2\text{RX} + 2\text{Na} \rightarrow \text{R–R} + 2\text{NaX}\), in dry ether (the organosodium intermediate would be destroyed by water).`
+      ] },
+      { ex: { q: R`Which alkane is formed by Kolbe electrolysis of sodium propanoate, and what gases are evolved at each electrode?`,
+        steps: [R`R = C₂H₅; two R couple to give C₄H₁₀.`, R`Anode: CO₂ is released along with butane. Cathode: H₂.`],
+        ans: R`butane; CO₂ (with butane) at the anode, H₂ at the cathode` } }
     ] },
 
     { h: R`Conformations of ethane`, t: [0], blocks: [
@@ -124,7 +141,10 @@ JEE.book('chemistry', 'hydrocarbons', {
       { fig: figRadical, cap: R`Halogenation is a free-radical chain reaction: initiation, propagation and termination.` },
       { ex: { q: R`10 mL of a gaseous hydrocarbon needs 55 mL of O₂ for complete combustion and gives 40 mL of CO₂ (same conditions). Find its formula.`,
         steps: [R`CₓHᵧ + (x + y/4)O₂ → xCO₂: 10x = 40 → x = 4.`, R`10(x + y/4) = 55 → 4 + y/4 = 5.5 → y = 6.`], ans: R`C₄H₆` } },
-      { check: { q: R`Why does the chlorination of methane give some ethane?`, ans: R`Two •CH₃ radicals combine in a termination step, which supports the free-radical mechanism.` } }
+      { check: { q: R`Why does the chlorination of methane give some ethane?`, ans: R`Two •CH₃ radicals combine in a termination step, which supports the free-radical mechanism.` } },
+      { ex: { q: R`How many monochloro products (structural isomers) are possible from (a) propane, (b) 2-methylpropane, (c) n-pentane?`,
+        steps: [R`Count the different kinds of hydrogen.`, R`(a) CH₃–CH₂–CH₃: two kinds (end and middle). (b) (CH₃)₃CH: two kinds (nine CH₃ and one C–H).`, R`(c) CH₃CH₂CH₂CH₂CH₃: three kinds (C1, C2, C3).`],
+        ans: R`(a) 2; (b) 2; (c) 3` } }
     ] },
 
     { h: R`Allylic and benzylic halogenation`, t: [0], blocks: [
@@ -198,12 +218,22 @@ JEE.book('chemistry', 'hydrocarbons', {
       { mol: [['CC(C)=CCC', '2-methylpent-2-ene'], ['CC(C)=O', 'propanone'], ['CCC=O', 'propanal']], w: 150, h: 110, cap: R`Ozonolysis (O₃, then Zn/H₂O) breaks the C=C: (CH₃)₂C= gives propanone and =CHC₂H₅ gives propanal.` },
       { ex: { q: R`An alkene C₅H₁₀ on ozonolysis gives ethanal and propanone. Identify it.`,
         steps: [R`Join the carbonyl carbons with a C=C: CH₃CH= and =C(CH₃)₂.`], ans: R`2-Methylbut-2-ene, CH₃CH=C(CH₃)₂` } },
-      { check: { q: R`What does ethene give with cold alkaline KMnO₄?`, ans: R`Ethane-1,2-diol (ethylene glycol).` } }
+      { check: { q: R`What does ethene give with cold alkaline KMnO₄?`, ans: R`Ethane-1,2-diol (ethylene glycol).` } },
+      { derive: R`Ozonolysis: from alkene to two carbonyls`, steps: [
+        R`Ozone adds across the C=C bond to form an unstable molozonide, which rearranges to an ozonide, a five-membered ring containing both carbons and three oxygens.`,
+        R`Reductive work-up with Zn and water cleaves the ozonide and removes the extra oxygen (as ZnO), so the C=C bond is replaced by two C=O bonds: \(\text{R}_2\text{C=CR}'_2 \rightarrow \text{R}_2\text{C=O} + \text{O=CR}'_2\).`,
+        R`Zinc is needed to destroy the H₂O₂ that would otherwise oxidise any aldehydes formed to acids.`,
+        R`<b>Working backwards:</b> join the two carbonyl carbons of the products with a double bond (removing both oxygens) to rebuild the alkene. This is how the position of a double bond is located.`
+      ], open: true },
+      { ex: { q: R`An alkene C₅H₁₀ gives propanone and ethanal on ozonolysis. Identify it.`,
+        steps: [R`Propanone: (CH₃)₂C=O; ethanal: CH₃CH=O.`, R`Join the carbonyl carbons: (CH₃)₂C=CHCH₃.`],
+        ans: R`2-methylbut-2-ene` } }
     ] },
 
     { h: R`Polymerisation of alkenes`, t: [1], blocks: [
       R`At high temperature and pressure with a catalyst, many alkene molecules join to form a <b>polymer</b>: n CH₂=CH₂ → –(CH₂–CH₂)ₙ– (polythene). Similarly propene gives polypropene, and chloroethene gives PVC. These are <b>addition polymers</b>, made by a free-radical or Ziegler–Natta mechanism. (See the Polymers chapter.)`,
-      { check: { q: R`Name the polymer formed from CH₂=CHCl.`, ans: R`Poly(vinyl chloride), PVC.` } }
+      { check: { q: R`Name the polymer formed from CH₂=CHCl.`, ans: R`Poly(vinyl chloride), PVC.` } },
+      R`Addition polymerisation of alkenes proceeds by a free-radical chain. An initiator such as a peroxide gives a radical that adds to an alkene, forming a new radical at the other carbon, which adds to another alkene, and so on: n CH₂=CH₂ → –(CH₂–CH₂)ₙ–. Low-density polythene is made this way at high pressure; high-density polythene is made at low pressure with a Ziegler–Natta catalyst, which gives straighter, more closely packed chains.`
     ] },
 
     { h: R`Alkynes: structure and preparation`, t: [2], blocks: [
@@ -221,7 +251,16 @@ JEE.book('chemistry', 'hydrocarbons', {
       { points: [R`With sodium or NaNH₂: HC≡CH + Na → HC≡C⁻Na⁺ + ½H₂ (sodium acetylide).`, R`With ammoniacal AgNO₃ (Tollens' reagent): white precipitate of silver acetylide; with ammoniacal Cu₂Cl₂: red copper(I) acetylide. These tests distinguish terminal alkynes (but-1-yne) from internal alkynes (but-2-yne) and alkenes.`, R`Acetylides are strong nucleophiles; with alkyl halides they form longer alkynes: HC≡C⁻Na⁺ + CH₃Br → HC≡C–CH₃ + NaBr.`] },
       { ex: { q: R`What mass of silver acetylide (Ag₂C₂, M = 239.8) forms from 2.6 g of ethyne with excess ammoniacal AgNO₃?`,
         steps: [R`2.6/26 = 0.1 mol C₂H₂ → 0.1 mol Ag₂C₂.`, R`0.1 × 239.8 = 24.0 g.`], ans: R`≈ 24 g` } },
-      { check: { q: R`How can but-1-yne be distinguished from but-2-yne?`, ans: R`But-1-yne (terminal) gives a white precipitate with ammoniacal AgNO₃; but-2-yne does not.` } }
+      { check: { q: R`How can but-1-yne be distinguished from but-2-yne?`, ans: R`But-1-yne (terminal) gives a white precipitate with ammoniacal AgNO₃; but-2-yne does not.` } },
+      { derive: R`Why terminal alkynes are acidic`, steps: [
+        R`The C–H bond in ethyne uses an sp hybrid orbital on carbon, with 50% s character, compared with 33% in sp² (ethene) and 25% in sp³ (ethane).`,
+        R`s electrons are held closer to the nucleus, so a carbon with more s character is more electronegative. The sp carbon holds the electron pair of the C–H bond more tightly.`,
+        R`So the conjugate base \(\text{RC}\equiv\text{C}^-\) is the most stable carbanion: its lone pair is in an sp orbital close to the nucleus. pKa values: ethyne ≈ 25, ethene ≈ 44, ethane ≈ 50.`,
+        R`NaNH₂ (conjugate base of NH₃, pKa ≈ 38) is a strong enough base to remove the alkyne H: \(\text{RC}\equiv\text{CH} + \text{NaNH}_2 \rightarrow \text{RC}\equiv\text{C}^-\text{Na}^+ + \text{NH}_3\). Internal alkynes, with no ≡C–H, do not react.`
+      ], open: true },
+      { ex: { q: R`Arrange in order of increasing acidity: HC≡CH, CH₂=CH₂, CH₃–CH₃, H₂O.`,
+        steps: [R`Water (pKa 15.7) is far more acidic than any hydrocarbon. Among hydrocarbons acidity follows the s character: sp > sp² > sp³.`],
+        ans: R`CH₃–CH₃ < CH₂=CH₂ < HC≡CH < H₂O` } }
     ] },
 
     { h: R`Addition reactions of alkynes`, t: [2], blocks: [
@@ -262,14 +301,21 @@ JEE.book('chemistry', 'hydrocarbons', {
       { fig: figKekule, cap: R`The two Kekulé structures (double bonds in different places) and the resonance hybrid, drawn as a hexagon with a circle.` },
       R`<b>Resonance energy:</b> hydrogenation of cyclohexene releases 119.5 kJ/mol. For a hypothetical "cyclohexatriene" we expect 3 × 119.5 = 358.5 kJ/mol, but benzene releases only 208.4 kJ/mol. Benzene is thus about <b>150 kJ/mol</b> more stable; this is why it prefers substitution to addition.`,
       R`<b>Aromaticity (Hückel's rule):</b> a compound is aromatic if it is cyclic, planar, fully conjugated (every ring atom has a p orbital) and has <b>(4n + 2) π electrons</b> (n = 0, 1, 2…). Benzene (6), naphthalene (10), the cyclopentadienyl anion (6), the tropylium cation (6) and pyridine (6) are aromatic. Cyclobutadiene (4π) and cyclooctatetraene (8π, non-planar) are not.`,
-      { check: { q: R`Is the cyclopentadienyl anion aromatic?`, ans: R`Yes: cyclic, planar, conjugated, with 6 π electrons (4n + 2, n = 1).` } }
+      { check: { q: R`Is the cyclopentadienyl anion aromatic?`, ans: R`Yes: cyclic, planar, conjugated, with 6 π electrons (4n + 2, n = 1).` } },
+      { derive: R`Hückel's rule for aromaticity`, steps: [
+        R`A compound is aromatic if it is cyclic, planar, fully conjugated (every ring atom has a p orbital), and has \((4n + 2)\) π electrons, where n = 0, 1, 2, …`,
+        R`Benzene has 6 π electrons (n = 1): aromatic. The cyclopentadienyl anion (6 π, n = 1) and tropylium cation (6 π) are also aromatic, which is why cyclopentadiene is unusually acidic.`,
+        R`Cyclobutadiene (4 π) and planar cyclooctatetraene (8 π) have 4n electrons and would be antiaromatic; cyclooctatetraene avoids this by puckering into a tub shape.`
+      ] },
+      R`The extra stability of benzene can be measured. Hydrogenating cyclohexene releases 120 kJ mol⁻¹. A hypothetical "cyclohexatriene" with three isolated double bonds would release about 3 × 120 = 360 kJ mol⁻¹, but benzene releases only 208 kJ mol⁻¹. The difference, about 150 kJ mol⁻¹, is the <b>resonance (delocalisation) energy</b>. Losing it is so costly that benzene undergoes substitution, which keeps the ring intact, rather than addition.`
     ] },
 
     { h: R`Mechanism of electrophilic substitution`, t: [3], blocks: [
       R`Benzene's π cloud attracts electrophiles, but addition would destroy the stable aromatic system. So arenes undergo <b>electrophilic aromatic substitution (SE)</b>, in three steps:`,
       { fig: figEAS, cap: R`The general mechanism of electrophilic substitution in benzene.` },
       { mol: [['C1=CC=CC=C1', 'benzene'], ['O=[N+]([O-])C1C=CC=C[CH+]1', 'arenium ion (σ-complex)'], ['O=[N+]([O-])C1=CC=CC=C1', 'nitrobenzene']], w: 150, h: 120, cap: R`Nitration: NO₂⁺ adds to form the arenium ion; loss of H⁺ restores the aromatic ring.` },
-      { check: { q: R`Which step of electrophilic substitution is rate-determining?`, ans: R`Formation of the arenium ion (σ-complex), which breaks the aromaticity.` } }
+      { check: { q: R`Which step of electrophilic substitution is rate-determining?`, ans: R`Formation of the arenium ion (σ-complex), which breaks the aromaticity.` } },
+      R`The mechanism has two steps. First, the electrophile attacks the π electron cloud, forming a carbocation called the <b>arenium ion</b> (σ-complex), in which one ring carbon has become sp³ and the aromaticity is lost; this slow step decides the rate. Then a base removes H⁺ from that sp³ carbon, restoring the aromatic sextet. The intermediate is stabilised by resonance, with the positive charge spread over the ortho and para positions relative to the point of attack.`
     ] },
 
     { h: R`Halogenation, nitration and sulphonation`, t: [3], blocks: [
@@ -288,7 +334,11 @@ JEE.book('chemistry', 'hydrocarbons', {
       R`<b>Friedel–Crafts acylation:</b> with an acid chloride or anhydride and AlCl₃: C₆H₆ + CH₃COCl → C₆H₅COCH₃ (acetophenone) + HCl. The electrophile is the acylium ion, CH₃C≡O⁺.`,
       { mol: [['CC(=O)C1=CC=CC=C1', 'acetophenone (acylation)'], ['CC(C)C1=CC=CC=C1', 'isopropylbenzene from 1-chloropropane (rearranged)']], w: 170, h: 120, cap: R`Acylation gives a ketone; alkylation with a primary halide can give a rearranged product.` },
       { points: [R`Alkylation has drawbacks: the product (alkylbenzene) is more reactive than benzene, so <b>polyalkylation</b> occurs; and the carbocation can <b>rearrange</b> (n-propyl chloride gives isopropylbenzene).`, R`Acylation avoids both: the acyl group deactivates the ring, and acylium ions do not rearrange. The ketone can then be reduced (Clemmensen) to the straight-chain alkylbenzene.`, R`Friedel–Crafts reactions fail with strongly deactivated rings (nitrobenzene) and with rings bearing –NH₂ (which reacts with AlCl₃).`] },
-      { check: { q: R`Why is nitrobenzene used as a solvent for Friedel–Crafts reactions?`, ans: R`Its strongly deactivated ring does not itself undergo Friedel–Crafts substitution.` } }
+      { check: { q: R`Why is nitrobenzene used as a solvent for Friedel–Crafts reactions?`, ans: R`Its strongly deactivated ring does not itself undergo Friedel–Crafts substitution.` } },
+      R`<b>Limitations of Friedel–Crafts alkylation.</b> The alkyl group activates the ring, so the product reacts faster than benzene and polyalkylation occurs. The carbocation may rearrange: propyl chloride gives mainly isopropylbenzene. And strongly deactivated rings (nitrobenzene) do not react at all. Acylation avoids the first two problems: the acyl group deactivates the ring, and the acylium ion does not rearrange. The ketone can then be reduced (Clemmensen) to give the straight-chain alkylbenzene.`,
+      { ex: { q: R`Suggest how to make n-propylbenzene from benzene.`,
+        steps: [R`Direct alkylation with 1-chloropropane gives mainly isopropylbenzene by rearrangement.`, R`Instead: acylate with propanoyl chloride/AlCl₃ to give C₆H₅COCH₂CH₃, then reduce with Zn(Hg)/HCl.`],
+        ans: R`Friedel–Crafts acylation, then Clemmensen reduction` } }
     ] },
 
     { h: R`Directive influence: ortho/para- and meta-directing groups`, t: [4], blocks: [
@@ -311,7 +361,10 @@ JEE.book('chemistry', 'hydrocarbons', {
         [R`Moderately/strongly deactivating`, R`–CHO, –COR, –COOH, –CN, –SO₃H, –NO₂, –NR₃⁺`, R`meta`]] } },
       R`<b>Halogens are an exception:</b> their strong −I effect withdraws electrons and deactivates the ring, but their +R effect (lone pairs) still directs to ortho and para positions. Activating groups make reactions so fast that phenol and aniline react with bromine water at room temperature to give 2,4,6-tribromo products.`,
       { tip: R`When two groups are present, the more strongly activating group wins the directing contest, and substitution between two meta-related groups is sterically hindered.` },
-      { check: { q: R`Why is chlorobenzene ortho/para directing even though it is deactivated?`, ans: R`The −I effect of Cl deactivates the ring, but its +R effect (lone pair donation) stabilises the ortho and para arenium ions.` } }
+      { check: { q: R`Why is chlorobenzene ortho/para directing even though it is deactivated?`, ans: R`The −I effect of Cl deactivates the ring, but its +R effect (lone pair donation) stabilises the ortho and para arenium ions.` } },
+      { ex: { q: R`Arrange in order of decreasing reactivity towards nitration: benzene, toluene, nitrobenzene, phenol, chlorobenzene.`,
+        steps: [R`–OH is strongly activating (+R), –CH₃ mildly activating (+I, hyperconjugation).`, R`–Cl is weakly deactivating (−I > +R); –NO₂ is strongly deactivating (−I, −R).`],
+        ans: R`phenol > toluene > benzene > chlorobenzene > nitrobenzene` } }
     ] }
   ],
   summary: [

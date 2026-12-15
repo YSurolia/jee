@@ -67,7 +67,20 @@ JEE.book('chemistry', 'practical-chemistry', {
       R`Why fuse with sodium? In organic molecules N, S and halogens are held by covalent bonds and do not give ionic tests. Molten sodium breaks those bonds and converts them into ionic sodium salts that dissolve in water. The colours then come from familiar ionic reactions: cyanide forms the deep-blue iron(III) hexacyanoferrate(II), sulphide gives black PbS, and halides give silver halides of different colours and solubilities in ammonia.`,
       { ex: { q: R`The sodium extract of an organic compound gives a blood-red colour with FeCl₃ but no Prussian blue. What does it contain?`,
         steps: [R`When both N and S are present in a 1 : 1 ratio, fusion can give NaSCN instead of NaCN and Na₂S. SCN⁻ gives [Fe(SCN)]²⁺, blood-red.`, R`If excess sodium is used, the thiocyanate is split into NaCN and Na₂S, and the usual separate tests appear.`], ans: R`Both nitrogen and sulphur (as thiocyanate)` } },
-      { check: { q: R`Why is the sodium extract boiled with HNO₃ before testing for halogens?`, ans: R`To decompose NaCN and Na₂S, which would otherwise give precipitates with AgNO₃.` } }
+      { check: { q: R`Why is the sodium extract boiled with HNO₃ before testing for halogens?`, ans: R`To decompose NaCN and Na₂S, which would otherwise give precipitates with AgNO₃.` } },
+      { fig: D.svg(440, 200, (function () {
+        var o = [D.rect(150, 6, 140, 40, { color: 'k', fill: 'soft', w: 1.4, r: 6 }), D.text(220, 20, 'organic compound', { size: 10.5, math: false, bold: true }), D.text(220, 36, '+ Na, fuse; plunge in water', { size: 9.5, math: false }),
+          D.arrow(220, 46, 220, 62, { color: 'k', w: 1.3, head: 5 }), D.rect(120, 62, 200, 30, { color: 'b', fill: 'soft', w: 1.4, r: 6 }), D.text(220, 77, "sodium fusion (Lassaigne's) extract", { size: 10, math: false, bold: true, color: 'b' })],
+          tests = [[70, 'N → NaCN', '+ FeSO₄, heat,', 'then FeCl₃ + H⁺', 'Prussian blue', 'b'], [220, 'S → Na₂S', '+ sodium', 'nitroprusside', 'violet colour', 'p'], [370, 'X → NaX', 'boil with HNO₃,', 'then AgNO₃', 'AgCl / AgBr / AgI ppt', 'g']];
+        tests.forEach(function (t) { o.push(D.arrow(220, 92, t[0], 114, { color: t[5], w: 1.3, head: 5 }), D.rect(t[0] - 66, 114, 132, 80, { color: t[5], fill: 'soft', w: 1.3, r: 6 }), D.text(t[0], 128, t[1], { size: 10.5, math: false, bold: true, color: t[5] }), D.text(t[0], 146, t[2], { size: 9.5, math: false }), D.text(t[0], 160, t[3], { size: 9.5, math: false }), D.text(t[0], 180, t[4], { size: 10, math: false, bold: true, color: t[5] })); });
+        return o;
+      })(), "Lassaigne's test for nitrogen, sulphur and halogens"),
+        cap: R`Fusing with sodium converts covalently bound N, S and halogens into ionic NaCN, Na₂S and NaX, which can then be detected by ordinary ionic tests. The extract is boiled with nitric acid before the halide test to destroy any CN⁻ and S²⁻, which would otherwise also precipitate with Ag⁺.` },
+      { derive: R`Chemistry of the Prussian blue test`, steps: [
+        R`Cyanide from the extract combines with Fe²⁺: \(6\text{CN}^- + \text{Fe}^{2+} \rightarrow [\text{Fe(CN)}_6]^{4-}\).`,
+        R`On heating with acid, some Fe²⁺ is oxidised to Fe³⁺, and Fe³⁺ (from added FeCl₃) combines with the hexacyanoferrate(II): \(3[\text{Fe(CN)}_6]^{4-} + 4\text{Fe}^{3+} \rightarrow \text{Fe}_4[\text{Fe(CN)}_6]_3\), Prussian blue.`,
+        R`If both N and S are present, NaSCN forms instead, which gives a blood-red colour with Fe³⁺ and no Prussian blue. Using excess sodium converts it to NaCN and Na₂S.`
+      ] }
     ] },
 
     { h: R`Tests for the hydroxyl group: alcoholic and phenolic`, t: [1], blocks: [
@@ -97,7 +110,24 @@ JEE.book('chemistry', 'practical-chemistry', {
       { ex: { q: R`A compound C₃H₆O gives a yellow-orange precipitate with 2,4-DNP and a yellow precipitate with I₂/NaOH, but no silver mirror with Tollens' reagent. Identify it.`,
         steps: [R`2,4-DNP: a carbonyl compound. No Tollens' reaction: not an aldehyde, so a ketone. Iodoform test: a CH₃CO– group.`], ans: R`Propanone (acetone), CH₃COCH₃` } },
       R`The chemistry behind these tests: aldehydes have an H on the carbonyl carbon and are easily oxidised to acids, so they reduce Tollens' reagent (Ag⁺ → Ag) and Fehling's solution (Cu²⁺ → Cu₂O). Ketones have no such H and resist mild oxidation. Both have the C=O group, so both form coloured 2,4-dinitrophenylhydrazones.`,
-      { check: { q: R`Which test is given by both aldehydes and ketones?`, ans: R`The 2,4-DNP (Brady's) test: a yellow-orange precipitate.` } }
+      { check: { q: R`Which test is given by both aldehydes and ketones?`, ans: R`The 2,4-DNP (Brady's) test: a yellow-orange precipitate.` } },
+      { fig: D.svg(440, 175, (function () {
+        var o = [];
+        function tube(x, liquid, col, lab1, lab2) { o.push(D.path('M' + (x - 18) + ' 20 L' + (x - 18) + ' 120 Q' + (x - 18) + ' 140 ' + x + ' 140 Q' + (x + 18) + ' 140 ' + (x + 18) + ' 120 L' + (x + 18) + ' 20', { color: 'k', w: 1.6 }), D.path('M' + (x - 16) + ' 70 L' + (x - 16) + ' 120 Q' + (x - 16) + ' 138 ' + x + ' 138 Q' + (x + 16) + ' 138 ' + (x + 16) + ' 120 L' + (x + 16) + ' 70 Z', { color: col, fill: 'soft', w: 0.8 }), D.text(x, 156, lab1, { size: 10, math: false, bold: true }), D.text(x, 170, lab2, { size: 9.5, math: false, color: 'm' })); }
+        tube(70, 'b', 'b', 'Fehling (start)', 'deep blue Cu²⁺');
+        tube(180, 'r', 'r', 'Fehling + RCHO', 'red Cu₂O ppt');
+        o.push(D.rect(164, 122, 32, 14, { color: 'r', fill: 'soft', w: 1 }));
+        tube(300, 'k', 'k', 'Tollens + RCHO', 'silver mirror');
+        o.push(D.line(283, 40, 283, 122, { color: 'k', w: 4 }), D.line(317, 40, 317, 122, { color: 'k', w: 4 }));
+        o.push(D.text(410, 60, 'ketones:', { size: 10, math: false, anchor: 'middle', color: 'o', bold: true }), D.text(410, 76, 'no change', { size: 10, math: false, color: 'o' }), D.text(410, 92, '(except', { size: 9.5, math: false, color: 'm' }), D.text(410, 106, 'α-hydroxy', { size: 9.5, math: false, color: 'm' }), D.text(410, 120, 'ketones)', { size: 9.5, math: false, color: 'm' }));
+        return o;
+      })(), 'Fehling and Tollens tests for aldehydes'),
+        cap: R`Aldehydes reduce Fehling's solution (Cu²⁺ complex, deep blue) to a red precipitate of Cu₂O, and reduce Tollens' reagent ([Ag(NH₃)₂]⁺) to metallic silver, which coats a clean tube as a mirror. Ordinary ketones do neither. Aromatic aldehydes such as benzaldehyde give the Tollens test but not the Fehling test.` },
+      { derive: R`Half-equations of the Tollens and Fehling tests`, steps: [
+        R`Tollens: \(\text{RCHO} + 2[\text{Ag(NH}_3)_2]^+ + 3\text{OH}^- \rightarrow \text{RCOO}^- + 2\text{Ag}\downarrow + 4\text{NH}_3 + 2\text{H}_2\text{O}\). Each Ag⁺ gains 1 electron; the aldehyde (C from +1 to +3) loses 2.`,
+        R`Fehling: \(\text{RCHO} + 2\text{Cu}^{2+} + 5\text{OH}^- \rightarrow \text{RCOO}^- + \text{Cu}_2\text{O}\downarrow + 3\text{H}_2\text{O}\). Each Cu²⁺ gains 1 electron to become Cu⁺.`,
+        R`In both, the aldehyde is oxidised to a carboxylate ion, which is why aldehydes are called reducing agents and ketones, with no H on the carbonyl carbon, are not.`
+      ] }
     ] },
 
     { h: R`Test for the carboxyl group`, t: [1], blocks: [
@@ -122,7 +152,18 @@ JEE.book('chemistry', 'practical-chemistry', {
       R`<b>Mohr's salt</b>, FeSO₄·(NH₄)₂SO₄·6H₂O (ferrous ammonium sulphate), is a <b>double salt</b>. Equimolar amounts of ferrous sulphate and ammonium sulphate are dissolved in the minimum amount of hot water containing a little dilute H₂SO₄ (which prevents hydrolysis of Fe²⁺ and its oxidation). The solution is concentrated and cooled to crystallise pale green crystals. Mohr's salt is preferred to FeSO₄ in titrations because it is not oxidised by air easily and is not efflorescent.`,
       R`<b>Potash alum</b>, K₂SO₄·Al₂(SO₄)₃·24H₂O, is made similarly from equimolar potassium sulphate and aluminium sulphate in water with a little dilute H₂SO₄ (to prevent hydrolysis of Al³⁺), giving colourless octahedral crystals.`,
       R`A <b>double salt</b> such as Mohr's salt or alum exists only in the solid; in water it splits completely into its simple ions (Fe²⁺, NH₄⁺ and SO₄²⁻), so its solution gives the tests of all of them. A complex salt such as K₄[Fe(CN)₆] keeps its complex ion in solution and does not give the tests of Fe²⁺.`,
-      { check: { q: R`Why is a little dilute H₂SO₄ added when preparing Mohr's salt?`, ans: R`To prevent hydrolysis of Fe²⁺ (and its oxidation to Fe³⁺).` } }
+      { check: { q: R`Why is a little dilute H₂SO₄ added when preparing Mohr's salt?`, ans: R`To prevent hydrolysis of Fe²⁺ (and its oxidation to Fe³⁺).` } },
+      { fig: D.svg(440, 170, (function () {
+        var o = [D.path('M40 60 Q100 110 160 60', { color: 'k', w: 2 }), D.path('M52 70 Q100 100 148 70 Z', { color: 'b', fill: 'soft', w: 0.8 }), D.line(60, 112, 140, 112, { color: 'k', w: 2 }), D.line(70, 112, 60, 150, { color: 'k', w: 2 }), D.line(130, 112, 140, 150, { color: 'k', w: 2 }),
+          D.path('M95 140 Q100 120 105 140 Z', { color: 'o', fill: 'soft', w: 1.4 }), D.text(100, 30, 'evaporate gently', { size: 10, math: false, bold: true, color: 'b' }), D.text(100, 46, 'until a drop crystallises on a glass rod', { size: 9.5, math: false, color: 'm' }),
+          D.arrow(185, 85, 245, 85, { color: 'k', w: 1.6, head: 6 }), D.text(215, 74, 'cool slowly', { size: 10, math: false }),
+          D.path('M260 60 Q320 110 380 60', { color: 'k', w: 2 }), D.path('M272 70 Q320 100 368 70 Z', { color: 'b', fill: 'soft', w: 0.8 })];
+        [[300, 82], [318, 88], [336, 82], [326, 76], [308, 76]].forEach(function (p) { o.push(D.poly([[p[0], p[1] - 6], [p[0] + 5, p[1]], [p[0], p[1] + 6], [p[0] - 5, p[1]]], { closed: true, color: 'g', fill: 'soft', w: 1.2 })); });
+        o.push(D.text(320, 30, 'crystals separate', { size: 10, math: false, bold: true, color: 'g' }), D.text(320, 46, 'filter, wash with a little cold water, dry', { size: 9.5, math: false, color: 'm' }));
+        return o;
+      })(), 'Crystallisation of Mohr’s salt or potash alum'),
+        cap: R`The equimolar solution is evaporated only until it is saturated at the boiling point (the crystallisation point), then left to cool slowly. Slow cooling gives larger, purer crystals; evaporating to dryness would leave the impurities in the solid.` },
+      R`Both double salts need a few drops of dilute H₂SO₄ in the solution. For Mohr's salt it prevents hydrolysis of Fe²⁺ (which would give basic iron salts) and slows its oxidation by air to Fe³⁺. For potash alum it prevents hydrolysis of Al³⁺. Heating is kept gentle and short, because prolonged boiling of Mohr's salt solution oxidises the iron(II) and gives yellow crystals instead of pale green ones.`
     ] },
 
     { h: R`Preparation of organic compounds`, t: [2], blocks: [
@@ -149,7 +190,12 @@ JEE.book('chemistry', 'practical-chemistry', {
       { fig: figBurette, cap: R`A titration set-up: the standard solution runs from the burette into a measured volume of the solution under test until the indicator (or KMnO₄'s own colour) shows the end point.` },
       { ex: { q: R`What volume of 0.1 M HCl is needed to titrate 25 mL of 0.05 M Na₂CO₃ to the methyl orange end point?`,
         steps: [R`With methyl orange, carbonate is neutralised completely: Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂.`, R`n(HCl) = 2 × 0.025 × 0.05 = 2.5 × 10⁻³ mol; V = 2.5 × 10⁻³/0.1 L.`], ans: R`25 mL` } },
-      { check: { q: R`Which indicator is used for titrating oxalic acid with NaOH?`, ans: R`Phenolphthalein (the equivalence point is alkaline).` } }
+      { check: { q: R`Which indicator is used for titrating oxalic acid with NaOH?`, ans: R`Phenolphthalein (the equivalence point is alkaline).` } },
+      { derive: R`The equivalence condition N₁V₁ = N₂V₂`, steps: [
+        R`At the equivalence point, the number of equivalents of titrant equals the number of equivalents of the substance titrated.`,
+        R`Normality is the number of equivalents per litre: N = n-factor × M. So the equivalents in volume V are NV.`,
+        R`Equating: \(N_1V_1 = N_2V_2\). In terms of molarity, \(n_1M_1V_1 = n_2M_2V_2\), where n is the n-factor (H⁺ given or accepted per formula unit for acid–base, electrons per formula unit for redox).`
+      ], open: true }
     ] },
 
     { h: R`Redox titrations with KMnO₄: oxalic acid and Mohr's salt`, t: [3], blocks: [
@@ -160,7 +206,19 @@ JEE.book('chemistry', 'practical-chemistry', {
       { ex: { q: R`What volume of 0.02 M KMnO₄ is needed to titrate 20 mL of 0.1 M Mohr's salt?`,
         steps: [R`n(Fe²⁺) = 0.1 × 0.020 = 2 × 10⁻³ mol; n(MnO₄⁻) = 2 × 10⁻³/5 = 4 × 10⁻⁴ mol.`, R`V = 4 × 10⁻⁴/0.02 = 0.020 L.`], ans: R`20 mL` } },
       { mistake: R`Using the burette reading when the first pink appears and disappears. The end point is the first <b>permanent</b> light-pink colour that lasts about 30 seconds; earlier pinks fade as the remaining reductant reacts.` },
-      { check: { q: R`Why is oxalic acid solution warmed before titrating with KMnO₄?`, ans: R`The reaction is slow at room temperature; warming (and the Mn²⁺ formed, autocatalysis) speeds it up.` } }
+      { check: { q: R`Why is oxalic acid solution warmed before titrating with KMnO₄?`, ans: R`The reaction is slow at room temperature; warming (and the Mn²⁺ formed, autocatalysis) speeds it up.` } },
+      { derive: R`Balancing permanganate against oxalate and Fe²⁺`, steps: [
+        R`Reduction: \(\text{MnO}_4^- + 8\text{H}^+ + 5e^- \rightarrow \text{Mn}^{2+} + 4\text{H}_2\text{O}\).`,
+        R`Oxidation of oxalate: \(\text{C}_2\text{O}_4^{2-} \rightarrow 2\text{CO}_2 + 2e^-\). The LCM of 5 and 2 is 10, so take 2 MnO₄⁻ and 5 C₂O₄²⁻: \[2\text{MnO}_4^- + 5\text{C}_2\text{O}_4^{2-} + 16\text{H}^+ \rightarrow 2\text{Mn}^{2+} + 10\text{CO}_2 + 8\text{H}_2\text{O}.\]`,
+        R`Oxidation of Fe²⁺: \(\text{Fe}^{2+} \rightarrow \text{Fe}^{3+} + e^-\), so 5 Fe²⁺ per MnO₄⁻: \[\text{MnO}_4^- + 5\text{Fe}^{2+} + 8\text{H}^+ \rightarrow \text{Mn}^{2+} + 5\text{Fe}^{3+} + 4\text{H}_2\text{O}.\]`,
+        R`Hence \(M_{\text{KMnO}_4} = \dfrac{2}{5}\dfrac{M_{\text{ox}}V_{\text{ox}}}{V_{\text{KMnO}_4}}\) for oxalic acid and \(M_{\text{KMnO}_4} = \dfrac{1}{5}\dfrac{M_{\text{Fe}}V_{\text{Fe}}}{V_{\text{KMnO}_4}}\) for Mohr's salt.`
+      ], open: true },
+      { fig: D.plot({ w: 380, h: 200, x: [0, 30], y: [0, 1.1], xlabel: 'mL added', ylabel: '[MnO₄⁻] in flask', mathLabels: false, noOrigin: true, xticks: [[20, '20']], yticks: [],
+        fns: [{ f: function (v) { return v < 20 ? 0 : 0.09 * (v - 20); }, from: 0, to: 30, color: 'p', w: 2.2 }],
+        segs: [{ x1: 20, y1: 0, x2: 20, y2: 1.0, color: 'r', w: 1, dash: '4 4' }],
+        texts: [{ x: 2, y: 0.3, s: 'colour discharged at once', size: 10, color: 'b', anchor: 'start' }, { x: 2, y: 0.18, s: '(MnO₄⁻ used up as it is added)', size: 9.5, color: 'm', anchor: 'start' }, { x: 21, y: 1.0, s: 'end point:', size: 10, color: 'r', anchor: 'start' }, { x: 21, y: 0.9, s: 'first permanent pink', size: 10, color: 'r', anchor: 'start' }],
+        label: 'Permanganate concentration in the flask during a titration' }),
+        cap: R`KMnO₄ acts as its own indicator. Before the equivalence point every drop is reduced to nearly colourless Mn²⁺. Just past it, a tiny excess of MnO₄⁻ (about one drop) turns the whole solution light pink, and the colour persists.` }
     ] },
 
     { h: R`Qualitative analysis: group separation of cations`, t: [4], blocks: [
@@ -235,7 +293,18 @@ JEE.book('chemistry', 'practical-chemistry', {
       R`Equal volumes of a strong acid and a strong base of known concentration are mixed in a calorimeter and the rise in temperature is measured. For any strong acid and strong base the reaction is simply H⁺(aq) + OH⁻(aq) → H₂O(l), so ΔneutH ≈ <b>−57.1 kJ/mol</b>. With a weak acid or weak base it is less negative, because some energy is used to ionise the weak electrolyte.`,
       { ex: { q: R`50 mL of 1 M HCl is mixed with 50 mL of 1 M NaOH; the temperature rises by 6.8 K. Find ΔneutH (density 1 g/mL, c = 4.18 J g⁻¹ K⁻¹).`,
         steps: [R`q = 100 × 4.18 × 6.8 = 2842 J; water formed = 0.050 mol.`, R`ΔneutH = −2842/0.050 = −56.8 kJ/mol.`], ans: R`≈ −56.8 kJ/mol` } },
-      { check: { q: R`Why is the enthalpy of neutralisation of acetic acid with NaOH less than 57 kJ/mol?`, ans: R`Part of the energy released is used to ionise the weak acetic acid.` } }
+      { check: { q: R`Why is the enthalpy of neutralisation of acetic acid with NaOH less than 57 kJ/mol?`, ans: R`Part of the energy released is used to ionise the weak acetic acid.` } },
+      { fig: D.plot({ w: 380, h: 210, x: [0, 10], y: [20, 32], xlabel: 'time (min)', ylabel: 'temperature (°C)', mathLabels: false, noOrigin: true, xticks: [[3, 'mix']], yticks: [[25, '25.0'], [31.4, '31.4']],
+        fns: [{ f: function () { return 25; }, from: 0, to: 3, color: 'b', w: 2.2 }, { f: function (t) { return 25 + 6.4 * (1 - Math.exp(-(t - 3) * 3)) - 0.2 * (t - 3); }, from: 3, to: 10, color: 'o', w: 2.2, steps: 120 }, { f: function (t) { return 31.4 - 0.2 * (t - 3) ; }, from: 3, to: 4.2, color: 'o', w: 1, dash: '4 4' }],
+        segs: [{ x1: 3, y1: 25, x2: 3, y2: 31.4, color: 'r', w: 1.6, arrow: true }],
+        texts: [{ x: 2.8, y: 28, s: 'ΔT = 6.4 °C', size: 10.5, color: 'r', anchor: 'end' }, { x: 6, y: 29.6, s: 'slow cooling', size: 10, color: 'o', anchor: 'start' }, { x: 0.3, y: 24.2, s: 'acid and base before mixing', size: 9.5, color: 'b', anchor: 'start' }],
+        label: 'Temperature against time for a neutralisation experiment' }),
+        cap: R`The calorimeter loses some heat while the reading rises, so the highest reading is slightly too low. Extrapolating the cooling line back to the moment of mixing gives a better estimate of the true temperature rise ΔT.` },
+      { derive: R`Enthalpy of neutralisation from the temperature rise`, steps: [
+        R`Heat released = (mass of solution × specific heat + heat capacity of calorimeter) × ΔT: \(q = (mc + C)\Delta T\).`,
+        R`Moles of water formed = moles of the limiting reagent (H⁺ or OH⁻).`,
+        R`\(\Delta H_{\text{neut}} = -\dfrac{q}{n_{\text{water}}}\). For a strong acid and strong base it comes out close to −57 kJ mol⁻¹, because the only reaction is \(\text{H}^+ + \text{OH}^- \rightarrow \text{H}_2\text{O}\). With a weak acid or base it is less negative, since some energy is spent ionising the weak electrolyte.`
+      ] }
     ] },
 
     { h: R`Preparation of lyophilic and lyophobic sols`, t: [6], blocks: [
