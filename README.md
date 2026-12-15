@@ -196,6 +196,7 @@ Write math as LaTeX inside `\( ... \)` (inline) or `\[ ... \]` (display). String
 single backslashes. Don't use a backtick or `${` inside these strings. A superscript at the start of an expression needs a placeholder: `{}^nC_r`.
 
 ## Files
+- `LICENSE`: MIT licence for the site's own code and content
 - `index.html`: page shell (single-page app with hash routes such as `#/s/physics/kinematics`)
 - `js/app.js`: routing, rendering (including the chapter index sidebar), lesson loading, the practice engine, the Revise tab (flashcards and formula drill), site-wide search, the home page, the Lab and progress pages, dark mode, and progress, practice scores and flashcard progress (saved in the browser's localStorage under `jee-done`, `jee-practice`, `jee-cards` and `jee-last`)
 - `js/fx.js`: animations and rewards: XP, levels, streaks and achievements (saved under `jee-stats`), confetti, toasts, count-up numbers and reveal on scroll
@@ -212,3 +213,6 @@ single backslashes. Don't use a backtick or `${` inside these strings. A supersc
 - `vendor/katex/`: local copy of KaTeX so formulas work offline
 - `vendor/smiles-drawer/`: local copy of SmilesDrawer (with its MIT licence) for the organic structures
 - `js/icons.js`: the Lucide icons used on the home page (ISC licence), stored locally so they work offline
+
+## Licence
+MIT: see `LICENSE`. The bundled KaTeX, SmilesDrawer and Lucide icons keep their own licences.
