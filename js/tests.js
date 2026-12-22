@@ -129,9 +129,11 @@
     return { id: 't' + Date.now().toString(36), kind: spec.kind, spec: spec, title: title, created: Date.now(), dur: Math.round(minutes * 60),
       qs: a.qs, sections: a.sections, ans: {}, mark: {}, seen: {}, time: {}, cur: 0, elapsed: 0, status: 'ready' };
   }
+  function failed() { document.getElementById('app').innerHTML = app().loadFailed('Some questions'); }
   function create(spec, replace) {
     var keys = specKeys(spec), box = document.getElementById('t-prog');
-    app().loadLessonFiles(keys, function (n, total) { if (box) box.textContent = n + ' of ' + total + ' chapter' + (total === 1 ? '' : 's'); }, function () {
+    app().loadLessonFiles(keys, function (n, total) { if (box) box.textContent = n + ' of ' + total + ' chapter' + (total === 1 ? '' : 's'); }, function (ok) {
+      if (!ok) return failed();
       var t = build(spec);
       if (!t) { alert('There are no questions that match these choices.'); return; }
       putTest(t);
@@ -494,7 +496,7 @@
     var t = getTest(parts[2]);
     if (!t) return;
     if (!loaded(t)) {
-      app().loadLessonFiles(lessonKeys(t), function (n, total) { var b = document.getElementById('t-prog'); if (b) b.textContent = n + ' of ' + total; }, function () { app().route(); });
+      app().loadLessonFiles(lessonKeys(t), function (n, total) { var b = document.getElementById('t-prog'); if (b) b.textContent = n + ' of ' + total; }, function (ok) { if (ok) app().route(); else failed(); });
       return;
     }
     if (sub === 'result' && t.status !== 'done') { location.replace('#/tests/run/' + t.id); return; }

@@ -61,5 +61,8 @@
   <script src="js/book/index.js"></script>
   <script src="js/tests.js"></script>
   <script src="js/app.js"></script>
+  <script>
+    if (!window.JEE || !JEE.app) document.getElementById('app').innerHTML = '<div class="load-fail" role="alert"><p><b>The site did not load fully.</b> Check your internet connection and try again.</p><button type="button" class="btn primary" onclick="location.reload()">Reload</button></div>';
+  </script>
 </body>
 </html>

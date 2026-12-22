@@ -40,8 +40,49 @@
     for (var i = 0; i < chs.length; i++) if (chs[i].id === id) return { ch: chs[i], i: i };
     return null;
   }
+  // Add a script file, trying again twice if the download fails (weak mobile signal). done(true) once it has loaded
+  // and check(), if given, passes; done(false) after the last try.
+  function loadScript(src, done, check) {
+    var n = 0;
+    function attempt() {
+      var el = document.createElement('script');
+      function end(loaded) {
+        if (loaded && (!check || check())) return done(true);
+        el.remove();
+        if (++n > 2) return done(false);
+        setTimeout(attempt, n === 1 ? 500 : 2000);
+      }
+      el.src = src + (n ? '?retry=' + n : '');
+      el.onload = function () { end(true); };
+      el.onerror = function () { end(false); };
+      document.head.appendChild(el);
+    }
+    attempt();
+  }
+  function loadFailed(what) {
+    return '<div class="load-fail" role="alert"><p><b>' + what + ' did not load.</b> Check your internet connection and try again.</p>' +
+      '<button type="button" class="btn primary" data-reload>' + icon('rotate-ccw') + ' Try again</button></div>';
+  }
+
+  // KaTeX normally loads from index.html. If that download failed, fetch it again and draw the waiting formulas.
+  var mathLib = { busy: false, queue: [] };
+  function loadMath(el) {
+    mathLib.queue.push(el);
+    if (mathLib.busy) return;
+    mathLib.busy = true;
+    function finish() {
+      var q = mathLib.queue;
+      mathLib = { busy: false, queue: [] };
+      if (window.katex && window.renderMathInElement) q.forEach(function (x) { if (x.isConnected) renderMath(x); });
+    }
+    function render() { loadScript('vendor/katex/contrib/auto-render.min.js', finish, function () { return !!window.renderMathInElement; }); }
+    if (window.katex) return render();
+    window.renderMathInElement = null; // it was set up without KaTeX and cannot work, so load it again too
+    loadScript('vendor/katex/katex.min.js', function (ok) { if (ok) render(); else finish(); }, function () { return !!window.katex; });
+  }
   function renderMath(el) {
-    if (window.renderMathInElement) {
+    if (!window.katex || !window.renderMathInElement) loadMath(el);
+    else {
       renderMathInElement(el, {
         delimiters: [
           { left: '\\[', right: '\\]', display: true },
@@ -61,16 +102,17 @@
   }
   function drawMolecules(el) {
     var svgs = (el || document).querySelectorAll('svg.smiles');
-    if (!svgs.length || molLib.state === 'failed') return;
+    if (!svgs.length) return;
     if (!window.SmilesDrawer) {
       molLib.queue.push(el);
       if (molLib.state === 'loading') return;
       molLib.state = 'loading';
-      var sc = document.createElement('script');
-      sc.src = 'vendor/smiles-drawer/smiles-drawer.min.js';
-      sc.onload = function () { molLib.state = 'ready'; var q = molLib.queue; molLib.queue = []; q.forEach(drawMolecules); };
-      sc.onerror = function () { molLib.state = 'failed'; };
-      document.head.appendChild(sc);
+      loadScript('vendor/smiles-drawer/smiles-drawer.min.js', function (ok) {
+        var q = molLib.queue;
+        molLib.queue = [];
+        molLib.state = ok ? 'ready' : '';
+        if (ok) q.forEach(drawMolecules);
+      }, function () { return !!window.SmilesDrawer; });
       return;
     }
     var theme = molTheme();
@@ -236,44 +278,47 @@
   function lessonReady(s, id) {
     return lessonState[s + '/' + id] === 'ready';
   }
-  // Load the chapter's lesson and book files side by side; either may be missing.
+  // Load the chapter's lesson and book files side by side. done(false) means a file never arrived.
   function loadLesson(s, id, done) {
     var k = s + '/' + id;
-    if (lessonReady(s, id)) return done();
+    if (lessonReady(s, id)) return done(true);
     if (lessonState[k] === 'loading') return;
     lessonState[k] = 'loading';
     var f = findChapter(s, id);
     var dirs = (f && f.ch.lesson === false ? [] : ['lessons']).concat((JEE.bookList || []).indexOf(k) !== -1 ? ['book'] : []), pending = dirs.length;
-    if (!pending) { lessonState[k] = 'ready'; return done(); }
-    function settle() { if (--pending === 0) { lessonState[k] = 'ready'; done(); } }
+    if (!pending) { lessonState[k] = 'ready'; return done(true); }
+    var ok = true;
+    function settle(loaded) {
+      ok = ok && loaded;
+      if (--pending === 0) { lessonState[k] = ok ? 'ready' : ''; done(ok); }
+    }
     dirs.forEach(function (dir) {
-      var el = document.createElement('script');
-      el.src = 'js/' + dir + '/' + s + '/' + id + '.js';
-      el.onload = settle;
-      el.onerror = settle;
-      document.head.appendChild(el);
+      var store = dir === 'book' ? BOOKS : LESSONS;
+      if (store[k]) return settle(true);
+      loadScript('js/' + dir + '/' + s + '/' + id + '.js', settle, function () { return !!store[k]; });
     });
   }
 
   // Load only the lesson files (practice questions) of several chapters, for mock tests. It does not mark the
-  // chapters as ready, so opening a chapter page still loads its book.
+  // chapters as ready, so opening a chapter page still loads its book. done(false) means a file never arrived.
   var lessonFiles = {};
   function loadLessonFiles(keys, onProgress, done) {
-    var total = keys.length, left = 0;
+    var total = keys.length, left = 0, ok = true;
     function report() { if (onProgress) onProgress(total - left, total); }
-    function finish() { left--; report(); if (left === 0) done(); }
+    function finish(loaded) { ok = ok && loaded; left--; report(); if (left === 0) done(ok); }
     keys.forEach(function (k) {
       if (LESSONS[k]) return;
       left++;
       if (lessonFiles[k]) { lessonFiles[k].push(finish); return; }
       lessonFiles[k] = [finish];
-      var el = document.createElement('script');
-      el.src = 'js/lessons/' + k + '.js';
-      el.onload = el.onerror = function () { var w = lessonFiles[k]; delete lessonFiles[k]; w.forEach(function (f) { f(); }); };
-      document.head.appendChild(el);
+      loadScript('js/lessons/' + k + '.js', function (loaded) {
+        var w = lessonFiles[k];
+        delete lessonFiles[k];
+        w.forEach(function (f) { f(loaded); });
+      }, function () { return !!LESSONS[k]; });
     });
     report();
-    if (left === 0) done();
+    if (left === 0) done(true);
   }
 
   var LEVELS = { 1: 'Basic', 2: 'JEE Main', 3: 'JEE Advanced' };
@@ -1144,11 +1189,12 @@
     simLib.queue.push(done);
     if (simLib.state === 'loading') return;
     simLib.state = 'loading';
-    var sc = document.createElement('script');
-    sc.src = 'js/sims.js';
-    sc.onload = function () { simLib.state = 'ready'; var q = simLib.queue; simLib.queue = []; q.forEach(function (f) { f(); }); };
-    sc.onerror = function () { simLib.state = ''; simLib.queue = []; };
-    document.head.appendChild(sc);
+    loadScript('js/sims.js', function (ok) {
+      var q = simLib.queue;
+      simLib.queue = [];
+      simLib.state = ok ? 'ready' : '';
+      q.forEach(function (f) { f(); });
+    }, function () { return !!JEE.sims; });
   }
   function mountSims(root) {
     var els = root.querySelectorAll('.sim-mount:not([data-on])');
@@ -1344,7 +1390,11 @@
     // Chapter pages need their lesson file first; show a short loading state and come back here.
     if (isChapter && findChapter(parts[1], parts[2]) && !lessonReady(parts[1], parts[2])) {
       app.innerHTML = '<p class="loading">Loading chapter…</p>';
-      loadLesson(parts[1], parts[2], route);
+      loadLesson(parts[1], parts[2], function (ok) {
+        // Leave the page alone if the reader has moved on to another one meanwhile.
+        if (location.hash.replace(/^#\/?/, '').indexOf('s/' + parts[1] + '/' + parts[2]) !== 0) return;
+        if (ok) route(); else app.innerHTML = loadFailed('This chapter');
+      });
       return;
     }
 
@@ -1505,6 +1555,7 @@
   // Links to a book section (contents card, syllabus topics, chapter index): scroll if the section is on this
   // page, otherwise let the link open the Theory tab and scroll there once it has rendered.
   var pendingGoto = null;
+  app.addEventListener('click', function (e) { if (e.target.closest('[data-reload]')) route(); });
   app.addEventListener('click', function (e) {
     var a = e.target.closest('[data-goto]');
     if (!a) return;
@@ -1527,7 +1578,7 @@
 
   // Helpers shared with js/tests.js (mock tests).
   JEE.app = { icon: icon, esc: esc, renderMath: renderMath, load: load, save: save, findChapter: findChapter, COLORS: COLORS,
-    SUBJECTS: SUBJECTS, SUBJECT_ICONS: SUBJECT_ICONS, LESSONS: LESSONS, loadLessonFiles: loadLessonFiles, levelBadge: levelBadge,
+    SUBJECTS: SUBJECTS, SUBJECT_ICONS: SUBJECT_ICONS, LESSONS: LESSONS, loadLessonFiles: loadLessonFiles, loadFailed: loadFailed, levelBadge: levelBadge,
     route: function () { route(); } };
 
   window.addEventListener('hashchange', route);
