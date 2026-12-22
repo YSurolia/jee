@@ -1,0 +1,17 @@
+// Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
+(function (R) {
+JEE.pyq('physics', 'optics', [
+  { y: 2018, p: 1, n: 13, t: 3, type: 'num',
+    q: R`Sunlight of intensity \(1.3 \mathrm{~kW} \mathrm{~m}^{-2}\) is incident normally on a thin convex lens of focal length \(20 \mathrm{~cm}\). Ignore the energy loss of light due to the lens and assume that the lens aperture size is much smaller than its focal length. What is the average intensity of light, in \(\mathrm{kW} \mathrm{m}{ }^{-2}\), at a distance \(22 \mathrm{~cm}\) from the lens on the other side?`,
+    answer: 130, tol: 1, unit: R`kW/m²`,
+    solution: R`The light converges at 20 cm and then spreads. At 22 cm it is 2 cm past the focus, so by similar triangles the beam's radius is \(\frac2{20}=\frac1{10}\) of the lens's. Its area is \(\frac1{100}\), so the intensity is \(1.3\times100=130\) kW/m².` },
+  { y: 2016, p: 1, n: 9, t: 3, type: 'multi',
+    q: R`A plano-convex lens is made of a material of refractive index \(n\). When a small object is placed \(30 \mathrm{~cm}\) away in front of the curved surface of the lens, an image of double the size of the object is produced. Due to reflection from the convex surface of the lens, another faint image is observed at a distance of \(10 \mathrm{~cm}\) away from the lens. Which of the following statement(s) is(are) true?`,
+    options: [R`The refractive index of the lens is 2.5`, R`The radius of curvature of the convex surface is \(45 \mathrm{~cm}\)`, R`The faint image is erect and real`, R`The focal length of the lens is \(20 \mathrm{~cm}\)`], correct: [0, 3],
+    solution: R`Faint image (reflection at the convex face, 10 cm behind it): \(\frac1{10}-\frac1{30}=\frac2R\), so \(R=30\) cm (B false). This image is virtual (C false).<br>Refraction: with \(u=-30\) cm and a real image of double size, \(v=60\) cm, so \(\frac1f=\frac1{60}+\frac1{30}\) and \(f=20\) cm (D true).<br>For a plano-convex lens \(\frac1f=\frac{n-1}{R}\), so \(n-1=\frac{30}{20}\) and \(n=2.5\) (A true).` },
+  { y: 2017, p: 1, n: 7, t: 5, type: 'multi',
+    q: R`For an isosceles prism of angle \(A\) and refractive index \(\mu\), it is found that the angle of minimum deviation \(\delta_{m}=A\). Which of the following options is/are correct?`,
+    options: [R`For the angle of incidence \(i_{1}=A\), the ray inside the prism is parallel to the base of the prism`, R`For this prism, the refractive index \(\mu\) and the angle of prism \(A\) are related as \(A=\frac{1}{2} \cos ^{-1}\left(\frac{\mu}{2}\right)\)`, R`At minimum deviation, the incident angle \(i_{1}\) and the refracting angle \(r_{1}\) at the first refracting surface are related by \(r_{1}=\left(i_{1} / 2\right)\)`, R`For this prism, the emergent ray at the second surface will be tangential to the surface when the angle of incidence at the first surface is \(i_{1}=\sin ^{-1}\left[\sin A \sqrt{4 \cos ^{2} \frac{A}{2}-1}-\cos A\right]\)`], correct: [0, 2, 3],
+    solution: R`At minimum deviation \(i_1=\frac{A+\delta_m}2=A\) and \(r_1=\frac A2\), so \(r_1=\frac{i_1}2\) and the ray inside is parallel to the base (A, C true).<br>\(\mu=\frac{\sin A}{\sin(A/2)}=2\cos\frac A2\), so \(A=2\cos^{-1}\frac\mu2\) (B false).<br>Tangential emergence: \(r_2=\theta_c\) and \(r_1=A-\theta_c\), so \(\sin i_1=\mu\sin(A-\theta_c)=\sin A\sqrt{\mu^2-1}-\cos A\) with \(\mu^2=4\cos^2\frac A2\) (D true).` }
+]);
+})(String.raw);

@@ -1,0 +1,37 @@
+// Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
+(function (R) {
+JEE.pyq('physics', 'units-measurement', [
+  { y: 2020, p: 2, n: 15, t: 4, type: 'num',
+    q: R`Two capacitors with capacitance values \(C_{1}=2000 \pm 10 \mathrm{pF}\) and \(C_{2}=3000 \pm 15 \mathrm{pF}\) are connected in series. The voltage applied across this combination is \(V=5.00 \pm 0.02 \mathrm{~V}\). What is the percentage error in the calculation of the energy stored in this combination of capacitors?`,
+    answer: 1.3, tol: 0.01, unit: R`%`,
+    solution: R`\(C=\frac{C_1C_2}{C_1+C_2}=1200\) pF, and \(\frac{\Delta C}{C^2}=\frac{\Delta C_1}{C_1^2}+\frac{\Delta C_2}{C_2^2}\) gives \(\Delta C=1200^2\left(\frac{10}{2000^2}+\frac{15}{3000^2}\right)=6\) pF, i.e. 0.5%.<br>\(E=\frac12CV^2\): error \(=0.5\%+2\times0.4\%=1.3\%\).` },
+  { y: 2017, p: 2, n: 7, t: 4, type: 'mcq',
+    q: R`A person measures the depth of a well by measuring the time interval between dropping a stone and receiving the sound of impact with the bottom of the well. The error in his measurement of time is \(\delta T=0.01\) seconds and he measures the depth of the well to be \(L=20\) meters. Take the acceleration due to gravity \(g=10 \mathrm{~ms}^{-2}\) and the velocity of sound is \(300 \mathrm{~ms}^{-1}\). Then the fractional error in the measurement, \(\delta L / L\), is closest to`,
+    options: [R`\(0.2 \%\)`, R`\(1 \%\)`, R`\(3 \%\)`, R`\(5 \%\)`], correct: 1,
+    solution: R`\(T=\sqrt{\frac{2L}g}+\frac Lv\), so \(\delta T=\left(\frac1{\sqrt{2gL}}+\frac1v\right)\delta L=\left(\frac1{20}+\frac1{300}\right)\delta L\).<br>\(\delta L=\frac{0.01}{0.0533}=0.19\) m and \(\frac{\delta L}L\approx0.94\%\approx1\%\).` },
+  { y: 2016, p: 2, n: 9, t: 4, type: 'multi',
+    q: R`In an experiment to determine the acceleration due to gravity \(g\), the formula used for the time period of a periodic motion is \(T=2 \pi \sqrt{\frac{7(R-r)}{5 g}}\). The values of \(R\) and \(r\) are measured to be \((60 \pm 1) \mathrm{mm}\) and \((10 \pm 1) \mathrm{mm}\), respectively. In five successive measurements, the time period is found to be \(0.52 \mathrm{~s}, 0.56 \mathrm{~s}, 0.57 \mathrm{~s}, 0.54 \mathrm{~s}\) and \(0.59 \mathrm{~s}\). The least count of the watch used for the measurement of time period is \(0.01 \mathrm{~s}\). Which of the following statement(s) is(are) true?`,
+    options: [R`The error in the measurement of \(r\) is \(10 \%\)`, R`The error in the measurement of \(T\) is \(3.57 \%\)`, R`The error in the measurement of \(T\) is \(2 \%\)`, R`The error in the determined value of \(g\) is \(11 \%\)`], correct: [0, 1, 3],
+    solution: R`Error in \(r\): \(\frac1{10}=10\%\) (A true).<br>Mean \(T=0.556\approx0.56\) s; mean absolute deviation ≈ 0.02 s, so the error is \(\frac{0.02}{0.56}=3.57\%\) (B true, C false).<br>\(g\propto\frac{R-r}{T^2}\): \(\frac{\Delta g}g=\frac{1+1}{50}+2(3.57\%)=4\%+7.1\%\approx11\%\) (D true).` },
+  { y: 2020, p: 1, n: 9, t: 5, type: 'multi',
+    q: R`Sometimes it is convenient to construct a system of units so that all quantities can be expressed in terms of only one physical quantity. In one such system, dimensions of different quantities are given in terms of a quantity \(X\) as follows: [position \(]=\left[X^{\alpha}\right]\); [speed \(]=\left[X^{\beta}\right]\); [acceleration \(]=\left[X^{p}\right]\); [linear momentum] \(=\left[X^{q}\right]\); [force] \(=\left[X^{r}\right]\). Then`,
+    options: [R`\(\alpha+p=2 \beta\)`, R`\(p+q-r=\beta\)`, R`\(p-q+r=\alpha\)`, R`\(p+q+r=\beta\)`], correct: [0, 1],
+    solution: R`Time has dimension \(X^{\alpha-\beta}\). Acceleration = speed/time: \(p=\beta-(\alpha-\beta)\), so \(\alpha+p=2\beta\) (A true).<br>Force = momentum/time: \(r=q-(\alpha-\beta)\). Also \(p=2\beta-\alpha\), so \(p+q-r=(2\beta-\alpha)+(\alpha-\beta)=\beta\) (B true). (C) and (D) do not follow.` },
+  { y: 2019, p: 1, n: 11, t: 5, type: 'multi',
+    q: R`Let us consider a system of units in which mass and angular momentum are dimensionless. If length has dimension of \(L\), which of the following statement(s) is/are correct?`,
+    options: [R`The dimension of linear momentum is \(L^{-1}\)`, R`The dimension of energy is \(L^{-2}\)`, R`The dimension of force is \(L^{-3}\)`, R`The dimension of power is \(L^{-5}\)`], correct: [0, 1, 2],
+    solution: R`Angular momentum \([ML^2T^{-1}]\) and mass are dimensionless, so \([T]=[L^2]\).<br>Momentum: \(LT^{-1}=L^{-1}\). Energy: \(L^2T^{-2}=L^{-2}\). Force: \(LT^{-2}=L^{-3}\). Power: \(L^2T^{-3}=L^{-4}\), so (D) is false.` },
+  { y: 2023, p: 2, n: 19, t: 6, type: 'mcq',
+    q: R`Young's modulus of elasticity \(Y\) is expressed in terms of three derived quantities, namely, the gravitational constant \(G\), Planck's constant \(h\) and the speed of light \(c\), as \(Y=c^{\alpha} h^{\beta} G^{\gamma}\). Which of the following is the correct option?`,
+    options: [R`\(\alpha=7, \beta=-1, \gamma=-2\)`, R`\(\alpha=-7, \beta=-1, \gamma=-2\)`, R`\(\alpha=7, \beta=-1, \gamma=2\)`, R`\(\alpha=-7, \beta=1, \gamma=-2\)`], correct: 0,
+    solution: R`\([Y]=ML^{-1}T^{-2}\), \([h]=ML^2T^{-1}\), \([G]=M^{-1}L^3T^{-2}\).<br>M: \(\beta-\gamma=1\). L: \(\alpha+2\beta+3\gamma=-1\). T: \(-\alpha-\beta-2\gamma=-2\). Adding the last two, \(\beta+\gamma=-3\), so \(\beta=-1\), \(\gamma=-2\) and \(\alpha=7\).` },
+  { y: 2022, p: 2, n: 22, t: 6, type: 'num',
+    q: R`In a particular system of units, a physical quantity can be expressed in terms of the electric charge \(e\), electron mass \(m_{e}\), Planck's constant \(h\), and Coulomb's constant \(k=\frac{1}{4 \pi \epsilon_{0}}\), where \(\epsilon_{0}\) is the permittivity of vacuum. In terms of these physical constants, the dimension of the magnetic field is \([B]=[e]^{\alpha}\left[m_{e}\right]^{\beta}[h]^{\gamma}[k]^{\delta}\). The value of \(\alpha+\beta+\gamma+\delta\) is`,
+    answer: 4, tol: 0, unit: '',
+    solution: R`\([B]=MT^{-1}Q^{-1}\), \([h]=ML^2T^{-1}\), \([k]=ML^3T^{-2}Q^{-2}\).<br>M: \(\beta+\gamma+\delta=1\). L: \(2\gamma+3\delta=0\). T: \(-\gamma-2\delta=-1\). Q: \(\alpha-2\delta=-1\).<br>So \(\delta=2\), \(\gamma=-3\), \(\beta=2\), \(\alpha=3\), and the sum is 4.` },
+  { y: 2016, p: 1, n: 10, t: 6, type: 'multi',
+    q: R`A length-scale \((l)\) depends on the permittivity \((\varepsilon)\) of a dielectric material, Boltzmann constant \(\left(k_{B}\right)\), the absolute temperature \((T)\), the number per unit volume \((n)\) of certain charged particles, and the charge \((q)\) carried by each of the particles. Which of the following expression(s) for \(l\) is(are) dimensionally correct?`,
+    options: [R`\(l=\sqrt{\left(\frac{n q^{2}}{\varepsilon k_{B} T}\right)}\)`, R`\(l=\sqrt{\left(\frac{\varepsilon k_{B} T}{n q^{2}}\right)}\)`, R`\(l=\sqrt{\left(\frac{q^{2}}{\varepsilon n^{2 / 3} k_{B} T}\right)}\)`, R`\(l=\sqrt{\left(\frac{q^{2}}{\varepsilon n^{1 / 3} k_{B} T}\right)}\)`], correct: [1, 3],
+    solution: R`\(\frac{q^2}{\varepsilon}\) has the dimensions of energy × length (Coulomb energy is \(\frac{q^2}{4\pi\varepsilon r}\)), so \(\frac{q^2}{\varepsilon k_BT}\) is a length, [L]. Also \([n]=[L^{-3}]\).<br>(A) \(\sqrt{L^{-3}\cdot L}=L^{-1}\). (B) \(\sqrt{\frac{1}{L^{-3}\cdot L}}=L\) ✓. (C) \(\sqrt{L\cdot L^2}=L^{3/2}\). (D) \(\sqrt{L\cdot L}=L\) ✓.` }
+]);
+})(String.raw);

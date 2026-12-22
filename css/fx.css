@@ -52,7 +52,7 @@
 /* ---------- chapter tabs: one coloured pill that glides between tabs ---------- */
 .tabs::before {
   content: ""; position: absolute; top: 5px; bottom: 5px; z-index: 0; border-radius: 10px; background: var(--c);
-  left: calc(5px + var(--i, 0) * ((100% - 26px) / 5 + 4px)); width: calc((100% - 26px) / 5);
+  left: calc(5px + var(--i, 0) * ((100% - 30px) / 6 + 4px)); width: calc((100% - 30px) / 6);
   box-shadow: 0 4px 14px color-mix(in srgb, var(--c) 45%, transparent);
 }
 .tabs.slide::before { transition: left .45s cubic-bezier(.34, 1.36, .5, 1); }

@@ -1,0 +1,33 @@
+// Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
+(function (R) {
+JEE.pyq('physics', 'oscillations-waves', [
+  { y: 2022, p: 2, n: 25, t: 3, type: 'num',
+    q: R`On a frictionless horizontal plane, a bob of mass \(m=0.1 \mathrm{~kg}\) is attached to a spring with natural length \(l_{0}=0.1 \mathrm{~m}\). The spring constant is \(k_{1}=0.009 \mathrm{Nm}^{-1}\) when the length of the spring \(l&gt;l_{0}\) and is \(k_{2}=0.016 \mathrm{Nm}^{-1}\) when \(l&lt;l_{0}\). Initially the bob is released from \(l=\) \(0.15 \mathrm{~m}\). Assume that Hooke's law remains valid throughout the motion. If the time period of the full oscillation is \(T=(n \pi) s\), then what is the integer closest to \(n\)?`,
+    answer: 6, tol: 0, unit: '',
+    solution: R`Half of each oscillation uses \(k_1\) and half uses \(k_2\): \(T=\pi\sqrt{\frac m{k_1}}+\pi\sqrt{\frac m{k_2}}=\pi\left(\sqrt{\frac{0.1}{0.009}}+\sqrt{\frac{0.1}{0.016}}\right)=\pi(3.33+2.5)=5.83\pi\). The nearest integer is 6.` },
+  { y: 2016, p: 2, n: 12, t: 4, type: 'multi',
+    q: R`A block with mass \(M\) is connected by a massless spring with stiffness constant \(k\) to a rigid wall and moves without friction on a horizontal surface. The block oscillates with small amplitude \(A\) about an equilibrium position \(x_{0}\). Consider two cases: (i) when the block is at \(x_{0}\); and (ii) when the block is at \(x=x_{0}+A\). In both the cases, a particle with mass \(m(&lt;M)\) is softly placed on the block after which they stick to each other. Which of the following statement(s) is(are) true about the motion after the mass \(m\) is placed on the mass \(M\) ?`,
+    options: [R`The amplitude of oscillation in the first case changes by a factor of \(\sqrt{\frac{M}{m+M}}\), whereas in the second case it remains unchanged`, R`The final time period of oscillation in both the cases is same`, R`The total energy decreases in both the cases`, R`The instantaneous speed at \(x_{0}\) of the combined masses decreases in both the cases`], correct: [0, 1, 3],
+    solution: R`Case (i): at \(x_0\) momentum is conserved, \(v'=\frac{Mv}{M+m}\), so \(A'=v'\sqrt{\frac{M+m}k}=A\sqrt{\frac M{M+m}}\). Case (ii): the block is at rest at the extreme, so the amplitude does not change (A true).<br>\(T=2\pi\sqrt{\frac{M+m}k}\) in both cases (B true). In case (ii) the energy \(\frac12kA^2\) is unchanged (C false).<br>Case (i) has a smaller speed by momentum conservation; case (ii) has the same energy but more mass, so its speed at \(x_0\) is smaller too (D true).` },
+  { y: 2021, p: 2, n: 2, t: 10, type: 'multi',
+    q: R`A source, approaching with speed \(u\) towards the open end of a stationary pipe of length \(L\), is emitting a sound of frequency \(f_{s}\). The farther end of the pipe is closed. The speed of sound in air is \(v\) and \(f_{0}\) is the fundamental frequency of the pipe. For which of the following combination(s) of \(u\) and \(f_{s}\), will the sound reaching the pipe lead to a resonance?`,
+    options: [R`\(u=0.8 v\) and \(f_{s}=f_{0}\)`, R`\(u=0.8 v\) and \(f_{s}=2 f_{0}\)`, R`\(u=0.8 v\) and \(f_{s}=0.5 f_{0}\)`, R`\(u=0.5 v\) and \(f_{s}=1.5 f_{0}\)`], correct: [0, 3],
+    solution: R`Apparent frequency \(f=\frac{f_sv}{v-u}\); a pipe closed at one end resonates at odd multiples of \(f_0\).<br>(A) \(5f_0\) ✓. (B) \(10f_0\) ✗. (C) \(2.5f_0\) ✗. (D) \(\frac{1.5f_0}{0.5}=3f_0\) ✓.` },
+  { y: 2020, p: 1, n: 17, t: 10, type: 'num',
+    q: R`A stationary tuning fork is in resonance with an air column in a pipe. If the tuning fork is moved with a speed of \(2 \mathrm{~ms}^{-1}\) in front of the open end of the pipe and parallel to it, the length of the pipe should be changed for the resonance to occur with the moving tuning fork. If the speed of sound in air is \(320 \mathrm{~ms}^{-1}\), what is the smallest value of the percentage change required in the length of the pipe?`,
+    answer: 0.625, tol: 0.01, unit: R`%`,
+    solution: R`The apparent frequency changes by a fraction of about \(\frac2{320}\). At resonance the length is proportional to \(\frac1f\), so it must change by the same fraction: \(\frac2{320}\times100=0.625\%\).` },
+  { y: 2023, p: 2, n: 27, t: 11, type: 'num',
+    q: R`A string of length \(1 \mathrm{~m}\) and mass \(2 \times 10^{-5} \mathrm{~kg}\) is under tension \(T\). When the string vibrates, two successive harmonics are found to occur at frequencies \(750 \mathrm{~Hz}\) and \(1000 \mathrm{~Hz}\). What is the value of tension \(T\) in Newton?`,
+    answer: 5, tol: 0, unit: '',
+    solution: R`The harmonics of a string are multiples of \(f_1\), so \(f_1=1000-750=250\) Hz. \(v=2Lf_1=500\) m/s, and \(T=\mu v^2=2\times10^{-5}\times500^2=5\) N.` },
+  { y: 2018, p: 1, n: 8, t: 12, type: 'num',
+    q: R`Two men are walking along a horizontal straight line in the same direction. The man in front walks at a speed \(1.0 \mathrm{~ms}^{-1}\) and the man behind walks at a speed \(2.0 \mathrm{~m} \mathrm{~s}^{-1}\). A third man is standing at a height \(12 \mathrm{~m}\) above the same horizontal line such that all three men are in a vertical plane. The two walking men are blowing identical whistles which emit a sound of frequency \(1430 \mathrm{~Hz}\). The speed of sound in air is \(330 \mathrm{~m} \mathrm{~s}^{-1}\). At the instant, when the moving men are \(10 \mathrm{~m}\) apart, the stationary man is equidistant from them. What is the frequency of beats in \(\mathrm{Hz}\), heard by the stationary man at this instant?`,
+    answer: 5, tol: 0.05, unit: R`Hz`,
+    solution: R`Each man is 5 m from the point below the listener, so each is 13 m away and \(\cos\theta=\frac5{13}\). The man behind approaches with \(2\times\frac5{13}\) m/s along the line of sight; the man in front recedes with \(1\times\frac5{13}\) m/s.<br>\(\Delta f\approx\frac{f}{v}(v_1+v_2)=\frac{1430}{330}\times\frac{15}{13}=5\) Hz.` },
+  { y: 2017, p: 1, n: 11, t: 12, type: 'num',
+    q: R`A stationary source emits sound of frequency \(f_{0}=492 \mathrm{~Hz}\). The sound is reflected by a large car approaching the source with a speed of \(2 \mathrm{~ms}^{-1}\). The reflected signal is received by the source and superposed with the original. What will be the beat frequency of the resulting signal in Hz? (Given that the speed of sound in air is \(330 \mathrm{~ms}^{-1}\) and the car reflects the sound at the frequency it has received).`,
+    answer: 6, tol: 0, unit: '',
+    solution: R`The car first receives, then re-emits the sound while approaching: \(f=492\times\frac{330+2}{330-2}=492\times\frac{332}{328}=498\) Hz. Beats \(=498-492=6\) Hz.` }
+]);
+})(String.raw);

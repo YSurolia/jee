@@ -1,0 +1,21 @@
+// Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
+(function (R) {
+JEE.pyq('physics', 'gravitation', [
+  { y: 2023, p: 1, n: 24, t: 1, type: 'mcq',
+    q: R`Two satellites \(\mathrm{P}\) and \(\mathrm{Q}\) are moving in different circular orbits around the Earth (radius \(R\) ). The heights of \(\mathrm{P}\) and \(\mathrm{Q}\) from the Earth surface are \(h_{\mathrm{P}}\) and \(h_{\mathrm{Q}}\), respectively, where \(h_{\mathrm{P}}=R / 3\). The accelerations of \(\mathrm{P}\) and \(\mathrm{Q}\) due to Earth's gravity are \(g_{\mathrm{P}}\) and \(g_{\mathrm{Q}}\), respectively. If \(g_{\mathrm{P}} / g_{\mathrm{Q}}=36 / 25\), what is the value of \(h_{\mathrm{Q}}\) ?`,
+    options: [R`\(3 R / 5\)`, R`\(R / 6\)`, R`\(6 R / 5\)`, R`\(5 R / 6\)`], correct: 0,
+    solution: R`\(g\propto\frac1{r^2}\), so \(\frac{r_Q}{r_P}=\frac65\). \(r_P=\frac{4R}3\), so \(r_Q=\frac{8R}5\) and \(h_Q=\frac{3R}5\).` },
+  { y: 2022, p: 1, n: 19, t: 4, type: 'num',
+    q: R`Two spherical stars \(A\) and \(B\) have densities \(\rho_{A}\) and \(\rho_{B}\), respectively. \(A\) and \(B\) have the same radius, and their masses \(M_{A}\) and \(M_{B}\) are related by \(M_{B}=2 M_{A}\). Due to an interaction process, star \(A\) loses some of its mass, so that its radius is halved, while its spherical shape is retained, and its density remains \(\rho_{A}\). The entire mass lost by \(A\) is deposited as a thick spherical shell on \(B\) with the density of the shell being \(\rho_{A}\). If \(v_{A}\) and \(v_{B}\) are the escape velocities from \(A\) and \(B\) after the interaction process, the ratio \(\frac{v_{B}}{v_{A}}=\sqrt{\frac{10 n}{15^{1 / 3}}}\). What is the value of \(n\)?`,
+    answer: 2.3, tol: 0.05, unit: '',
+    solution: R`A ends with radius \(\frac R2\) and mass \(\frac M8\), so it loses \(\frac{7M}8\), and B's mass becomes \(2M+\frac{7M}8=\frac{23M}8\).<br>The shell has density \(\rho_A\): \(R_B^3-R^3=\frac78R^3\), so \(R_B=\frac{15^{1/3}}2R\).<br>\(\frac{v_B^2}{v_A^2}=\frac{(23M/8)/(15^{1/3}R/2)}{(M/8)/(R/2)}=\frac{23}{15^{1/3}}\), so \(10n=23\) and \(n=2.3\).` },
+  { y: 2017, p: 2, n: 6, t: 4, type: 'mcq',
+    q: R`A rocket is launched normal to the surface of the Earth, away from the Sun, along the line joining the Sun and the Earth. The Sun is \(3 \times 10^{5}\) times heavier than the Earth and is at a distance \(2.5 \times 10^{4}\) times larger than the radius of the Earth. The escape velocity from Earth's gravitational field is \(v_{e}=11.2 \mathrm{~km} \mathrm{~s}^{-1}\). The minimum initial velocity \(\left(v_{S}\right)\) required for the rocket to be able to leave the Sun-Earth system is closest to<br>(Ignore the rotation and revolution of the Earth and the presence of any other planet)`,
+    options: [R`\(v_{S}=22 \mathrm{~km} \mathrm{~s}^{-1}\)`, R`\(v_{S}=42 \mathrm{~km} \mathrm{~s}^{-1}\)`, R`\(v_{S}=62 \mathrm{~km} \mathrm{~s}^{-1}\)`, R`\(v_{S}=72 \mathrm{~km} \mathrm{~s}^{-1}\)`], correct: 1,
+    solution: R`The rocket must escape both bodies: \(\frac12v_S^2=\frac{GM_e}{R_e}+\frac{G(3\times10^5M_e)}{2.5\times10^4R_e}=\frac{GM_e}{R_e}(1+12)\).<br>Since \(\frac12v_e^2=\frac{GM_e}{R_e}\), \(v_S=\sqrt{13}\,v_e\approx40.4\) km/s. The closest option is 42 km/s.` },
+  { y: 2019, p: 1, n: 1, t: 6, type: 'mcq',
+    q: R`Consider a spherical gaseous cloud of mass density \(\rho(r)\) in free space where \(r\) is the radial distance from its center. The gaseous cloud is made of particles of equal mass \(m\) moving in circular orbits about the common center with the same kinetic energy \(K\). The force acting on the particles is their mutual gravitational force. If \(\rho(r)\) is constant in time, the particle number density \(n(r)=\rho(r) / m\) is<br>[ \(G\) is universal gravitational constant]`,
+    options: [R`\(\frac{K}{2 \pi r^{2} m^{2} G}\)`, R`\(\frac{K}{\pi r^{2} m^{2} G}\)`, R`\(\frac{3 K}{\pi r^{2} m^{2} G}\)`, R`\(\frac{K}{6 \pi r^{2} m^{2} G}\)`], correct: 0,
+    solution: R`Circular orbit: \(\frac{GMm}{r^2}=\frac{mv^2}r=\frac{2K}r\), so the mass inside radius \(r\) is \(M(r)=\frac{2Kr}{Gm}\).<br>\(\frac{dM}{dr}=\frac{2K}{Gm}=4\pi r^2\rho\), so \(n=\frac\rho m=\frac K{2\pi r^2m^2G}\).` }
+]);
+})(String.raw);

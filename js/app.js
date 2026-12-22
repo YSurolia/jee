@@ -270,10 +270,13 @@
   // ---------- lessons (deep theory, extra examples, practice) ----------
   // Each chapter's lesson lives in js/lessons/<subject>/<id>.js and is loaded the first time the chapter opens.
   // A <script> tag (rather than fetch) is used so this also works when the site is opened from a local folder.
-  var LESSONS = {}, BOOKS = {}, lessonState = {};
+  var LESSONS = {}, BOOKS = {}, PYQS = {}, lessonState = {};
   JEE.lesson = function (s, id, data) { LESSONS[s + '/' + id] = data; };
   // Book chapters (full textbook-style theory with diagrams) live in js/book/<subject>/<id>.js.
   JEE.book = function (s, id, data) { BOOKS[s + '/' + id] = data; };
+  // Previous-year questions live in js/pyq/<subject>/<id>.js; js/pyq/index.js says how many each chapter has.
+  JEE.pyq = function (s, id, list) { PYQS[s + '/' + id] = list; };
+  function pyqCount(s, id) { return (JEE.pyqIndex || {})[s + '/' + id] || 0; }
 
   function lessonReady(s, id) {
     return lessonState[s + '/' + id] === 'ready';
@@ -285,7 +288,7 @@
     if (lessonState[k] === 'loading') return;
     lessonState[k] = 'loading';
     var f = findChapter(s, id);
-    var dirs = (f && f.ch.lesson === false ? [] : ['lessons']).concat((JEE.bookList || []).indexOf(k) !== -1 ? ['book'] : []), pending = dirs.length;
+    var dirs = (f && f.ch.lesson === false ? [] : ['lessons']).concat((JEE.bookList || []).indexOf(k) !== -1 ? ['book'] : []).concat(pyqCount(s, id) ? ['pyq'] : []), pending = dirs.length;
     if (!pending) { lessonState[k] = 'ready'; return done(true); }
     var ok = true;
     function settle(loaded) {
@@ -293,7 +296,7 @@
       if (--pending === 0) { lessonState[k] = ok ? 'ready' : ''; done(ok); }
     }
     dirs.forEach(function (dir) {
-      var store = dir === 'book' ? BOOKS : LESSONS;
+      var store = dir === 'book' ? BOOKS : dir === 'pyq' ? PYQS : LESSONS;
       if (store[k]) return settle(true);
       loadScript('js/' + dir + '/' + s + '/' + id + '.js', settle, function () { return !!store[k]; });
     });
@@ -326,6 +329,7 @@
     { id: 'theory', label: 'Theory', icon: 'book-open' },
     { id: 'examples', label: 'Examples', icon: 'pencil-line' },
     { id: 'practice', label: 'Practice', icon: 'target' },
+    { id: 'pyq', label: 'PYQs', icon: 'graduation-cap' },
     { id: 'formulas', label: 'Formulas', icon: 'sigma' },
     { id: 'revise', label: 'Revise', icon: 'layers' }
   ];
@@ -370,6 +374,20 @@
     var tried = 0, right = 0;
     Object.keys(a).forEach(function (k) { if (+k < total) { tried++; if (a[k].ok) right++; } });
     return { total: total, tried: tried, right: right };
+  }
+
+  // PYQ answers are saved by exam, year, paper and question number, so adding more PYQs later never mixes them up:
+  // { 'physics/kinematics': { 'A2018-1-7': { v: choice, choices or typed value, ok: true/false } } }
+  var pyqAnswers = load('jee-pyq', {});
+  function pyqId(q) { return (q.x || 'A') + q.y + '-' + (q.p || q.s) + '-' + q.n; }
+  function pyqName(q) {
+    return q.x === 'M' ? 'JEE Main ' + q.y + ' · ' + q.s + (q.n ? ' · Q' + q.n : '')
+      : (q.y < 2013 ? 'IIT-JEE ' : 'JEE Advanced ') + q.y + ' · Paper ' + q.p + ' · Q' + q.n;
+  }
+  function pyqScore(key) {
+    var a = pyqAnswers[key] || {}, list = PYQS[key] || [], tried = 0, right = 0;
+    list.forEach(function (q) { var v = a[pyqId(q)]; if (v) { tried++; if (v.ok) right++; } });
+    return { total: list.length, tried: tried, right: right };
   }
 
   // ---------- book chapter rendering ----------
@@ -533,16 +551,21 @@
     }).join('') + '</div>';
   }
 
-  function practiceQuestion(q, qi, saved) {
-    var tried = !!saved, body;
-    if (q.type === 'mcq') {
-      body = '<div class="options">' + q.options.map(function (o, k) {
-        var cls = 'opt';
-        if (tried && k === q.correct) cls += ' right';
-        else if (tried && k === saved.v) cls += ' wrong';
-        return '<button class="' + cls + '" data-opt="' + k + '"' + (tried ? ' disabled' : '') + '>' +
-          '<span class="opt-key">' + 'ABCD'[k] + '</span><span>' + o + '</span></button>';
-      }).join('') + '</div>';
+  var TYPE_LABEL = { mcq: 'Single correct', multi: 'One or more correct', num: 'Numerical answer' };
+  // One question card. type 'mcq' has one correct option, 'multi' a list of them, 'num' a typed number.
+  // head replaces the "Q3 · level" line (used by the PYQs tab).
+  function practiceQuestion(q, qi, saved, head) {
+    var tried = !!saved, body, multi = q.type === 'multi';
+    if (q.type !== 'num') {
+      body = '<div class="options' + (multi ? ' multi' : '') + '">' + q.options.map(function (o, k) {
+        var cls = 'opt', isRight = multi ? q.correct.indexOf(k) !== -1 : k === q.correct;
+        var picked = tried && (multi ? saved.v.indexOf(k) !== -1 : k === saved.v);
+        if (tried && isRight) cls += ' right';
+        else if (picked) cls += ' wrong';
+        if (multi && picked) cls += ' picked';
+        return '<button class="' + cls + '" data-opt="' + k + '"' + (multi ? ' aria-pressed="' + picked + '"' : '') + (tried ? ' disabled' : '') + '>' +
+          '<span class="opt-key">' + 'ABCDEFGH'[k] + '</span><span>' + o + '</span></button>';
+      }).join('') + '</div>' + (multi && !tried ? '<div class="num-row"><button class="btn primary multi-check" disabled>Check</button><span class="num-unit">Pick every correct option</span></div>' : '');
     } else {
       body = '<div class="num-row"><button type="button" class="btn num-sign" title="Make the answer negative or positive" aria-label="Change sign"' + (tried ? ' disabled' : '') + '>±</button>' +
         '<input class="num-input" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer"' +
@@ -552,15 +575,42 @@
     }
     var verdict = '';
     if (tried) {
+      var partly = multi && !saved.ok && saved.v.every(function (k) { return q.correct.indexOf(k) !== -1; });
       verdict = '<div class="verdict ' + (saved.ok ? 'ok' : 'no') + '">' + icon(saved.ok ? 'circle-check' : 'x') +
-        (saved.ok ? 'Correct!' : 'Not quite.') +
-        (q.type === 'num' ? ' Answer: <b>' + q.answer + (q.unit ? ' ' + q.unit : '') + '</b>' : '') + '</div>' +
+        (saved.ok ? 'Correct!' : partly ? 'Partly right: you missed an option.' : 'Not quite.') +
+        (q.type === 'num' ? ' Answer: <b>' + q.answer + (q.unit ? ' ' + q.unit : '') + '</b>' : '') +
+        (multi && !saved.ok ? ' Answer: <b>' + q.correct.map(function (k) { return 'ABCDEFGH'[k]; }).join(', ') + '</b>' : '') + '</div>' +
         '<div class="solution"><b>Solution:</b> ' + q.solution + '</div>';
     }
-    return '<div class="card pq' + (tried ? (saved.ok ? ' is-right' : ' is-wrong') : '') + '" data-level="' + q.level + '" data-qi="' + qi + '">' +
-      '<div class="ex-meta"><b>Q' + (qi + 1) + '</b>' + levelBadge(q.level) +
-        '<span class="ex-topic">' + (q.type === 'mcq' ? 'Single correct' : 'Numerical answer') + '</span></div>' +
+    return '<div class="card pq' + (tried ? (saved.ok ? ' is-right' : ' is-wrong') : '') + '" data-level="' + q.level + '" data-qi="' + qi + '"' +
+        (head ? ' data-topic="' + q.t + '" data-year="' + q.y + '"' : '') + '>' +
+      '<div class="ex-meta">' + (head || '<b>Q' + (qi + 1) + '</b>' + levelBadge(q.level)) +
+        '<span class="ex-topic">' + TYPE_LABEL[q.type] + '</span></div>' +
       '<div class="q">' + q.q + '</div>' + body + '<div class="pq-result">' + verdict + '</div></div>';
+  }
+  function pyqQuestion(q, qi, saved) {
+    return practiceQuestion(q, qi, saved, '<span class="lvl lvl-' + (q.x === 'M' ? 2 : 3) + '">' + pyqName(q) + '</span>');
+  }
+
+  // Previous-year questions, grouped by the chapter's topics, newest first in each.
+  function pyqTab(s, ch) {
+    var key = s + '/' + ch.id, list = PYQS[key] || [], a = pyqAnswers[key] || {};
+    if (!list.length) return '<div class="card pyq-none"><b>No previous-year questions here yet.</b><p>They are being added chapter by chapter. Until then, the <a href="#/s/' + key + '/practice">Practice tab</a> has exam-style questions for this chapter.</p></div>';
+    var groups = ch.syllabus.map(function (t, k) {
+      return { t: t, k: k, qs: list.map(function (q, qi) { return qi; }).filter(function (qi) { return list[qi].t === k; })
+        .sort(function (x, y) { return list[y].y - list[x].y || (list[x].p || 0) - (list[y].p || 0) || list[x].n - list[y].n; }) };
+    }).filter(function (g) { return g.qs.length; });
+    var years = list.map(function (q) { return q.y; }).filter(function (y, i, all) { return all.indexOf(y) === i; }).sort(function (x, y) { return y - x; });
+    return '<div id="score">' + scoreBar(pyqScore(key)) + '</div>' +
+      '<p class="hint">Real questions from past papers, with the exam, year and question number on each. Answers follow the official keys; the solutions are written for this site. Question text © the exam bodies.</p>' +
+      '<div class="pyq-filter"><label>Topic <select data-f="topic"><option value="">All topics (' + list.length + ')</option>' +
+        groups.map(function (g) { return '<option value="' + g.k + '">' + strip(g.t.replace(/\\\(.*$/, '…')) + ' (' + g.qs.length + ')</option>'; }).join('') + '</select></label>' +
+      '<label>Year <select data-f="year"><option value="">All years</option>' +
+        years.map(function (y) { return '<option>' + y + '</option>'; }).join('') + '</select></label></div>' +
+      '<div class="pq-list" data-bank="pyq">' + groups.map(function (g) {
+        return '<h3 class="pyq-topic" data-topic="' + g.k + '">' + g.t + ' <small>' + g.qs.length + '</small></h3>' +
+          g.qs.map(function (qi) { return pyqQuestion(list[qi], qi, a[pyqId(list[qi])]); }).join('');
+      }).join('') + '</div>';
   }
 
   function scoreBar(sc) {
@@ -857,6 +907,7 @@
     var nPr = sc.total + ch.practice.length;
     var content = tab === 'examples' ? examplesTab(ch, lesson, focus)
       : tab === 'practice' ? practiceTab(s, ch, lesson)
+      : tab === 'pyq' ? pyqTab(s, ch)
       : tab === 'formulas' ? formulasTab(ch)
       : tab === 'revise' ? reviseTab(s, ch, lesson, BOOKS[s + '/' + id])
       : theoryTab(s, ch, lesson, BOOKS[s + '/' + id], i + 1);
@@ -870,6 +921,7 @@
           '<h1>' + esc(ch.title) + '</h1>' +
           '<div class="ch-stats"><span>' + topicCountText(s, ch) + '</span><span>' + nEx + ' solved examples</span>' +
             '<span>' + nPr + ' practice questions</span>' +
+            (pyqCount(s, id) ? '<span>' + pyqCount(s, id) + ' PYQs</span>' : '') +
             (sc.total ? '<span class="ch-score">' + icon('trophy') + sc.right + '/' + sc.total + ' correct</span>' : '') + '</div></div>' +
       '</header>' +
       '<nav class="tabs" style="--c:' + COLORS[s] + ';--i:' + TABS.map(function (t) { return t.id; }).indexOf(tab) + '" data-i="' + TABS.map(function (t) { return t.id; }).indexOf(tab) + '">' + TABS.map(function (t) {
@@ -916,18 +968,37 @@
       });
     });
 
+    var pf = app.querySelector('.pyq-filter');
+    if (pf) pf.addEventListener('change', function () {
+      var t = pf.querySelector('[data-f="topic"]').value, y = pf.querySelector('[data-f="year"]').value, seen = {};
+      app.querySelectorAll('.pq-list > .pq').forEach(function (card) {
+        card.hidden = (t !== '' && card.getAttribute('data-topic') !== t) || (y !== '' && card.getAttribute('data-year') !== y);
+        if (!card.hidden) seen[card.getAttribute('data-topic')] = 1;
+      });
+      app.querySelectorAll('.pyq-topic').forEach(function (h) { h.hidden = !seen[h.getAttribute('data-topic')]; });
+    });
+
     var list = app.querySelector('.pq-list');
     if (!list || !lesson) return;
-    var key = s + '/' + id;
+    var key = s + '/' + id, isPyq = list.getAttribute('data-bank') === 'pyq';
+    // The two question banks differ only in where questions and answers are kept.
+    var bank = isPyq ? {
+      qs: PYQS[key], all: pyqAnswers, store: 'jee-pyq', reward: 'pyq/' + key, name: function (qi) { return pyqId(PYQS[key][qi]); },
+      score: function () { return pyqScore(key); }, card: pyqQuestion, level: function (q) { return q.x === 'M' ? 2 : 3; }
+    } : {
+      qs: lesson.practice, all: answers, store: 'jee-practice', reward: key, name: function (qi) { return qi; },
+      score: function () { return practiceScore(s, id, lesson); }, card: practiceQuestion, level: function (q) { return q.level; }
+    };
     function record(qi, v, ok, e) {
-      answers[key] = answers[key] || {};
-      answers[key][qi] = { v: v, ok: ok };
-      save('jee-practice', answers);
+      var all = bank.all, q = bank.qs[qi];
+      all[key] = all[key] || {};
+      all[key][bank.name(qi)] = { v: v, ok: ok };
+      save(bank.store, all);
       var card = list.querySelector('[data-qi="' + qi + '"]');
       var at = e && e.clientX ? { x: e.clientX, y: e.clientY } : null;
       if (!at) { var r = card.getBoundingClientRect(); at = { x: r.left + r.width / 2, y: r.top + 40 }; }
       var fresh = document.createElement('div');
-      fresh.innerHTML = practiceQuestion(lesson.practice[qi], qi, answers[key][qi]);
+      fresh.innerHTML = bank.card(q, qi, all[key][bank.name(qi)]);
       fresh = fresh.firstChild;
       fresh.hidden = card.hidden;
       fresh.classList.add(ok ? 'just-right' : 'just-wrong');
@@ -935,16 +1006,16 @@
       renderMath(fresh);
       var fx = JEE.fx;
       if (fx) {
-        fx.reward('answer', { key: key + '#' + qi, ok: ok, level: lesson.practice[qi].level, s: s, x: at.x, y: at.y });
+        fx.reward('answer', { key: bank.reward + '#' + bank.name(qi), ok: ok, level: bank.level(q), s: s, x: at.x, y: at.y });
         if (ok) fx.confetti(at.x, at.y, { n: 26, power: 7 });
       }
-      var scoreEl = document.getElementById('score'), sc = practiceScore(s, id, lesson);
+      var scoreEl = document.getElementById('score'), sc = bank.score();
       var bar = scoreEl.querySelector('.progress > div'), from = bar ? bar.style.width : '0%';
       scoreEl.innerHTML = scoreBar(sc);
       bar = scoreEl.querySelector('.progress > div');
       var to = bar.style.width;
       bar.style.width = from; void bar.offsetWidth; bar.style.width = to;
-      if (fx && sc.total && sc.right === sc.total) {
+      if (fx && !isPyq && sc.total && sc.right === sc.total) {
         fx.reward('perfect', { key: key });
         fx.confetti(0, 0, { rain: true, n: 180 });
         fx.toast(icon('trophy') + '<b>Perfect score!</b> Every question in this chapter answered correctly.', 'level', 5000);
@@ -954,9 +1025,19 @@
     list.addEventListener('click', function (e) {
       var card = e.target.closest('.pq');
       if (!card) return;
-      var qi = +card.getAttribute('data-qi'), q = lesson.practice[qi];
+      var qi = +card.getAttribute('data-qi'), q = bank.qs[qi];
       var opt = e.target.closest('.opt');
-      if (opt && !opt.disabled) record(qi, +opt.getAttribute('data-opt'), +opt.getAttribute('data-opt') === q.correct, e);
+      if (opt && !opt.disabled) {
+        if (q.type === 'multi') {
+          var on = opt.classList.toggle('picked');
+          opt.setAttribute('aria-pressed', on);
+          card.querySelector('.multi-check').disabled = !card.querySelector('.opt.picked');
+        } else record(qi, +opt.getAttribute('data-opt'), +opt.getAttribute('data-opt') === q.correct, e);
+      }
+      if (e.target.closest('.multi-check')) {
+        var picks = [].map.call(card.querySelectorAll('.opt.picked'), function (o) { return +o.getAttribute('data-opt'); });
+        if (picks.length) record(qi, picks, picks.join() === q.correct.join(), e);
+      }
       var sign = e.target.closest('.num-sign');
       if (sign && !sign.disabled) {
         var box = card.querySelector('.num-input'), cur = box.value.trim();
@@ -967,7 +1048,7 @@
         var input = card.querySelector('.num-input'), raw = input.value.trim().replace(/,/g, '');
         var v = parseFloat(raw);
         if (raw === '' || isNaN(v)) { input.focus(); input.classList.add('shake'); return; }
-        record(qi, raw, Math.abs(v - q.answer) <= q.tol, e);
+        record(qi, raw, Math.abs(v - q.answer) <= q.tol + 1e-9, e);
       }
     });
     list.addEventListener('keydown', function (e) {
@@ -976,9 +1057,9 @@
     function bindReset() {
       var r = app.querySelector('.reset-btn');
       if (r) r.addEventListener('click', function () {
-        if (!confirm('Clear your answers for this chapter?')) return;
-        delete answers[key];
-        save('jee-practice', answers);
+        if (!confirm(isPyq ? 'Clear your PYQ answers for this chapter?' : 'Clear your answers for this chapter?')) return;
+        delete bank.all[key];
+        save(bank.store, bank.all);
         route();
       });
     }
@@ -1375,7 +1456,7 @@
     var r = app.querySelector('[data-reset-all]');
     if (r) r.addEventListener('click', function () {
       if (!confirm('Reset all your progress: XP, streaks, achievements, practice answers, flashcards and completed chapters?')) return;
-      ['jee-stats', 'jee-practice', 'jee-cards', 'jee-done', 'jee-last'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      ['jee-stats', 'jee-practice', 'jee-pyq', 'jee-cards', 'jee-done', 'jee-last'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
       location.hash = '#/';
       location.reload();
     });

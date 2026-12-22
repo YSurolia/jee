@@ -332,7 +332,7 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 
 .tabs {
   position: sticky; top: var(--topbar-h, 58px); z-index: 5;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px;
   margin: 14px 0 18px; padding: 5px; border-radius: 14px;
   background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
@@ -434,10 +434,25 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .verdict.ok { color: var(--ok); }
 .verdict.no { color: #e03131; }
 .solution { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: .95rem; }
+.options.multi .opt-key { border-radius: 7px; }
+.pq .opt > span:last-child { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.opt.picked:not(:disabled) { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--surface)); }
+.opt.picked:not(:disabled) .opt-key { background: var(--c); color: #fff; }
+.pyq-filter { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 0 0 6px; font-size: .9rem; color: var(--muted); }
+.pyq-filter label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.pyq-filter select {
+  min-width: 0; max-width: min(100%, 340px); padding: 8px 10px; font: inherit; color: var(--text); background: var(--surface);
+  border: 1.5px solid var(--border); border-radius: 10px;
+}
+.pyq-topic { margin: 22px 0 10px; font-size: 1.05rem; }
+.pyq-topic small { color: var(--muted); font-weight: 500; }
+.pq .q { overflow-x: auto; overflow-y: hidden; }
+.pq .q table { margin: 8px 0; border-collapse: collapse; font-size: .95rem; }
+.pq .q td, .pq .q th { padding: 5px 12px; border: 1px solid var(--border); text-align: left; }
 .done-row { margin-top: 26px; }
 
 @media (max-width: 560px) {
-  .tab { flex-direction: column; gap: 2px; font-size: .78rem; padding: 7px 2px; }
+  .tab { flex-direction: column; gap: 2px; font-size: .7rem; padding: 7px 0; }
   .ch-hero { align-items: flex-start; }
   .topic-icon.big { width: 46px; height: 46px; }
   .score-bar { flex-wrap: wrap; }
