@@ -366,14 +366,13 @@ JEE.book('maths', 'coordinate-geometry', {
           pts: [{ x: 0, y: 0, color: 'b', label: 'C₁', pos: 's', math: false }, { x: 4.4, y: 0, color: 'p', label: 'C₂', pos: 's', math: false }, { x: P[0], y: P[1], color: 'g', label: 'P', pos: 'ne', math: false }, { x: t1[0], y: t1[1], color: 'g' }, { x: t2[0], y: t2[1], color: 'g' }],
           texts: [{ x: xr + 0.15, y: -3.0, s: 'S₁ − S₂ = 0', color: 'r', size: 10, anchor: 'start' }, { x: -2.3, y: 2.6, s: 'S₁ = 0', color: 'b', size: 10, anchor: 'end' }, { x: 6.2, y: 2.4, s: 'S₂ = 0', color: 'p', size: 10, anchor: 'start' }],
           label: 'Radical axis of two intersecting circles' });
-      })(), cap: R`For intersecting circles the radical axis \(S_1 - S_2 = 0\) is the line through their common chord (thick). From any point P on it, the tangents to the two circles have equal length, because \(\sqrt{S_1} = \sqrt{S_2}\) there.` },
+      })(), cap: R`For intersecting circles the radical axis \(S_1 - S_2 = 0\) is the line through their common chord (thick). From any point P on it outside the circles, the tangents to the two circles have equal length, because \(\sqrt{S_1} = \sqrt{S_2}\) there.` },
       { derive: R`Why S₁ − S₂ = 0 is a straight line`, steps: [
         R`Both circle equations start with \(x^2 + y^2\) when written with unit x² coefficient.`,
         R`Subtracting, these terms cancel and only first-degree terms remain: \(2(g_1 - g_2)x + 2(f_1 - f_2)y + (c_1 - c_2) = 0\), a straight line.`,
-        R`At a point where both circles pass, \(S_1 = S_2 = 0\), so the line goes through the common points. At any other point on it, \(S_1 = S_2\), so the tangent lengths \(\sqrt{S_1}\) and \(\sqrt{S_2}\) are equal.`,
+        R`At a point where both circles pass, \(S_1 = S_2 = 0\), so the line goes through the common points. At any point on it outside the circles, \(S_1 = S_2 > 0\), so the tangent lengths \(\sqrt{S_1}\) and \(\sqrt{S_2}\) are equal.`,
         R`The radical axis is perpendicular to the line of centres, because its normal direction \((g_1 - g_2, f_1 - f_2)\) is parallel to \(C_1C_2\).`
       ] },
-      R`For two circles with centres \(C_1, C_2\) and radii \(r_1, r_2\), the number of common tangents depends on the distance d between centres: 4 if \(d > r_1 + r_2\) (separate), 3 if \(d = r_1 + r_2\) (touching externally), 2 if \(|r_1 - r_2| < d < r_1 + r_2\) (intersecting), 1 if \(d = |r_1 - r_2|\) (touching internally), and 0 if one lies inside the other.`,
       { ex: { q: R`Find the radical axis of x² + y² − 4x − 6 = 0 and x² + y² + 2y − 4 = 0.`,
         steps: [R`Subtract the second from the first: \(-4x - 2y - 2 = 0\).`],
         ans: R`2x + y + 1 = 0` } }

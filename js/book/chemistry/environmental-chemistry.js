@@ -262,7 +262,7 @@ JEE.book('chemistry', 'environmental-chemistry', {
         steps: [R`Atom economy = mass of desired product / total mass of reactants × 100 = 46/(109 + 40) × 100.`], ans: R`≈ 31%: most of the atoms end up in the by-product NaBr` } },
       { check: { q: R`What is the atom economy of an addition reaction like CH₂=CH₂ + H₂O → C₂H₅OH?`, ans: R`100%: all reactant atoms end up in the product.` } },
       { ex: { q: R`Dry cleaning traditionally used tetrachloroethene, a suspected carcinogen that pollutes groundwater. What green replacement is now used, and why is it better?`,
-        steps: [R`Liquid (supercritical) carbon dioxide with a suitable detergent is used instead.`, R`CO₂ is non-toxic, non-flammable and easily recovered and reused at the end of the cycle, so no chlorinated solvent reaches air or water. (H₂O₂ is similarly used in place of chlorine for bleaching paper.)`],
+        steps: [R`Liquid carbon dioxide with a suitable detergent is used instead.`, R`CO₂ is non-toxic, non-flammable and easily recovered and reused at the end of the cycle, so no chlorinated solvent reaches air or water. (H₂O₂ is similarly used in place of chlorine for bleaching paper.)`],
         ans: R`liquid CO₂: non-toxic and recyclable` } }
     ] }
   ],

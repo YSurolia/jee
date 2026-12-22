@@ -227,7 +227,7 @@ JEE.book('chemistry', 'biomolecules', {
     ] },
 
     { h: R`Denaturation of proteins`, t: [1], blocks: [
-      R`A protein in its natural shape and active form is called <b>native</b>. Heat, changes in pH, heavy metal ions, alcohol or strong agitation disrupt the hydrogen bonds and other forces that hold its secondary and tertiary structures, so the globules unfold and the helices uncoil: the protein loses its biological activity. This is <b>denaturation</b>. The <b>primary structure stays intact</b>.`,
+      R`A protein in its natural shape and active form is called <b>native</b>. Heat, changes in pH, heavy metal ions, alcohol or strong agitation disrupt the hydrogen bonds and other forces that hold its secondary and tertiary structures, so the globules unfold and the helices uncoil: the protein loses its biological activity. This is <b>denaturation</b>. The <b>primary structure stays intact</b>, but in most cases the change cannot be reversed.`,
       R`Examples: coagulation of egg white on boiling; curdling of milk (lactic acid from bacteria changes the pH).`,
       { check: { q: R`Which level of protein structure is not affected by denaturation?`, ans: R`The primary structure (the amino-acid sequence; peptide bonds are not broken).` } },
       R`Denaturation destroys the secondary and tertiary structure but leaves the primary structure (the peptide bonds) intact. Boiling an egg is the classic example: the soluble globular albumin unfolds and its chains tangle into an insoluble mass. Curdling of milk by lactic acid is another. In most cases the change cannot be reversed, because the chain cannot find its way back to its original fold, and the protein loses its biological activity.`

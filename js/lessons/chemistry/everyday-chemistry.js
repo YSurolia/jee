@@ -7,7 +7,7 @@ JEE.lesson('chemistry', 'everyday-chemistry', {
     { h: R`Antacids and antihistamines`,
       body: [R`Antacids: NaHCO₃, Mg(OH)₂, Al(OH)₃ (neutralise acid). Cimetidine and ranitidine stop histamine stimulating acid release; omeprazole and lansoprazole block the proton pump.`, R`Antihistamines (brompheniramine, terfenadine) compete with histamine at different receptors, so they do not affect stomach acid.`] },
     { h: R`Tranquilizers and analgesics`,
-      body: [R`Tranquilizers: iproniazid, phenelzine (keep noradrenaline high), chlordiazepoxide, meprobamate, equanil, barbiturates (veronal, amytal, nembutal, luminal, seconal), valium, serotonin.`, R`Non-narcotic analgesics: aspirin (inhibits prostaglandin synthesis; antipyretic, anti-clotting), paracetamol. Narcotic: morphine, codeine, heroin (addictive).`] },
+      body: [R`Tranquilizers: iproniazid, phenelzine (keep noradrenaline high), chlordiazepoxide, meprobamate, equanil, barbiturates (veronal, amytal, nembutal, luminal, seconal), valium.`, R`Non-narcotic analgesics: aspirin (inhibits prostaglandin synthesis; antipyretic, anti-clotting), paracetamol. Narcotic: morphine, codeine, heroin (addictive).`] },
     { h: R`Antimicrobials`,
       body: [R`Bactericidal: penicillin, aminoglycosides, ofloxacin. Bacteriostatic: erythromycin, tetracycline, chloramphenicol. Broad spectrum: ampicillin, amoxycillin, chloramphenicol; narrow: penicillin G.`, R`Antiseptics (living tissue): Dettol (chloroxylenol + terpineol), bithionol, tincture of iodine, iodoform, boric acid; 0.2% phenol. Disinfectants: Cl₂ (0.2–0.4 ppm), SO₂, 1% phenol.`],
       mistake: R`Calling phenol only a disinfectant. At 0.2% it is an antiseptic; at 1% it is a disinfectant.` },

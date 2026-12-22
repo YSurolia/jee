@@ -141,7 +141,7 @@ JEE.book('maths', 'vector-algebra', {
     { h: R`Section formula in vector form`, t: [1], blocks: [
       R`The point R dividing PQ (position vectors \(\vec a, \vec b\)) internally in the ratio m : n has position vector \[\vec r = \frac{m\vec b + n\vec a}{m + n},\] and externally \(\dfrac{m\vec b - n\vec a}{m - n}\). The midpoint is \(\frac12(\vec a + \vec b)\) and the centroid of a triangle \(\frac13(\vec a + \vec b + \vec c)\).`,
       { fig: figSection, cap: R`R divides AB in the ratio m : n, so \(\vec r\) is a "weighted average" of \(\vec a\) and \(\vec b\); the point closer to B gets more weight on \(\vec b\).` },
-      { ex: { q: R` and \(\vec b = 4\hat i - \hat j\) in the ratio 2 : 1 internally.`,
+      { ex: { q: R`Find the position vector of the point dividing the join of \(\vec a = \hat i + 2\hat j\) and \(\vec b = 4\hat i - \hat j\) in the ratio 2 : 1 internally.`,
         steps: [R`\(\dfrac{2(4\hat i - \hat j) + (\hat i + 2\hat j)}{3} = \dfrac{9\hat i}{3}\).`], ans: R`\(3\hat i\)` } },
       { ex: { q: R`P and Q have position vectors \(2\vec a + \vec b\) and \(\vec a - 3\vec b\). Find the point R dividing PQ externally in the ratio 1 : 2, and show that P is the midpoint of RQ.`,
         steps: [R`\(\vec r = \dfrac{1(\vec a - 3\vec b) - 2(2\vec a + \vec b)}{1 - 2} = \dfrac{-3\vec a - 5\vec b}{-1} = 3\vec a + 5\vec b\).`, R`Midpoint of RQ: \(\frac12(3\vec a + 5\vec b + \vec a - 3\vec b) = 2\vec a + \vec b\), which is P.`], ans: R`\(\vec r = 3\vec a + 5\vec b\)` } },
@@ -193,8 +193,6 @@ JEE.book('maths', 'vector-algebra', {
           [D.svg(160, 110, [D.arrow(40, 90, 150, 90, { color: 'b', w: 2 }), D.arrow(40, 90, 40, 20, { color: 'o', w: 2 }), D.square(40, 90, [1, 0], [0, -1], 9)], 'right angle'), R`right angle: a·b = 0`],
           [D.svg(160, 110, [D.arrow(80, 90, 150, 90, { color: 'b', w: 2 }), D.arrow(80, 90, 20, 30, { color: 'o', w: 2 }), D.angle(80, 90, 22, 0, 135, 'θ', { size: 11 })], 'obtuse angle'), R`obtuse: a·b < 0`]
         ]), cap: R`a (orange) and b (blue). Only the angle between them decides the sign of \(\vec a\cdot\vec b = |\vec a||\vec b|\cos\theta\).` },
-      { ex: { q: R`A force \(\vec F = 2\hat i + \hat j - \hat k\) N moves a particle from A(1, 1, 1) to B(3, 4, 2) m. Find the work done.`,
-        steps: [R`Displacement \(\vec d = \overrightarrow{AB} = 2\hat i + 3\hat j + \hat k\).`, R`\(W = \vec F\cdot\vec d = 4 + 3 - 1 = 6\) J.`], ans: R`6 J` } }
     ] },
 
     { h: R`Angle between two vectors; projection`, t: [3], blocks: [
@@ -276,7 +274,6 @@ JEE.book('maths', 'vector-algebra', {
       { ex: { q: R`Show that A(0, −1, −1), B(4, 5, 1), C(3, 9, 4) and D(−4, 4, 4) are coplanar.`,
         steps: [R`\(\overrightarrow{AB} = (4, 6, 2)\), \(\overrightarrow{AC} = (3, 10, 5)\), \(\overrightarrow{AD} = (-4, 5, 5)\).`, R`\(\begin{vmatrix} 4 & 6 & 2 \\ 3 & 10 & 5 \\ -4 & 5 & 5 \end{vmatrix} = 4(25) - 6(35) + 2(55) = 100 - 210 + 110 = 0\).`], ans: R`Coplanar` } },
       { check: { q: R`Are î, ĵ and î + ĵ coplanar?`, ans: R`Yes: the third is the sum of the first two (determinant 0).` } },
-      R`Another way to state coplanarity: three vectors are coplanar exactly when one of them can be written as a combination of the other two, \(\vec c = x\vec a + y\vec b\). Four points A, B, C, D are coplanar when the three vectors \(\overrightarrow{AB}, \overrightarrow{AC}, \overrightarrow{AD}\) are coplanar, that is, when \([\overrightarrow{AB}\ \overrightarrow{AC}\ \overrightarrow{AD}] = 0\).`,
       { ex: { q: R`Show that A(1, 1, 1), B(2, 3, 1), C(3, 4, 2) and D(2, 2, 2) are coplanar.`,
         steps: [R`\(\overrightarrow{AB} = (1, 2, 0)\), \(\overrightarrow{AC} = (2, 3, 1)\) and \(\overrightarrow{AD} = (1, 1, 1)\).`, R`The triple product is \(1(3 \cdot 1 - 1 \cdot 1) - 2(2 \cdot 1 - 1 \cdot 1) + 0 = 2 - 2 = 0\).`, R`The three vectors are coplanar, so all four points lie in one plane (it is 2x − y − z = 0).`], ans: R`The triple product is 0, so the points are coplanar` } }
     ] },
