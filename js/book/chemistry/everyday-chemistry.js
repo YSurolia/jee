@@ -39,7 +39,6 @@ JEE.book('chemistry', 'everyday-chemistry', {
       { ex: { q: R`Why should medicines not be taken without a doctor's advice?`,
         steps: [R`Most drugs bind to more than one target, so they have side effects, and the safe dose depends on the patient's weight, age and other medicines being taken.`, R`Above the recommended dose almost every drug becomes harmful, and some (narcotics, tranquilizers) are habit-forming.`], ans: R`Wrong drug, wrong dose or a harmful combination can damage health; a doctor matches the drug and dose to the patient` } },
       { check: { q: R`Which classification of drugs is most useful to medicinal chemists?`, ans: R`Classification by molecular targets.` } },
-      R`Chemists classify drugs in four ways, each useful for a different purpose. A doctor thinks in terms of <b>pharmacological effect</b> (an analgesic relieves pain, an antiseptic kills microbes). A pharmacologist studying how a drug works groups it by <b>action on a drug target</b> (all antihistamines block the same receptor). A synthetic chemist groups drugs by <b>chemical structure</b> (sulfonamides share the –SO₂NH– unit), and a biochemist by <b>molecular target</b> (enzyme inhibitors versus receptor blockers). One drug can therefore appear in several classes at once.`,
       { ex: { q: R`Classify aspirin in two different ways.`,
         steps: [R`By pharmacological effect: it is an analgesic (relieves pain) and antipyretic (lowers fever), and it also prevents blood clotting.`, R`By chemical structure: it is an ester of salicylic acid (acetylsalicylic acid). By target: it inhibits the enzyme cyclooxygenase, which makes prostaglandins.`],
         ans: R`analgesic/antipyretic by effect; a salicylate ester by structure; an enzyme inhibitor by target` } }
@@ -100,7 +99,7 @@ JEE.book('chemistry', 'everyday-chemistry', {
 
     { h: R`Tranquilizers`, t: [2], blocks: [
       R`<b>Tranquilizers</b> are neurologically active drugs that treat stress and mild or severe mental diseases. They relieve anxiety, stress, irritability or excitement and are an essential part of sleeping pills.`,
-      { points: [R`<b>Noradrenaline</b> is a neurotransmitter that affects mood; low levels cause depression. <b>Antidepressants</b> such as iproniazid and phenelzine inhibit the enzymes that degrade noradrenaline, so its level stays up.`, R`Chlordiazepoxide and meprobamate are mild tranquilizers for relieving tension; <b>equanil</b> is used for depression and hypertension.`, R`<b>Barbiturates</b> (derivatives of barbituric acid) are hypnotics (sleep-producing): veronal, amytal, nembutal, luminal, seconal. Valium and serotonin are also tranquilizers.`] },
+      { points: [R`<b>Noradrenaline</b> is a neurotransmitter that affects mood; low levels cause depression. <b>Antidepressants</b> such as iproniazid and phenelzine inhibit the enzymes that degrade noradrenaline, so its level stays up.`, R`Chlordiazepoxide and meprobamate are mild tranquilizers for relieving tension; <b>equanil</b> is used for depression and hypertension.`, R`<b>Barbiturates</b> (derivatives of barbituric acid) are hypnotics (sleep-producing): veronal, amytal, nembutal, luminal, seconal. Valium is also a tranquilizer. (NCERT lists serotonin with these too, but it is really one of the body's own neurotransmitters.)`] },
       R`Tranquilizers and sleeping pills act on the brain, so they must be used under medical supervision. Taken regularly, many produce tolerance (larger doses are needed for the same effect) and dependence; mixing them with alcohol is especially dangerous because both depress the nervous system.`,
       { check: { q: R`How do iproniazid and phenelzine act as antidepressants?`, ans: R`They inhibit the enzymes that break down noradrenaline, keeping its level high.` } }
     ] },
@@ -117,11 +116,11 @@ JEE.book('chemistry', 'everyday-chemistry', {
     ] },
 
     { h: R`Antibiotics`, t: [3], blocks: [
-      R`<b>Antimicrobials</b> destroy or prevent the growth of microorganisms (bacteria, fungi, viruses, parasites). <b>Antibiotics</b> were originally defined as substances produced by microorganisms that inhibit other microorganisms; today the term includes synthetic compounds. Paul Ehrlich's <b>salvarsan</b> (an arsenic compound) was the first effective treatment for syphilis. Prontosil led to the sulphonamides (sulphapyridine). Alexander Fleming discovered <b>penicillin</b> (1929).`,
+      R`<b>Antimicrobials</b> destroy or prevent the growth of microorganisms (bacteria, fungi, viruses, parasites). <b>Antibiotics</b> were originally defined as substances produced by microorganisms that inhibit other microorganisms; today the term includes synthetic compounds. Paul Ehrlich's <b>salvarsan</b> (an arsenic compound) was the first effective treatment for syphilis. Prontosil led to the sulphonamides (sulphapyridine). Alexander Fleming discovered <b>penicillin</b> (1928; published in 1929).`,
       { table: { head: [R`Type`, R`Action`, R`Examples`], rows: [
         [R`Bactericidal`, R`kill bacteria`, R`penicillin, aminoglycosides, ofloxacin`],
         [R`Bacteriostatic`, R`inhibit growth of bacteria`, R`erythromycin, tetracycline, chloramphenicol`]] } },
-      R`The <b>spectrum</b> is the range of microorganisms affected. <b>Broad-spectrum</b> antibiotics kill or inhibit a wide range of Gram-positive and Gram-negative bacteria: ampicillin, amoxycillin, chloramphenicol (also used for typhoid, meningitis, pneumonia), vancomycin, ofloxacin. <b>Narrow-spectrum</b> antibiotics act mainly on one group: penicillin G. A limited-spectrum antibiotic acts on a single organism or disease.`,
+      R`The <b>spectrum</b> is the range of microorganisms affected. <b>Broad-spectrum</b> antibiotics kill or inhibit a wide range of Gram-positive and Gram-negative bacteria: ampicillin, amoxycillin, chloramphenicol (also used for typhoid, meningitis, pneumonia), ofloxacin (NCERT also lists vancomycin, though it acts mainly on Gram-positive bacteria). <b>Narrow-spectrum</b> antibiotics act mainly on one group: penicillin G. A limited-spectrum antibiotic acts on a single organism or disease.`,
       { ex: { q: R`Classify penicillin G and tetracycline by their action and spectrum.`,
         steps: [R`Penicillin G kills bacteria (bactericidal) and acts mainly on Gram-positive bacteria (narrow spectrum).`, R`Tetracycline stops bacteria multiplying (bacteriostatic) and acts on many types (broad spectrum).`], ans: R`Penicillin G: bactericidal, narrow; tetracycline: bacteriostatic, broad` } },
       { mistake: R`Taking antibiotics for a cold or flu. These illnesses are caused by viruses, which antibiotics do not affect; needless use only helps bacteria become resistant.` },
@@ -211,7 +210,6 @@ JEE.book('chemistry', 'everyday-chemistry', {
       { ex: { q: R`Classify as anionic, cationic or non-ionic detergents: (a) sodium dodecylbenzenesulfonate (b) cetyltrimethylammonium bromide (c) a polyethylene glycol stearate.`,
         steps: [R`(a) The active part is the sulfonate anion: anionic (used in washing powders).`, R`(b) The active part is a quaternary ammonium cation: cationic (hair conditioners, germicides). (c) No charged group, only many –OH/ether oxygens: non-ionic (dishwashing liquids).`],
         ans: R`(a) anionic (b) cationic (c) non-ionic` } },
-      { tip: R`Detergents with straight (unbranched) hydrocarbon chains are broken down by bacteria; heavily branched chains resist breakdown and once caused foam on rivers. Modern detergents use linear chains for this reason.` }
     ] },
 
     { h: R`Cleansing action`, t: [6], blocks: [

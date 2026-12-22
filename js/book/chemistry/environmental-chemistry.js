@@ -80,7 +80,7 @@ JEE.book('chemistry', 'environmental-chemistry', {
       { table: { head: [R`Pollutant`, R`Main sources`, R`Effects`], rows: [
         [R`<b>Oxides of sulphur</b> (SO₂, SO₃)`, R`burning sulphur-containing coal and oil; smelting`, R`respiratory disease, asthma, eye irritation; SO₂ → SO₃ (catalysed by particulates) gives acid rain; damages plants`],
         [R`<b>Oxides of nitrogen</b> (NO, NO₂)`, R`N₂ + O₂ → 2NO at high temperature in car engines and power plants; lightning`, R`NO₂ is a brown, toxic gas; damages lungs and leaves; key to photochemical smog and acid rain`],
-        [R`<b>Carbon monoxide</b>`, R`incomplete combustion (vehicle exhaust, stoves)`, R`binds haemoglobin 300× more strongly than O₂, forming carboxyhaemoglobin; headache, death at high levels`],
+        [R`<b>Carbon monoxide</b>`, R`incomplete combustion (vehicle exhaust, stoves)`, R`binds haemoglobin 200–300 times more strongly than O₂, forming carboxyhaemoglobin; headache, death at high levels`],
         [R`<b>Carbon dioxide</b>`, R`burning fossil fuels, deforestation`, R`greenhouse gas → global warming`],
         [R`<b>Hydrocarbons</b>`, R`incomplete combustion of fuel in vehicles`, R`carcinogenic; contribute to photochemical smog`]] } },
       R`Reactions: 2SO₂ + O₂ → 2SO₃ (slow, but catalysed by particulate matter and by O₃ and H₂O₂); 2NO + O₂ → 2NO₂ (fast when NO reacts with O₃: NO + O₃ → NO₂ + O₂).`,
@@ -127,7 +127,6 @@ JEE.book('chemistry', 'environmental-chemistry', {
       R`<b>Formation of photochemical smog:</b> fossil fuel burning releases hydrocarbons and NO. NO is oxidised to NO₂, which absorbs sunlight and splits: NO₂ + hν → NO + O. The oxygen atoms form ozone: O + O₂ ⇌ O₃. Ozone reacts with NO (regenerating NO₂) and with the unburnt hydrocarbons to form formaldehyde, acrolein and <b>peroxyacetyl nitrate (PAN)</b>, which are powerful eye irritants.`,
       { fig: figSmog, cap: R`Sunlight drives the chain of reactions that produces ozone and the irritants of photochemical smog.` },
       R`<b>Control:</b> catalytic converters in cars (reduce NOₓ and hydrocarbons), and certain plants (Pinus, Juniperus, Quercus, Pyrus, Vitis) that metabolise NO₂.`,
-      R`The two smogs are chemical opposites. <b>Classical smog</b> (London, cold damp winters) forms from coal smoke and SO₂ in fog; it is <b>reducing</b>. <b>Photochemical smog</b> (Los Angeles, Delhi summers) needs sunlight acting on NOₓ and hydrocarbons from vehicles; it is <b>oxidising</b>, rich in ozone, PAN and aldehydes, which make eyes water. Catalytic converters, fewer cars on the road, and planting trees such as Pinus and Juniperus that absorb NO₂ help control it.`,
       { check: { q: R`Is photochemical smog oxidising or reducing? Name one oxidant in it.`, ans: R`Oxidising; ozone (or NO₂, PAN).` } },
       { fig: D.plot({ w: 420, h: 220, x: [4, 20], y: [0, 1.15], xlabel: 'time of day (h)', ylabel: 'concentration', mathLabels: false, noOrigin: true, xticks: [[6, '6'], [9, '9'], [12, '12'], [15, '15']], yticks: [],
           fns: [{ f: function (t) { return 0.08 + 0.9 * Math.exp(-Math.pow((t - 7.5) / 1.3, 2)); }, from: 4, to: 20, color: 'b', w: 2 },
@@ -218,9 +217,9 @@ JEE.book('chemistry', 'environmental-chemistry', {
       R`Fluoride converts the hydroxyapatite of tooth enamel, Ca₅(PO₄)₃OH, into harder fluorapatite, Ca₅(PO₄)₃F, which is why fluoride is added to some water and toothpastes in small amounts.`,
       { ex: { q: R`A 1 kg water sample contains 2 mg of lead. Express this in ppm and compare with the standard.`,
         steps: [R`2 mg in 10⁶ mg of water = 2 ppm = 2000 ppb.`, R`Standard is 50 ppb, so it is 40 times the limit.`], ans: R`2 ppm: far too high` } },
-      { check: { q: R`What happens if the fluoride level in drinking water exceeds 2 ppm?`, ans: R`Brown mottling of teeth; at much higher levels bones become harmful.` } },
-      { ex: { q: R`A water sample contains 4.0 mg of fluoride ion in 2.0 L. Is it safe to drink? (Standard: up to about 1 ppm is beneficial; above 1.5 ppm causes mottled teeth; 10 ppm is harmful to bones.)`,
-        steps: [R`2.0 L of water has mass 2.0 kg, and 1 ppm is 1 mg per kg, so the fluoride level is 4.0 mg ÷ 2.0 kg = 2.0 ppm.`, R`2.0 ppm exceeds 1.5 ppm, so prolonged use would mottle the teeth (fluorosis).`],
+      { check: { q: R`What happens if the fluoride level in drinking water exceeds 2 ppm?`, ans: R`Brown mottling of teeth; at much higher levels (about 10 ppm) it damages the bones.` } },
+      { ex: { q: R`A water sample contains 4.0 mg of fluoride ion in 2.0 L. Is it safe to drink? (About 1 ppm is beneficial; the upper limit is 1.5 ppm; from about 2 ppm teeth become mottled; 10 ppm is harmful to bones.)`,
+        steps: [R`2.0 L of water has mass 2.0 kg, and 1 ppm is 1 mg per kg, so the fluoride level is 4.0 mg ÷ 2.0 kg = 2.0 ppm.`, R`2.0 ppm exceeds the 1.5 ppm limit, so prolonged use can mottle the teeth (fluorosis).`],
         ans: R`2.0 ppm: above the safe limit` } }
     ] },
 
@@ -261,7 +260,6 @@ JEE.book('chemistry', 'environmental-chemistry', {
       R`<b>Examples in daily life:</b> liquid CO₂ with a suitable detergent replaces tetrachloroethene (Cl₂C=CCl₂) in dry cleaning; H₂O₂ with a catalyst bleaches paper instead of chlorine; ethanal is made by oxidising ethene with an ionic catalyst in water (90% yield).`,
       { ex: { q: R`Find the atom economy for making ethanol by C₂H₅Br + NaOH → C₂H₅OH + NaBr.`,
         steps: [R`Atom economy = mass of desired product / total mass of reactants × 100 = 46/(109 + 40) × 100.`], ans: R`≈ 31%: most of the atoms end up in the by-product NaBr` } },
-      R`Green chemistry also replaces harmful solvents: dry cleaning once used tetrachloroethene, which is now replaced by liquid CO₂ with a suitable detergent; and H₂O₂ with a catalyst is used to bleach paper instead of chlorine, which formed toxic chlorinated by-products.`,
       { check: { q: R`What is the atom economy of an addition reaction like CH₂=CH₂ + H₂O → C₂H₅OH?`, ans: R`100%: all reactant atoms end up in the product.` } },
       { ex: { q: R`Dry cleaning traditionally used tetrachloroethene, a suspected carcinogen that pollutes groundwater. What green replacement is now used, and why is it better?`,
         steps: [R`Liquid (supercritical) carbon dioxide with a suitable detergent is used instead.`, R`CO₂ is non-toxic, non-flammable and easily recovered and reused at the end of the cycle, so no chlorinated solvent reaches air or water. (H₂O₂ is similarly used in place of chlorine for bleaching paper.)`],

@@ -201,7 +201,7 @@ JEE.book('chemistry', 'biomolecules', {
         [R`Shape`, R`long, parallel chains held by H-bonds and disulphide links`, R`chains coiled into a spherical shape`],
         [R`Solubility in water`, R`insoluble`, R`soluble`],
         [R`Role`, R`structural`, R`functional (enzymes, hormones, transport)`],
-        [R`Examples`, R`keratin (hair, wool, silk), myosin (muscle), collagen`, R`insulin, albumin, haemoglobin`]] } },
+        [R`Examples`, R`keratin (hair, wool), fibroin (silk), myosin (muscle), collagen`, R`insulin, albumin, haemoglobin`]] } },
       { check: { q: R`Classify keratin and insulin.`, ans: R`Keratin: fibrous. Insulin: globular.` } },
       R`The two classes differ in shape and therefore in properties. <b>Fibrous proteins</b> such as keratin (hair, nails, wool) and myosin (muscle) have long chains that lie side by side, held by hydrogen bonds and disulphide bridges; they are tough and insoluble in water, suited to structural jobs. <b>Globular proteins</b> such as insulin, albumin and most enzymes are folded into compact spheres with their polar side chains on the outside, which makes them soluble in water and able to move around the body.`
     ] },
@@ -260,7 +260,6 @@ JEE.book('chemistry', 'biomolecules', {
         [R`K (phylloquinone)`, R`green leafy vegetables`, R`increased blood-clotting time`]] } },
       { ex: { q: R`Match each vitamin with the disease caused by its deficiency: A, B₁, C, D, K. Diseases: scurvy, rickets, night blindness, beriberi, delayed blood clotting.`,
         steps: [R`Vitamin A is needed for the visual pigment; B₁ (thiamine) for nerves and metabolism; C for collagen; D for calcium absorption into bones; K for clotting factors.`], ans: R`A: night blindness; B₁: beriberi; C: scurvy; D: rickets; K: delayed clotting` } },
-      R`Water-soluble vitamins (B group and C) are not stored in the body and must be taken regularly; excess is excreted in urine. Fat-soluble vitamins (A, D, E and K) are stored in the liver and fatty tissue, so large doses can build up and become harmful.`,
       { check: { q: R`Which vitamins are fat-soluble?`, ans: R`A, D, E and K.` } },
       { derive: R`Why some vitamins are fat-soluble and others water-soluble`, steps: [
         R`Vitamins A, D, E and K are mostly hydrocarbon: long chains or ring systems with only one or two polar –OH groups. Like dissolves like, so they dissolve in fats and oils but hardly in water.`,
@@ -297,7 +296,6 @@ JEE.book('chemistry', 'biomolecules', {
     { h: R`Hormones`, t: [5], blocks: [
       R`<b>Hormones</b> are molecules made in the endocrine glands and carried by the blood to target cells, where they act as chemical messengers to keep the body's activities balanced (homeostasis). Chemically, they are:`,
       { points: [R`<b>Steroids:</b> oestrogens and androgens (sex hormones), cortisone/glucocorticoids (control carbohydrate metabolism, inflammation), mineralocorticoids (salt and water balance).`, R`<b>Polypeptides:</b> <b>insulin</b> (lowers blood glucose) and <b>glucagon</b> (raises it), endorphins.`, R`<b>Amino acid derivatives:</b> <b>adrenaline</b> (epinephrine) and noradrenaline (stress response), <b>thyroxine</b> (from the thyroid; contains iodine; controls metabolic rate; deficiency causes hypothyroidism and goitre).`] },
-      R`Hormones are chemical messengers made by endocrine glands and carried by the blood to target cells, where they bind to specific receptors. They are of three chemical types: steroids (sex hormones, cortisol), polypeptides (insulin, glucagon) and amino-acid derivatives (adrenaline, thyroxine). Insulin and glucagon together keep the blood glucose level steady: insulin lowers it, glucagon raises it.`,
       { check: { q: R`Which hormone contains iodine?`, ans: R`Thyroxine.` } },
       R`Hormones act at tiny concentrations because each binds to a specific receptor protein on or inside its target cells, triggering a chain of reactions that amplifies the signal. Their levels are controlled by feedback: for example, when blood glucose rises after a meal, the pancreas releases insulin, which lowers blood glucose, and when blood glucose falls, it releases glucagon, which raises it. A failure of insulin production or response causes diabetes mellitus.`
     ] }
