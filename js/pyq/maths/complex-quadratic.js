@@ -1,6 +1,14 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('maths', 'complex-quadratic', [
+  { x: 'M', y: 2024, s: '30 Jan Shift 1', k: '1lsgajjz4', t: 0, type: 'mcq',
+    q: R`If \(z=x+i y, x y \neq 0\), satisfies the equation \(z^2+i \bar{z}=0\), then \(\left|z^2\right|\) is equal to :`,
+    options: [R`9`, R`\(\frac{1}{4}\)`, R`4`, R`1`], correct: 3,
+    solution: R`\(z^2=-i\bar z\). Take the modulus: \(|z|^2=|z|\), and \(z\ne0\), so \(|z|=1\) and \(|z^2|=1\).` },
+  { x: 'M', y: 2023, s: '10 Apr Shift 1', k: '1lgxw4now', t: 0, type: 'mcq',
+    q: R`Let the complex number \(z = x + iy\) be such that \({{2z - 3i} \over {2z + i}}\) is purely imaginary. If \({x} + {y^2} = 0\), then \({y^4} + {y^2} - y\) is equal to :`,
+    options: [R`\({4 \over 3}\)`, R`\({3 \over 2}\)`, R`\({3 \over 4}\)`, R`\({2 \over 3}\)`], correct: 2,
+    solution: R`Multiply by the conjugate of \(2z+i=2x+i(2y+1)\). The real part of \([2x+i(2y-3)][2x-i(2y+1)]\) must be 0: \(4x^2+(2y-3)(2y+1)=0\).<br>Put \(x=-y^2\): \(4y^4+4y^2-4y-3=0\), so \(y^4+y^2-y=\dfrac34\).` },
   { y: 2023, p: 1, n: 11, t: 1, type: 'num',
     q: R`Let \(A=\left\{\frac{1967+1686 i \sin \theta}{7-3 i \cos \theta}: \theta \in \mathbb{R}\right\}\). If \(A\) contains exactly one positive integer \(n\), then what is the value of \(n\)?`,
     answer: 281, tol: 0, unit: '',
@@ -80,6 +88,14 @@ JEE.pyq('maths', 'complex-quadratic', [
   { y: 2021, p: 1, n: 53, t: 8, type: 'num',
     q: R`For \(x \in \mathbb{R}\), what is the number of real roots of the equation\[3 x^{2}-4\left|x^{2}-1\right|+x-1=0\]?`,
     answer: 4, tol: 0, unit: '',
-    solution: R`\(|x|\ge1\): \(x^2-x-3=0\), \(x=\frac{1\pm\sqrt{13}}2\approx2.30,-1.30\): both allowed.<br>\(|x|\lt1\): \(7x^2+x-5=0\), \(x=\frac{-1\pm\sqrt{141}}{14}\approx0.78,-0.92\): both allowed. Total 4.` }
+    solution: R`\(|x|\ge1\): \(x^2-x-3=0\), \(x=\frac{1\pm\sqrt{13}}2\approx2.30,-1.30\): both allowed.<br>\(|x|\lt1\): \(7x^2+x-5=0\), \(x=\frac{-1\pm\sqrt{141}}{14}\approx0.78,-0.92\): both allowed. Total 4.` },
+  { x: 'M', y: 2024, s: '9 Apr Shift 1', k: 'luy6z57u', t: 9, type: 'mcq',
+    q: R`Let \(\alpha, \beta\) be the roots of the equation \(x^2+2 \sqrt{2} x-1=0\). The quadratic equation, whose roots are \(\alpha^4+\beta^4\) and \(\frac{1}{10}(\alpha^6+\beta^6)\), is:`,
+    options: [R`\(x^2-180 x+9506=0\)`, R`\(x^2-195 x+9506=0\)`, R`\(x^2-190 x+9466=0\)`, R`\(x^2-195 x+9466=0\)`], correct: 1,
+    solution: R`\(\alpha+\beta=-2\sqrt2\), \(\alpha\beta=-1\). \(\alpha^2+\beta^2=8+2=10\). \(\alpha^4+\beta^4=100-2=98\).<br>\(\alpha^6+\beta^6=10^3-3(1)(10)=970\), one tenth of which is 97.<br>Sum \(=195\), product \(=9506\).` },
+  { x: 'M', y: 2024, s: '4 Apr Shift 1', k: 'lv0vxd39', t: 9, type: 'mcq',
+    q: R`If 2 and 6 are the roots of the equation \(a x^2+b x+1=0\), then the quadratic equation, whose roots are \(\frac{1}{2 a+b}\) and \(\frac{1}{6 a+b}\), is :`,
+    options: [R`\(x^2+8 x+12=0\)`, R`\(2 x^2+11 x+12=0\)`, R`\(4 x^2+14 x+12=0\)`, R`\(x^2+10 x+16=0\)`], correct: 0,
+    solution: R`Product of roots: \(\dfrac1a=12\). Sum: \(-\dfrac ba=8\). So \(a=\dfrac1{12}\), \(b=-\dfrac23\).<br>\(2a+b=-\dfrac12\) and \(6a+b=-\dfrac16\): the new roots are \(-2\) and \(-6\), so \(x^2+8x+12=0\).` }
 ]);
 })(String.raw);

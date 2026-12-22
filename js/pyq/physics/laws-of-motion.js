@@ -1,6 +1,14 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('physics', 'laws-of-motion', [
+  { x: 'M', y: 2024, s: '8 Apr Shift 1', k: 'lv5gs19s', t: 0, type: 'mcq',
+    q: R`A player caught a cricket ball of mass \(150 \mathrm{~g}\) moving at a speed of \(20 \mathrm{~m} / \mathrm{s}\). If the catching process is completed in \(0.1 \mathrm{~s}\), the magnitude of force exerted by the ball on the hand of the player is:`,
+    options: [R`150 N`, R`3 N`, R`30 N`, R`300 N`], correct: 2,
+    solution: R`Force \(=\dfrac{\Delta p}{\Delta t}=\dfrac{0.15\times20}{0.1}=30\) N.` },
+  { x: 'M', y: 2024, s: '6 Apr Shift 2', k: 'lvb29599', t: 0, type: 'mcq',
+    q: R`A body of weight \(200 \mathrm{~N}\) is suspended from a tree branch through a chain of mass \(10 \mathrm{~kg}\). The branch pulls the chain by a force equal to (if \(\mathrm{g}=10 \mathrm{~m} / \mathrm{s}^2\)) :`,
+    options: [R`300 N`, R`100 N`, R`150 N`, R`200 N`], correct: 0,
+    solution: R`The branch holds up both the body and the chain: \(200+10\times10=300\) N.` },
   { y: 2023, p: 2, n: 20, t: 1, type: 'mcq',
     q: R`A particle of mass \(m\) is moving in the \(x y\)-plane such that its velocity at a point \((x, y)\) is given as \(\overrightarrow{\mathrm{v}}=\alpha(y \hat{x}+2 x \hat{y})\), where \(\alpha\) is a non-zero constant. What is the force \(\vec{F}\) acting on the particle?`,
     options: [R`\(\vec{F}=2 m \alpha^{2}(x \hat{x}+y \hat{y})\)`, R`\(\vec{F}=m \alpha^{2}(y \hat{x}+2 x \hat{y})\)`, R`\(\vec{F}=2 m \alpha^{2}(y \hat{x}+x \hat{y})\)`, R`\(\vec{F}=m \alpha^{2}(x \hat{x}+2 y \hat{y})\)`], correct: 0,
@@ -17,6 +25,10 @@ JEE.pyq('physics', 'laws-of-motion', [
     q: R`A projectile is thrown from a point \(\mathrm{O}\) on the ground at an angle \(45^{\circ}\) from the vertical and with a speed \(5 \sqrt{2} \mathrm{~m} / \mathrm{s}\). The projectile at the highest point of its trajectory splits into two equal parts. One part falls vertically down to the ground, \(0.5 \mathrm{~s}\) after the splitting. The other part, \(t\) seconds after the splitting, falls to the ground at a distance \(x\) meters from the point \(\mathrm{O}\). The acceleration due to gravity \(g=10 \mathrm{~m} / \mathrm{s}^2\). What is the value of \(x\)?`,
     answer: 7.5, tol: 0.01, unit: R`m`,
     solution: R`The top is \(5\times0.5=2.5\) m from O horizontally. One half stops moving horizontally, so the other half moves at \(2\times5=10\) m/s. It falls for 0.5 s: \(x=2.5+10\times0.5=7.5\) m.` },
+  { x: 'M', y: 2019, s: '9 Jan Shift 2', k: 'h0QcVTf5Eey52BkU7eJH9', t: 4, type: 'mcq',
+    q: R`A mass of 10 kg is suspended vertically by a rope from the roof. When a horizontal force is applied on the rope at some point. the rope deviated at an angle of 45<sup>o</sup> at the roof point. If the suspended mass is at equilibrium, the magnitude of the force applied is (g = 10 ms<sup>\(-\)2</sup>`,
+    options: [R`200 N`, R`140 N`, R`70 N`, R`100 N`], correct: 3,
+    solution: R`At the point where the force acts: \(T\cos45^\circ=mg\) and \(T\sin45^\circ=F\).<br>So \(F=mg\tan45^\circ=100\) N.` },
   { y: 2020, p: 1, n: 13, t: 5, type: 'num',
     q: R`Put a uniform meter scale horizontally on your extended index fingers with the left one at \(0.00 \mathrm{~cm}\) and the right one at \(90.00 \mathrm{~cm}\). When you attempt to move both the fingers slowly towards the center, initially only the left finger slips with respect to the scale and the right finger does not. After some distance, the left finger stops and the right one starts slipping. Then the right finger stops at a distance \(x_{R}\) from the center \((50.00 \mathrm{~cm})\) of the scale and the left one starts slipping again. This happens because of the difference in the frictional forces on the two fingers. If the coefficients of static and dynamic friction between the fingers and the scale are 0.40 and 0.32 , respectively, what is the value of \(x_{R}\) (in \(\mathrm{cm})\)?`,
     answer: 25.6, tol: 0.05, unit: R`cm`,
@@ -24,6 +36,14 @@ JEE.pyq('physics', 'laws-of-motion', [
   { y: 2018, p: 1, n: 1, t: 7, type: 'multi',
     q: R`The potential energy of a particle of mass \(m\) at a distance \(r\) from a fixed point \(O\) is given by \(V(r)=k r^{2} / 2\), where \(k\) is a positive constant of appropriate dimensions. This particle is moving in a circular orbit of radius \(R\) about the point \(O\). If \(v\) is the speed of the particle and \(L\) is the magnitude of its angular momentum about \(O\), which of the following statements is (are) true?`,
     options: [R`\(v=\sqrt{\frac{k}{2 m}} R\)`, R`\(v=\sqrt{\frac{k}{m}} R\)`, R`\(L=\sqrt{m k} R^{2}\)`, R`\(L=\sqrt{\frac{m k}{2}} R^{2}\)`], correct: [1, 2],
-    solution: R`The force is \(F=-\frac{dV}{dr}=-kr\), directed to O. For the circle \(kR=\frac{mv^2}R\), so \(v=\sqrt{\frac km}R\) and \(L=mvR=\sqrt{mk}\,R^2\).` }
+    solution: R`The force is \(F=-\frac{dV}{dr}=-kr\), directed to O. For the circle \(kR=\frac{mv^2}R\), so \(v=\sqrt{\frac km}R\) and \(L=mvR=\sqrt{mk}\,R^2\).` },
+  { x: 'M', y: 2024, s: '6 Apr Shift 2', k: 'lvb2955q', t: 8, type: 'mcq',
+    q: R`A car of \(800 \mathrm{~kg}\) is taking turn on a banked road of radius \(300 \mathrm{~m}\) and angle of banking \(30^{\circ}\). If coefficient of static friction is 0.2 then the maximum speed with which car can negotiate the turn safely: \((\mathrm{g}=10 \mathrm{~m} / \mathrm{s}^2, \sqrt{3}=1.73)\)`,
+    options: [R`51.4 m/s`, R`102.8 m/s`, R`70.4 m/s`, R`264 m/s`], correct: 0,
+    solution: R`\(v^2=Rg\,\dfrac{\tan\theta+\mu}{1-\mu\tan\theta}=3000\times\dfrac{0.577+0.2}{1-0.115}\approx2636\).<br>\(v\approx51.4\) m/s.` },
+  { x: 'M', y: 2021, s: '20 Jul Shift 1', k: 'S5lZvUCZYGi9u6LbmG1krpljzgn', t: 8, type: 'mcq',
+    q: R`The normal reaction 'N' for a vehicle of 800 kg mass, negotiating a turn on a 30\(^\circ\) banked road at maximum possible speed without skidding is ____________ \(\times\) 10<sup>3</sup> kg m/s<sup>2</sup>. [Given cos30\(^\circ\) = 0.87, \(\mu\)<sub>s</sub> = 0.2]`,
+    options: [R`12.4`, R`7.2`, R`6.96`, R`10.2`], correct: 3,
+    solution: R`At maximum speed friction acts down the slope. Vertical balance: \(N\cos\theta=mg+\mu N\sin\theta\).<br>\(N=\dfrac{mg}{\cos\theta-\mu\sin\theta}=\dfrac{800\times9.8}{0.87-0.1}\approx10.2\times10^3\) N.` }
 ]);
 })(String.raw);

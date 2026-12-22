@@ -376,12 +376,12 @@
     return { total: total, tried: tried, right: right };
   }
 
-  // PYQ answers are saved by exam, year, paper and question number, so adding more PYQs later never mixes them up:
+  // PYQ answers are saved by exam, year, paper and question number (or the question's own id k, if it has one), so adding more PYQs later never mixes them up:
   // { 'physics/kinematics': { 'A2018-1-7': { v: choice, choices or typed value, ok: true/false } } }
   var pyqAnswers = load('jee-pyq', {});
-  function pyqId(q) { return (q.x || 'A') + q.y + '-' + (q.p || q.s) + '-' + q.n; }
+  function pyqId(q) { return q.k || (q.x || 'A') + q.y + '-' + (q.p || q.s) + '-' + q.n; }
   function pyqName(q) {
-    return q.x === 'M' ? 'JEE Main ' + q.y + ' · ' + q.s + (q.n ? ' · Q' + q.n : '')
+    return q.x === 'M' ? (q.y < 2013 ? 'AIEEE ' : 'JEE Main ') + q.y + (q.s ? ' · ' + q.s : '') + (q.n ? ' · Q' + q.n : '')
       : (q.y < 2013 ? 'IIT-JEE ' : 'JEE Advanced ') + q.y + ' · Paper ' + q.p + ' · Q' + q.n;
   }
   function pyqScore(key) {
@@ -598,11 +598,11 @@
     if (!list.length) return '<div class="card pyq-none"><b>No previous-year questions here yet.</b><p>They are being added chapter by chapter. Until then, the <a href="#/s/' + key + '/practice">Practice tab</a> has exam-style questions for this chapter.</p></div>';
     var groups = ch.syllabus.map(function (t, k) {
       return { t: t, k: k, qs: list.map(function (q, qi) { return qi; }).filter(function (qi) { return list[qi].t === k; })
-        .sort(function (x, y) { return list[y].y - list[x].y || (list[x].p || 0) - (list[y].p || 0) || list[x].n - list[y].n; }) };
+        .sort(function (x, y) { return list[y].y - list[x].y || (list[x].p || 0) - (list[y].p || 0) || (list[x].n || 0) - (list[y].n || 0); }) };
     }).filter(function (g) { return g.qs.length; });
     var years = list.map(function (q) { return q.y; }).filter(function (y, i, all) { return all.indexOf(y) === i; }).sort(function (x, y) { return y - x; });
     return '<div id="score">' + scoreBar(pyqScore(key)) + '</div>' +
-      '<p class="hint">Real questions from past papers, with the exam, year and question number on each. Answers follow the official keys; the solutions are written for this site. Question text © the exam bodies.</p>' +
+      '<p class="hint">Real questions from past papers, with the exam, year and paper on each. Answers follow the published keys; the solutions are written for this site. Question text © the exam bodies.</p>' +
       '<div class="pyq-filter"><label>Topic <select data-f="topic"><option value="">All topics (' + list.length + ')</option>' +
         groups.map(function (g) { return '<option value="' + g.k + '">' + strip(g.t.replace(/\\\(.*$/, '…')) + ' (' + g.qs.length + ')</option>'; }).join('') + '</select></label>' +
       '<label>Year <select data-f="year"><option value="">All years</option>' +

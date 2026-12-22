@@ -1,6 +1,26 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('chemistry', 'coordination-compounds', [
+  { x: 'M', y: 2024, s: '8 Apr Shift 1', k: 'lv5gs17g', t: 0, type: 'mcq',
+    q: R`An octahedral complex with the formula \(\mathrm{CoCl}_3 \cdot \mathrm{nNH}_3\) upon reaction with excess of \(\mathrm{AgNO}_3\) solution gives 2 moles of \(\mathrm{AgCl}\). Consider the oxidation state of \(\mathrm{Co}\) in the complex is '\(x\)'. The value of "\(x+n\)" is __________.`,
+    options: [R`6`, R`5`, R`3`, R`8`], correct: 3,
+    solution: R`Two free Cl\(^-\) ions: [Co(NH\(_3\))\(_5\)Cl]Cl\(_2\). So \(n=5\), \(x=3\) and \(x+n=8\).` },
+  { x: 'M', y: 2023, s: '24 Jan Shift 1', k: '1ldyfis33', t: 0, type: 'mcq',
+    q: R`The primary and secondary valencies of cobalt respectively in \(\mathrm{[Co(NH_3)_5Cl]Cl_2}\) are :`,
+    options: [R`2 and 8`, R`2 and 6`, R`3 and 5`, R`3 and 6`], correct: 3,
+    solution: R`Primary valency is the oxidation state (+3). Secondary valency is the coordination number: 5 NH\(_3\) + 1 Cl = 6.` },
+  { x: 'M', y: 2024, s: '9 Apr Shift 1', k: 'luz2ux0g', t: 1, type: 'num',
+    q: R`Number of ambidentate ligands among the following is _________.<br>\(\mathrm{NO}_2^{-}, \mathrm{SCN}^{-}, \mathrm{C}_2 \mathrm{O}_4^{2-}, \mathrm{NH}_3, \mathrm{CN}^{-}, \mathrm{SO}_4^{2-}, \mathrm{H}_2 \mathrm{O} \text {. }\)`,
+    answer: 3, tol: 0, unit: '',
+    solution: R`Two different donor atoms, one used at a time: NO\(_2^-\) (N or O), SCN\(^-\) (S or N), CN\(^-\) (C or N). Count 3.` },
+  { x: 'M', y: 2024, s: '6 Apr Shift 2', k: 'lvb2a7ya', t: 2, type: 'mcq',
+    q: R`The correct IUPAC name of \([\mathrm{PtBr}_2(\mathrm{PMe}_3)_2]\) is :`,
+    options: [R`bis(trimethylphosphine)dibromoplatinum(II)`, R`dibromodi(trimethylphosphine)platinum(II)`, R`dibromobis(trimethylphosphine)platinum(II)`, R`bis[bromo(trimethylphosphine)]platinum(II)`], correct: 2,
+    solution: R`Ligands in alphabetical order (bromo before trimethylphosphine). "Bis" is used because the ligand's name already contains "tri".` },
+  { x: 'M', y: 2023, s: '6 Apr Shift 2', k: '1lh329qjt', t: 2, type: 'mcq',
+    q: R`The IUPAC name of \(\mathrm{K}_{3}\left[\mathrm{Co}\left(\mathrm{C}_{2} \mathrm{O}_{4}\right)_{3}\right]\) is:-`,
+    options: [R`Potassium tris(oxalato)cobalt(III)`, R`Potassium tris(oxalato)cobaltate(III)`, R`Potassium trioxalatocobaltate(III)`, R`Potassium trioxalatocobalt(III)`], correct: 2,
+    solution: R`The complex is an anion, so the metal ends in "-ate": trioxalatocobaltate(III). The usual prefix for oxalato is "tri", not "tris".` },
   { y: 2023, p: 2, n: 39, t: 3, type: 'multi',
     q: R`The complex(es), which can exhibit the type of isomerism shown by [ \(\left.\mathrm{Pt}\left(\mathrm{NH}_{3}\right)_{2} \mathrm{Br}_{2}\right]\), is(are) [en \(=\mathrm{H}_{2} \mathrm{NCH}_{2} \mathrm{CH}_{2} \mathrm{NH}_{2}\) ]`,
     options: [R`\(\left[\operatorname{Pt}(\mathrm{en})(\mathrm{SCN})_{2}\right]\)`, R`\(\left[\mathrm{Zn}\left(\mathrm{NH}_{3}\right)_{2} \mathrm{Cl}_{2}\right]\)`, R`\(\left[\mathrm{Pt}\left(\mathrm{NH}_{3}\right)_{2} \mathrm{Cl}_{4}\right]\)`, R`\(\left[\mathrm{Cr}(\mathrm{en})_{2}\left(\mathrm{H}_{2} \mathrm{O}\right)\left(\mathrm{SO}_{4}\right)\right]^{+}\)`], correct: [2, 3],
@@ -48,6 +68,14 @@ JEE.pyq('chemistry', 'coordination-compounds', [
   { y: 2016, p: 1, n: 22, t: 5, type: 'mcq',
     q: R`Among \([\mathrm{Ni(CO)}_{4}]\), \([\mathrm{NiCl}_{4}]^{2-}\), \([\mathrm{Co(NH_3)_{4}Cl_2}]\mathrm{Cl}\), \(\mathrm{Na_3}[\mathrm{CoF_6}]\), \(\mathrm{Na_2O_2}\) and \(\mathrm{CsO_2}\) number of paramagnetic compounds is`,
     options: [R`2`, R`3`, R`4`, R`5`], correct: 1,
-    solution: R`Paramagnetic: \(\mathrm{[NiCl_4]^{2-}}\) (Ni²⁺, tetrahedral, 2 unpaired), \(\mathrm{Na_3[CoF_6]}\) (Co³⁺ with the weak ligand F⁻, 4 unpaired) and \(\mathrm{CsO_2}\) (superoxide ion, 1 unpaired).<br>Diamagnetic: \(\mathrm{Ni(CO)_4}\) (3d¹⁰), \(\mathrm{[Co(NH_3)_4Cl_2]Cl}\) (low-spin d⁶) and \(\mathrm{Na_2O_2}\) (peroxide ion). So 3 are paramagnetic.` }
+    solution: R`Paramagnetic: \(\mathrm{[NiCl_4]^{2-}}\) (Ni²⁺, tetrahedral, 2 unpaired), \(\mathrm{Na_3[CoF_6]}\) (Co³⁺ with the weak ligand F⁻, 4 unpaired) and \(\mathrm{CsO_2}\) (superoxide ion, 1 unpaired).<br>Diamagnetic: \(\mathrm{Ni(CO)_4}\) (3d¹⁰), \(\mathrm{[Co(NH_3)_4Cl_2]Cl}\) (low-spin d⁶) and \(\mathrm{Na_2O_2}\) (peroxide ion). So 3 are paramagnetic.` },
+  { x: 'M', y: 2024, s: '9 Apr Shift 2', k: 'luxzq6ml', t: 6, type: 'mcq',
+    q: R`The coordination environment of \(\mathrm{Ca}^{2+}\) ion in its complex with \(\mathrm{EDTA}^{4-}\) is :`,
+    options: [R`trigonal prismatic`, R`octahedral`, R`square planar`, R`tetrahedral`], correct: 1,
+    solution: R`EDTA\(^{4-}\) is hexadentate (2 N and 4 O), so the coordination number is 6: octahedral.` },
+  { x: 'M', y: 2023, s: '30 Jan Shift 1', k: '1ldr3cela', t: 6, type: 'mcq',
+    q: R`To inhibit the growth of tumours, identify the compounds used from the following :<br>A. EDTA<br>B. Coordination Compounds of Pt<br>C. D - Penicillamine<br>D. Cis - Platin<br>Choose the correct answer from the option given below :`,
+    options: [R`A and B Only`, R`C and D Only`, R`B and D Only`, R`A and C Only`], correct: 2,
+    solution: R`Cis-platin and related platinum compounds stop the growth of tumours. EDTA is used for lead poisoning and D-penicillamine for copper.` }
 ]);
 })(String.raw);

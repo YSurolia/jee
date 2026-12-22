@@ -1,0 +1,37 @@
+// Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
+(function (R) {
+JEE.pyq('chemistry', 'everyday-chemistry', [
+  { x: 'M', y: 2019, s: '8 Apr Shift 2', k: 'qZLig152B79JwxKeDl8G3', t: 0, type: 'mcq',
+    q: R`The compound that inhibits the growth of tumors is :`,
+    options: [R`cis-[Pd(Cl)<sub>2</sub>(NH<sub>3</sub>)<sub>2</sub>]`, R`trans-[Pd(Cl)<sub>2</sub>(NH<sub>3</sub>)<sub>2</sub>]`, R`cis-[Pt(Cl)<sub>2</sub>(NH<sub>3</sub>)<sub>2</sub>]`, R`trans-[Pt(Cl)<sub>2</sub>(NH<sub>3</sub>)<sub>2</sub>]`], correct: 2,
+    solution: R`Cisplatin, cis-[PtCl\(_2\)(NH\(_3\))\(_2\)]. Its target is DNA: it binds to the strands and stops the cancer cell from dividing.` },
+  { x: 'M', y: 2020, s: '9 Jan Shift 1', k: '19aprmiysO3gtOfcsO7k9k2k5idtar7', t: 1, type: 'num',
+    q: R`The mass percentage of nitrogen in histamine is _____.`,
+    answer: 38, tol: 0.200001, unit: '',
+    solution: R`Histamine is C\(_5\)H\(_9\)N\(_3\), \(M=60+9+42=111\). \(\dfrac{42}{111}\times100=37.8\%\).<br>Histamine causes allergy symptoms and makes the stomach release acid. Antihistamines block its action.` },
+  { x: 'M', y: 2021, s: '24 Feb Shift 2', k: 'tl6X7wPyrNZzx24GAB1klruo0a8', t: 2, type: 'mcq',
+    q: R`Match List - I and List - II.<table><td><tr><td></td><td>List I</td><td></td><td>List II</td></tr><tr><td>(a)</td><td>Valium</td><td>(i)</td><td>Antifertility drug</td></tr><tr><td>(b)</td><td>Morphine</td><td>(ii)</td><td>Pernicious anaemia</td></tr><tr><td>(c)</td><td>Norethindrone</td><td>(iii)</td><td>Analgesic</td></tr><tr><td>(d)</td><td>Vitamin \({B_{12}}\)</td><td>(iv)</td><td>Tranquilizer</td></tr></table>`,
+    options: [R`(a)-(i), (b)-(iii), (c)-(iv), (d)-(ii)`, R`(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)`, R`(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)`, R`(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)`], correct: 3,
+    solution: R`Valium is a tranquilizer, morphine is a (narcotic) analgesic, norethindrone is an antifertility drug, and lack of vitamin B\(_{12}\) causes pernicious anaemia.` },
+  { x: 'M', y: 2021, s: '17 Mar Shift 2', k: 'Ee1fTQlxcMglJQiUDL1kmkiydfq', t: 3, type: 'mcq',
+    q: R`Match List - I with List - II.<table><td><tr><td></td><td>List - I<br>Chemical Compound</td><td></td><td>List - II<br>Used as</td></tr><tr><td>(a)</td><td>Sucralose</td><td>(i)</td><td>Synthetic detergent</td></tr><tr><td>(b)</td><td>Glyceryl ester of stearic acid</td><td>(ii)</td><td>Artificial sweetener</td></tr><tr><td>(c)</td><td>Sodium benzoate</td><td>(iii)</td><td>Antiseptic</td></tr><tr><td>(d)</td><td>Bithionol</td><td>(iv)</td><td>Food preservative</td></tr></table>Choose the correct match :`,
+    options: [R`(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)`, R`(a)-(iii), (b)-(ii), (c)-(iv), (d)-(i)`, R`(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)`, R`(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)`], correct: 3,
+    solution: R`Sucralose is a sweetener, sodium benzoate a food preservative and bithionol an antiseptic added to soap. That leaves (b)-(i).` },
+  { x: 'M', y: 2019, s: '9 Jan Shift 1', k: '4e0uOE2k00zUIZ3eVaKLW', t: 4, type: 'mcq',
+    q: R`The correct match between Item-I and Item-II is :<table><tr><td>Item-I (drug)</td><td>Item-II (test)</td></tr><tr><td>A</td><td>Chloroxylenol</td><td>P</td><td>Carbylamine test</td></tr><tr><td>B</td><td>Norethindrone</td><td>Q</td><td>Sodium hydrogen carbonate test</td></tr><tr><td>C</td><td>Sulphapyridine</td><td>R</td><td>Ferric chloride test</td></tr><tr><td>D</td><td>Penicillin</td><td>S</td><td>Bayer's test</td></tr></table>`,
+    options: [R`A \(\to\) R; B \(\to\) P; C \(\to\) S; D \(\to\) Q`, R`A \(\to\) Q; B \(\to\) S; C \(\to\) P; D \(\to\) R`, R`A \(\to\) R; B \(\to\) S; C \(\to\) P; D \(\to\) Q`, R`A \(\to\) Q; B \(\to\) P; C \(\to\) S; D \(\to\) R`], correct: 2,
+    solution: R`Norethindrone (an antifertility drug) has a C≡C and a C=C bond: Baeyer's test. Chloroxylenol is a phenol: FeCl\(_3\). Sulphapyridine has a free –NH\(_2\): carbylamine. Penicillin has –COOH: NaHCO\(_3\).` },
+  { x: 'M', y: 2023, s: '31 Jan Shift 1', k: '1ldppif4t', t: 5, type: 'mcq',
+    q: R`Which of the following artificial sweeteners has the highest sweetness value in comparison to cane sugar ?`,
+    options: [R`Alitame`, R`Sucralose`, R`Saccharin`, R`Aspartame`], correct: 0,
+    solution: R`Sweetness compared with cane sugar: aspartame 100, saccharin 550, sucralose 600, alitame 2000.` },
+  { x: 'M', y: 2022, s: '25 Jun Shift 1', k: '1l5amaph1', t: 5, type: 'mcq',
+    q: R`Which one of the following is an example of artificial sweetner?`,
+    options: [R`Bithional`, R`Alitame`, R`Salvarsan`, R`Lactose`], correct: 1,
+    solution: R`Alitame is a sweetener. Bithional is an antiseptic, salvarsan is a drug for syphilis and lactose is a natural sugar.` },
+  { x: 'M', y: 2022, s: '25 Jul Shift 2', k: '1l6f6o6hn', t: 6, type: 'mcq',
+    q: R`For micelle formation, which of the following statements are correct?<br>A. Micelle formation is an exothermic process.<br>B. Micelle formation is an endothermic process.<br>C. The entropy change is positive.<br>D. The entropy change is negative.`,
+    options: [R`A and D only`, R`A and C only`, R`B and C only`, R`B and D only`], correct: 2,
+    solution: R`Micelle formation is endothermic. It still happens because entropy rises: the ordered water round the hydrocarbon tails is set free.` }
+]);
+})(String.raw);

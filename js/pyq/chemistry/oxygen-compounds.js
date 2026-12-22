@@ -1,13 +1,37 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('chemistry', 'oxygen-compounds', [
+  { x: 'M', y: 2022, s: '29 Jun Shift 2', k: '1l54zeapq', t: 0, type: 'num',
+    q: R`The number of chiral alcohol(s) with molecular formula C<sub>4</sub>H<sub>10</sub>O is ________.`,
+    answer: 2, tol: 0, unit: '',
+    solution: R`Only butan-2-ol is chiral. It has 2 forms, \(R\) and \(S\).` },
+  { x: 'M', y: 2013, s: 'Offline paper', k: 'OF4fQ69S9QNL7Qbo', t: 0, type: 'mcq',
+    q: R`An unknown alcohol is treated with the “Lucas reagent” to determine whether the alcohol is primary, secondary or tertiary. Which alcohol reacts fastest and by what mechanism:`,
+    options: [R`tertiary alcohol by S<sub>N</sub>1`, R`secondary alcohol by S<sub>N</sub>2`, R`tertiary alcohol by S<sub>N</sub>2`, R`secondary alcohol by S<sub>N</sub>1`], correct: 0,
+    solution: R`Lucas reagent (concentrated HCl + ZnCl\(_2\)) works through a carbocation. A tertiary one is the most stable, so tertiary alcohols react at once by S\(_N\)1.` },
   { y: 2020, p: 2, n: 24, t: 1, type: 'num',
     q: R`An organic compound \(\left(\mathrm{C}_{8} \mathrm{H}_{10} \mathrm{O}_{2}\right)\) rotates plane-polarized light. It produces pink color with neutral \(\mathrm{FeCl}_{3}\) solution. What is the total number of all the possible isomers for this compound?`,
     answer: 6, tol: 0, unit: '',
     solution: R`Violet or pink with neutral FeCl₃ means a phenol. With 8 carbons, the remaining two must make a chiral side chain, –CH(OH)CH₃. It can be ortho, meta or para to the OH, and each has R and S forms: \(3\times2=6\).` },
+  { x: 'M', y: 2023, s: '10 Apr Shift 1', k: '1lgyh8qi0', t: 2, type: 'mcq',
+    q: R`Suitable reaction condition for preparation of Methyl phenyl ether is`,
+    options: [R`Benzene, MeBr`, R`\(\mathrm{Ph{O^\Theta }N{a^ \oplus }}\), MeBr`, R`Ph - Br, \(\mathrm{Me{O^\Theta }N{a^ \oplus }}\)`, R`\(\mathrm{Ph{O^\Theta }N{a^ \oplus }}\), MeOH`], correct: 1,
+    solution: R`Williamson synthesis: phenoxide attacks CH\(_3\)Br. The other way round fails, because bromobenzene does not undergo S\(_N\)2.` },
   { y: 2023, p: 1, n: 51, t: 3, type: 'mcq',
     q: R`The major products obtained from the reactions in List-II are the reactants for the named reactions mentioned in List-I. Match List-I with List-II and choose the correct option.<br><b>List-I</b><br>(P) Etard reaction<br>(Q) Gattermann reaction<br>(R) Gattermann-Koch reaction<br>(S) Rosenmund reduction<br><b>List-II</b><br>(1) Acetophenone \(\stackrel{\mathrm{Zn}-\mathrm{Hg}, \mathrm{HCl}}{\longrightarrow}\)<br>(2) Toluene \(\underset{\text{(ii)}\mathrm{SOCl}_{2}}{\stackrel{\text { (i) } \mathrm{KMnO}_{4}, \mathrm{KOH}, \Delta}{\longrightarrow}}\)<br>(3) Benzene \(\underset{\text { anhyd. } \mathrm{AlCl}_{3}}{\stackrel{\mathrm{CH}_{3} \mathrm{Cl}}{\longrightarrow}}\)<br>(4) Aniline \(\underset{273-278 \mathrm{~K}}{\stackrel{\mathrm{NaNO}_{2} / \mathrm{HCl}}{\longrightarrow}}\)<br>(5) Phenol \(\stackrel{\mathrm{Zn}, \Delta}{\longrightarrow}\)`,
     options: [R`\(\mathrm{P} \rightarrow 2\); \(\mathrm{Q} \rightarrow 4 ; \mathrm{R} \rightarrow 1 ; \mathrm{S} \rightarrow 3\)`, R`\(\mathrm{P} \rightarrow 1\); \(\mathrm{Q} \rightarrow 3\); \(\mathrm{R} \rightarrow 5\); \(\mathrm{S} \rightarrow 2\)`, R`\(\mathrm{P} \rightarrow 3\); \(\mathrm{Q} \rightarrow 2 ; \mathrm{R} \rightarrow 1\); \(\mathrm{S} \rightarrow 4\)`, R`\(\mathrm{P} \rightarrow 3\); \(\mathrm{Q} \rightarrow 4\); R \(\rightarrow 5\); \(\mathrm{S} \rightarrow 2\)`], correct: 3,
-    solution: R`(1) gives ethylbenzene, (2) benzoyl chloride, (3) toluene, (4) benzenediazonium chloride, (5) benzene.<br>Etard oxidises toluene (P → 3). Gattermann uses a diazonium salt (Q → 4). Gattermann–Koch uses benzene (R → 5). Rosenmund reduces an acid chloride (S → 2).` }
+    solution: R`(1) gives ethylbenzene, (2) benzoyl chloride, (3) toluene, (4) benzenediazonium chloride, (5) benzene.<br>Etard oxidises toluene (P → 3). Gattermann uses a diazonium salt (Q → 4). Gattermann–Koch uses benzene (R → 5). Rosenmund reduces an acid chloride (S → 2).` },
+  { x: 'M', y: 2016, s: '10 Apr Shift 1', k: 'IvmZis08k2VEIDknzsqs4', t: 4, type: 'mcq',
+    q: R`The correct statement about the synthesis of erythritol (C(CH<sub>2</sub>OH)4) used in the preparation of PETN is :`,
+    options: [R`The synthesis requires four aldol condensations between methanol and ethanol.`, R`The synthesis requires two aldol condensations and two Cannizzaro reactions.`, R`The synthesis requires three aldol condensations and one Cannizzaro reaction.`, R`Alpha hydrogens of ethanol and methanol are involved in this reaction.`], correct: 2,
+    solution: R`CH\(_3\)CHO has 3 \(\alpha\)-hydrogens. Three aldol additions with HCHO give (HOCH\(_2\))\(_3\)C–CHO. It has no \(\alpha\)-H left, so a crossed Cannizzaro reaction with HCHO turns –CHO into –CH\(_2\)OH.` },
+  { x: 'M', y: 2024, s: '29 Jan Shift 1', k: 'jaoe38c1lsfk6hxy', t: 5, type: 'num',
+    q: R`From the compounds given below, number of compounds which give positive Fehling's test is _________.<br>Benzaldehyde, Acetaldehyde, Acetone, Acetophenone, Methanal, 4-nitrobenzaldehyde, cyclohexane carbaldehyde.`,
+    answer: 3, tol: 0, unit: '',
+    solution: R`Aliphatic aldehydes reduce Fehling's solution: acetaldehyde, methanal and cyclohexanecarbaldehyde. Aromatic aldehydes and ketones do not. Count 3.` },
+  { x: 'M', y: 2023, s: '8 Apr Shift 2', k: '1lgysi9xv', t: 6, type: 'mcq',
+    q: R`The descending order of acidity for the following carboxylic acid is-<br>A. \(\mathrm{CH}_{3} \mathrm{COOH}\)<br>B. \(\mathrm{F}_{3} \mathrm{C}-\mathrm{COOH}\)<br>C. \(\mathrm{ClCH}_{2}-\mathrm{COOH}\)<br>D. \(\mathrm{FCH}_{2}-\mathrm{COOH}\)<br>E. \(\mathrm{BrCH}_{2}-\mathrm{COOH}\)<br>Choose the correct answer from the options given below:`,
+    options: [R`B &gt; C &gt; D &gt; E &gt; A`, R`D &gt; B &gt; A &gt; E &gt; C`, R`B &gt; D &gt; C &gt; E &gt; A`, R`E &gt; D &gt; B &gt; A &gt; C`], correct: 2,
+    solution: R`A stronger \(-I\) effect near –COOH makes a stronger acid: CF\(_3\) &gt; FCH\(_2\) &gt; ClCH\(_2\) &gt; BrCH\(_2\) &gt; CH\(_3\). So B &gt; D &gt; C &gt; E &gt; A.` }
 ]);
 })(String.raw);

@@ -1,6 +1,18 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('physics', 'em-waves', [
+  { x: 'M', y: 2024, s: '1 Feb Shift 1', k: 'lsbl0864', t: 0, type: 'mcq',
+    q: R`A parallel plate capacitor has a capacitance \(\mathrm{C}=200~ \mathrm{pF}\). It is connected to \(230 \mathrm{~V}\) ac supply with an angular frequency \(300~ \mathrm{rad} / \mathrm{s}\). The rms value of conduction current in the circuit and displacement current in the capacitor respectively are :`,
+    options: [R`\(14.3 ~\mu \mathrm{A}\) and \(143 ~\mu \mathrm{A}\)`, R`\(13.8 ~\mu \mathrm{A}\) and \(13.8 ~\mu \mathrm{A}\)`, R`\(13.8 ~\mu \mathrm{A}\) and \(138 ~\mu \mathrm{A}\)`, R`\(1.38 ~\mu \mathrm{A}\) and \(1.38 ~\mu \mathrm{A}\)`], correct: 1,
+    solution: R`\(I=V\omega C=230\times300\times200\times10^{-12}=13.8\ \mu\)A. The displacement current is equal to the conduction current.` },
+  { x: 'M', y: 2024, s: '5 Apr Shift 1', k: 'lv7v3ofn', t: 0, type: 'mcq',
+    q: R`An alternating voltage of amplitude \(40 \mathrm{~V}\) and frequency \(4 \mathrm{~kHz}\) is applied directly across the capacitor of \(12 \mu \mathrm{F}\). The maximum displacement current between the plates of the capacitor is nearly :`,
+    options: [R`10 A`, R`8 A`, R`13 A`, R`12 A`], correct: 3,
+    solution: R`Displacement current equals the current in the wires: \(I_0=V_0\omega C=40\times2\pi\times4000\times12\times10^{-6}\approx12\) A.` },
+  { x: 'M', y: 2021, s: '20 Jul Shift 1', k: '1krpnqvvj', t: 0, type: 'mcq',
+    q: R`AC voltage V(t) = 20 sin\(\omega\)t of frequency 50 Hz is applied to a parallel plate capacitor. The separation between the plates is 2 mm and the area is 1 m<sup>2</sup>. The amplitude of the oscillating displacement current for the applied AC voltage is _________. [Take \(\varepsilon\)<sub>0</sub> = 8.85 \(\times\) 10<sup>\(-\)12</sup> F/m]`,
+    options: [R`55.58 \(\mu\)A`, R`21.14 \(\mu\)A`, R`27.79 \(\mu\)A`, R`83.37 \(\mu\)A`], correct: 2,
+    solution: R`\(C=\dfrac{\varepsilon_0A}d=\dfrac{8.85\times10^{-12}}{2\times10^{-3}}=4.425\) nF.<br>\(I_0=V_0\omega C=20\times314\times4.425\times10^{-9}=27.79\ \mu\)A.` },
   { y: 2023, p: 2, n: 24, t: 1, type: 'multi',
     q: R`The electric field associated with an electromagnetic wave propagating in a dielectric medium is given by \(\vec{E}=30(2 \hat{x}+\hat{y}) \sin \left[2 \pi\left(5 \times 10^{14} t-\frac{10^{7}}{3} z\right)\right] \mathrm{Vm}^{-1}\). Which of the following option(s) is(are) correct?<br>[Given: The speed of light in vacuum, \(c=3 \times 10^{8} \mathrm{~m} \mathrm{~s}^{-1}\) ]`,
     options: [R`\(B_{x}=-2 \times 10^{-7} \sin \left[2 \pi\left(5 \times 10^{14} t-\frac{10^{7}}{3} z\right)\right] \mathrm{Wb} \mathrm{m}^{-2}\).`, R`\(B_{y}=2 \times 10^{-7} \sin \left[2 \pi\left(5 \times 10^{14} t-\frac{10^{7}}{3} z\right)\right] \mathrm{Wb} \mathrm{m}^{-2}\).`, R`The wave is polarized in the \(x y\)-plane with polarization angle \(30^{\circ}\) with respect to the \(x\)-axis.`, R`The refractive index of the medium is 2 .`], correct: [0, 3],
@@ -8,6 +20,22 @@ JEE.pyq('physics', 'em-waves', [
   { y: 2021, p: 2, n: 4, t: 1, type: 'multi',
     q: R`A physical quantity \(\vec{S}\) is defined as \(\vec{S}=(\vec{E} \times \vec{B}) / \mu_{0}\), where \(\vec{E}\) is electric field, \(\vec{B}\) is magnetic field and \(\mu_{0}\) is the permeability of free space. The dimensions of \(\vec{S}\) are the same as the dimensions of which of the following quantity(ies)?`,
     options: [R`\(\frac{\text { Energy }}{\text { Charge } \times \text { Current }}\)`, R`\(\frac{\text { Force }}{\text { Length } \times \text { Time }}\)`, R`\(\frac{\text { Energy }}{\text { Volume }}\)`, R`\(\frac{\text { Power }}{\text { Area }}\)`], correct: [1, 3],
-    solution: R`\(\vec S\) is the energy flow per unit area per unit time, W/m². Power/area matches (D). Force/(length × time) is \(\frac{N}{m\,s}=\frac{J}{m^2\,s}\), the same (B). Energy/volume is J/m³ and energy/(charge × current) is different too.` }
+    solution: R`\(\vec S\) is the energy flow per unit area per unit time, W/m². Power/area matches (D). Force/(length × time) is \(\frac{N}{m\,s}=\frac{J}{m^2\,s}\), the same (B). Energy/volume is J/m³ and energy/(charge × current) is different too.` },
+  { x: 'M', y: 2024, s: '29 Jan Shift 2', k: 'jaoe38c1lsflup2v', t: 2, type: 'mcq',
+    q: R`A plane electromagnetic wave of frequency \(35 \mathrm{~MHz}\) travels in free space along the \(X\)-direction. At a particular point (in space and time) \(\vec{E}=9.6 \hat{j} \mathrm{~V} / \mathrm{m}\). The value of magnetic field at this point is :`,
+    options: [R`\(9.6 \hat{j}\mathrm{~T}\)`, R`\(3.2 \times 10^{-8} \hat{i}\mathrm{~T}\)`, R`\(9.6 \times 10^{-8} \hat{k}\mathrm{~T}\)`, R`\(3.2 \times 10^{-8} \hat{k}\mathrm{~T}\)`], correct: 3,
+    solution: R`\(B=\dfrac Ec=\dfrac{9.6}{3\times10^8}=3.2\times10^{-8}\) T. \(\vec E\times\vec B\) must point along \(+x\): \(\hat j\times\hat k=\hat i\). So \(\vec B\) is along \(\hat k\).` },
+  { x: 'M', y: 2024, s: '1 Feb Shift 2', k: 'lsan1vgp', t: 2, type: 'mcq',
+    q: R`If frequency of electromagnetic wave is \(60 \mathrm{~MHz}\) and it travels in air along \(z\) direction then the corresponding electric and magnetic field vectors will be mutually perpendicular to each other and the wavelength of the wave (in \(\mathrm{m}\) ) is :`,
+    options: [R`2.5`, R`5`, R`10`, R`2`], correct: 1,
+    solution: R`\(\lambda=\dfrac cf=\dfrac{3\times10^8}{6\times10^7}=5\) m.` },
+  { x: 'M', y: 2024, s: '4 Apr Shift 2', k: 'lv2erjny', t: 3, type: 'mcq',
+    q: R`Arrange the following in the ascending order of wavelength:<br>A. Gamma rays \(\left(\lambda_1\right)\)<br>B. \(x\) - rays \(\left(\lambda_2\right)\)<br>C. Infrared waves \(\left(\lambda_3\right)\)<br>D. Microwaves \(\left(\lambda_4\right)\)<br>Choose the most appropriate answer from the options given below`,
+    options: [R`\(\lambda_1&lt;\lambda_2&lt;\lambda_3&lt;\lambda_4\)`, R`\(\lambda_2&lt;\lambda_1&lt;\lambda_4&lt;\lambda_3\)`, R`\(\lambda_4&lt;\lambda_3&lt;\lambda_2&lt;\lambda_1\)`, R`\(\lambda_4&lt;\lambda_3&lt;\lambda_1&lt;\lambda_2\)`], correct: 0,
+    solution: R`In order of rising wavelength: gamma rays, X-rays, (UV, visible,) infrared, microwaves.` },
+  { x: 'M', y: 2023, s: '12 Apr Shift 1', k: '1lgrhh4x2', t: 4, type: 'mcq',
+    q: R`Given below are two statements: one is labelled as Assertion \(\mathbf{A}\) and the other is labelled as Reason \(\mathbf{R}\)<br>Assertion A : EM waves used for optical communication have longer wavelengths than that of microwave, employed in Radar technology.<br>Reason R : Infrared EM waves are more energetic than microwaves, (used in Radar)<br>In the light of given statements, choose the correct answer from the options given below.`,
+    options: [R`Both \(\mathrm{A}\) and \(\mathrm{R}\) are true but \(\mathrm{R}\) is NOT the correct explanation of \(\mathrm{A}\)`, R`\(\mathrm{A}\) is true but \(\mathrm{R}\) is false`, R`Both \(\mathrm{A}\) and \(\mathrm{R}\) are true and \(\mathrm{r}\) is the correct explanation of \(\mathrm{A}\)`, R`\(\mathrm{A}\) is false but \(\mathrm{R}\) is true`], correct: 3,
+    solution: R`Optical communication uses infrared or visible light, whose wavelength is shorter than that of microwaves: A is false. A shorter wavelength means more energy per photon: R is true.` }
 ]);
 })(String.raw);

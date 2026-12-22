@@ -1,6 +1,18 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('maths', 'differential-equations', [
+  { x: 'M', y: 2021, s: '26 Feb Shift 1', k: '4Alko7gVMaP2XraCHw1kluhs5rq', t: 0, type: 'num',
+    q: R`The difference between degree and order of a differential equation that represents the family of curves given by \({y^2} = a\left( {x + {{\sqrt a } \over 2}} \right)\), a &gt; 0 is _________.`,
+    answer: 2, tol: 0, unit: '',
+    solution: R`\(2yy'=a\). Put it back: \(y^2=2yy'\left(x+\dfrac{\sqrt{2yy'}}2\right)\), so \(y-2xy'=y'\sqrt{2yy'}\).<br>Square: \((y-2xy')^2=2y(y')^3\). Degree 3, order 1: the difference is 2.` },
+  { x: 'M', y: 2003, s: '', k: '74wvDLmkOoJYDYJv', t: 0, type: 'mcq',
+    q: R`The degree and order of the differential equation of the family of all parabolas whose axis is \(x\)-axis, are respectively.`,
+    options: [R`\(2, 3\)`, R`\(2,1\)`, R`\(1,2\)`, R`\(3,2.\)`], correct: 2,
+    solution: R`\(y^2=4a(x-h)\) has two constants, so the order is 2. Differentiate twice: \(yy''+(y')^2=0\), which is of degree 1.` },
+  { x: 'M', y: 2002, s: '', k: 'v1C52TlUog2JpJ03', t: 0, type: 'mcq',
+    q: R`The order and degree of the differential equation<br>\(\,{\left( {1 + 3{{dy} \over {dx}}} \right)^{2/3}} = 4{{{d^3}y} \over {d{x^3}}}\) are`,
+    options: [R`\(\left( {1,{2 \over 3}} \right)\)`, R`\((3, 1)\)`, R`\((3,3)\)`, R`\((1,2)\)`], correct: 2,
+    solution: R`Cube both sides to remove the fraction: \((1+3y')^2=64(y''')^3\). The highest derivative is \(y'''\) (order 3) with power 3 (degree 3).` },
   { y: 2022, p: 2, n: 2, t: 1, type: 'num',
     q: R`If \(y(x)\) is the solution of the differential equation\[x d y-\left(y^{2}-4 y\right) d x=0 \text { for } x&gt;0, \quad y(1)=2,\]and the slope of the curve \(y=y(x)\) is never zero, then what is the value of \(10 y(\sqrt{2})\)?`,
     answer: 8, tol: 0, unit: '',

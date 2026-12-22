@@ -1,6 +1,14 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('chemistry', 'solid-state', [
+  { x: 'M', y: 2021, s: '18 Mar Shift 2', k: 'dqmI96SC2iDG6849831kmm0k74t', t: 0, type: 'mcq',
+    q: R`A hard substance melts at high temperature and is an insulator in both solid and in molten state. This solid is most likely to be a/an :`,
+    options: [R`Covalent solid`, R`Molecular solid`, R`Ionic solid`, R`Metallic solid`], correct: 0,
+    solution: R`An ionic solid conducts when molten and a metal always conducts. A molecular solid is soft with a low melting point. This one is a covalent (network) solid.` },
+  { x: 'M', y: 2023, s: '6 Apr Shift 2', k: '1lh33546b', t: 1, type: 'num',
+    q: R`Number of crystal systems from the following where body centred unit cell can be found, is ____________.<br>Cubic, tetragonal, orthorhombic, hexagonal, rhombohedral, monoclinic, triclinic`,
+    answer: 3, tol: 0, unit: '',
+    solution: R`Body-centred cells exist in the cubic, tetragonal and orthorhombic systems: 3.` },
   { y: 2022, p: 2, n: 51, t: 2, type: 'mcq',
     q: R`Atom \(\mathrm{X}\) occupies the fcc lattice sites as well as alternate tetrahedral voids of the same lattice. The packing efficiency (in %) of the resultant solid is closest to`,
     options: [R`25`, R`35`, R`55`, R`75`], correct: 1,
@@ -20,6 +28,18 @@ JEE.pyq('chemistry', 'solid-state', [
   { y: 2018, p: 1, n: 27, t: 4, type: 'num',
     q: R`Consider an ionic solid \(\mathbf{M X}\) with \(\mathrm{NaCl}\) structure. Construct a new structure (Z) whose unit cell is constructed from the unit cell of \(\mathbf{M X}\) following the sequential instructions given below. Neglect the charge balance.<br>(i) Remove all the anions (X) except the central one<br>(ii) Replace all the face centered cations (M) by anions (X)<br>(iii) Remove all the corner cations (M)<br>(iv) Replace the central anion (X) with cation (M)<br>What is the value of \(\left(\frac{\text { number of anions }}{\text { number of cations }}\right)\) in \(\mathbf{Z}\)?`,
     answer: 3, tol: 0.01, unit: '',
-    solution: R`In the NaCl cell M sits at corners and face centres, X at edge centres and the body centre. (i) Only the central X stays. (ii) The 6 face centres become X: \(6\times\frac12=3\) anions. (iii) No corner cations. (iv) The centre becomes M: 1 cation. Ratio \(=3\).` }
+    solution: R`In the NaCl cell M sits at corners and face centres, X at edge centres and the body centre. (i) Only the central X stays. (ii) The 6 face centres become X: \(6\times\frac12=3\) anions. (iii) No corner cations. (iv) The centre becomes M: 1 cation. Ratio \(=3\).` },
+  { x: 'M', y: 2022, s: '28 Jun Shift 1', k: '1l56ai7q7', t: 5, type: 'mcq',
+    q: R`The incorrect statement about the imperfections in solids is :`,
+    options: [R`Schottky defect decreases the density of the substance.`, R`Interstitial defect increases the density of the substance.`, R`Frenkel defect does not alter the density of the substance.`, R`Vacancy defect increases the density of the substance.`], correct: 3,
+    solution: R`A vacancy means a missing particle, so the mass falls and the density decreases. Statement D is wrong.` },
+  { x: 'M', y: 2022, s: '27 Jun Shift 1', k: '1l57stziz', t: 5, type: 'num',
+    q: R`Metal deficiency defect is shown by Fe<sub>0.93</sub>O. In the crystal, some Fe<sup>2+</sup> cations are missing and loss of positive charge is compensated by the presence of Fe<sup>3+</sup> ions. The percentage of Fe<sup>2+</sup> ions in the Fe<sub>0.93</sub>O crystals is __________. (Nearest integer)`,
+    answer: 85, tol: 0, unit: '',
+    solution: R`Per O\(^{2-}\): \(x+y=0.93\) and \(2x+3y=2\) for Fe\(^{2+}\) (\(x\)) and Fe\(^{3+}\) (\(y\)). \(y=0.14\), \(x=0.79\).<br>\(\dfrac{0.79}{0.93}\times100=85\%\).` },
+  { x: 'M', y: 2020, s: '8 Jan Shift 2', k: 'n8ZembVGSa1Dmj83VK7k9k2k5hlfh94', t: 5, type: 'mcq',
+    q: R`Which of the following compounds is likely to show both Frenkel and Schottky defects in its crystalline form?`,
+    options: [R`CsCl`, R`AgBr`, R`ZnS`, R`KBr`], correct: 1,
+    solution: R`Ag\(^+\) is small enough to move to an interstitial site (Frenkel), and AgBr also shows Schottky pairs. AgBr shows both.` }
 ]);
 })(String.raw);

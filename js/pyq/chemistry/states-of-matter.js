@@ -1,6 +1,30 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('chemistry', 'states-of-matter', [
+  { x: 'M', y: 2023, s: '10 Apr Shift 1', k: '1lgyhpfzp', t: 0, type: 'num',
+    q: R`At constant temperature, a gas is at a pressure of 940.3 mm Hg. The pressure at which its volume decreases by 40% is __________ mm Hg. (Nearest integer)`,
+    answer: 1567, tol: 0, unit: '',
+    solution: R`Boyle's law: \(V\) becomes \(0.6V\), so \(P=\dfrac{940.3}{0.6}=1567\) mm Hg.` },
+  { x: 'M', y: 2023, s: '30 Jan Shift 1', k: '1ldr4pwtn', t: 1, type: 'num',
+    q: R`A \(300 \mathrm{~mL}\) bottle of soft drink has \(0.2 ~\mathrm{M}~ \mathrm{CO}_{2}\) dissolved in it. Assuming \(\mathrm{CO}_{2}\) behaves as an ideal gas, the volume of the dissolved \(\mathrm{CO}_{2}\) at \(\mathrm{STP}\) is ____________ \(\mathrm{mL}\). (Nearest integer)<br>Given : At STP, molar volume of an ideal gas is \(22.7 \mathrm{~L} \mathrm{~mol}^{-1}\)`,
+    answer: 1362, tol: 0, unit: '',
+    solution: R`Moles \(=0.3\times0.2=0.06\). Volume \(=0.06\times22700=1362\) mL.` },
+  { x: 'M', y: 2023, s: '31 Jan Shift 1', k: '1ldppkyem', t: 2, type: 'num',
+    q: R`The total pressure of a mixture of non-reacting gases \(\mathrm{X}(0.6 \mathrm{~g})\) and \(\mathrm{Y}(0.45 \mathrm{~g})\) in a vessel is \(740 \mathrm{~mm}\) of \(\mathrm{Hg}\).<br>The partial pressure of the gas \(\mathrm{X}\) is _______ \(\mathrm{mm}\) of \(\mathrm{Hg}\). (Nearest Integer)<br>(Given : molar mass \(\mathrm{X}=20\) and \(\mathrm{Y}=45 \mathrm{~g} \mathrm{~mol}^{-1}\))`,
+    answer: 555, tol: 0, unit: '',
+    solution: R`X: \(\dfrac{0.6}{20}=0.03\) mol. Y: \(\dfrac{0.45}{45}=0.01\) mol. \(p_X=740\times\dfrac34=555\) mm Hg.` },
+  { x: 'M', y: 2022, s: '26 Jul Shift 1', k: '1l6gs3unr', t: 2, type: 'num',
+    q: R`A mixture of hydrogen and oxygen contains \(40 \%\) hydrogen by mass when the pressure is \(2.2\) bar. The partial pressure of hydrogen is bar. (Nearest Integer)`,
+    answer: 2, tol: 0, unit: '',
+    solution: R`In 100 g: H\(_2\) \(=20\) mol, O\(_2\) \(=\dfrac{60}{32}=1.875\) mol.<br>\(p_{H_2}=2.2\times\dfrac{20}{21.875}=2.01\approx2\) bar.` },
+  { y: 2014, p: 2, n: 35, t: 3, type: 'mcq',
+    q: R`X and Y are two volatile liquids with molar weights of \(10\ g\,mol^{-1}\) and \(40\ g\,mol^{-1}\) respectively. Two cotton plugs, one soaked in X and the other soaked in Y, are simultaneously placed at the ends of a tube of length \(L=24\) cm. The tube is filled with an inert gas at 1 atmosphere pressure and a temperature of 300 K. Vapours of X and Y react to form a product which is first observed at a distance \(d\) cm from the plug soaked in X. Take X and Y to have equal molecular diameters and assume ideal behaviour for the inert gas and the two vapours.<br>The value of \(d\) in cm, as estimated from Graham's law, is`,
+    options: [R`8`, R`12`, R`16`, R`20`], correct: 2,
+    solution: R`\(\dfrac{r_X}{r_Y}=\sqrt{\dfrac{40}{10}}=2\). In the same time X travels twice as far as Y: \(\dfrac{d}{24-d}=2\), so \(d=16\) cm.` },
+  { y: 2014, p: 2, n: 36, t: 3, type: 'mcq',
+    q: R`X and Y are two volatile liquids with molar weights of \(10\ g\,mol^{-1}\) and \(40\ g\,mol^{-1}\) respectively. Two cotton plugs, one soaked in X and the other soaked in Y, are simultaneously placed at the ends of a tube of length \(L=24\) cm. The tube is filled with an inert gas at 1 atmosphere pressure and a temperature of 300 K. Vapours of X and Y react to form a product which is first observed at a distance \(d\) cm from the plug soaked in X. Take X and Y to have equal molecular diameters and assume ideal behaviour for the inert gas and the two vapours.<br>The experimental value of \(d\) is found to be smaller than the estimate obtained using Graham's law. This is due to`,
+    options: [R`larger mean free path for X as compared to that of Y.`, R`larger mean free path for Y as compared to that of X.`, R`increased collision frequency of Y with the inert gas as compared to that of X with the inert gas.`, R`increased collision frequency of X with the inert gas as compared to that of Y with the inert gas.`], correct: 3,
+    solution: R`X is lighter, so it moves faster and hits the inert gas more often. This slows X more than Y, so X covers less than 16 cm.<br>The mean free path depends on the diameter and the gas density, which are the same for both.` },
   { y: 2019, p: 1, n: 26, t: 4, type: 'multi',
     q: R`Which of the following statement(s) is(are) correct regarding the root mean square speed ( \(\left.u_{rms}\right)\) and average translational kinetic energy ( \(\left.\varepsilon_{\text {av }}\right)\) of a molecule in a gas at equilibrium?`,
     options: [R`\(u_{rms}\) is doubled when its temperature is increased four times`, R`\(\varepsilon_{av}\) is doubled when its temperature is increased four times`, R`\(\varepsilon_{av}\) at a given temperature does not depend on its molecular mass`, R`\(u_{rms}\) is inversely proportional to the square root of its molecular mass`], correct: [0, 2, 3],
@@ -12,6 +36,14 @@ JEE.pyq('chemistry', 'states-of-matter', [
   { y: 2023, p: 1, n: 43, t: 5, type: 'num',
     q: R`A gas has a compressibility factor of 0.5 and a molar volume of \(0.4 \mathrm{dm}^{3} \mathrm{~mol}^{-1}\) at a temperature of \(800 \mathrm{~K}\) and pressure \(\mathbf{x}\) atm. If it shows ideal gas behaviour at the same temperature and pressure, the molar volume will be \(\mathbf{y} \mathrm{dm}^{3} \mathrm{~mol}^{-1}\). What is the value of \(\mathbf{x} / \mathbf{y}\)?<br>[Use: Gas constant, \(\mathrm{R}=8 \times 10^{-2} \mathrm{~L} \mathrm{~atm} \mathrm{~K}^{-1} \mathrm{~mol}^{-1}\) ]`,
     answer: 100, tol: 0, unit: '',
-    solution: R`\(P=\frac{ZRT}{V_m}=\frac{0.5\times0.08\times800}{0.4}=80\) atm, so \(x=80\). Ideal volume: \(y=\frac{0.08\times800}{80}=0.8\). \(\frac xy=100\).` }
+    solution: R`\(P=\frac{ZRT}{V_m}=\frac{0.5\times0.08\times800}{0.4}=80\) atm, so \(x=80\). Ideal volume: \(y=\frac{0.08\times800}{80}=0.8\). \(\frac xy=100\).` },
+  { x: 'M', y: 2021, s: '26 Aug Shift 2', k: '1ktcno560', t: 6, type: 'mcq',
+    q: R`The interaction energy of London forces between two particles is proportional to r<sup>x</sup>, where r is the distance between the particles. The value of x is :`,
+    options: [R`3`, R`\(-\)3`, R`\(-\)6`, R`6`], correct: 2,
+    solution: R`Dispersion (London) energy \(\propto\dfrac1{r^6}\), so \(x=-6\).` },
+  { x: 'M', y: 2021, s: '20 Jul Shift 1', k: '1krq5ildk', t: 7, type: 'mcq',
+    q: R`Given below are two statements. One is labelled as Assertion A and the other is labelled as Reason R.<br>Assertion A : Sharp glass edge becomes smooth on heating it upto its melting point.<br>Reason R : The viscosity of glass decreases on melting.<br>Choose the most appropriate answer from the options given below.`,
+    options: [R`A is true but R is false`, R`Both A and R are true but R is NOT the correct explanation of A.`, R`A is false but R is true.`, R`Both A and R are true and R is the correct explanation of A.`], correct: 1,
+    solution: R`Both are true. The edge becomes round because of surface tension: the molten glass takes the shape with the smallest surface. The fall in viscosity is not the reason.` }
 ]);
 })(String.raw);

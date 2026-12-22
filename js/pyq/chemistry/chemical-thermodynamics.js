@@ -1,6 +1,10 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('chemistry', 'chemical-thermodynamics', [
+  { x: 'M', y: 2023, s: '11 Apr Shift 2', k: '1lgsz4e5k', t: 0, type: 'num',
+    q: R`The total number of intensive properties from the following is __________<br>Volume, Molar heat capacity, Molarity, \(\mathrm{E}^{\theta}\) cell, Gibbs free energy change, Molar mass, Mole`,
+    answer: 4, tol: 0, unit: '',
+    solution: R`Intensive (do not depend on the amount): molar heat capacity, molarity, \(E^\circ_{cell}\), molar mass. Count 4. Volume, \(\Delta G\) and moles are extensive.` },
   { y: 2020, p: 1, n: 25, t: 1, type: 'multi',
     q: R`In thermodynamics, the \(P-V\) work done is given by \[w=-\int dV\,P_{\mathrm{ext}}\] For a system undergoing a particular process, the work done is \[w=-\int dV\left(\frac{RT}{V-b}-\frac{a}{V^{2}}\right)\] This equation is applicable to a`,
     options: [R`system that satisfies the van der Waals equation of state.`, R`process that is reversible and isothermal.`, R`process that is reversible and adiabatic.`, R`process that is irreversible and at constant pressure.`], correct: [0, 1, 2],
@@ -9,6 +13,14 @@ JEE.pyq('chemistry', 'chemical-thermodynamics', [
     q: R`An ideal gas is expanded from \(\left(\mathrm{p}_{1}, \mathrm{~V}_{1}, \mathrm{~T}_{1}\right)\) to \(\left(\mathrm{p}_{2}, \mathrm{~V}_{2}, \mathrm{~T}_{2}\right)\) under different conditions. The correct statement(s) among the following is(are)`,
     options: [R`The work done on the gas is maximum when it is compressed irreversibly from \(\left(\mathrm{p}_{2}, \mathrm{~V}_{2}\right)\) to \(\left(\mathrm{p}_{1}, \mathrm{~V}_{1}\right)\) against constant pressure \(\mathrm{p}_{1}\)`, R`If the expansion is carried out freely, it is simultaneously both isothermal as well as adiabatic`, R`The work done by the gas is less when it is expanded reversibly from \(\mathrm{V}_{1}\) to \(\mathrm{V}_{2}\) under adiabatic conditions as compared to that when expanded reversibly from \(V_{1}\) to \(\mathrm{V}_{2}\) under isothermal conditions`, R`The change in internal energy of the gas is (i) zero, if it is expanded reversibly with \(\mathrm{T}_{1}=\mathrm{T}_{2}\), and (ii) positive, if it is expanded reversibly under adiabatic conditions with \(\mathrm{T}_{1} \neq \mathrm{T}_{2}\)`], correct: [0, 1, 2],
     solution: R`(A) Compressing in one step against the full final pressure \(p_1\) takes the most work. True. (B) In free expansion \(w=0\); with \(q=0\) and \(\Delta U=0\) it is both adiabatic and isothermal. True. (C) The adiabatic curve falls below the isotherm, so its area is smaller. True. (D) In adiabatic expansion the gas cools, so \(\Delta U\) is negative. False.` },
+  { x: 'M', y: 2023, s: '8 Apr Shift 1', k: '1lh04w2lz', t: 2, type: 'num',
+    q: R`When a \(60 \mathrm{~W}\) electric heater is immersed in a gas for 100 s in a constant volume container with adiabatic walls, the temperature of the gas rises by \(5^{\circ} \mathrm{C}\). The heat capacity of the given gas is ___________ \(\mathrm{J} \mathrm{K}^{-1}\) (Nearest integer)`,
+    answer: 1200, tol: 0, unit: '',
+    solution: R`Heat \(=60\times100=6000\) J. Heat capacity \(=\dfrac{6000}5=1200\) J/K.` },
+  { x: 'M', y: 2024, s: '4 Apr Shift 1', k: 'lv0vys57', t: 3, type: 'num',
+    q: R`The enthalpy of formation of ethane \((\mathrm{C}_2 \mathrm{H}_6)\) from ethylene by addition of hydrogen where the bond-energies of \(\mathrm{C}-\mathrm{H}, \mathrm{C}-\mathrm{C}, \mathrm{C}=\mathrm{C}, \mathrm{H}-\mathrm{H}\) are \(414 \mathrm{~kJ}, 347 \mathrm{~kJ}, 615 \mathrm{~kJ}\) and \(435 \mathrm{~kJ}\) respectively is \(-\) __________ \(\mathrm{kJ}\)`,
+    answer: 125, tol: 0, unit: '',
+    solution: R`C\(_2\)H\(_4\) + H\(_2\) → C\(_2\)H\(_6\). Broken: C=C and H–H, \(615+435=1050\). Formed: C–C and 2 C–H, \(347+828=1175\).<br>\(\Delta H=1050-1175=-125\) kJ.` },
   { y: 2022, p: 1, n: 37, t: 4, type: 'num',
     q: R`2 mol of \(\mathrm{Hg}(g)\) is combusted in a fixed volume bomb calorimeter with excess of \(\mathrm{O}_{2}\) at \(298 \mathrm{~K}\) and 1 atm into \(\mathrm{HgO}(s)\). During the reaction, temperature increases from \(298.0 \mathrm{~K}\) to \(312.8 \mathrm{~K}\). If heat capacity of the bomb calorimeter and enthalpy of formation of \(\mathrm{Hg}(g)\) are \(20.00 \mathrm{~kJ} \mathrm{~K}^{-1}\) and \(61.32 \mathrm{~kJ}\) \(\mathrm{mol}^{-1}\) at \(298 \mathrm{~K}\), respectively, the calculated standard molar enthalpy of formation of \(\mathrm{HgO}(s)\) at 298 \(\mathrm{K}\) is \(\mathrm{X} \mathrm{~kJ} \mathrm{~mol}^{-1}\). What is the value of \(|\mathrm{X}|\)?<br>[Given: Gas constant \(\mathrm{R}=8.3 \mathrm{~J} \mathrm{~K}^{-1} \mathrm{~mol}^{-1}\) ]`,
     answer: 90.39, tol: 0.05, unit: '',

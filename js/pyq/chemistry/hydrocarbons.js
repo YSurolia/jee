@@ -1,9 +1,41 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('chemistry', 'hydrocarbons', [
+  { x: 'M', y: 2024, s: '27 Jan Shift 2', k: 'jaoe38c1lscrvirz', t: 0, type: 'mcq',
+    q: R`The incorrect statement regarding conformations of ethane is :`,
+    options: [R`The dihedral angle in staggered conformation is \(60^{\circ}\).`, R`Ethane has infinite number of conformations.`, R`Eclipsed conformation is the most stable conformation.`, R`The conformations of ethane are inter-convertible to one-another.`], correct: 2,
+    solution: R`In the eclipsed form the C–H bonds repel most (torsional strain). It is the least stable, so C is incorrect.` },
+  { x: 'M', y: 2023, s: '24 Jan Shift 2', k: '1ldwvg705', t: 0, type: 'num',
+    q: R`Maximum number of isomeric monochloro derivatives which can be obtained from 2,2,5,5-tetramethylhexane by chlorination is _____________`,
+    answer: 3, tol: 0, unit: '',
+    solution: R`(CH\(_3\))\(_3\)C–CH\(_2\)–CH\(_2\)–C(CH\(_3\))\(_3\) has two kinds of H. Cl on a CH\(_3\): 1 product. Cl on a CH\(_2\): a chiral carbon, so 2 forms. Total 3.` },
   { y: 2021, p: 1, n: 35, t: 1, type: 'num',
     q: R`What is the maximum number of possible isomers (including stereoisomers) which may be formed on mono-bromination of 1-methylcyclohex-1-ene using \(\mathrm{Br}_{2}\) and UV light?`,
     answer: 13, tol: 0, unit: '',
-    solution: R`Under UV light a bromine atom can replace an H on any \(sp^3\) carbon.<br>On CH₃: 1. On C-3, C-4, C-5 and C-6: each new centre is chiral, so \(4\times2=8\). The allylic radicals can also react at their other end: 3-bromo-3-methylcyclohexene (2) and 1-bromo-2-methylenecyclohexane (2). Total \(=1+8+4=13\).` }
+    solution: R`Under UV light a bromine atom can replace an H on any \(sp^3\) carbon.<br>On CH₃: 1. On C-3, C-4, C-5 and C-6: each new centre is chiral, so \(4\times2=8\). The allylic radicals can also react at their other end: 3-bromo-3-methylcyclohexene (2) and 1-bromo-2-methylenecyclohexane (2). Total \(=1+8+4=13\).` },
+  { x: 'M', y: 2024, s: '9 Apr Shift 2', k: 'luxzq9jw', t: 2, type: 'mcq',
+    q: R`The incorrect statement regarding ethyne is`,
+    options: [R`The carbon - carbon bonds in ethyne is weaker than that in ethene`, R`Both carbons are sp hybridised`, R`The \(\mathrm{C}-\mathrm{C}\) bonds in ethyne is shorter than that in ethene`, R`Ethyne is linear`], correct: 0,
+    solution: R`A triple bond is stronger and shorter than a double bond. So A is incorrect.` },
+  { x: 'M', y: 2021, s: '20 Jul Shift 2', k: '1krrhtybh', t: 2, type: 'mcq',
+    q: R`Metallic sodium does not react normally with :`,
+    options: [R`gaseous ammonia`, R`But-2-yne`, R`Ethyne`, R`tert-butyl alcohol`], correct: 1,
+    solution: R`But-2-yne has no H on a triply bonded carbon, so it has no acidic hydrogen.` },
+  { x: 'M', y: 2018, s: 'Offline paper', k: 'jJQuoLtlHQfjujXJ', t: 2, type: 'mcq',
+    q: R`The trans-alkenes are formed by the reduction of alkynes with`,
+    options: [R`Sn - HCl`, R`H<sub>2</sub> – Pd/C, BaSO<sub>4</sub>`, R`NaBH<sub>4</sub>`, R`Na/liq. NH<sub>3</sub>`], correct: 3,
+    solution: R`Sodium in liquid ammonia adds the two H atoms on opposite sides (trans). Lindlar's catalyst gives the cis alkene.` },
+  { x: 'M', y: 2007, s: '', k: 'TGOQoIRLqWj8AIzQ', t: 3, type: 'mcq',
+    q: R`Presence of a nitro group in a benzene ring`,
+    options: [R`activates the ring towards electrophilic substitution`, R`renders the ring basic`, R`deactivates the ring towards nucleophilic substitution`, R`deactivates the ring towards electrophilic substitution`], correct: 3,
+    solution: R`–NO\(_2\) pulls electrons from the ring (\(-I\) and \(-R\)), so an electrophile is attracted less.` },
+  { x: 'M', y: 2024, s: '27 Jan Shift 1', k: 'jaoe38c1lsc6oegr', t: 4, type: 'num',
+    q: R`Among the following, total number of meta directing functional groups is (Integer based)<br>\(-\mathrm{OCH}_3,-\mathrm{NO}_2,-\mathrm{CN},-\mathrm{CH}_3,-\mathrm{NHCOCH}_3, -\mathrm{COR},-\mathrm{OH},-\mathrm{COOH},-\mathrm{Cl}\)`,
+    answer: 4, tol: 0, unit: '',
+    solution: R`Meta directing: –NO\(_2\), –CN, –COR, –COOH. Count 4.` },
+  { x: 'M', y: 2024, s: '1 Feb Shift 2', k: 'lsaoaihn', t: 4, type: 'mcq',
+    q: R`The set of meta directing functional groups from the following sets is :`,
+    options: [R`\(-\mathrm{CN},-\mathrm{NH}_2,-\mathrm{NHR},-\mathrm{OCH}_3\)`, R`\(-\mathrm{CN},-\mathrm{CHO},-\mathrm{NHCOCH}_3,-\mathrm{COOR}\)`, R`\(-\mathrm{NO}_2,-\mathrm{NH}_2,-\mathrm{COOH},-\mathrm{COOR}\)`, R`\(-\mathrm{NO}_2,-\mathrm{CHO},-\mathrm{SO}_3 \mathrm{H},-\mathrm{COR}\)`], correct: 3,
+    solution: R`Meta directors pull electrons from the ring: –NO\(_2\), –CHO, –SO\(_3\)H, –COR. The other sets contain –NH\(_2\) or –NHCOCH\(_3\), which are ortho-para directors.` }
 ]);
 })(String.raw);

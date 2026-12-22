@@ -1,6 +1,14 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('chemistry', 'p-block', [
+  { x: 'M', y: 2024, s: '31 Jan Shift 1', k: 'jaoe38c1lse739kk', t: 0, type: 'mcq',
+    q: R`Consider the oxides of group 14 elements<br>\(\mathrm{SiO}_2, \mathrm{GeO}_2, \mathrm{SnO}_2, \mathrm{PbO}_2, \mathrm{CO}\) and \(\mathrm{GeO}\). The amphoteric oxides are`,
+    options: [R`\(\mathrm{SnO}_2, \mathrm{CO}\)`, R`\(\mathrm{SiO}_2, \mathrm{GeO}_2\)`, R`\(\mathrm{SnO}_2, \mathrm{PbO}_2\)`, R`\(\mathrm{GeO}, \mathrm{GeO}_2\)`], correct: 2,
+    solution: R`Down group 14 the oxides become more basic: SiO\(_2\) and GeO\(_2\) are acidic, SnO\(_2\) and PbO\(_2\) are amphoteric, CO is neutral.` },
+  { x: 'M', y: 2022, s: '26 Jun Shift 2', k: '1l58iwm7j', t: 0, type: 'mcq',
+    q: R`Which of the following elements is considered as a metalloid?`,
+    options: [R`Sc`, R`Pb`, R`Bi`, R`Te`], correct: 3,
+    solution: R`Tellurium lies on the dividing line. Pb and Bi are metals and Sc is a transition metal.` },
   { y: 2017, p: 1, n: 22, t: 1, type: 'multi',
     q: R`The colour of the \(\mathrm{X}_{2}\) molecules of group 17 elements changes gradually from yellow to violet down the group. This is due to`,
     options: [R`the physical state of \(\mathrm{X}_{2}\) at room temperature changes from gas to solid down the group`, R`decrease in ionization energy down the group`, R`decrease in \(\pi^{*}-\sigma^{*}\) gap down the group`, R`decrease in HOMO-LUMO gap down the group`], correct: [2, 3],

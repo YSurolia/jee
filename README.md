@@ -20,8 +20,9 @@ Each chapter works like a coaching-centre app, with six tabs:
   figures, 1,637 illustrations and 540 derivations
 - **Examples**: solved examples ordered from Basic → JEE Main → JEE Advanced, with a level filter
 - **Practice**: 40 multiple-choice and numerical questions per chapter (2,520 in all, about a third numerical, at three levels), with instant right/wrong feedback, full solutions and a saved score
-- **PYQs**: real questions from past papers (JEE Advanced 2016 to 2023 so far, JEE Main being added), grouped by topic with the
-  year, paper and question number on each, a topic and year filter, and a worked solution. Handles single-correct, one-or-more-correct
+- **PYQs**: 1,063 real questions from past papers, covering every chapter and 479 of the 481 syllabus topics: JEE Advanced (2016 to
+  2023, plus a few from 2014, 2025 and 2026) and JEE Main (2013 to 2024, with some AIEEE questions from before that). They are grouped by
+  topic with the exam, year and paper on each, a topic and year filter, and a worked solution. Handles single-correct, one-or-more-correct
   and numerical questions, and saves your answers and score
 - **Formulas**: the chapter's formula sheet, each formula under a short label
 - **Revise**: **flashcards** made from the chapter's quick checks and short-answer questions, and a **formula drill** (the label
@@ -164,15 +165,16 @@ Real previous-year questions. Only add a question you can check against the offi
 JEE.pyq('physics', 'kinematics', [
   { y: 2018, p: 2, n: 14, t: 2, type: 'num', q: R`...`, answer: 30, tol: 0.01, unit: 'm', solution: R`...` },
   { y: 2020, p: 2, n: 12, t: 7, type: 'multi', q: R`...`, options: [R`A`, R`B`, R`C`, R`D`], correct: [1, 2], solution: R`...` },
-  { x: 'M', y: 2025, s: '22 Jan Shift 1', n: 5, t: 0, type: 'mcq', q: R`...`, options: [...], correct: 0, solution: R`...` }
+  { x: 'M', y: 2024, s: '31 Jan Shift 1', k: '1lsgxnho5', t: 0, type: 'mcq', q: R`...`, options: [...], correct: 0, solution: R`...` }
 ]);
 ```
 
-- `y`, `p`, `n`: year, paper and question number (JEE Advanced). For JEE Main use `x: 'M'` and `s`, the session, instead of `p`.
+- `y`, `p`, `n`: year, paper and question number (JEE Advanced). For JEE Main use `x: 'M'` and `s`, the session, instead of `p`;
+  years before 2013 are shown as AIEEE. `k` is a fixed id, used in place of `n` when the question number is not known.
 - `t` is the index of the topic in the chapter's `syllabus` array. `type` is `'mcq'` (one right option), `'multi'` (one or more; `correct` is a
   list in ascending order) or `'num'`.
 - Put the number of questions in `js/pyq/index.js`; a chapter that isn't listed there shows "No previous-year questions here yet".
-- Answers are saved under the exam, year, paper and question number, so questions can be added or reordered freely.
+- Answers are saved under `k`, or else the exam, year, paper and question number, so questions can be added or reordered freely.
 
 ### Book chapters (`js/book/<subject>/<chapter-id>.js`)
 Add the chapter to the list in `js/book/index.js` (for example `'physics/kinematics'`), then create the file:
@@ -242,4 +244,7 @@ MIT: see `LICENSE`. The bundled KaTeX, SmilesDrawer and Lucide icons keep their 
 The MIT licence does not cover the text of the previous-year questions in `js/pyq/`, which belongs to the exam bodies (the IITs for JEE
 Advanced, NTA for JEE Main) and is reproduced for study. The solutions there are written for this site. The JEE Advanced 2016 to 2023
 questions and official answers were taken from [JEEBench](https://github.com/dair-iitd/jeebench) (MIT licence, © 2023 DAIR Group, IIT
-Delhi; Arora, Singh and Mausam, EMNLP 2023), with misprints corrected.
+Delhi; Arora, Singh and Mausam, EMNLP 2023), with misprints corrected; the few from 2014, 2025 and 2026 come from the official papers.
+The JEE Main and AIEEE questions, their session labels and answers were taken from the
+[grafite JEE Main question set](https://huggingface.co/datasets/ruh-ai/grafite-jee-mains-qna-no-img), and each answer was checked by
+solving the question again.

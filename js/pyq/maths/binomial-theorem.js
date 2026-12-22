@@ -1,6 +1,14 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('maths', 'binomial-theorem', [
+  { x: 'M', y: 2024, s: '27 Jan Shift 2', k: 'jaoe38c1lscoeie7', t: 0, type: 'num',
+    q: R`The coefficient of \(x^{2012}\) in the expansion of \((1-x)^{2008}\left(1+x+x^2\right)^{2007}\) is equal to _________.`,
+    answer: 0, tol: 0, unit: '',
+    solution: R`\((1-x)(1-x)^{2007}(1+x+x^2)^{2007}=(1-x)(1-x^3)^{2007}\).<br>The powers of \(x\) here are \(3k\) or \(3k+1\). \(2012=3(670)+2\) is neither, so the coefficient is 0.` },
+  { x: 'M', y: 2024, s: '9 Apr Shift 2', k: 'luxwdx5b', t: 0, type: 'mcq',
+    q: R`The sum of the coefficient of \(x^{2 / 3}\) and \(x^{-2 / 5}\) in the binomial expansion of \(\left(x^{2 / 3}+\frac{1}{2} x^{-2 / 5}\right)^9\) is`,
+    options: [R`19/4`, R`69/16`, R`63/16`, R`21/4`], correct: 3,
+    solution: R`\(T_{k+1}=\binom9k\dfrac1{2^k}x^{6-16k/15}\). Power \(\dfrac23\): \(k=5\), coefficient \(\dfrac{126}{32}=\dfrac{63}{16}\). Power \(-\dfrac25\): \(k=6\), coefficient \(\dfrac{84}{64}=\dfrac{21}{16}\).<br>Sum \(=\dfrac{84}{16}=\dfrac{21}4\).` },
   { y: 2023, p: 1, n: 13, t: 1, type: 'num',
     q: R`Let \(a\) and \(b\) be two nonzero real numbers. If the coefficient of \(x^{5}\) in the expansion of \(\left(a x^{2}+\frac{70}{27 b x}\right)^{4}\) is equal to the coefficient of \(x^{-5}\) in the expansion of \(\left(a x-\frac{1}{b x^{2}}\right)^{7}\), then the value of \(2 b\) is`,
     answer: 3, tol: 0, unit: '',

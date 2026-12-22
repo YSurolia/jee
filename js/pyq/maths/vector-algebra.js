@@ -1,6 +1,18 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('maths', 'vector-algebra', [
+  { x: 'M', y: 2024, s: '29 Jan Shift 1', k: 'jaoe38c1lseyalpj', t: 0, type: 'mcq',
+    q: R`Let \(\vec{a}, \vec{b}\) and \(\vec{c}\) be three non-zero vectors such that \(\vec{b}\) and \(\vec{c}\) are non-collinear. If \(\vec{a}+5 \vec{b}\) is collinear with \(\vec{c}, \vec{b}+6 \vec{c}\) is collinear with \(\vec{a}\) and \(\vec{a}+\alpha \vec{b}+\beta \vec{c}=\overrightarrow{0}\), then \(\alpha+\beta\) is equal to`,
+    options: [R`30`, R`\(-\)30`, R`\(-\)25`, R`35`], correct: 3,
+    solution: R`\(\vec a+5\vec b=\lambda\vec c\) and \(\vec b+6\vec c=\mu\vec a=\mu\lambda\vec c-5\mu\vec b\). Compare: \(\mu=-\dfrac15\), \(\lambda=-30\).<br>\(\vec a+5\vec b+30\vec c=\vec0\), so \(\alpha+\beta=35\).` },
+  { x: 'M', y: 2021, s: '31 Aug Shift 1', k: '1ktip5iva', t: 0, type: 'mcq',
+    q: R`Let \(\overrightarrow a\) and \(\overrightarrow b\) be two vectors such that \(\left| {2\overrightarrow a + 3\overrightarrow b } \right| = \left| {3\overrightarrow a + \overrightarrow b } \right|\) and the angle between \(\overrightarrow a\) and \(\overrightarrow b\) is 60\(^\circ\). If \({1 \over 8}\overrightarrow a\) is a unit vector, then \(\left| {\overrightarrow b } \right|\) is equal to :`,
+    options: [R`4`, R`6`, R`5`, R`8`], correct: 2,
+    solution: R`\(|\vec a|=8\) and \(\vec a\cdot\vec b=4b\). Squaring: \(4a^2+12\vec a\cdot\vec b+9b^2=9a^2+6\vec a\cdot\vec b+b^2\), so \(8b^2+24b-320=0\).<br>\((b-5)(b+8)=0\), so \(b=5\).` },
+  { x: 'M', y: 2021, s: '16 Mar Shift 1', k: 'PKaCFkWCxapnmisq1O1kmhvprkw', t: 0, type: 'mcq',
+    q: R`Let a vector \(\alpha \widehat i + \beta \widehat j\) be obtained by rotating the vector \(\sqrt 3 \widehat i + \widehat j\) by an angle 45\(^\circ\) about the origin in counterclockwise direction in the first quadrant. Then the area of triangle having vertices (\(\alpha\), \(\beta\)), (0, \(\beta\)) and (0, 0) is equal to :`,
+    options: [R`\({1 \over {\sqrt 2 }}\)`, R`\({1 \over 2}\)`, R`1`, R`2\({\sqrt 2 }\)`], correct: 1,
+    solution: R`The vector has length 2 at 30°. After the turn it is at 75°: \(\alpha=2\cos75^\circ\), \(\beta=2\sin75^\circ\).<br>Area \(=\dfrac12\alpha\beta=\sin150^\circ=\dfrac12\).` },
   { y: 2023, p: 2, n: 4, t: 1, type: 'mcq',
     q: R`Let the position vectors of the points \(P, Q, R\) and \(S\) be \(\vec{a}=\hat{i}+2 \hat{j}-5 \hat{k}, \vec{b}=3 \hat{i}+6 \hat{j}+3 \hat{k}\), \(\vec{c}=\frac{17}{5} \hat{i}+\frac{16}{5} \hat{j}+7 \hat{k}\) and \(\vec{d}=2 \hat{i}+\hat{j}+\hat{k}\), respectively. Then which of the following statements is true?`,
     options: [R`The points \(P, Q, R\) and \(S\) are NOT coplanar`, R`\(\frac{\vec{b}+2 \vec{d}}{3}\) is the position vector of a point which divides \(P R\) internally in the ratio \(5: 4\)`, R`\(\frac{\vec{b}+2 \vec{d}}{3}\) is the position vector of a point which divides \(P R\) externally in the ratio \(5: 4\)`, R`The square of the magnitude of the vector \(\vec{b} \times \vec{d}\) is 95`], correct: 1,

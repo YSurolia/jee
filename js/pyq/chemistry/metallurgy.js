@@ -5,6 +5,14 @@ JEE.pyq('chemistry', 'metallurgy', [
     q: R`Calamine, malachite, magnetite and cryolite, respectively, are`,
     options: [R`\(\mathrm{ZnSO}_{4}, \mathrm{CuCO}_{3}, \mathrm{Fe}_{2} \mathrm{O}_{3}, \mathrm{AlF}_{3}\)`, R`\(\mathrm{ZnSO}_{4}, \mathrm{Cu}(\mathrm{OH})_{2}, \mathrm{Fe}_{3} \mathrm{O}_{4}, \mathrm{Na}_{3} \mathrm{AlF}_{6}\)`, R`\(\mathrm{ZnCO}_{3}, \mathrm{CuCO}_{3} \cdot \mathrm{Cu}(\mathrm{OH})_{2}, \mathrm{Fe}_{3} \mathrm{O}_{4}, \mathrm{Na}_{3} \mathrm{AlF}_{6}\)`, R`\(\mathrm{ZnCO}_{3}, \mathrm{CuCO}_{3}, \mathrm{Fe}_{2} \mathrm{O}_{3}, \mathrm{Na}_{3} \mathrm{AlF}_{6}\)`], correct: 2,
     solution: R`Calamine is ZnCO₃, malachite CuCO₃·Cu(OH)₂, magnetite Fe₃O₄ and cryolite Na₃AlF₆.` },
+  { x: 'M', y: 2023, s: '31 Jan Shift 1', k: '1ldpnixu8', t: 1, type: 'mcq',
+    q: R`The methods NOT involved in concentration of ore are<br>A. Liquation<br>B. Leaching<br>C. Electrolysis<br>D. Hydraulic washing<br>E. Froth floatation<br>Choose the correct answer from the options given below :`,
+    options: [R`A and C only`, R`C, D and E only`, R`B, D and C only`, R`B, D and E only`], correct: 0,
+    solution: R`Liquation (A) and electrolysis (C) are refining methods. Leaching, hydraulic washing and froth floatation concentrate the ore.` },
+  { x: 'M', y: 2023, s: '10 Apr Shift 1', k: '1lgyg7v84', t: 1, type: 'mcq',
+    q: R`Which of the following is used as a stabilizer during the concentration of sulphide ores?`,
+    options: [R`Cresols`, R`Xanthates`, R`Fatty acids`, R`Pine oils`], correct: 0,
+    solution: R`Cresols and aniline stabilise the froth. Pine oil, fatty acids and xanthates are collectors.` },
   { y: 2023, p: 1, n: 35, t: 2, type: 'multi',
     q: R`The correct statement(s) related to processes involved in the extraction of metals is(are)`,
     options: [R`Roasting of Malachite produces Cuprite.`, R`Calcination of Calamine produces Zincite.`, R`Copper pyrites is heated with silica in a reverberatory furnace to remove iron.`, R`Impure silver is treated with aqueous KCN in the presence of oxygen followed by reduction with zinc metal.`], correct: [1, 2, 3],
@@ -40,6 +48,14 @@ JEE.pyq('chemistry', 'metallurgy', [
   { y: 2019, p: 2, n: 19, t: 5, type: 'multi',
     q: R`The cyanide process of gold extraction involves leaching out gold from its ore with \(\mathrm{CN}^{-}\)in the presence of \(\mathbf{Q}\) in water to form \(\mathrm{R}\). Subsequently, \(\mathrm{R}\) is treated with \(\mathrm{T}\) to obtain \(\mathrm{Au}\) and \(\mathrm{Z}\). Choose the correct option(s)`,
     options: [R`\(\mathrm{Q}\) is \(\mathrm{O}_{2}\)`, R`\(\mathrm{T}\) is \(\mathrm{Zn}\)`, R`\(\mathrm{Z}\) is \(\left[\mathrm{Zn}(\mathrm{CN})_{4}\right]^{2-}\)`, R`\(\mathrm{R}\) is \(\left[\mathrm{Au}(\mathrm{CN})_{4}\right]^{-}\)`], correct: [0, 1, 2],
-    solution: R`\(\mathrm{4Au}+\mathrm{8CN^-}+\mathrm{2H_2O}+\mathrm{O_2}\to \mathrm{4[Au(CN)_2]^-}+\mathrm{4OH^-}\), then \(\mathrm{2[Au(CN)_2]^-}+\mathrm{Zn}\to \mathrm{2Au}+\mathrm{[Zn(CN)_4]^{2-}}\). So Q is O₂, T is Zn, Z is \(\mathrm{[Zn(CN)_4]^{2-}}\), and R is \(\mathrm{[Au(CN)_2]^-}\), not \(\mathrm{[Au(CN)_4]^-}\).` }
+    solution: R`\(\mathrm{4Au}+\mathrm{8CN^-}+\mathrm{2H_2O}+\mathrm{O_2}\to \mathrm{4[Au(CN)_2]^-}+\mathrm{4OH^-}\), then \(\mathrm{2[Au(CN)_2]^-}+\mathrm{Zn}\to \mathrm{2Au}+\mathrm{[Zn(CN)_4]^{2-}}\). So Q is O₂, T is Zn, Z is \(\mathrm{[Zn(CN)_4]^{2-}}\), and R is \(\mathrm{[Au(CN)_2]^-}\), not \(\mathrm{[Au(CN)_4]^-}\).` },
+  { x: 'M', y: 2023, s: '13 Apr Shift 1', k: '1lgq433g9', t: 6, type: 'mcq',
+    q: R`Which one of the following is most likely a mismatch ?`,
+    options: [R`Titanium - van Arkel Method`, R`Zinc - Liquation`, R`Nickel - Mond process`, R`Copper - Electrolysis`], correct: 1,
+    solution: R`Zinc is refined by distillation, because it boils at a low temperature. Liquation is for tin.` },
+  { x: 'M', y: 2022, s: '26 Jul Shift 1', k: '1l6gpudl0', t: 6, type: 'mcq',
+    q: R`Refining using liquation method is the most suitable for metals with :`,
+    options: [R`Low melting point`, R`High boiling point`, R`High electrical conductivity`, R`Less tendency to be soluble in melts than impurities`], correct: 0,
+    solution: R`The metal must melt and flow down the sloping hearth, leaving the impurities behind: low melting point (for example tin).` }
 ]);
 })(String.raw);

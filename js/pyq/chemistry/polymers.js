@@ -1,6 +1,30 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('chemistry', 'polymers', [
+  { x: 'M', y: 2022, s: '26 Jun Shift 1', k: '1l58e8t8z', t: 0, type: 'mcq',
+    q: R`Which of the following sets are correct regarding polymer?<br>(A) Copolymer : Buna-S<br>(B) Condensation polymer : Nylon-6,6<br>(C) Fibres : Nylon-6,6<br>(D) Thermosetting polymer : Terylene<br>(E) Homopolymer : Buna-N<br>Choose the correct answer from given options below :`,
+    options: [R`(A), (B) and (C) are correct`, R`(B), (C) and (D) are correct`, R`(A), (C) and (E) are correct`, R`(A), (B) and (D) are correct`], correct: 0,
+    solution: R`A, B and C are right. Terylene is a thermoplastic fibre, not thermosetting, and Buna-N is a copolymer.` },
+  { x: 'M', y: 2023, s: '11 Apr Shift 1', k: '1lguz063i', t: 1, type: 'mcq',
+    q: R`The polymer \(\mathrm{X}\) - consists of linear molecules and is closely packed. It is prepared in the presence of triethylaluminium and titanium tetrachloride under low pressure. The polymer \(\mathrm{X}\) is-`,
+    options: [R`High density polythene`, R`Polytetrafluoroethane`, R`Low density polythene`, R`Polyacrylonitrile`], correct: 0,
+    solution: R`Ziegler–Natta catalyst at low pressure gives linear, closely packed chains: high density polythene.` },
+  { x: 'M', y: 2021, s: '20 Jul Shift 1', k: '1krq5j8cu', t: 1, type: 'mcq',
+    q: R`Orlon fibres are made up of :`,
+    options: [R`Polyacrylonitrile`, R`Polyesters`, R`Polyamide`, R`Cellulose`], correct: 0,
+    solution: R`Orlon is polyacrylonitrile, made by addition polymerisation of CH\(_2\)=CHCN.` },
+  { x: 'M', y: 2022, s: '24 Jun Shift 2', k: '1l5bdm9ky', t: 2, type: 'mcq',
+    q: R`Which of the following is not an example of a condensation polymer?`,
+    options: [R`Nylon 6,6`, R`Dacron`, R`Buna-N`, R`Silicone`], correct: 2,
+    solution: R`Buna-N is made by adding butadiene to acrylonitrile, with no loss of a small molecule.` },
+  { x: 'M', y: 2021, s: '20 Jul Shift 2', k: '1krrira42', t: 2, type: 'mcq',
+    q: R`Bakelite is a cross-linked polymer of formaldehyde and :`,
+    options: [R`PHBV`, R`Buna-S`, R`Novolac`, R`Dacron`], correct: 2,
+    solution: R`Phenol and formaldehyde first give linear novolac. Heating it with more formaldehyde cross-links the chains into bakelite.` },
+  { x: 'M', y: 2022, s: '28 Jun Shift 1', k: '1l56b7da8', t: 3, type: 'mcq',
+    q: R`Which one of the following is NOT a copolymer?`,
+    options: [R`Buna-S`, R`Neoprene`, R`PHBV`, R`Butadiene-styrene`], correct: 1,
+    solution: R`Neoprene has one monomer only, chloroprene.` },
   { y: 2016, p: 1, n: 23, t: 4, type: 'mcq',
     q: R`On complete hydrogenation, natural rubber produces`,
     options: [R`ethylene-propylene copolymer`, R`vulcanised rubber`, R`polypropylene`, R`polybutylene`], correct: 0,
@@ -12,6 +36,14 @@ JEE.pyq('chemistry', 'polymers', [
   { y: 2019, p: 2, n: 26, t: 5, type: 'multi',
     q: R`Choose the correct option(s) from the following`,
     options: [R`Natural rubber is polyisoprene containing trans alkene units`, R`Nylon-6 has amide linkages`, R`Teflon is prepared by heating tetrafluoroethene in presence of a persulphate catalyst at high pressure`, R`Cellulose has only \(\alpha\)-D-glucose units that are joined by glycosidic linkages`], correct: [1, 2],
-    solution: R`Natural rubber is cis-polyisoprene (A false). Nylon-6 is a polyamide (B true). Teflon is made from tetrafluoroethene as described (C true). Cellulose is made of β-D-glucose units (D false).` }
+    solution: R`Natural rubber is cis-polyisoprene (A false). Nylon-6 is a polyamide (B true). Teflon is made from tetrafluoroethene as described (C true). Cellulose is made of β-D-glucose units (D false).` },
+  { x: 'M', y: 2022, s: '24 Jun Shift 1', k: '1l5c6v0eg', t: 6, type: 'mcq',
+    q: R`Which of the following is an example of polyester?`,
+    options: [R`Butadiene-styrene copolymer`, R`Melamine polymer`, R`Neoprene`, R`Poly-\(\beta\)-hydroxybutyrate-co-\(\beta\)-hydroxyvalerate`], correct: 3,
+    solution: R`PHBV is a biodegradable polyester made from two hydroxy acids.` },
+  { x: 'M', y: 2021, s: '25 Jul Shift 2', k: '1krx4v5by', t: 6, type: 'mcq',
+    q: R`A biodegradable polyamide can be made from :`,
+    options: [R`Glycine and isoprene`, R`Hexamethylene diamine and adipic acid`, R`Glycine and aminocaproic acid`, R`Styrene and caproic acid`], correct: 2,
+    solution: R`Nylon-2-nylon-6 is made from glycine and aminocaproic acid. It is a biodegradable polyamide.` }
 ]);
 })(String.raw);

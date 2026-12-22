@@ -1,6 +1,14 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('maths', '3d-geometry', [
+  { x: 'M', y: 2024, s: '8 Apr Shift 1', k: 'lv5grw9p', t: 0, type: 'mcq',
+    q: R`Let \(P(x, y, z)\) be a point in the first octant, whose projection in the \(x y\)-plane is the point \(Q\). Let \(O P=\gamma\); the angle between \(O Q\) and the positive \(x\)-axis be \(\theta\); and the angle between \(O P\) and the positive \(z\)-axis be \(\phi\), where \(O\) is the origin. Then the distance of \(P\) from the \(x\)-axis is`,
+    options: [R`\(\gamma \sqrt{1-\sin ^2 \phi \cos ^2 \theta}\)`, R`\(\gamma \sqrt{1+\cos ^2 \theta \sin ^2 \phi}\)`, R`\(\gamma \sqrt{1+\cos ^2 \phi \sin ^2 \theta}\)`, R`\(\gamma \sqrt{1-\sin ^2 \theta \cos ^2 \phi}\)`], correct: 0,
+    solution: R`\(x=\gamma\sin\phi\cos\theta\). The distance from the \(x\)-axis is \(\sqrt{y^2+z^2}=\sqrt{\gamma^2-x^2}=\gamma\sqrt{1-\sin^2\phi\cos^2\theta}\).` },
+  { x: 'M', y: 2019, s: '11 Jan Shift 2', k: 'Yf8eyIaJz6x0Vp1iYcFpM', t: 0, type: 'mcq',
+    q: R`Two lines \({{x - 3} \over 1} = {{y + 1} \over 3} = {{z - 6} \over { - 1}}\) and \({{x + 5} \over 7} = {{y - 2} \over { - 6}} = {{z - 3} \over 4}\) intersect at the point R. The reflection of R in the xy-plane has coordinates :`,
+    options: [R`(2, 4, 7)`, R`(2, \(-\) 4, \(-\)7)`, R`(2, \(-\) 4, 7)`, R`(\(-\) 2, 4, 7)`], correct: 1,
+    solution: R`\((3+\lambda,-1+3\lambda,6-\lambda)=(-5+7\mu,2-6\mu,3+4\mu)\) gives \(\lambda=-1\), \(\mu=1\) and \(R=(2,-4,7)\).<br>Reflection in the \(xy\)-plane changes the sign of \(z\): \((2,-4,-7)\).` },
   { y: 2018, p: 2, n: 48, t: 1, type: 'num',
     q: R`Let \(P\) be a point in the first octant, whose image \(Q\) in the plane \(x+y=3\) (that is, the line segment \(P Q\) is perpendicular to the plane \(x+y=3\) and the mid-point of \(P Q\) lies in the plane \(x+y=3\) ) lies on the \(z\)-axis. Let the distance of \(P\) from the \(x\)-axis be 5 . If \(R\) is the image of \(P\) in the \(x y\)-plane, then what is the length of \(P R\)?`,
     answer: 8, tol: 0.01, unit: '',

@@ -1,6 +1,18 @@
 // Previous-year questions. Format is described in README.md ("PYQs"). Question text: official papers; solutions written for this site.
 (function (R) {
 JEE.pyq('maths', 'statistics-probability', [
+  { x: 'M', y: 2024, s: '30 Jan Shift 1', k: '1lsgack8c', t: 0, type: 'mcq',
+    q: R`Let M denote the median of the following frequency distribution<table><td><tr><td>Class</td><td>0 - 4</td><td>4 - 8</td><td>8 - 12</td><td>12 - 16</td><td>16 - 20</td></tr><tr><td>Frequency</td><td>3</td><td>9</td><td>10</td><td>8</td><td>6</td></tr></table>Then 20M is equal to :`,
+    options: [R`104`, R`52`, R`208`, R`416`], correct: 2,
+    solution: R`\(N=36\), so the median is at 18. The cumulative total before 8–12 is 12.<br>\(M=8+\dfrac{18-12}{10}\times4=10.4\), so \(20M=208\).` },
+  { x: 'M', y: 2022, s: '25 Jul Shift 2', k: '1l6f2xzmg', t: 0, type: 'mcq',
+    q: R`If the mean deviation about median for the numbers 3, 5, 7, 2k, 12, 16, 21, 24, arranged in the ascending order, is 6 then the median is :`,
+    options: [R`11.5`, R`10.5`, R`12`, R`11`], correct: 3,
+    solution: R`Median \(=\dfrac{2k+12}2=k+6\). Sum of deviations \(=(12+16+21+24)-(3+5+7+2k)=58-2k=8\times6\), so \(k=5\) and the median is 11.` },
+  { x: 'M', y: 2021, s: '31 Aug Shift 1', k: '1ktise4jh', t: 0, type: 'num',
+    q: R`The mean of 10 numbers 7 \(\times\) 8, 10 \(\times\) 10, 13 \(\times\) 12, 16 \(\times\) 14, ....... is ____________.`,
+    answer: 398, tol: 0, unit: '',
+    solution: R`The \(r\)th number is \((3r+4)(2r+6)=6r^2+26r+24\). Mean \(=\dfrac{6(385)+26(55)+240}{10}=\dfrac{3980}{10}=398\).` },
   { y: 2023, p: 1, n: 15, t: 1, type: 'mcq',
     q: R`Consider the given data with frequency distribution\[\begin{array}{ccccccc} x_{i} &amp; 3 &amp; 8 &amp; 11 &amp; 10 &amp; 5 &amp; 4 \\ f_{i} &amp; 5 &amp; 2 &amp; 3 &amp; 2 &amp; 4 &amp; 4 \end{array}\]Match each entry in List-I to the correct entries in List-II.<br><b>List-I</b><br>(P) The mean of the above data is<br>(Q) The median of the above data is<br>(R) The mean deviation about the mean of the above data is<br>(S) The mean deviation about the median of the above data is<br><b>List-II</b><br>(1) 2.5<br>(2) 5<br>(3) 6<br>(4) 2.7<br>(5) 2.4<br>The correct option is:`,
     options: [R`\((P) \rightarrow(3) \quad\) (Q) \(\rightarrow\) (2) \(\quad\) (R) \(\rightarrow\) (4) \(\quad\) (S) \(\rightarrow\) (5)`, R`\((P) \rightarrow(3) \quad(Q) \rightarrow(2) \quad(R) \rightarrow(1) \quad(S) \rightarrow(5)\)`, R`\((P) \rightarrow(2) \quad(Q) \rightarrow(3) \quad(R) \rightarrow(4) \quad(S) \rightarrow(1)\)`, R`\((P) \rightarrow\) (3) \(\quad\) (Q) \(\rightarrow\) (3) \(\quad\) (R) \(\rightarrow\) (5) \(\quad\) (S) \(\rightarrow\) (5)`], correct: 0,
