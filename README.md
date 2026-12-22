@@ -20,7 +20,7 @@ Each chapter works like a coaching-centre app, with six tabs:
   figures, 1,637 illustrations and 540 derivations
 - **Examples**: solved examples ordered from Basic → JEE Main → JEE Advanced, with a level filter
 - **Practice**: 40 multiple-choice and numerical questions per chapter (2,520 in all, about a third numerical, at three levels), with instant right/wrong feedback, full solutions and a saved score
-- **PYQs**: real questions from past papers (JEE Advanced 2016 to 2023 so far, being added subject by subject), grouped by topic with the
+- **PYQs**: real questions from past papers (JEE Advanced 2016 to 2023 so far, JEE Main being added), grouped by topic with the
   year, paper and question number on each, a topic and year filter, and a worked solution. Handles single-correct, one-or-more-correct
   and numerical questions, and saves your answers and score
 - **Formulas**: the chapter's formula sheet, each formula under a short label
