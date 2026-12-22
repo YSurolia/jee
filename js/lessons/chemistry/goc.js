@@ -150,7 +150,7 @@ JEE.lesson('chemistry', 'goc', {
       options: [R`NO₂⁺`, R`NH₃`, R`OH⁻`, R`H₂O`], correct: 0,
       solution: R`The nitronium ion is electron-deficient and seeks electrons (it attacks benzene in nitration). NH₃, OH⁻ and H₂O have lone pairs to donate: they are nucleophiles.` },
     { level: 1, type: 'num', t: 0, q: R`What is the H–C–H bond angle in methane (in degrees)?`,
-      answer: 109.5, tol: 0.1, unit: '°',
+      answer: 109.5, tol: 0.5, unit: '°',
       solution: R`Carbon is sp³ hybridised with four bond pairs and no lone pairs, so the shape is a regular tetrahedron with angles of 109.5° (109° 28′).` },
     { level: 1, type: 'mcq', t: 7, q: R`CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br is an example of:`,
       options: [R`substitution`, R`elimination`, R`rearrangement`, R`addition`], correct: 3,

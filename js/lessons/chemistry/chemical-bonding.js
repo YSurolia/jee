@@ -108,7 +108,7 @@ JEE.lesson('chemistry', 'chemical-bonding', {
       options: [R`oxygen`, R`nitrogen`, R`chlorine`, R`fluorine`], correct: 3,
       solution: R`Fluorine (4.0 on the Pauling scale).` },
     { level: 1, type: 'num', q: R`What is the H–C–H bond angle (in degrees) in methane?`,
-      answer: 109.5, tol: 0.1, unit: '°',
+      answer: 109.5, tol: 0.5, unit: '°',
       solution: R`Tetrahedral angle, 109.5° (more precisely 109° 28′).` },
     { level: 1, type: 'num', q: R`How many σ bonds are in an ethene molecule (C₂H₄)?`,
       answer: 5, tol: 0.001, unit: '',

@@ -135,7 +135,7 @@ JEE.lesson('chemistry', 'environmental-chemistry', {
       solution: R`E = hc/λ = 1240/255 = 4.86 eV, enough to split an O₃ molecule into O₂ and O.` },
     { level: 3, type: 'mcq', t: 2, q: R`Which of these gases has the largest global-warming effect per molecule?`,
       options: [R`CO₂`, R`CFC-12 (CF₂Cl₂)`, R`CH₄`, R`N₂O`], correct: 1,
-      solution: R`Per molecule, CFC-12 traps about 10 000 times as much heat as CO₂ (methane about 28 times, N₂O about 265 times). CO₂ matters most overall only because there is so much of it.` },
+      solution: R`Over 100 years, 1 kg of CFC-12 traps about 10 000 times as much heat as 1 kg of CO₂ (methane about 28 times, N₂O about 265 times). A CFC-12 molecule is also heavier than a CO₂ molecule, so per molecule its lead is even bigger. CO₂ matters most overall only because there is so much of it.` },
     { level: 3, type: 'mcq', t: 1, q: R`Why does the ozone hole form mainly over Antarctica, and in spring?`,
       options: [R`the region has the most factories`, R`polar stratospheric clouds formed in the winter darkness release Cl₂, which spring sunlight splits into Cl atoms`, R`ozone freezes out of the air in winter`, R`the Sun is closest to Antarctica in spring`], correct: 1,
       solution: R`On the ice clouds, ClONO₂ + HCl → Cl₂ + HNO₃. When sunlight returns in September, Cl₂ → 2Cl•, and the chlorine radicals destroy ozone rapidly.` },

@@ -118,7 +118,7 @@ JEE.lesson('chemistry', 'practical-chemistry', {
       answer: 0.1587, tol: 0.001, unit: 'M',
       solution: R`n = 10/126 = 0.0794 mol, so M = 0.0794/0.5 ≈ 0.159 M.` },
     { level: 2, type: 'num', q: R`50 mL of 1 M HCl is mixed with 50 mL of 1 M NaOH. How much heat (in J) is released? (ΔH = −57.1 kJ/mol)`,
-      answer: 2855, tol: 1, unit: 'J',
+      answer: 2855, tol: 6, unit: 'J',
       solution: R`0.05 mol of water forms: 0.05 × 57100 = 2855 J.` },
     { level: 3, type: 'mcq', q: R`In the iodide–H₂O₂ "clock" reaction with thiosulphate and starch, the blue colour appears:`,
       options: [R`as soon as the reactants are mixed`, R`when all the thiosulphate has been used up`, R`when all the H₂O₂ has been used up`, R`when all the iodide has been used up`], correct: 1,

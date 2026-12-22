@@ -133,7 +133,7 @@ JEE.lesson('chemistry', 'solid-state', {
       options: [R`AB`, R`AB₂`, R`A₃B₂`, R`A₂B₃`], correct: 3,
       solution: R`There is one octahedral void per B atom. A fills 2/3 of them, so A : B = 2/3 : 1 = 2 : 3, giving A₂B₃ (like Al₂O₃).` },
     { level: 3, type: 'num', t: 2, q: R`An fcc metal has an atomic radius of 125 pm. Find its edge length (in pm).`,
-      answer: 353.6, tol: 0.2, unit: 'pm',
+      answer: 353.6, tol: 0.5, unit: 'pm',
       solution: R`In fcc the atoms touch along a face diagonal: \(\sqrt2a = 4r\), so \(a = 2\sqrt2r = 2\times1.414\times125 = 353.6\) pm.` },
     { level: 3, type: 'mcq', t: 5, q: R`A little SrCl₂ is added to NaCl crystals. The defect produced is:`,
       options: [R`metal excess`, R`F-centres`, R`interstitial Cl⁻`, R`cation vacancies`], correct: 3,

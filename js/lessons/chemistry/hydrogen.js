@@ -95,7 +95,7 @@ JEE.lesson('chemistry', 'hydrogen', {
       options: [R`copper turnings`, R`silver foil`, R`gold`, R`granulated zinc`], correct: 3,
       solution: R`Zn + 2H⁺ → Zn²⁺ + H₂. Copper, silver and gold lie below hydrogen in the activity series and do not displace it from dilute acids.` },
     { level: 1, type: 'num', t: 3, q: R`What is the H–O–H bond angle in a water molecule (in degrees)?`,
-      answer: 104.5, tol: 0.1, unit: '°',
+      answer: 104.5, tol: 0.5, unit: '°',
       solution: R`O is sp³ hybridised with two lone pairs. Lone pair–lone pair repulsion squeezes the bond angle from 109.5° to 104.5°, giving a bent molecule.` },
     { level: 1, type: 'mcq', t: 5, q: R`The only product formed when hydrogen is used in a fuel cell is:`,
       options: [R`water`, R`carbon dioxide`, R`hydrogen peroxide`, R`ozone`], correct: 0,

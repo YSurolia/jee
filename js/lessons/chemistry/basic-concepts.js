@@ -102,7 +102,7 @@ JEE.lesson('chemistry', 'basic-concepts', {
       answer: 1, tol: 0.001, unit: 'mol',
       solution: R`Molar mass of O₂ = 32 g/mol, so 1 mol.` },
     { level: 1, type: 'num', q: R`Find the mass (in g) of 0.5 mol of NaCl (molar mass 58.5 g/mol).`,
-      answer: 29.25, tol: 0.01, unit: 'g',
+      answer: 29.25, tol: 0.06, unit: 'g',
       solution: R`\(0.5\times58.5 = 29.25\) g.` },
     { level: 2, type: 'mcq', q: R`Water from a river and from a well both contain hydrogen and oxygen in a 1 : 8 mass ratio. This illustrates the law of:`,
       options: [R`multiple proportions`, R`definite proportions`, R`conservation of mass`, R`gaseous volumes`], correct: 1,

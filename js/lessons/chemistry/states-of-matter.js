@@ -84,7 +84,7 @@ JEE.lesson('chemistry', 'states-of-matter', {
       answer: 0.892, tol: 0.005, unit: '',
       solution: R`\(Z = PV/nRT = 50\times0.40/(0.0821\times273)\approx0.892\).` },
     { level: 3, type: 'num', q: R`Oxygen is collected over water at 27 °C and a total pressure of 760 mm Hg. The vapour pressure of water at 27 °C is 26.7 mm Hg. Find the partial pressure of dry O₂ (in mm Hg).`,
-      answer: 733.3, tol: 0.2, unit: 'mm Hg',
+      answer: 733.3, tol: 0.5, unit: 'mm Hg',
       solution: R`\(p = 760 - 26.7 = 733.3\) mm Hg.` },
     { level: 1, type: 'num', t: 0, q: R`A gas occupies 4 L at 1 atm. At constant temperature it is compressed to 2 L. Find its new pressure (in atm).`,
       answer: 2, tol: 0.01, unit: 'atm',

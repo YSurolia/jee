@@ -189,7 +189,7 @@ JEE.lesson('chemistry', 'solutions', {
       options: [R`Glucose`, R`NaCl`, R`BaCl₂`, R`Al₂(SO₄)₃`], correct: 3,
       solution: R`\(\Delta T_b = iK_bm\). The van 't Hoff factors are 1, 2, 3 and 5, so Al₂(SO₄)₃ (2Al³⁺ + 3SO₄²⁻) raises the boiling point most.` },
     { level: 3, type: 'num', t: 1, q: R`18 g of glucose (M = 180) is dissolved in 178.2 g of water (M = 18). The vapour pressure of pure water is 17.535 mm Hg. Find the vapour pressure of the solution (in mm Hg).`,
-      answer: 17.36, tol: 0.01, unit: 'mm Hg',
+      answer: 17.36, tol: 0.05, unit: 'mm Hg',
       solution: R`Glucose 0.1 mol, water 9.9 mol: \(x_{water} = \dfrac{9.9}{10.0} = 0.99\). \(p = 0.99\times17.535 = 17.36\) mm Hg.` },
     { level: 3, type: 'num', t: 5, q: R`A binary electrolyte AB ⇌ A⁺ + B⁻ has a van 't Hoff factor of 1.8. What percentage of it is dissociated?`,
       answer: 80, tol: 0.1, unit: '%',

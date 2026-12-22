@@ -134,7 +134,7 @@ JEE.lesson('chemistry', 's-block', {
       options: [R`loses water`, R`takes up water and turns into gypsum, CaSO₄·2H₂O`, R`forms CaCO₃ with CO₂ from the air`, R`decomposes into CaO`], correct: 1,
       solution: R`CaSO₄·½H₂O + 1½H₂O → CaSO₄·2H₂O. The interlocking gypsum crystals form a rigid solid with a slight expansion.` },
     { level: 3, type: 'num', t: 3, q: R`The solubility product of Mg(OH)₂ is 1.2 × 10⁻¹¹. Find the pH of its saturated solution at 25 °C.`,
-      answer: 10.46, tol: 0.02,
+      answer: 10.46, tol: 0.05,
       solution: R`\(K_{sp} = s(2s)^2 = 4s^3\), so \(s = (3 \times 10^{-12})^{1/3} = 1.44 \times 10^{-4}\) M. [OH⁻] = 2s = 2.88 × 10⁻⁴ M, pOH = 3.54, pH = 10.46.` },
     { level: 3, type: 'num', t: 5, q: R`What volume (in mL) of 0.1 M HCl is needed to convert 0.53 g of Na₂CO₃ (M = 106) completely to CO₂?`,
       answer: 100, tol: 0.5, unit: 'mL',

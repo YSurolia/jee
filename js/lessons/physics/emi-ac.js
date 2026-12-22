@@ -117,7 +117,7 @@ JEE.lesson('physics', 'emi-ac', {
       answer: 10, tol: 0.01, unit: 'V',
       solution: R`\(\varepsilon = N\Delta\Phi/\Delta t = 50\times0.02/0.1 = 10\) V.` },
     { level: 1, type: 'num', q: R`Find the peak voltage (in V) of a 100 V rms AC supply.`,
-      answer: 141.4, tol: 0.2, unit: 'V',
+      answer: 141.4, tol: 0.5, unit: 'V',
       solution: R`\(V_0 = \sqrt2\times100 \approx 141.4\) V.` },
     { level: 2, type: 'mcq', q: R`In a purely inductive AC circuit, the current:`,
       options: [R`leads the voltage by \(90^\circ\)`, R`lags the voltage by \(90^\circ\)`, R`is in phase with the voltage`, R`lags the voltage by \(180^\circ\)`], correct: 1,

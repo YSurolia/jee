@@ -81,7 +81,7 @@ JEE.lesson('chemistry', 'metallurgy', {
       answer: 6, tol: 0, unit: 'F',
       solution: R`54/27 = 2 mol Al × 3 F = 6 F.` },
     { level: 3, type: 'num', q: R`Using ΔG°(C→CO) = −221 − 0.179T and ΔG°(Fe→FeO) = −544 + 0.142T kJ per mol O₂, find the temperature (in K) above which carbon can reduce FeO.`,
-      answer: 1006, tol: 3, unit: 'K',
+      answer: 1006, tol: 5, unit: 'K',
       solution: R`−221 − 0.179T = −544 + 0.142T → 323 = 0.321T → T ≈ 1006 K.` },
     { level: 1, type: 'mcq', t: 0, q: R`An ore is a mineral from which:`,
       options: [R`the metal can be extracted conveniently and profitably`, R`any metal can be found in traces`, R`only non-metals are obtained`, R`the metal always occurs in the free state`], correct: 0,
