@@ -203,7 +203,6 @@ JEE.book('maths', 'integral-calculus', {
       { ex: { q: R`Evaluate \(\int\dfrac{dx}{2x^2 + x - 1}\).`,
         steps: [R`\(2x^2 + x - 1 = 2\left[\left(x + \frac14\right)^2 - \left(\frac34\right)^2\right]\).`, R`\(\dfrac12\cdot\dfrac{1}{2\cdot\frac34}\ln\left|\dfrac{x + \frac14 - \frac34}{x + \frac14 + \frac34}\right| = \dfrac13\ln\left|\dfrac{x - \frac12}{x + 1}\right|\).`, R`(The factor ½ inside the log only adds a constant.)`], ans: R`\(\dfrac13\ln\left|\dfrac{2x - 1}{x + 1}\right| + C\)` } },
       { check: { q: R`Complete the square: x² − 6x + 10.`, ans: R`(x − 3)² + 1.` } },
-      R`The method in every case is to complete the square: \(ax^2 + bx + c = a\left[\left(x + \dfrac{b}{2a}\right)^2 + \dfrac{4ac - b^2}{4a^2}\right]\). The sign of the constant term then decides whether you get a tan⁻¹, a log or a sin⁻¹ form. Keep track of the factor a that comes out in front.`
     ] },
 
     { h: R`Integrals of the form (px + q)/(ax² + bx + c)`, t: [4], blocks: [
@@ -214,7 +213,6 @@ JEE.book('maths', 'integral-calculus', {
       { ex: { q: R`Evaluate \(\int\dfrac{x + 2}{\sqrt{x^2 + 2x + 3}}\,dx\).`,
         steps: [R`\(x + 2 = \frac12(2x + 2) + 1\).`, R`The first part gives \(\sqrt{x^2 + 2x + 3}\); the second is \(\int\frac{dx}{\sqrt{(x + 1)^2 + 2}}\).`], ans: R`\(\sqrt{x^2 + 2x + 3} + \ln\left|x + 1 + \sqrt{x^2 + 2x + 3}\right| + C\)` } },
       { check: { q: R`Find \(\int \dfrac{2x}{\sqrt{x^2 + 1}}\,dx\).`, ans: R`2√(x² + 1) + C.` } },
-      R`The idea behind this method is to split the numerator into a multiple of the derivative of the denominator plus a constant: \(px + q = A\dfrac{d}{dx}(ax^2 + bx + c) + B\). The first part integrates to a logarithm (or a square root, when the denominator is under a root), and the constant part is one of the completed-square forms of the previous section.`,
       { ex: { q: R`Evaluate \(\int\dfrac{3x + 1}{x^2 + 4}\,dx\).`,
         steps: [R`The derivative of the denominator is 2x, so write \(3x + 1 = \dfrac32(2x) + 1\).`, R`\(\dfrac32\int\dfrac{2x}{x^2 + 4}\,dx = \dfrac32\ln(x^2 + 4)\), and \(\int\dfrac{dx}{x^2 + 4} = \dfrac12\tan^{-1}\dfrac x2\).`], ans: R`\(\dfrac32\ln(x^2 + 4) + \dfrac12\tan^{-1}\dfrac x2 + C\)` } }
     ] },

@@ -67,7 +67,6 @@ JEE.book('maths', 'trigonometry', {
       { ex: { q: R`Find the area of a sector of radius 6 cm with angle 2π/3 at the centre.`,
         steps: [R`\(\frac12r^2\theta = \frac12\times36\times\frac{2\pi}{3}\).`], ans: R`12π ≈ 37.7 cm²` } },
       { check: { q: R`Convert 225° to radians.`, ans: R`225 × π/180 = 5π/4.` } },
-      R`<b>Why radians?</b> Degrees are an arbitrary choice (360 parts to a turn), while a radian is defined by the circle itself: the angle whose arc equals the radius. With radians, arc length is simply s = rθ and sector area is ½r²θ, with no conversion factors. Calculus depends on this too: the limit \(\dfrac{\sin x}{x} \to 1\) and the derivative \(\dfrac{d}{dx}\sin x = \cos x\) hold only when x is in radians. In JEE, an angle written without a degree sign is in radians.`,
       { ex: { q: R`The minute hand of a watch is 1.5 cm long. How far does its tip move in 40 minutes?`,
         steps: [R`In 60 minutes the hand turns 360°, so in 40 minutes it turns 240°, which is \(240 \times \dfrac{\pi}{180} = \dfrac{4\pi}{3}\) radians.`, R`Arc length \(s = r\theta = 1.5 \times \dfrac{4\pi}{3} = 2\pi\) cm.`], ans: R`2π ≈ 6.28 cm` } }
     ] },
@@ -269,7 +268,7 @@ JEE.book('maths', 'trigonometry', {
         R`\(\sin^{-1}x + \cos^{-1}x = \dfrac{\pi}{2}\), \(\tan^{-1}x + \cot^{-1}x = \dfrac{\pi}{2}\), \(\sec^{-1}x + \csc^{-1}x = \dfrac{\pi}{2}\).`,
         R`\(\sin^{-1}\frac1x = \csc^{-1}x\), \(\cos^{-1}\frac1x = \sec^{-1}x\), \(\tan^{-1}\frac1x = \cot^{-1}x\) (x > 0).`,
         R`\(\tan^{-1}x + \tan^{-1}y = \tan^{-1}\dfrac{x + y}{1 - xy}\) (xy < 1); \(\tan^{-1}x - \tan^{-1}y = \tan^{-1}\dfrac{x - y}{1 + xy}\).`,
-        R`\(2\tan^{-1}x = \sin^{-1}\dfrac{2x}{1 + x^2} = \cos^{-1}\dfrac{1 - x^2}{1 + x^2} = \tan^{-1}\dfrac{2x}{1 - x^2}\) (for |x| < 1).`
+        R`\(2\tan^{-1}x = \sin^{-1}\dfrac{2x}{1 + x^2}\) for |x| ≤ 1, \(= \cos^{-1}\dfrac{1 - x^2}{1 + x^2}\) for x ≥ 0, and \(= \tan^{-1}\dfrac{2x}{1 - x^2}\) for |x| < 1.`
       ] },
       { ex: { q: R`Show that \(\tan^{-1}\frac12 + \tan^{-1}\frac13 = \frac\pi4\).`,
         steps: [R`xy = 1/6 < 1: \(\tan^{-1}\dfrac{1/2 + 1/3}{1 - 1/6} = \tan^{-1}1\).`], ans: R`π/4` } },

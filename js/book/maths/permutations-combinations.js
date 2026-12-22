@@ -191,8 +191,6 @@ JEE.book('maths', 'permutations-combinations', {
         steps: [R`All four-digit numbers: 9000 (from 1000 to 9999).`, R`With all digits different: 9 × 9 × 8 × 7 = 4536.`, R`"At least one repeated" is the complement.`], ans: R`9000 − 4536 = 4464` } },
       { ex: { q: R`A set A has 3 elements and a set B has 4 elements. How many functions from A to B are there? How many of them are one-one?`,
         steps: [R`Each element of A chooses its image from 4 elements: \(4^3 = 64\) functions.`, R`One-one: the three images must be different: \({}^4P_3 = 24\).`], ans: R`64 functions; 24 one-one` } },
-      { ex: { q: R`In how many ways can 5 letters be posted in 3 letter boxes?`,
-        steps: [R`Each letter has 3 choices of box, independently.`], ans: R`3⁵ = 243 (not 5³)` } }
     ] },
 
     { h: R`Permutations with restrictions; circular permutations`, t: [1], blocks: [
@@ -228,8 +226,6 @@ JEE.book('maths', 'permutations-combinations', {
         steps: [R`Seat the 5 boys first around the table: (5 − 1)! = 24 ways.`, R`This fixes 5 gaps between them, which are now distinguishable seats. The girls fill them in 5! = 120 ways.`], ans: R`24 × 120 = 2880` } },
       { ex: { q: R`In how many ways can 8 people sit around a round table if two particular persons must not sit next to each other?`,
         steps: [R`All circular arrangements: 7! = 5040.`, R`The two together: treat them as one unit, giving 7 units around the table: 6! ways, times 2 for their internal order: 1440.`], ans: R`5040 − 1440 = 3600` } },
-      { ex: { q: R`How many different necklaces can be made from 6 different beads?`,
-        steps: [R`Circular arrangements (6 − 1)! = 120; a necklace can be turned over, so divide by 2.`], ans: R`60` } },
       { mistake: R`Dividing by 2 for people around a table. People sitting at a table are seen from above, and a clockwise order is different from the anticlockwise one (your left neighbour becomes your right neighbour). Only for objects that can be turned over, such as beads on a necklace or flowers on a garland, do the two directions coincide.` }
     ] },
 

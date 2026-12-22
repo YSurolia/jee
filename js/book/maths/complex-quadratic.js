@@ -69,11 +69,11 @@ JEE.book('maths', 'complex-quadratic', {
     ] },
 
     { h: R`Complex numbers as ordered pairs; equality`, t: [0], blocks: [
-      R`A <b>complex number</b> is z = a + ib with real a and b: a = Re(z) is the real part, b = Im(z) the imaginary part. It can also be seen as the ordered pair (a, b) of reals, with the rules (a, b) + (c, d) = (a + c, b + d) and (a, b)(c, d) = (ac − bd, ad + bc); then i = (0, 1). If b = 0 the number is real; if a = 0, b ≠ 0 it is purely imaginary.`,
+      R`A <b>complex number</b> is z = a + ib with real a and b: a = Re(z) is the real part, b = Im(z) the imaginary part. It can also be seen as the ordered pair (a, b) of reals, with the rules (a, b) + (c, d) = (a + c, b + d) and (a, b)(c, d) = (ac − bd, ad + bc); then i = (0, 1). If b = 0 the number is real; if a = 0 it is purely imaginary.`,
       R`<b>Equality:</b> a + ib = c + id if and only if a = c and b = d. Complex numbers cannot be ordered: statements like 2 + i > 1 + 3i have no meaning.`,
       { ex: { q: R`Find real x and y if (x + 2y) + i(2x − y) = 5 + 5i.`,
         steps: [R`x + 2y = 5 and 2x − y = 5.`, R`Solving: x = 3, y = 1.`], ans: R`x = 3, y = 1` } },
-      { check: { q: R`Is 0 a real number, purely imaginary, or both?`, ans: R`It is real (and 0 = 0 + 0i is usually counted as both).` } },
+      { check: { q: R`Is 0 a real number, purely imaginary, or both?`, ans: R`Both: 0 = 0 + 0i has b = 0 and also a = 0. It is the only number that is both.` } },
       R`The ordered-pair view removes any mystery from i. With the multiplication rule above, \((0, 1)(0, 1) = (0\cdot0 - 1\cdot1,\ 0\cdot1 + 1\cdot0) = (-1, 0)\), and the pair (−1, 0) behaves exactly like the real number −1. So "a number whose square is −1" is simply the pair (0, 1). The real numbers sit inside the complex numbers as the pairs (a, 0), and the rules for these pairs are the ordinary rules for reals, so nothing already known is broken.`
     ] },
 
@@ -200,8 +200,6 @@ JEE.book('maths', 'complex-quadratic', {
         steps: [R`In polar form, moduli multiply and arguments add: |1 + i| = √2, arg π/4; |√3 + i| = 2, arg π/6.`], ans: R`Modulus 2√2, argument π/4 + π/6 = 5π/12` } },
       { ex: { q: R`Find the smallest positive integer n for which \(\left(\dfrac{1 + i}{1 - i}\right)^n = 1\).`,
         steps: [R`\(\dfrac{1 + i}{1 - i} = \dfrac{(1 + i)^2}{2} = \dfrac{2i}{2} = i\).`, R`\(i^n = 1\) first when n = 4.`], ans: R`n = 4` } },
-      R`<b>De Moivre's theorem</b> follows: \((\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta\), because raising to the power n multiplies the argument by n. It turns powers of complex numbers into simple rotations, as in the calculation of (1 + i)⁸ above.`,
-      R`Euler's formula \(e^{i\theta} = \cos\theta + i\sin\theta\) gives the compact <b>exponential form</b> \(z = re^{i\theta}\). Multiplying by i (that is, by \(e^{i\pi/2}\)) rotates any point through 90° anticlockwise about the origin without changing its distance from O.`,
       { check: { q: R`Write −4 in polar form.`, ans: R`4(cos π + i sin π) = 4e^{iπ}.` } },
       { fig: D.plot({ w: 280, h: 280, x: [-0.8, 3.0], y: [-0.6, 0], eq: true, xlabel: 'Re', ylabel: 'Im', mathLabels: false, xticks: [1, 2], yticks: [1, 2],
           segs: [{ x1: 0, y1: 0, x2: 1, y2: 1, color: 'b', w: 2.2, arrow: true }, { x1: 0, y1: 0, x2: Math.sqrt(3), y2: 1, color: 'o', w: 2.2, arrow: true }, { x1: 0, y1: 0, x2: Math.sqrt(3) - 1, y2: Math.sqrt(3) + 1, color: 'g', w: 2.6, arrow: true }],

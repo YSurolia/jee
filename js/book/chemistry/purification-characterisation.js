@@ -146,9 +146,7 @@ JEE.book('chemistry', 'purification-characterisation', {
       R`The <b>retardation factor</b> is R<sub>f</sub> = (distance moved by the substance from the base line)/(distance moved by the solvent from the base line). Colourless spots are made visible under UV light, or by spraying with a reagent (ninhydrin for amino acids) or exposure to iodine vapour.`,
       { ex: { q: R`In a TLC run, a spot moves 3.0 cm while the solvent front moves 7.5 cm from the base line. Find R<sub>f</sub>.`,
         steps: [R`R<sub>f</sub> = 3.0/7.5.`], ans: R`0.40` } },
-      R`Chromatography works on two different principles. In <b>adsorption chromatography</b> (column and thin-layer), components stick to a solid such as alumina or silica gel to different extents, so they travel at different speeds as the solvent flows past. In <b>partition chromatography</b> (paper), the "stationary phase" is water held in the fibres of the paper, and the components separate according to how they share themselves between that water and the moving solvent.`,
       { fig: figColumn, cap: R`In column chromatography the mixture is placed at the top of a column of adsorbent and washed down with solvent. The least strongly adsorbed component moves fastest and is collected first; the others follow in separate bands.` },
-      { tip: R`Colourless spots on a TLC plate are seen under ultraviolet light or by exposing the plate to iodine vapour.` },
       { check: { q: R`Can R<sub>f</sub> be greater than 1?`, ans: R`No: a substance cannot move further than the solvent front.` } },
       R`All forms of chromatography work the same way: the components of a mixture are shared between a <b>stationary phase</b> and a <b>mobile phase</b> that moves past it, and each component spends a different fraction of its time in each phase. A component that clings strongly to the stationary phase moves slowly; one that prefers the mobile phase moves quickly. On a polar adsorbent such as silica or alumina, more polar compounds are held more strongly.`,
       { ex: { q: R`On a silica TLC plate with a fairly non-polar solvent, compound X has R<sub>f</sub> = 0.70 and compound Y has R<sub>f</sub> = 0.30. Which is more polar? In a silica column with the same solvent, which comes out first?`,
@@ -158,7 +156,6 @@ JEE.book('chemistry', 'purification-characterisation', {
     { h: R`Detection of carbon and hydrogen`, t: [1], blocks: [
       R`The compound is heated with <b>copper(II) oxide</b>. Carbon is oxidised to CO₂, which turns lime water milky, and hydrogen to water, which turns anhydrous copper sulphate blue:`,
       { points: [R`C + 2CuO → 2Cu + CO₂; CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O`, R`2H + CuO → Cu + H₂O; 5H₂O + CuSO₄ (white) → CuSO₄·5H₂O (blue)`] },
-      R`The compound is mixed with dry copper(II) oxide and heated in a hard-glass tube. Carbon is oxidised to CO₂, which turns lime water milky, and hydrogen to water, which turns white anhydrous copper sulphate blue: C + 2CuO → 2Cu + CO₂ and 2H + CuO → Cu + H₂O.`,
       { check: { q: R`How is the presence of hydrogen in an organic compound shown?`, ans: R`Heated with CuO it gives water, which turns anhydrous CuSO₄ blue.` } },
       { fig: D.svg(440, 178, [
           D.rect(30, 62, 130, 28, { color: 'k', w: 1.4, r: 12 }), D.rect(36, 70, 80, 14, { color: 'm', fill: 'soft', w: 0.8 }), lab(76, 77, 'compound + CuO', 'm', 9),
@@ -190,7 +187,6 @@ JEE.book('chemistry', 'purification-characterisation', {
     { h: R`Detection of phosphorus`, t: [1], blocks: [
       R`The compound is heated with an oxidising agent (sodium peroxide). Phosphorus is oxidised to phosphate. The solution is boiled with nitric acid and treated with <b>ammonium molybdate</b>: a yellow precipitate of ammonium phosphomolybdate, (NH₄)₃PO₄·12MoO₃, shows phosphorus.`,
       { points: [R`Na₃PO₄ + 3HNO₃ → H₃PO₄ + 3NaNO₃`, R`H₃PO₄ + 12(NH₄)₂MoO₄ + 21HNO₃ → (NH₄)₃PO₄·12MoO₃↓ + 21NH₄NO₃ + 12H₂O`] },
-      R`The compound is heated with an oxidising agent (sodium peroxide) so that phosphorus is converted into phosphate. The solution is boiled with nitric acid and then ammonium molybdate is added; a canary-yellow precipitate of ammonium phosphomolybdate, (NH₄)₃PO₄·12MoO₃, shows that phosphorus is present.`,
       { check: { q: R`What is the colour of ammonium phosphomolybdate?`, ans: R`Canary yellow.` } },
       { ex: { q: R`An organic compound is heated with sodium peroxide, the product is boiled with nitric acid, and ammonium molybdate is added. A canary-yellow precipitate forms. What does this show, and what is the precipitate?`,
         steps: [R`Sodium peroxide oxidises phosphorus to phosphate (Na₃PO₄); nitric acid converts it to H₃PO₄.`, R`Phosphate gives ammonium phosphomolybdate with ammonium molybdate.`], ans: R`Phosphorus is present; the yellow precipitate is (NH₄)₃PO₄·12MoO₃` } }
@@ -217,13 +213,12 @@ JEE.book('chemistry', 'purification-characterisation', {
       { h3: R`Kjeldahl method` },
       R`The compound is heated with concentrated H₂SO₄ (with a little K₂SO₄ and CuSO₄ catalyst), converting nitrogen into ammonium sulphate. This is heated with excess NaOH, and the liberated NH₃ is absorbed in a known excess of standard acid. The unused acid is found by titration with alkali, giving the acid used by NH₃.`,
       { derive: R`Percentage of nitrogen (Kjeldahl)`, open: true, steps: [R`Moles of NH₃ = moles of H⁺ used = (molarity of acid × basicity × volume used in L).`, R`\[\%N = \frac{1.4 \times \text{molarity} \times \text{basicity} \times V_{\text{acid used (mL)}}}{m}\]`] },
-      R`Kjeldahl's method <b>cannot</b> be used for compounds with nitrogen in nitro or azo groups, or in a ring (pyridine), because this nitrogen is not converted into ammonium sulphate.`,
+      R`Kjeldahl's method <b>cannot</b> be used for compounds with nitrogen in nitro or azo groups, or in a ring (pyridine), because this nitrogen is not converted into ammonium sulphate. The Dumas method, which turns all the nitrogen into N₂ gas, works for every nitrogen compound.`,
       { ex: { q: R`The ammonia from 0.5 g of a compound neutralised 10 mL of 1 M H₂SO₄. Find %N.`,
         steps: [R`H⁺ used = 2 × 1 × 0.010 = 0.02 mol = mol NH₃ = mol N.`, R`Mass of N = 0.02 × 14 = 0.28 g; %N = 0.28/0.5 × 100 = 56%.`], ans: R`56%` } },
       { check: { q: R`Why can't Kjeldahl's method be used for nitrobenzene?`, ans: R`The nitrogen of the nitro group is not converted to ammonium sulphate under the conditions.` } },
       { ex: { q: R`The ammonia from 1.0 g of a compound was absorbed in 50 mL of 0.5 M H₂SO₄. The excess acid needed 60 mL of 0.5 M NaOH for neutralisation. Find %N.`,
         steps: [R`H⁺ taken: 50 × 0.5 × 2 = 50 mmol. H⁺ left over: 60 × 0.5 = 30 mmol (neutralised by NaOH).`, R`H⁺ used by NH₃: 20 mmol, so NH₃ = 20 mmol and N = 20 × 14 = 280 mg.`], ans: R`28%` } },
-      R`The Kjeldahl method cannot be used for compounds with nitrogen in nitro or azo groups or in a ring (pyridine), because that nitrogen is not converted to ammonium sulphate by boiling with sulphuric acid. The Dumas method, which converts all the nitrogen to N₂ gas, works for every nitrogen compound.`
     ] },
 
     { h: R`Estimation of halogens, sulphur and phosphorus: Carius method`, t: [2], blocks: [

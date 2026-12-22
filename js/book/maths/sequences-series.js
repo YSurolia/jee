@@ -124,8 +124,6 @@ JEE.book('maths', 'sequences-series', {
       { check: { q: R`If the pth term of an AP is q and the qth term is p, find the (p + q)th term.`, ans: R`d = −1, and a_{p+q} = 0.` } },
       { h3: R`Choosing terms symmetrically` },
       R`When a problem gives the sum of three or four terms of an AP, choose the unknowns so that the common difference cancels in the sum. For three terms take \(a - d,\ a,\ a + d\) (sum 3a); for four terms take \(a - 3d,\ a - d,\ a + d,\ a + 3d\) (sum 4a, common difference 2d); for five terms take \(a - 2d, \dots, a + 2d\). The sum then gives a at once, and a second condition (a product or a sum of squares) gives d.`,
-      { ex: { q: R`Four numbers in AP have sum 20 and the sum of their squares is 120. Find them.`,
-        steps: [R`Take \(a - 3d, a - d, a + d, a + 3d\). Sum: 4a = 20, so a = 5.`, R`Sum of squares: \(4a^2 + 20d^2 = 120\), so \(100 + 20d^2 = 120\) and \(d = \pm1\).`, R`With d = 1: 2, 4, 6, 8 (the common difference is 2d = 2).`], ans: R`2, 4, 6, 8` } },
       R`Two more properties are often useful. If each term of an AP is increased, decreased, multiplied or divided by the same non-zero constant, the result is still an AP. And in a finite AP, the sum of two terms equidistant from the ends is constant: \(a_k + a_{n-k+1} = a_1 + a_n\), which is the pairing idea of the previous section.`
     ] },
 
@@ -186,8 +184,6 @@ JEE.book('maths', 'sequences-series', {
         steps: [R`\(d = \dfrac{30}{m + 1}\); \(A_7 = 1 + 7d\), \(A_{m-1} = 1 + (m - 1)d\).`, R`\(9(1 + 7d) = 5(1 + (m - 1)d) \Rightarrow 4 + 63d = 5(m - 1)d\).`, R`Put d = 30/(m + 1): \(4(m + 1) + 1890 = 150(m - 1)\), so 146m = 2044.`], ans: R`m = 14` } },
       { check: { q: R`What is the sum of 5 AMs inserted between 3 and 13?`, ans: R`5 × (3 + 13)/2 = 40.` } },
       { derive: R`The sum of n arithmetic means`, steps: [R`Insert \(A_1, \dots, A_n\) between a and b, so that a, \(A_1\), …, \(A_n\), b is an AP with n + 2 terms.`, R`Its sum is \(\dfrac{n + 2}{2}(a + b)\). Removing the two end terms leaves \(A_1 + \dots + A_n = \dfrac{n + 2}{2}(a + b) - (a + b) = n \cdot \dfrac{a + b}{2}\).`, R`So the n means add up to n times the single AM of a and b.`], open: false },
-      { ex: { q: R`Between 1 and 31, m arithmetic means are inserted so that the ratio of the 7th mean to the (m − 1)th mean is 5 : 9. Find m.`,
-        steps: [R`d = (31 − 1)/(m + 1) = 30/(m + 1), and the kth mean is 1 + kd.`, R`\(\dfrac{1 + 7d}{1 + (m - 1)d} = \dfrac59\) gives \(9 + 63d = 5 + 5(m - 1)d\). Substituting d = 30/(m + 1) and multiplying by (m + 1): \(9(m + 1) + 1890 = 5(m + 1) + 150(m - 1)\).`, R`So 9m + 1899 = 155m − 145, giving 146m = 2044 and m = 14.`], ans: R`m = 14` } }
     ] },
 
     { h: R`Geometric mean; inserting geometric means`, t: [1], blocks: [

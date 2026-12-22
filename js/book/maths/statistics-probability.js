@@ -70,7 +70,6 @@ JEE.book('maths', 'statistics-probability', {
           return out;
         })(), 'The mean as the balance point'), cap: R`Put an equal weight at each data value. The beam balances exactly at the mean, 5: the deviations −3, −1, −1, 0, +2, +3 add up to zero, so the "turning effects" on the two sides cancel.` },
       { derive: R`The deviations from the mean add up to zero`, steps: [R`\(\sum (x_i - \bar x) = \sum x_i - n\bar x\).`, R`Since \(\bar x = \dfrac{\sum x_i}{n}\), we have \(n\bar x = \sum x_i\), so the sum is 0.`, R`Consequence: if every value is replaced by \(x_i - a\), the mean becomes \(\bar x - a\); this is why a convenient "assumed mean" A can be subtracted before averaging and added back afterwards.`] },
-      R`Each measure of centre has its own strength. The mean uses every value and is the natural choice for further algebra (variance, combined groups), but a single extreme value can drag it far away. The median depends only on the order of the data, so it resists outliers; it is the better summary for incomes or house prices. The mode is the only measure that makes sense for non-numerical data, such as the most common shoe size sold or the most popular colour.`,
       { ex: { q: R`Class A has 30 students with mean mark 60 and class B has 20 students with mean mark 70. Find the mean mark of the two classes together.`,
         steps: [R`Total marks: 30 × 60 + 20 × 70 = 1800 + 1400 = 3200.`, R`Total students 50. (Do not simply average 60 and 70: the classes have different sizes.)`], ans: R`3200/50 = 64` } },
       { ex: { q: R`The monthly incomes (in thousands) of five people are 20, 22, 25, 25, 28. A sixth person earning 200 joins. Compare the mean and median before and after.`,
@@ -299,7 +298,6 @@ JEE.book('maths', 'statistics-probability', {
       { ex: { q: R`Two cards are drawn without replacement from a pack. Find the probability distribution of X, the number of aces drawn.`,
         steps: [R`P(0) = (48/52)(47/51) = 188/221.`, R`P(1) = 2 × (4/52)(48/51) = 32/221; P(2) = (4/52)(3/51) = 1/221.`], ans: R`X: 0, 1, 2 with P = 188/221, 32/221, 1/221 (total 1 ✓)` } },
       { check: { q: R`If P(X = 0) = k, P(X = 1) = 2k, P(X = 2) = 3k, find k.`, ans: R`6k = 1 ⟹ k = 1/6.` } },
-      R`Formally, a random variable is a function that assigns a real number to each outcome of the sample space. "The number of heads" assigns 2 to HHT and 0 to TTT. Its probability distribution lists each possible value with its probability, and must satisfy two conditions: every \(p_i \ge 0\), and \(\sum p_i = 1\).`,
       { ex: { q: R`A random variable X takes the values 1, 2, 3, 4 with P(X = x) = kx. Find k and P(X ≥ 3).`,
         steps: [R`k(1 + 2 + 3 + 4) = 1, so k = 1/10.`, R`P(X ≥ 3) = 3k + 4k = 7k.`], ans: R`k = 0.1; P(X ≥ 3) = 0.7` } },
       { ex: { q: R`Two dice are thrown and X is the larger of the two numbers. Find the probability distribution of X.`,

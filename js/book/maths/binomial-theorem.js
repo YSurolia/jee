@@ -154,7 +154,6 @@ JEE.book('maths', 'binomial-theorem', {
       R`Almost every question about a single term starts from \(T_{r+1} = {}^nC_r\,a^{n-r}b^r\). Write it with all the powers of x collected into one exponent, set that exponent to what the question asks for, and solve for r. Remember that r starts at 0, so the term number is one more than r: the 4th term has r = 3.`,
       { ex: { q: R`Find the coefficient of \(x^5\) in \((x + 3)^8\).`,
         steps: [R`\(T_{r+1} = {}^8C_r\,x^{8-r}\,3^r\).`, R`For \(x^5\): 8 − r = 5, so r = 3 (the 4th term).`, R`Coefficient \(= {}^8C_3 \cdot 3^3 = 56 \times 27\).`], ans: R`1512` } },
-      R`<b>Terms counted from the end.</b> The k-th term from the end of \((a + b)^n\) is the (n − k + 2)-th term from the start. Equivalently, it is the k-th term from the start of \((b + a)^n\), with the two parts swapped. The second form avoids arithmetic slips with the term number.`,
       { ex: { q: R`Find the 3rd term from the end of \(\left(2x - \dfrac1x\right)^{7}\).`,
         steps: [R`Swap the parts: it is the 3rd term from the start of \(\left(-\dfrac1x + 2x\right)^7\), so r = 2.`, R`\(T_3 = {}^7C_2\left(-\dfrac1x\right)^5(2x)^2 = 21\cdot(-1)\cdot4\cdot x^{-5}x^2\).`], ans: R`\(-\dfrac{84}{x^3}\)` } }
     ] },
@@ -179,7 +178,6 @@ JEE.book('maths', 'binomial-theorem', {
           }
           return [[bars([1, 7, 21, 35, 35, 21, 7, 1], [3, 4], '35, 35'), R`n = 7: 8 terms, two middle terms T₄ and T₅`], [bars([1, 8, 28, 56, 70, 56, 28, 8, 1], [4], '70'), R`n = 8: 9 terms, one middle term T₅`]];
         })()), cap: R`An odd power has an even number of terms and so two middle terms with equal (greatest) coefficients; an even power has one middle term.` },
-      R`To find the middle term quickly, count the terms first: there are n + 1. If n + 1 is odd, the middle is term number \(\frac n2 + 1\); if n + 1 is even, the two middle terms are numbers \(\frac{n+1}{2}\) and \(\frac{n+3}{2}\). Then use the general term with r one less than the term number.`,
       { ex: { q: R`Find the middle term of \(\left(\dfrac x3 + 9y\right)^{10}\).`,
         steps: [R`n = 10, so there are 11 terms and the middle one is \(T_6\) (r = 5).`, R`\(T_6 = {}^{10}C_5\left(\dfrac x3\right)^5(9y)^5 = 252\cdot\dfrac{9^5}{3^5}\,x^5y^5 = 252 \times 3^5\,x^5y^5\).`], ans: R`\(61\,236\,x^5y^5\)` } }
     ] },
@@ -251,7 +249,7 @@ JEE.book('maths', 'binomial-theorem', {
       { fig: D.plot({ w: 340, h: 210, x: [-0.8, 9.8], y: [0, 560], noOrigin: true, xticks: [[0, 'T₁'], [3, 'T₄'], [4, 'T₅'], [9, 'T₁₀']], yticks: [],
           segs: [19.683, 118.098, 314.928, 489.888, 489.888, 326.592, 145.152, 41.472, 6.912, 0.512].map(function (v, r) { return { x1: r, y1: 0, x2: r, y2: v, color: r === 3 || r === 4 ? 'r' : 'b', w: 12 }; }),
           texts: [{ x: 3.5, y: 525, s: 'T₄ = T₅ = 489 888', color: 'r', size: 11 }],
-          label: 'Terms of (3 + 2x) to the 9 at x = 1' }), cap: R`The ten terms of (3 + 2)⁹, drawn to scale. They grow while T₍ᵣ₊₁₎/Tᵣ > 1 and shrink after; here the ratio is exactly 1 between T₄ and T₅, so there are two equal greatest terms. Compare the middle terms T₅ and T₆, which have the greatest binomial coefficient but are not the greatest terms.` },
+          label: 'Terms of (3 + 2x) to the 9 at x = 1' }), cap: R`The ten terms of (3 + 2)⁹, drawn to scale. They grow while T₍ᵣ₊₁₎/Tᵣ > 1 and shrink after; here the ratio is exactly 1 between T₄ and T₅, so there are two equal greatest terms. The middle terms T₅ and T₆ share the greatest binomial coefficient, yet T₆ is smaller than T₄: the powers of 3 and 2 matter too.` },
       { derive: R`Why \(C_0^2 + C_1^2 + \dots + C_n^2 = {}^{2n}C_n\)`, steps: [R`Counting: from n men and n women, choose a committee of n people. Directly, there are \({}^{2n}C_n\) ways.`, R`Alternatively, choose r men and n − r women for each r: \({}^nC_r\cdot{}^nC_{n-r} = ({}^nC_r)^2\) ways. Add over r.`, R`Algebra gives the same: \(C_r^2 = C_r\,C_{n-r}\) is the product of the coefficient of \(x^r\) in one factor and of \(x^{n-r}\) in the other, so the sum is the coefficient of \(x^n\) in \((1 + x)^n(1 + x)^n = (1 + x)^{2n}\).`], open: false },
       R`When a sum involves products of coefficients such as \(C_rC_{r+k}\), think of it as the coefficient of a single power in a product of two expansions, exactly as in the derivation above. When the coefficients are multiplied by r or divided by r + 1, differentiate or integrate \((1 + x)^n\) first. Recognising which of these two tools a sum needs is most of the work.`
     ] },

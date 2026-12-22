@@ -84,7 +84,6 @@ JEE.book('maths', 'sets-relations-functions', {
       { h3: R`Empty, finite, infinite and equal sets` },
       R`The <b>empty (null) set</b> ∅ = { } has no elements (e.g. \(\{x \in \mathbb{R} : x^2 = -1\}\)). A set is <b>finite</b> if it has a definite number of elements n(A) (its cardinal number), otherwise <b>infinite</b> (\(\mathbb{N}\), the points on a line). Two sets are <b>equal</b> if they have exactly the same elements; <b>equivalent</b> if they have the same number of elements.`,
       { check: { q: R`Write {x : x² − 5x + 6 = 0} in roster form.`, ans: R`{2, 3}.` } },
-      R`A set must be <b>well defined</b>: for any object, it must be possible to decide whether or not it belongs. "The vowels of the English alphabet" is a set; "the good books in the library" is not, because "good" is a matter of opinion. The order in which elements are listed does not matter, and repeating an element does not change the set: {1, 2, 2, 3} and {3, 1, 2} are the same set with three elements.`,
       { ex: { q: R`Write in roster form: (a) {x : x² − 5x + 6 = 0} (b) the set of letters of the word MATHEMATICS.`,
         steps: [R`(a) x² − 5x + 6 = (x − 2)(x − 3), so the solutions are 2 and 3.`, R`(b) Write each distinct letter once: M, A, T, H, E, I, C, S.`], ans: R`(a) {2, 3} (b) {M, A, T, H, E, I, C, S}, 8 elements` } },
       { ex: { q: R`Write {1, 4, 9, 16, 25} in set-builder form.`,
@@ -106,7 +105,6 @@ JEE.book('maths', 'sets-relations-functions', {
           });
           return out;
         })(), 'Closed, open and half-open intervals'), cap: R`Intervals on the number line. A filled dot means the end point is included (square bracket); an open dot means it is excluded (round bracket). The bracket at ∞ or −∞ is always round, since infinity is not a real number.` },
-      R`A set with n elements has \(2^n\) subsets in all, of which \(2^n - 1\) are <b>proper</b> subsets (every subset except the set itself). The empty set is a subset of every set, and every set is a subset of itself. Two sets are equal exactly when each is a subset of the other, and this is the standard way to prove that two sets are equal.`,
       { ex: { q: R`Write {x : −2 < x ≤ 3, x ∈ ℝ} in interval notation, and find [1, 5) ∩ (3, 7].`,
         steps: [R`−2 is excluded and 3 included: (−2, 3].`, R`The common part of [1, 5) and (3, 7] starts just after 3 and stops just before 5.`], ans: R`(−2, 3]; (3, 5)` } },
       { ex: { q: R`How many subsets and how many proper subsets does {a, b, c, d} have?`,
@@ -251,7 +249,6 @@ JEE.book('maths', 'sets-relations-functions', {
       { ex: { q: R`Show that R = {(a, b) : 2 divides a − b} on ℤ is an equivalence relation, and find its classes.`,
         steps: [R`a − a = 0 is divisible by 2: reflexive.`, R`If 2 | (a − b) then 2 | (b − a): symmetric.`, R`If 2 | (a − b) and 2 | (b − c), then 2 | (a − c): transitive.`, R`Classes: [0] = even integers, [1] = odd integers.`], ans: R`An equivalence relation with two classes: evens and odds` } },
       { tip: R`Congruence modulo n, "is parallel to" (including a line with itself), and "has the same birthday as" are equivalence relations; "is perpendicular to" and "is less than" are not.` },
-      R`An equivalence relation always <b>partitions</b> its set: the classes do not overlap, and together they cover every element. Congruence modulo 5 sorts all integers into five drawers by their remainder; "has the same birthday as" sorts people into 366 groups. Conversely, any partition of a set defines an equivalence relation ("is in the same part as").`,
       { check: { q: R`How many equivalence classes does "congruence modulo 5" have on ℤ?`, ans: R`Five: [0], [1], [2], [3], [4].` } },
       { fig: D.svg(420, 182, (function () {
           var out = [D.rect(30, 26, 360, 124, { color: 'm', w: 1.4, r: 14 })], cols = [['[0]', '…, −6, −3,', '0, 3, 6, …', 'b'], ['[1]', '…, −5, −2,', '1, 4, 7, …', 'o'], ['[2]', '…, −4, −1,', '2, 5, 8, …', 'g']];
@@ -273,7 +270,6 @@ JEE.book('maths', 'sets-relations-functions', {
       { ex: { q: R`Find the range of \(f(x) = \dfrac{x^2}{1 + x^2}\).`,
         steps: [R`Let y = x²/(1 + x²) ⟹ x² = y/(1 − y), which must be ≥ 0.`, R`So 0 ≤ y < 1.`], ans: R`[0, 1)` } },
       { check: { q: R`Is the relation {(1, a), (1, b), (2, c)} a function from {1, 2} to {a, b, c}?`, ans: R`No: 1 has two images.` } },
-      R`When a function is given only by a formula, its domain is understood to be the largest set of real numbers for which the formula makes sense. The usual restrictions are: no division by zero, an even root only of a non-negative number, a logarithm only of a positive number (with a positive base other than 1), and \(\sin^{-1}\) and \(\cos^{-1}\) only of numbers in [−1, 1]. The domain is the intersection of all such conditions.`,
       { ex: { q: R`Find the domain of \(f(x) = \dfrac{1}{\sqrt{x^2 - 9}}\).`,
         steps: [R`We need x² − 9 > 0 (strictly, since the root is in a denominator): |x| > 3.`], ans: R`(−∞, −3) ∪ (3, ∞)` } },
       { ex: { q: R`Find the range of \(f(x) = \dfrac{1}{2 - \sin 3x}\).`,
@@ -352,7 +348,7 @@ JEE.book('maths', 'sets-relations-functions', {
     { h: R`Inverse of a function`, t: [6], blocks: [
       R`A function f: A → B is <b>invertible</b> if there is g: B → A with g∘f = I_A and f∘g = I_B; then g = f⁻¹. <b>f is invertible if and only if it is a bijection.</b> To find f⁻¹: write y = f(x) and solve for x in terms of y.`,
       { fig: figInverse, cap: R`The graph of f⁻¹ is the reflection of the graph of f in the line y = x.` },
-      { points: [R`(f⁻¹)⁻¹ = f; (g∘f)⁻¹ = f⁻¹∘g⁻¹.`, R`If (a, b) lies on f, then (b, a) lies on f⁻¹.`, R`The graphs of f and f⁻¹ can meet off the line y = x only if f is decreasing.`] },
+      { points: [R`(f⁻¹)⁻¹ = f; (g∘f)⁻¹ = f⁻¹∘g⁻¹.`, R`If (a, b) lies on f, then (b, a) lies on f⁻¹.`, R`If f is increasing, the graphs of f and f⁻¹ can meet only on the line y = x; for a decreasing f they can also meet elsewhere.`] },
       { ex: { q: R`Find the inverse of f(x) = (2x + 3)/(x − 1), x ≠ 1.`,
         steps: [R`y(x − 1) = 2x + 3 ⟹ x(y − 2) = y + 3 ⟹ x = (y + 3)/(y − 2).`], ans: R`f⁻¹(x) = (x + 3)/(x − 2), x ≠ 2` } },
       { check: { q: R`Why does f(x) = x² on ℝ have no inverse?`, ans: R`It is not one-one (f(2) = f(−2)), so not a bijection.` } },
