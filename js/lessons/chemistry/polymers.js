@@ -25,8 +25,8 @@ JEE.lesson('chemistry', 'polymers', {
       steps: [R`Addition polymers keep the monomer's formula.`], ans: R`(a) tetrafluoroethene (b) vinyl chloride (c) acrylonitrile` },
     { level: 1, t: 4, q: R`What is vulcanisation and why is it done?`,
       steps: [R`Heat rubber with sulphur (373–415 K).`, R`Sulphur forms cross-links between chains.`], ans: R`Heating rubber with sulphur to form S cross-links; it makes rubber harder, stronger, less sticky and usable over a wider temperature range` },
-    { level: 2, t: 2, q: R`A polythene sample has an average molar mass of 56 000 g/mol. Find its degree of polymerisation.`,
-      steps: [R`Repeat unit CH₂CH₂ = 28 g/mol; n = 56 000/28.`], ans: R`2000` }
+    { level: 2, t: 2, q: R`Name the monomers of Dacron (terylene) and the linkage that joins them. How many water molecules are lost when n molecules of each monomer form one chain?`,
+      steps: [R`Ethylene glycol, HOCH₂CH₂OH, and terephthalic acid, HOOC–C₆H₄–COOH, join through ester linkages, –CO–O–.`, R`One chain made from 2n molecules has 2n − 1 linkages, and each linkage releases one H₂O.`], ans: R`Ethylene glycol and terephthalic acid; ester linkages; 2n − 1 water molecules (practically 2n for a long chain)` }
   ],
 
   practice: [

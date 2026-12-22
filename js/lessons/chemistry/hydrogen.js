@@ -21,8 +21,8 @@ JEE.lesson('chemistry', 'hydrogen', {
   ],
 
   examples: [
-    { level: 1, t: 0, q: R`Give two ways in which hydrogen resembles the alkali metals.`,
-      steps: [R`Compare electronic configuration and ions formed.`], ans: R`One electron in its valence shell (ns¹); forms a unipositive ion (H⁺) and shows +1 oxidation state.` },
+    { level: 1, t: 0, q: R`Name the three isotopes of hydrogen and give the number of neutrons in each. Which one is radioactive?`,
+      steps: [R`All three have 1 proton, so neutrons = mass number − 1, for mass numbers 1, 2 and 3.`], ans: R`Protium: 0; deuterium: 1; tritium: 2. Tritium is radioactive (it emits β⁻ particles).` },
     { level: 1, t: 2, q: R`Classify as ionic, covalent or interstitial: (a) CaH₂ (b) CH₄ (c) LaH₂.₈₇.`,
       steps: [R`s-block → ionic; p-block → covalent; d/f-block, non-stoichiometric → interstitial.`], ans: R`(a) ionic (b) covalent (electron-precise) (c) interstitial` },
     { level: 1, t: 3, q: R`Which type of hardness is removed by boiling, and why?`,

@@ -80,9 +80,9 @@ JEE.lesson('chemistry', 'periodicity', {
     { level: 3, t: 3, q: R`An element's first three ionisation enthalpies are 738, 1451 and 7733 kJ/mol. Which group is it in?`,
       steps: [R`IE₁ to IE₂ roughly doubles, which is normal. IE₂ to IE₃ jumps more than fivefold.`, R`The huge jump means the 3rd electron comes from an inner noble-gas shell. So the atom has 2 valence electrons.`],
       ans: R`Group 2 (it is magnesium)` },
-    { level: 3, t: 7, q: R`Element X forms an oxide X₂O₃ that dissolves in both HCl and NaOH. What kind of oxide is it, and what might X be?`,
-      steps: [R`Reacting with both an acid and a base means the oxide is amphoteric.`, R`An X³⁺ oxide that is amphoteric, from period 3, points to aluminium.`],
-      ans: R`An amphoteric oxide; X is likely Al (Al₂O₃)` }
+    { level: 3, t: 7, q: R`An element X of period 3 forms an oxide X₂O₃ that dissolves in both HCl and NaOH. What kind of oxide is it, and what is X?`,
+      steps: [R`Reacting with both an acid and a base means the oxide is amphoteric.`, R`X₂O₃ means X has an oxidation state of +3. The period 3 element with an amphoteric +3 oxide is aluminium.`],
+      ans: R`An amphoteric oxide; X is aluminium (Al₂O₃)` }
   ],
 
   practice: [

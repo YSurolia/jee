@@ -19,8 +19,8 @@ JEE.lesson('chemistry', 'surface-chemistry', {
   ],
 
   examples: [
-    { level: 1, t: 0, q: R`State two differences between physisorption and chemisorption.`,
-      steps: [R`Compare forces, enthalpy and the number of layers.`], ans: R`Physisorption: weak van der Waals forces, low ΔH, multilayer. Chemisorption: chemical bonds, high ΔH, monolayer.` },
+    { level: 1, t: 0, q: R`Why is the adsorption of a gas on a solid exothermic? What does heating do to physisorption?`,
+      steps: [R`Gas molecules lose freedom of movement on the surface, so ΔS is negative.`, R`Adsorption is spontaneous only if ΔG = ΔH − TΔS is negative, so ΔH must be negative.`, R`By Le Chatelier's principle, heating favours the reverse process, desorption.`], ans: R`ΔS < 0, so ΔH must be negative for ΔG < 0. Physisorption decreases on heating.` },
     { level: 1, t: 2, q: R`Classify: (a) milk (b) smoke (c) butter (d) pumice.`,
       steps: [R`Identify the dispersed phase and the medium.`], ans: R`(a) emulsion (o/w) (b) aerosol (solid in gas) (c) emulsion/gel (w/o) (d) solid foam` },
     { level: 1, t: 4, q: R`Why does the path of a torch beam become visible in fog?`,

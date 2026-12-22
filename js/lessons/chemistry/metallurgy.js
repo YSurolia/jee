@@ -21,8 +21,8 @@ JEE.lesson('chemistry', 'metallurgy', {
   ],
 
   examples: [
-    { level: 1, t: 0, q: R`Name one ore each of aluminium, iron, copper and zinc, with its formula.`,
-      steps: [R`Recall the main ores.`], ans: R`Bauxite AlOₓ(OH)₃₋₂ₓ; haematite Fe₂O₃; copper pyrites CuFeS₂; zinc blende ZnS` },
+    { level: 1, t: 0, q: R`"Every ore is a mineral, but not every mineral is an ore." Explain, using aluminium as the example.`,
+      steps: [R`A mineral is a naturally occurring compound (or free element) found in the Earth's crust.`, R`An ore is a mineral from which the metal can be extracted at a profit.`], ans: R`Clay and bauxite both contain aluminium. Extracting it from clay costs too much, so only bauxite is an ore of aluminium.` },
     { level: 1, t: 1, q: R`Which concentration method is used for (a) galena, PbS (b) magnetite?`,
       steps: [R`Sulphide ores → froth flotation; magnetic ores → magnetic separation.`], ans: R`(a) froth flotation (b) magnetic separation` },
     { level: 1, t: 6, q: R`Name the metal refined by (a) the Mond process (b) the van Arkel method (c) zone refining.`,

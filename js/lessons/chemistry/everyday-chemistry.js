@@ -23,10 +23,10 @@ JEE.lesson('chemistry', 'everyday-chemistry', {
       steps: [R`Consider where they are applied.`], ans: R`Antiseptic: applied to living tissue (Dettol). Disinfectant: applied to objects, harmful to tissue (1% phenol, chlorine).` },
     { level: 1, t: 1, q: R`Why is Mg(OH)₂ a better antacid than NaHCO₃?`,
       steps: [R`Mg(OH)₂ is insoluble, so it neutralises acid without making the stomach alkaline.`], ans: R`It does not raise the pH of the stomach above neutral, unlike excess NaHCO₃.` },
-    { level: 1, t: 5, q: R`Which artificial sweetener is stable at cooking temperature?`,
-      steps: [R`Aspartame breaks down on heating; sucralose does not.`], ans: R`Sucralose` },
-    { level: 2, t: 6, q: R`Explain why detergents are preferred to soaps for washing in hard water.`,
-      steps: [R`Soap anions form insoluble Ca/Mg salts (scum).`, R`Detergent sulphonate anions form soluble Ca/Mg salts.`], ans: R`Detergents do not form scum, so they keep cleaning in hard water.` }
+    { level: 1, t: 5, q: R`Saccharin is about 550 times as sweet as cane sugar. How much saccharin matches the sweetness of 11 g of sugar? Why is it useful to people with diabetes?`,
+      steps: [R`Mass needed = 11 g ÷ 550 = 0.02 g.`, R`The body does not use saccharin; it leaves unchanged in the urine.`], ans: R`About 0.02 g (20 mg). It tastes sweet but supplies no sugar or calories.` },
+    { level: 2, t: 6, q: R`Classify these detergents as anionic, cationic or non-ionic, with one use of each: (a) sodium lauryl sulphate (b) cetyltrimethylammonium bromide (c) the ester of stearic acid and polyethylene glycol.`,
+      steps: [R`Look at the part with the long hydrocarbon chain: is it negative, positive or uncharged?`, R`(a) C₁₂H₂₅OSO₃⁻ is an anion. (b) C₁₆H₃₃N(CH₃)₃⁺ is a cation. (c) has no ions.`], ans: R`(a) Anionic: household cleaning and toothpaste (b) Cationic: hair conditioners (c) Non-ionic: liquid dishwashing detergents` }
   ],
 
   practice: [
