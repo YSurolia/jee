@@ -97,7 +97,7 @@ JEE.lesson('maths', 'differential-equations', {
       options: [R`1`, R`2`, R`0`, R`not defined`], correct: 3,
       solution: R`A derivative inside sin means the equation isn't a polynomial in its derivatives.` },
     { level: 2, type: 'mcq', q: R`A homogeneous differential equation is solved with the substitution:`,
-      options: [R`y = v + x`, R`y = vx`, R`\(y = e^v\)`, R`y = x/v`], correct: 1,
+      options: [R`y = v + x`, R`y = vx`, R`\(y = e^v\)`, R`y = v − x`], correct: 1,
       solution: R`y = vx turns it into an equation that separates.` },
     { level: 2, type: 'num', q: R`Solve \(\dfrac{dy}{dx} = y\) with y(0) = 3. Find y(ln 2).`,
       answer: 6, tol: 0.001, unit: '',

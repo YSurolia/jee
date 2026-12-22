@@ -72,7 +72,7 @@ JEE.lesson('chemistry', 'states-of-matter', {
       answer: 1.964, tol: 0.01, unit: 'g/L',
       solution: R`d = M/22.4 = 44/22.4 ≈ 1.96 g/L.` },
     { level: 2, type: 'num', q: R`Find the rms speed (in m/s) of helium atoms at 300 K. (R = 8.314, M = 0.004 kg/mol)`,
-      answer: 1367.6, tol: 3, unit: 'm/s',
+      answer: 1367.7, tol: 3, unit: 'm/s',
       solution: R`\(u_{rms} = \sqrt{3\times8.314\times300/0.004}\approx1368\) m/s.` },
     { level: 3, type: 'mcq', q: R`The van der Waals constant a is largest for:`,
       options: [R`He`, R`H₂`, R`NH₃`, R`Ne`], correct: 2,

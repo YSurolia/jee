@@ -152,7 +152,7 @@ JEE.lesson('chemistry', 'biomolecules', {
       solution: R`Hydrogen bonds and other weak forces break, so the protein unfolds and loses its biological activity. The peptide bonds and sequence stay intact, as when egg white coagulates on boiling.` },
     { level: 2, type: 'mcq', t: 2, q: R`Which of these vitamins is fat-soluble?`,
       options: [R`vitamin K`, R`vitamin C`, R`vitamin B₁`, R`vitamin B₁₂`], correct: 0,
-      solution: R`Vitamins A, D, E and K are fat-soluble and stored in the liver and fatty tissue. B-group vitamins and vitamin C are water-soluble and must be eaten regularly.` },
+      solution: R`Vitamins A, D, E and K are fat-soluble and stored in the liver and fatty tissue. B-group vitamins and vitamin C are water-soluble and must be eaten regularly (B₁₂ is the exception: the liver stores it).` },
     { level: 2, type: 'mcq', t: 3, q: R`A nucleotide is made of:`,
       options: [R`a sugar and a base only`, R`a pentose sugar, a nitrogenous base and a phosphate group`, R`an amino acid and a sugar`, R`a base and a phosphate only`], correct: 1,
       solution: R`Sugar + base is a nucleoside; adding a phosphate at C-5′ of the sugar gives a nucleotide. Nucleotides are joined by phosphodiester links.` },

@@ -64,7 +64,7 @@ JEE.lesson('chemistry', 'solid-state', {
       answer: 362.0, tol: 1, unit: 'pm',
       solution: R`\(a = 2\sqrt2\,r = 2.828\times128\approx362\) pm.` },
     { level: 2, type: 'num', q: R`Find the density (in g/cm³) of a bcc metal with M = 23 g/mol and a = 429 pm. (N_A = 6.022 × 10²³)`,
-      answer: 0.969, tol: 0.01, unit: 'g/cm³',
+      answer: 0.967, tol: 0.01, unit: 'g/cm³',
       solution: R`\(d = \dfrac{2\times23}{(4.29\times10^{-8})^3\times6.022\times10^{23}}\approx0.97\) g/cm³ (sodium).` },
     { level: 2, type: 'num', q: R`In NaCl, r(Na⁺) = 95 pm and r(Cl⁻) = 181 pm. Find the edge length of the unit cell (in pm).`,
       answer: 552, tol: 1, unit: 'pm',

@@ -159,7 +159,7 @@ JEE.lesson('chemistry', 'nitrogen-compounds', {
       solution: R`The reaction replaces an N–H hydrogen. Tertiary amines have no H on nitrogen, so they do not form a sulphonamide.` },
     { level: 2, type: 'mcq', t: 1, q: R`In the gas phase, where there is no solvation, the basicity of the methylamines follows the order:`,
       options: [R`3° > 2° > 1° > NH₃`, R`NH₃ > 1° > 2° > 3°`, R`2° > 1° > 3° > NH₃`, R`1° > 2° > 3° > NH₃`], correct: 0,
-      solution: R`Each CH₃ group pushes electrons onto N (+I). In water, 2° > 3° > 1° instead, because the protonated 3° amine is poorly stabilised by hydrogen bonding with water.` },
+      solution: R`Each CH₃ group pushes electrons onto N (+I). In water the order is 2° > 1° > 3° instead, because the protonated 3° amine is poorly stabilised by hydrogen bonding with water.` },
     { level: 2, type: 'mcq', t: 3, q: R`Benzenediazonium chloride reacts with aqueous KI to give:`,
       options: [R`chlorobenzene`, R`iodobenzene`, R`phenol`, R`benzene`], correct: 1,
       solution: R`C₆H₅N₂⁺Cl⁻ + KI → C₆H₅I + KCl + N₂. Iodine is introduced this way because direct iodination of benzene is reversible.` },
