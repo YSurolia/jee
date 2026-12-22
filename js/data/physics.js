@@ -683,7 +683,7 @@ JEE.physics = {
       concepts: [
         { h: R`Faraday & Lenz`, body: R`The induced emf equals minus the rate of change of magnetic flux. The induced current flows in the direction that <i>opposes</i> the change that causes it (the minus sign). This is conservation of energy.` },
         { h: R`Phase in AC`, body: R`In a resistor, \(V\) and \(I\) are in phase. In an inductor, \(V\) leads \(I\) by \(90^\circ\). In a capacitor, \(V\) lags \(I\) by \(90^\circ\).` },
-        { h: R`Resonance`, body: R`When \(X_L = X_C\), the impedance is smallest (\(Z = R\)), the current is largest, and the power factor is 1.` }
+        { h: R`Resonance`, body: R`In a series LCR circuit, when \(X_L = X_C\) the impedance is smallest (\(Z = R\)), the current is largest, and the power factor is 1.` }
       ],
       formulas: [
         R`Faraday's law and motional emf: \(\varepsilon = -\dfrac{d\Phi}{dt}\); motional emf \(\varepsilon = Blv\)`,

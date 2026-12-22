@@ -185,7 +185,7 @@ JEE.maths = {
       concepts: [
         { h: R`General term`, body: R`In \((a + b)^n\), the term \(T_{r+1} = {^nC_r}\,a^{n-r}b^r\). To find a particular power of \(x\), write \(T_{r+1}\), set the power of \(x\) equal to the required value, and solve for \(r\).` },
         { h: R`Middle term`, body: R`If \(n\) is even, there is one middle term, \(T_{n/2 + 1}\). If \(n\) is odd, there are two: \(T_{(n+1)/2}\) and \(T_{(n+3)/2}\).` },
-        { h: R`Sums of coefficients`, body: R`Put \(x = 1\) to get the sum of all coefficients. Put \(x = -1\) to get (sum of even-position coefficients) − (sum of odd-position coefficients).` }
+        { h: R`Sums of coefficients`, body: R`Put \(x = 1\) to get the sum of all coefficients. Put \(x = -1\) to get (sum of the coefficients of even powers of x) − (sum of the coefficients of odd powers).` }
       ],
       formulas: [
         R`Binomial theorem: \((a + b)^n = \sum_{r=0}^{n}{^nC_r}\,a^{n-r}b^r\)`,
@@ -221,7 +221,7 @@ JEE.maths = {
       ],
       formulas: [
         R`AP: \(a_n = a + (n - 1)d\), \(S_n = \dfrac n2[2a + (n - 1)d]\)`,
-        R`GP: \(a_n = ar^{n-1}\), \(S_n = \dfrac{a(r^n - 1)}{r - 1}\), \(S_\infty = \dfrac{a}{1 - r}\)`,
+        R`GP: \(a_n = ar^{n-1}\), \(S_n = \dfrac{a(r^n - 1)}{r - 1}\), \(S_\infty = \dfrac{a}{1 - r}\) (|r| < 1)`,
         R`Sums of powers of natural numbers: \(\sum n = \dfrac{n(n+1)}2,\ \sum n^2 = \dfrac{n(n+1)(2n+1)}{6},\ \sum n^3 = \left[\dfrac{n(n+1)}2\right]^2\)`,
         R`AM, GM and HM: AM ≥ GM ≥ HM; for two numbers, \(G^2 = AH\)`
       ],
@@ -332,7 +332,7 @@ JEE.maths = {
         { h: R`Area between curves`, body: R`Area \(= \int_a^b [f(x) - g(x)]\,dx\), where \(f\) is the upper curve. The limits are where the curves meet.` }
       ],
       formulas: [
-        R`Power rule and 1/x: \(\int x^n dx = \dfrac{x^{n+1}}{n+1} + C\), \(\int\dfrac{dx}{x} = \ln|x| + C\)`,
+        R`Power rule and 1/x: \(\int x^n dx = \dfrac{x^{n+1}}{n+1} + C\) (n ≠ −1), \(\int\dfrac{dx}{x} = \ln|x| + C\)`,
         R`Standard integrals (tan⁻¹ and sin⁻¹): \(\int\dfrac{dx}{x^2 + a^2} = \dfrac1a\tan^{-1}\dfrac xa + C\), \(\int\dfrac{dx}{\sqrt{a^2 - x^2}} = \sin^{-1}\dfrac xa + C\)`,
         R`Standard integral 1/(x² − a²): \(\int\dfrac{dx}{x^2 - a^2} = \dfrac{1}{2a}\ln\left|\dfrac{x - a}{x + a}\right| + C\)`,
         R`eˣ[f + f′] integral: \(\int e^x[f(x) + f'(x)]dx = e^xf(x) + C\)`,
@@ -409,7 +409,7 @@ JEE.maths = {
       syllabus: [R`Distance formula, section formula, locus`, R`Slope, angle between two lines, parallel & perpendicular lines`, R`Various forms of a straight line`, R`Distance of a point from a line`, R`Centroid, orthocentre & circumcentre of a triangle`, R`Circle: standard & general form, equation with given diameter ends`, R`Conic sections: parabola, ellipse & hyperbola in standard form`],
       concepts: [
         { h: R`General circle`, body: R`\(x^2 + y^2 + 2gx + 2fy + c = 0\) has centre \((-g, -f)\) and radius \(\sqrt{g^2 + f^2 - c}\).` },
-        { h: R`Conics through eccentricity`, body: R`\(e = 0\): circle. \(0 < e < 1\): ellipse. \(e = 1\): parabola. \(e > 1\): hyperbola. Every conic satisfies \(\text{distance to focus} = e\times\text{distance to directrix}\).` },
+        { h: R`Conics through eccentricity`, body: R`\(e = 0\): circle. \(0 < e < 1\): ellipse. \(e = 1\): parabola. \(e > 1\): hyperbola. Every conic except the circle satisfies \(\text{distance to focus} = e\times\text{distance to directrix}\).` },
         { h: R`Tangent condition`, body: R`The line \(y = mx + c\) touches \(y^2 = 4ax\) when \(c = a/m\), and touches \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\) when \(c^2 = a^2m^2 + b^2\).` }
       ],
       formulas: [
@@ -491,9 +491,9 @@ JEE.maths = {
       id: 'vector-algebra', title: 'Vector Algebra', cls: 12,
       syllabus: [R`Vectors & scalars`, R`Addition of vectors`, R`Components of a vector in 2D & 3D`, R`Scalar (dot) & vector (cross) products`, R`Scalar triple product`],
       concepts: [
-        { h: R`Dot product`, body: R`\(\vec a\cdot\vec b = |a||b|\cos\theta\). It is zero exactly when the vectors are perpendicular. Use it for angles and projections.` },
-        { h: R`Cross product`, body: R`\(|\vec a\times\vec b| = |a||b|\sin\theta\), and \(\vec a\times\vec b\) is perpendicular to both vectors. Its magnitude is the area of the parallelogram they span. It is zero exactly when the vectors are parallel.` },
-        { h: R`Scalar triple product`, body: R`\([\vec a\ \vec b\ \vec c] = \vec a\cdot(\vec b\times\vec c)\) is the volume of the parallelepiped. It is zero exactly when the three vectors are coplanar.` }
+        { h: R`Dot product`, body: R`\(\vec a\cdot\vec b = |a||b|\cos\theta\). For non-zero vectors it is zero exactly when they are perpendicular. Use it for angles and projections.` },
+        { h: R`Cross product`, body: R`\(|\vec a\times\vec b| = |a||b|\sin\theta\), and \(\vec a\times\vec b\) is perpendicular to both vectors. Its magnitude is the area of the parallelogram they span. For non-zero vectors it is zero exactly when they are parallel.` },
+        { h: R`Scalar triple product`, body: R`\([\vec a\ \vec b\ \vec c] = \vec a\cdot(\vec b\times\vec c)\). Its absolute value is the volume of the parallelepiped. It is zero exactly when the three vectors are coplanar.` }
       ],
       formulas: [
         R`Dot product in components: \(\vec a\cdot\vec b = a_1b_1 + a_2b_2 + a_3b_3\)`,

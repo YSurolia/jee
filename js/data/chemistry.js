@@ -520,7 +520,7 @@ JEE.chemistry = {
         { h: R`Spectrochemical series`, body: R`I⁻ < Br⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O < NH₃ < en < CN⁻ < CO` }
       ],
       formulas: [
-        R`Octahedral: \(\Delta_t = \tfrac49\Delta_o\) (tetrahedral splitting is smaller)`,
+        R`Tetrahedral splitting: \(\Delta_t = \tfrac49\Delta_o\) (smaller than octahedral)`,
         R`Crystal field stabilisation energy: CFSE (octahedral) \(= (-0.4\,n_{t_{2g}} + 0.6\,n_{e_g})\Delta_o + \) pairing energy terms`,
         R`Isomers: [MA₂B₂] square planar → 2 geometrical; [MA₄B₂] octahedral → 2 (cis, trans); [MA₃B₃] → 2 (fac, mer)`
       ],
@@ -592,7 +592,7 @@ JEE.chemistry = {
       syllabus: [R`Tetravalency of carbon, hybridisation`, R`Classification & IUPAC nomenclature`, R`Isomerism: structural & stereo`, R`Covalent bond fission: homolytic & heterolytic`, R`Free radicals, carbocations, carbanions & their stability`, R`Electrophiles & nucleophiles`, R`Inductive effect, electromeric effect, resonance, hyperconjugation`, R`Types of reactions: substitution, addition, elimination, rearrangement`],
       concepts: [
         { h: R`Electronic effects`, body: R`The inductive effect is a permanent shift of electrons through σ bonds, and it fades with distance. Resonance (the mesomeric effect) moves π electrons and lone pairs. Hyperconjugation means α C–H σ electrons interact with a neighbouring π system or empty p orbital.` },
-        { h: R`Stability of intermediates`, body: R`Carbocations and free radicals: 3° > 2° > 1° > methyl. Resonance (allyl, benzyl) makes them even more stable. Carbanions follow the reverse order.` },
+        { h: R`Stability of intermediates`, body: R`Carbocations and free radicals: 3° > 2° > 1° > methyl. Resonance (allyl, benzyl) makes them even more stable. Carbanions follow the reverse alkyl order (methyl > 1° > 2° > 3°), but resonance still stabilises them.` },
         { h: R`Acidity`, body: R`Anything that stabilises the conjugate base increases acidity. Electron-withdrawing groups (−I, −M) make acids stronger. Electron-donating groups make them weaker.` }
       ],
       formulas: [
@@ -710,7 +710,7 @@ JEE.chemistry = {
       syllabus: [R`Alcohols: identification of 1°, 2°, 3°, dehydration, oxidation`, R`Phenols: acidic nature, electrophilic substitution (halogenation, nitration, sulphonation), Reimer–Tiemann reaction`, R`Ethers: structure`, R`Aldehydes & ketones: nucleophilic addition, reactions with HCN, NH₃ derivatives`, R`Grignard reagent, oxidation, reduction (Wolff–Kishner & Clemmensen), acidity of α-H, aldol condensation, Cannizzaro reaction, haloform reaction`, R`Chemical tests (Tollens', Fehling's)`, R`Carboxylic acids: acidic strength & factors affecting it`],
       concepts: [
         { h: R`Acidity`, body: R`Carboxylic acids are more acidic than phenols, which are more acidic than water, which is more acidic than alcohols. Resonance stabilises the carboxylate ion (two equivalent structures) and the phenoxide ion.` },
-        { h: R`Aldehydes vs ketones`, body: R`Aldehydes are more reactive towards nucleophiles: they are less crowded, and the carbonyl carbon is more electron-poor. Only aldehydes give positive Tollens' and Fehling's tests.` },
+        { h: R`Aldehydes vs ketones`, body: R`Aldehydes are more reactive towards nucleophiles: they are less crowded, and the carbonyl carbon is more electron-poor. Aldehydes give Tollens' test and simple ketones do not. Fehling's test is given by aliphatic aldehydes but not by aromatic ones such as benzaldehyde.` },
         { h: R`Name reactions`, body: R`Aldol: needs an α-H and dilute base, and gives a β-hydroxy carbonyl. Cannizzaro: no α-H, concentrated base, and the compound is both oxidised and reduced (disproportionation). Haloform: given by CH₃CO– and CH₃CH(OH)– groups.` }
       ],
       formulas: [
