@@ -125,7 +125,7 @@ JEE.book('physics', 'atoms-nuclei', {
         R`\(K = \dfrac{1}{4\pi\varepsilon_0}\dfrac{(2e)(Ze)}{r_0}\), so \[r_0 = \frac{2kZe^2}{K}\] This gives an upper limit on the size of the nucleus.`
       ] },
       { ex: { q: R`Find the distance of closest approach of a 5.5 MeV alpha particle to a gold nucleus (Z = 79). Use \(ke^2 = 1.44\) eV nm.`,
-        steps: [R`\(r_0 = \dfrac{2\times1.44\text{ eV nm}\times79}{5.5\times10^6\text{ eV}}\).`], ans: R`≈ 4.1 × 10⁻⁵ nm = 41 fm (the gold nucleus is about 7 fm across, the atom about 300 000 fm)` } },
+        steps: [R`\(r_0 = \dfrac{2\times1.44\text{ eV nm}\times79}{5.5\times10^6\text{ eV}}\).`], ans: R`≈ 4.1 × 10⁻⁵ nm = 41 fm (the gold nucleus is about 14 fm across, the atom about 300 000 fm)` } },
       { check: { q: R`If the alpha particle's kinetic energy is doubled, what happens to the distance of closest approach?`, ans: R`It halves (r₀ ∝ 1/K).` } }
     ] },
 
@@ -319,10 +319,7 @@ JEE.book('physics', 'atoms-nuclei', {
         R`An α particle is a ⁴He nucleus (2 protons, 2 neutrons). Conservation of charge and of nucleon number gives \({}^A_ZX \rightarrow {}^{A-4}_{Z-2}Y + {}^4_2\text{He}\).`,
         R`In β⁻ decay a neutron changes into a proton inside the nucleus, emitting an electron and an antineutrino: \(n \rightarrow p + e^- + \bar\nu\). So \({}^A_ZX \rightarrow {}^A_{Z+1}Y + e^- + \bar\nu\).`,
         R`In β⁺ decay a proton changes into a neutron: \({}^A_ZX \rightarrow {}^A_{Z-1}Y + e^+ + \nu\). γ emission changes neither A nor Z; it only lowers the energy of an excited nucleus.`
-      ] },
-      { ex: { q: R`²³⁸U decays to ²⁰⁶Pb through a series of α and β⁻ decays. How many of each?`,
-        steps: [R`Only α changes A: (238 − 206)/4 = 8 α decays.`, R`8 α decays lower Z by 16, from 92 to 76. Lead has Z = 82, so Z must rise by 6: 6 β⁻ decays.`],
-        ans: R`8 α and 6 β⁻` } }
+      ] }
     ] },
 
     { h: R`Law of radioactive decay`, t: [8], blocks: [

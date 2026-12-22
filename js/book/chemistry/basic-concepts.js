@@ -236,9 +236,6 @@ JEE.book('chemistry', 'basic-concepts', {
         return o;
       })(), 'Steps from percentage composition to molecular formula'),
         cap: R`Every empirical-formula problem follows the same four steps. Round only at the very end, and if a ratio comes out near 1.5 or 1.33, multiply every number by 2 or 3 rather than rounding.` },
-      { ex: { q: R`A compound contains 40.0% C, 6.7% H and 53.3% O, and its molar mass is 180 g mol⁻¹. Find its molecular formula.`,
-        steps: [R`In 100 g: C 40.0/12 = 3.33 mol, H 6.7/1 = 6.7 mol, O 53.3/16 = 3.33 mol.`, R`Divide by 3.33: C 1, H 2, O 1, so the empirical formula is CH₂O (mass 30).`, R`n = 180/30 = 6.`],
-        ans: R`C₆H₁₂O₆` } }
     ] },
 
     { h: R`Balancing chemical equations`, t: [7], blocks: [

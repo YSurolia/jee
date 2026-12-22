@@ -296,10 +296,7 @@ JEE.book('physics', 'current-electricity', {
         R`Moving a charge q through a potential difference V transfers energy qV. In time t, the charge passing is q = It, so the energy transferred is W = VIt.`,
         R`Power is energy per unit time: \(P = \dfrac{W}{t} = VI\).`,
         R`For a resistor, Ohm's law V = IR gives \(P = I^2R = \dfrac{V^2}{R}\). Use \(I^2R\) when the current is common (series) and \(\dfrac{V^2}{R}\) when the voltage is common (parallel).`
-      ], open: true },
-      { ex: { q: R`Two bulbs rated 100 W, 220 V and 60 W, 220 V are connected in series across 220 V. Which glows brighter?`,
-        steps: [R`R = V²/P: 100 W bulb 484 Ω; 60 W bulb 807 Ω.`, R`In series the current is the same, so P = I²R is larger for the larger resistance.`],
-        ans: R`the 60 W bulb glows brighter` } }
+      ], open: true }
     ] },
 
     { h: R`Heating effect of current (Joule's law)`, t: [4], blocks: [

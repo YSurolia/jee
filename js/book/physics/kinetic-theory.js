@@ -232,7 +232,7 @@ JEE.book('physics', 'kinetic-theory', {
       { ex: { q: R`At what temperature would the rms speed of hydrogen molecules equal the escape speed from the Earth, 11.2 km/s?`,
         steps: [R`\(T = \dfrac{Mv^2}{3R} = \dfrac{0.002\times(11200)^2}{3\times8.314}\).`], ans: R`≈ 1.0 × 10⁴ K` } },
       R`Even at ordinary temperatures, a small fraction of hydrogen and helium molecules in the tail of the distribution exceed the escape speed, so the Earth slowly loses them; that is why its atmosphere has almost no free hydrogen. The Moon, with an escape speed of only 2.4 km/s, has lost its atmosphere altogether.`,
-      { adv: R`<b>Graham's law of effusion.</b> Gas leaking through a tiny hole escapes at a rate proportional to the average molecular speed, so \(\dfrac{r_1}{r_2} = \sqrt{\dfrac{M_2}{M_1}}\). Hydrogen effuses \(\sqrt{32/2} = 4\) times faster than oxygen. Uranium isotopes were first separated this way, using UF₆ gas.` },
+      { adv: R`<b>Graham's law of effusion.</b> Gas leaking through a tiny hole escapes at a rate proportional to the average molecular speed, so \(\dfrac{r_1}{r_2} = \sqrt{\dfrac{M_2}{M_1}}\). Hydrogen effuses \(\sqrt{32/2} = 4\) times faster than oxygen. Uranium isotopes were separated on a large scale this way, using UF₆ gas.` },
       { mistake: R`Thinking that doubling the temperature doubles the speed. \(v\propto\sqrt T\), so you need 4 times the absolute temperature to double the speed.` },
       { check: { q: R`Arrange the three speeds in increasing order.`, ans: R`\(v_{mp} < v_{av} < v_{rms}\).` } },
       { derive: R`The most probable speed from the Maxwell distribution`, steps: [R`The Maxwell distribution has the form \(f(v) = Av^2e^{-mv^2/2kT}\): the factor \(v^2\) counts how many velocity directions give the speed v, and the exponential is the Boltzmann factor for kinetic energy.`, R`At the peak, \(\dfrac{df}{dv} = A\left(2v - \dfrac{mv^3}{kT}\right)e^{-mv^2/2kT} = 0\), so \(v^2 = \dfrac{2kT}{m}\).`, R`Hence \(v_{mp} = \sqrt{\dfrac{2kT}{m}} = \sqrt{\dfrac{2RT}{M}}\). Averaging v and v² over the same distribution gives \(v_{avg} = \sqrt{8RT/\pi M}\) and \(v_{rms} = \sqrt{3RT/M}\), in the ratio 1 : 1.128 : 1.225.`] },
@@ -289,7 +289,7 @@ JEE.book('physics', 'kinetic-theory', {
     ] },
 
     { h: R`Mean free path`, t: [8], blocks: [
-      R`Although gas molecules move at hundreds of metres per second, a smell takes seconds to cross a room. That is because each molecule keeps colliding with others, so it follows a random zigzag path.`,
+      R`Although gas molecules move at hundreds of metres per second, a smell can take minutes to cross a still room. That is because each molecule keeps colliding with others, so it follows a random zigzag path.`,
       { fig: figMfp, cap: R`A molecule moves in straight lines between collisions. The average distance it travels between collisions is the mean free path.` },
       R`The <b>mean free path</b> λ is the average distance a molecule travels between two successive collisions.`,
       { derive: R`Mean free path`, steps: [

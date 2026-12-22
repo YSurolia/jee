@@ -333,9 +333,6 @@ JEE.book('physics', 'units-measurement', {
         R`Replace the small changes by errors. Errors can have either sign, so the worst case makes every term add: the minus sign becomes plus.`,
         R`\[\frac{\Delta Z}{Z} = p\frac{\Delta A}{A} + q\frac{\Delta B}{B} + r\frac{\Delta C}{C}\]`,
         R`The power multiplies the relative error, which is why the quantity with the highest power in a formula should be measured most carefully.`] },
-      { ex: { q: R`The density of a cube is found from its mass and side: \(\rho = m/a^3\). The mass has a 2% error and the side a 1% error. Find the percentage error in the density.`,
-        steps: [R`\(\dfrac{\Delta\rho}{\rho} = \dfrac{\Delta m}{m} + 3\dfrac{\Delta a}{a}\).`, R`= 2% + 3 × 1% = 5%.`],
-        ans: R`5%` } }
     ] },
 
     { h: R`Accuracy and precision`, t: [4], blocks: [

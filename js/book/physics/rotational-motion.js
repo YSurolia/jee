@@ -110,7 +110,6 @@ JEE.book('physics', 'rotational-motion', {
     { h: R`Rigid bodies: translation and rotation`, t: [7], blocks: [
       R`A <b>rigid body</b> is one whose shape and size do not change: the distance between any two of its particles stays fixed. Real bodies deform a little, but for most problems they can be treated as rigid.`,
       R`A rigid body can move in two basic ways. In pure <b>translation</b>, every particle moves with the same velocity (a block sliding down an incline). In pure <b>rotation about a fixed axis</b>, every particle moves in a circle centred on the axis (a ceiling fan). General motion, such as a rolling wheel, is a combination of translation of the centre of mass and rotation about it.`,
-      R`A <b>rigid body</b> is one whose shape and size do not change: the distance between any two of its particles stays fixed. Real bodies bend a little, but treating them as rigid is an excellent approximation for wheels, rods, doors and planets. Any motion of a rigid body can be described as a translation of some point (usually the centre of mass) plus a rotation about an axis through that point.`,
       { check: { q: R`Is the motion of a car's wheel on a road pure rotation?`, ans: R`No. It is rolling: translation of its centre plus rotation about the centre.` } }
     ] },
 

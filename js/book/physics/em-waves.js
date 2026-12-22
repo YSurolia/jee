@@ -164,7 +164,7 @@ JEE.book('physics', 'em-waves', {
       { ex: { q: R`An EM wave has electric-field amplitude 100 V/m. Find its average energy density, its intensity, and the amplitude of its magnetic field.`,
         steps: [R`\(\bar u = \tfrac{1}{2}\varepsilon_0E_0^2 = 0.5 \times 8.85 \times 10^{-12} \times 10^{4} = 4.4 \times 10^{-8}\) J/m³.`, R`\(I = \bar u\,c = 4.4 \times 10^{-8} \times 3 \times 10^{8} = 13\) W/m². \(B_0 = E_0/c = 3.3 \times 10^{-7}\) T.`],
         ans: R`4.4 × 10⁻⁸ J/m³; 13 W/m²; 3.3 × 10⁻⁷ T` } },
-      { ex: { q: R`A laser pulse carrying 1.0 J of energy is completely absorbed by a small mirror-less target. How much momentum does it deliver? How fast would a 1.0 g target move afterwards?`,
+      { ex: { q: R`A laser pulse carrying 1.0 J of energy is completely absorbed by a small black target. How much momentum does it deliver? How fast would a 1.0 g target move afterwards?`,
         steps: [R`\(p = U/c = 1.0/(3 \times 10^{8}) = 3.3 \times 10^{-9}\) kg m/s.`, R`\(v = p/m = 3.3 \times 10^{-9}/10^{-3} = 3.3 \times 10^{-6}\) m/s.`],
         ans: R`3.3 × 10⁻⁹ kg m/s; about 3 μm/s` } }
     ] },
