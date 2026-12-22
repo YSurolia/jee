@@ -76,7 +76,6 @@ JEE.book('chemistry', 'equilibrium', {
       { points: [R`For the reverse reaction, K′ = 1/K.`, R`If the equation is multiplied by n, K′ = Kⁿ; for adding equations, multiply their K values.`, R`K is written with products on top; pure solids and liquids are left out (their "concentrations" are constant).`] },
       { ex: { q: R`1 mol each of H₂ and I₂ are heated in a 1 L flask; K_c = 50 for H₂ + I₂ ⇌ 2HI. Find the equilibrium amount of HI.`,
         steps: [R`At equilibrium: H₂ = I₂ = 1 − x, HI = 2x: \(\dfrac{(2x)^2}{(1 - x)^2} = 50\).`, R`Square root: \(\dfrac{2x}{1 - x} = 7.07\), so x = 0.78.`], ans: R`≈ 1.56 mol of HI` } },
-      { points: [R`Reversing a reaction inverts K: K′ = 1/K.`, R`Multiplying the equation by n raises K to the power n: halving it gives √K.`, R`Adding two reactions multiplies their constants: K = K₁K₂.`, R`K depends only on temperature, not on starting amounts, pressure or catalysts.`] },
       { check: { q: R`For N₂ + 3H₂ ⇌ 2NH₃, K = 0.5. What is K for 2NH₃ ⇌ N₂ + 3H₂?`, ans: R`1/0.5 = 2.` } },
       { derive: R`Equilibrium constants of related reactions`, steps: [R`Reverse the reaction: products and reactants swap places in the expression, so \(K' = \dfrac1K\).`, R`Multiply every coefficient by n: every concentration term is raised to the power n, so \(K' = K^n\). For example, halving the equation gives \(\sqrt K\).`, R`Add two reactions: the expressions multiply, so \(K = K_1K_2\). (Subtracting reactions divides the constants.)`] },
       { ex: { q: R`For N₂ + 3H₂ ⇌ 2NH₃, K_c = K. Write K_c for (a) 2NH₃ ⇌ N₂ + 3H₂ (b) ½N₂ + 3/2 H₂ ⇌ NH₃ (c) NH₃ ⇌ ½N₂ + 3/2 H₂.`,
@@ -121,7 +120,6 @@ JEE.book('chemistry', 'equilibrium', {
         steps: [R`\(Q = \dfrac{1^2}{2\times1^3} = 0.5\).`, R`Q > K.`], ans: R`Backward: some NH₃ decomposes` } },
       R`Think of Q as a snapshot and K as the destination. Comparing them tells you which way the system must travel: if Q is smaller than K, there are too few products, so the forward reaction runs until Q grows to K; if Q is larger, the reverse reaction runs.`,
       { check: { q: R`If Q < K, which way does the reaction go?`, ans: R`Forward (towards products).` } },
-      R`The reaction quotient Q has exactly the same form as K, but it uses the concentrations at any moment, not just at equilibrium. As a reaction proceeds, Q changes and approaches K. Comparing Q with K therefore predicts the direction: if Q < K there are too few products and the reaction moves forward; if Q > K there are too many and it moves backward; if Q = K nothing changes.`
     ] },
 
     { h: R`ΔG, ΔG° and equilibrium`, t: [2], blocks: [

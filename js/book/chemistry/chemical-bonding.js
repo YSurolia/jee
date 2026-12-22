@@ -299,9 +299,6 @@ JEE.book('chemistry', 'chemical-bonding', {
         R`If a bond were fully ionic, a whole electronic charge \(e = 1.602\times10^{-19}\) C would sit at each end, so \(\mu_{ionic} = e\times d\).`,
         R`The measured moment is smaller because the electron pair is only partly shifted. The fraction actually shifted is the ionic character: \[\%\ \text{ionic character} = \frac{\mu_{observed}}{e\,d}\times100\]`,
         R`Units: \(1\ \text{D} = 3.336\times10^{-30}\) C m. A charge of one electron at 100 pm gives \(1.602\times10^{-29}\) C m = 4.80 D, a handy number to remember.`] },
-      { ex: { q: R`HCl has a bond length of 127 pm and a dipole moment of 1.03 D. Find its percentage ionic character.`,
-        steps: [R`For a full charge: \(\mu_{ionic} = 4.80\ \text{D}\times\dfrac{127}{100} = 6.10\ \text{D}\).`, R`% ionic character = 1.03/6.10 × 100 ≈ 17%.`],
-        ans: R`About 17%` } }
     ] },
 
     { h: R`VSEPR theory: predicting the shapes of molecules`, t: [4], blocks: [

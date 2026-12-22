@@ -339,8 +339,7 @@ JEE.book('chemistry', 'atomic-structure', {
       R`Half-filled (p³, d⁵, f⁷) and completely filled (p⁶, d¹⁰, f¹⁴) subshells are especially stable, because of their <b>symmetrical distribution</b> of electrons and their large <b>exchange energy</b> (stabilisation from electrons with parallel spins exchanging places; the more such pairs, the greater the stability). This explains why Cr is 3d⁵ 4s¹ and Cu is 3d¹⁰ 4s¹, and why Fe³⁺ (d⁵) is more stable than Fe²⁺ (d⁶).`,
       { ex: { q: R`Write the configurations of Mn (Z = 25) and Mn²⁺.`,
         steps: [R`Mn: [Ar] 3d⁵ 4s².`, R`Mn²⁺ loses the two 4s electrons.`], ans: R`[Ar] 3d⁵ 4s²; Mn²⁺ = [Ar] 3d⁵ (half-filled, stable)` } },
-      { check: { q: R`How many exchange pairs are there in a d⁵ configuration?`, ans: R`5C2 = 10 (every pair of the five parallel electrons).` } },
-      R`<b>Why Cr and Cu are exceptions.</b> Chromium is [Ar]3d⁵4s¹ rather than 3d⁴4s², and copper is [Ar]3d¹⁰4s¹ rather than 3d⁹4s². Half-filled and completely filled subshells are especially stable for two reasons: they have a symmetrical distribution of electrons, and they have the largest possible <b>exchange energy</b>, the stabilisation gained from pairs of electrons with parallel spins in degenerate orbitals. In the d⁵ arrangement every pair of the five electrons can exchange, giving 10 exchanges, compared with only 6 in d⁴.`
+      { check: { q: R`How many exchange pairs are there in a d⁵ configuration?`, ans: R`5C2 = 10 (every pair of the five parallel electrons), against only 6 in d⁴.` } },
     ] }
   ],
   summary: [

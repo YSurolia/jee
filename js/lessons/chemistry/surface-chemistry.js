@@ -14,7 +14,7 @@ JEE.lesson('chemistry', 'surface-chemistry', {
       body: [R`Tyndall effect (light scattering), Brownian movement (random motion), charge (positive: Fe(OH)₃, Al(OH)₃; negative: metals, As₂S₃, starch), electrophoresis.`, R`Hardy–Schulze rule: coagulating power rises with the charge of the oppositely charged ion. Gold number: smaller means better protective colloid.`],
       mistake: R`Using the ion with the same charge as the sol. Only the oppositely charged ion coagulates: cations for a negative sol, anions for a positive sol.` },
     { h: R`Emulsions, surfactants and micelles`,
-      body: [R`Emulsions: oil-in-water (milk) or water-in-oil (butter), stabilised by emulsifiers.`, R`Surfactants have a polar head and non-polar tail. Above the critical micelle concentration (and Kraft temperature), soap ions form micelles: tails inward, heads outward, trapping grease.`],
+      body: [R`Emulsions: oil-in-water (milk) or water-in-oil (butter), stabilised by emulsifiers.`, R`Surfactants have a polar head and non-polar tail. Above the critical micelle concentration (and Krafft temperature), soap ions form micelles: tails inward, heads outward, trapping grease.`],
       analogy: R`A micelle is like a group of people standing in a circle facing outward, keeping a secret (the grease) hidden in the middle.` }
   ],
 
@@ -71,7 +71,7 @@ JEE.lesson('chemistry', 'surface-chemistry', {
       solution: R`Bond formation with the surface has an activation barrier.` },
     { level: 3, type: 'mcq', q: R`Which statement about micelles is wrong?`,
       options: [R`they form above the CMC`, R`soap tails point to the centre`, R`they form at any concentration and temperature`, R`they are associated colloids`], correct: 2,
-      solution: R`They form only above the CMC and the Kraft temperature.` },
+      solution: R`They form only above the CMC and the Krafft temperature.` },
     { level: 3, type: 'mcq', q: R`The gold numbers of gelatin, gum arabic and starch are 0.005, 0.15 and 25. The best protective colloid is:`,
       options: [R`gelatin`, R`gum arabic`, R`starch`, R`all are equal`], correct: 0,
       solution: R`Smallest gold number means greatest protective power.` },

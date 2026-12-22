@@ -95,8 +95,8 @@ JEE.book('chemistry', 'surface-chemistry', {
         R`So adsorption must be <b>exothermic</b>. As more molecules are adsorbed, \(\Delta H\) becomes less negative until \(\Delta H = T\Delta S\), \(\Delta G = 0\), and adsorption equilibrium is reached.`
       ], open: true },
       R`The same argument explains the effect of temperature. Because adsorption gives out heat, Le Chatelier's principle predicts that raising the temperature shifts the equilibrium towards desorption, so the amount physisorbed falls as T rises. Chemisorption first increases with temperature only because it has an activation energy, like any chemical reaction; once the activation barrier is overcome, it too falls at high temperature.`,
-      { ex: { q: R`The enthalpy of adsorption of N₂ on charcoal is about −20 kJ mol⁻¹ and that of H₂ on nickel is about −400 kJ mol⁻¹. Classify each.`,
-        steps: [R`Physisorption enthalpies are small, about 20–40 kJ mol⁻¹, similar to enthalpies of condensation.`, R`Chemisorption enthalpies are 80–240 kJ mol⁻¹ or more, similar to bond energies.`],
+      { ex: { q: R`The enthalpy of adsorption of N₂ on charcoal is about −20 kJ mol⁻¹ and that of H₂ on nickel is about −95 kJ mol⁻¹. Classify each.`,
+        steps: [R`Physisorption enthalpies are small, about 20–40 kJ mol⁻¹, similar to enthalpies of condensation.`, R`Chemisorption enthalpies are 80–240 kJ mol⁻¹, similar to those of chemical reactions.`],
         ans: R`N₂ on charcoal: physisorption; H₂ on Ni: chemisorption` } }
     ] },
 
@@ -130,9 +130,6 @@ JEE.book('chemistry', 'surface-chemistry', {
         R`This has the form y = c + mx. A plot of \(\log\dfrac xm\) against \(\log P\) is a straight line with <b>slope 1/n</b> and <b>intercept log k</b>.`,
         R`<b>Limits:</b> at low pressure, 1/n ≈ 1 and \(\dfrac xm \propto P\). At high pressure, 1/n → 0 and \(\dfrac xm\) becomes constant: the surface is saturated. Between these, 0 < 1/n < 1.`
       ], open: true },
-      { ex: { q: R`For the adsorption of a gas on charcoal, a plot of log(x/m) against log P gives a straight line of slope 0.5 and intercept 0.30. Find k and n, and x/m at P = 4 atm.`,
-        steps: [R`Slope = 1/n = 0.5, so n = 2.`, R`log k = 0.30, so k = 2.0.`, R`\(\dfrac xm = 2 \times 4^{0.5} = 4\).`],
-        ans: R`n = 2, k = 2, x/m = 4 (in the units of k)` } },
       { fig: D.plot({ w: 400, h: 220, x: [0, 10.5], y: [0, 1.3], xlabel: 'P', ylabel: 'x/m', mathLabels: false, xticks: [], yticks: [],
         fns: [{ f: function (p) { return p / (1 + p); }, from: 0, to: 10.4, color: 'b', w: 2.2 }, { f: function (p) { return 0.36 * Math.pow(p, 0.45); }, from: 0, to: 10.4, color: 'o', w: 2, dash: '6 4' }],
         segs: [{ x1: 0, y1: 1, x2: 10.4, y2: 1, color: 'm', w: 1, dash: '3 4' }],
@@ -230,10 +227,8 @@ JEE.book('chemistry', 'surface-chemistry', {
     { h: R`Brownian movement`, t: [4], blocks: [
       R`Viewed through an ultramicroscope, colloidal particles move in a continuous random zigzag: <b>Brownian movement</b> (first seen by Robert Brown in pollen grains in water, 1827). It is caused by unbalanced bombardment of the particles by the molecules of the medium, and it is faster for smaller particles and less viscous media.`,
       R`Brownian movement keeps colloidal particles stirred up, opposing the pull of gravity, which is why sols do not settle and are stable.`,
-      R`Brownian movement gave the first direct evidence that molecules are real: in 1905 Einstein showed how the size of the random jiggles depends on the number of molecules in a mole, and Perrin's measurements of it gave a value of Avogadro's number.`,
       { check: { q: R`Does Brownian movement depend on the nature of the colloid?`, ans: R`No: only on particle size and the viscosity of the medium.` } },
       R`Brownian motion is not caused by the particles themselves: it is the visible result of the uneven bombardment of each particle by the much smaller, invisible molecules of the dispersion medium. A small particle receives too few impacts per instant for them to cancel out, so it is pushed first one way and then another. The smaller the particle and the less viscous the medium, the more vigorous the motion. Einstein's analysis of this motion and Perrin's measurements of it (1908) gave some of the first direct evidence that molecules are real, and a value of the Avogadro constant.`,
-      R`Brownian motion also helps to <b>stabilise</b> a sol. The constant stirring opposes the settling of particles under gravity, so a colloid does not separate on standing as a suspension does.`
     ] },
 
     { h: R`Charge on colloidal particles and electrophoresis`, t: [4], blocks: [
@@ -313,10 +308,10 @@ JEE.book('chemistry', 'surface-chemistry', {
       R`<b>Cleansing action of soap:</b> soap molecules surround a grease drop with their tails dissolved in the grease and their heads in water, forming a micelle around it. The charged micelles repel each other, and the grease is washed away with the water.`,
       R`Micelles also explain why soap solutions behave oddly: below the CMC, properties such as conductivity change steadily with concentration, but at the CMC the curves bend sharply, because adding more soap now makes more micelles rather than more free ions. This sudden change is how the CMC is measured.`,
       { check: { q: R`What happens to soap molecules below the CMC?`, ans: R`They stay as separate ions (a true solution); micelles form only above the CMC.` } },
-      { derive: R`Why micelles form only above the CMC and the Kraft temperature`, steps: [
+      { derive: R`Why micelles form only above the CMC and the Krafft temperature`, steps: [
         R`Dissolving the hydrocarbon tails in water forces the water molecules around them into ordered cages, lowering the entropy of the water.`,
         R`When enough surfactant is present (above the CMC), the tails cluster together inside a micelle. The caged water is released, so the entropy of the system rises (\(\Delta S > 0\)), and \(\Delta G = \Delta H - T\Delta S\) becomes negative.`,
-        R`Below the CMC there are too few molecules for this gain to outweigh the cost of bringing them together, so they stay as individual ions. Below the Kraft temperature, the soap is not soluble enough to reach the CMC, so micelles cannot form either.`
+        R`Below the CMC there are too few molecules for this gain to outweigh the cost of bringing them together, so they stay as individual ions. Below the Krafft temperature, the soap is not soluble enough to reach the CMC, so micelles cannot form either.`
       ] },
       { ex: { q: R`Why does soap not work well in hard water, and why do synthetic detergents?`,
         steps: [R`Hard water contains Ca²⁺ and Mg²⁺. They react with the soap anion to form insoluble scum: 2C₁₇H₃₅COO⁻ + Ca²⁺ → (C₁₇H₃₅COO)₂Ca↓.`, R`This uses up the soap, so it cannot reach the CMC and form micelles.`, R`The calcium salts of alkylbenzenesulphonate detergents are soluble, so no scum forms.`],

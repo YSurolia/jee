@@ -174,7 +174,6 @@ JEE.book('chemistry', 'chemical-thermodynamics', {
       { fig: figLevels, cap: R`Enthalpy diagrams. In an exothermic reaction the products lie lower than the reactants and the difference is given out as heat; in an endothermic reaction they lie higher and heat must be supplied.` },
       R`Thermochemical equations must show the physical states, because changing a state changes ΔH: forming H₂O(l) releases 285.8 kJ/mol but forming H₂O(g) only 241.8 kJ/mol, the difference being the enthalpy of vaporisation. ΔH also scales with the amounts written, and changes sign when the equation is reversed.`,
       { check: { q: R`If 2H₂(g) + O₂(g) → 2H₂O(l) has ΔH = −571.6 kJ, what is ΔH for H₂O(l) → H₂(g) + ½O₂(g)?`, ans: R`+285.8 kJ.` } },
-      R`A thermochemical equation states the physical states and the enthalpy change together, and the enthalpy change belongs to the equation exactly as written. Doubling the equation doubles ΔH; reversing it changes the sign of ΔH. The states matter: H₂(g) + ½O₂(g) → H₂O(l) has ΔH = −285.8 kJ, but forming H₂O(g) releases only −241.8 kJ, because 44 kJ is still needed to vaporise the water.`,
       { ex: { q: R`Given H₂(g) + ½O₂(g) → H₂O(l), ΔH = −285.8 kJ, find ΔH for 2H₂O(l) → 2H₂(g) + O₂(g).`,
         steps: [R`Reverse the equation: +285.8 kJ. Then double it.`], ans: R`+571.6 kJ` } }
     ] },

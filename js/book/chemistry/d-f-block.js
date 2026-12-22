@@ -180,7 +180,7 @@ JEE.book('chemistry', 'd-f-block', {
         [R`Fe (with Mo promoter)`, R`Haber process for NH₃`], [R`V₂O₅`, R`Contact process for H₂SO₄`], [R`Ni (finely divided)`, R`hydrogenation of oils`], [R`Pt/Rh`, R`Ostwald process (NH₃ → NO)`], [R`TiCl₄ + Al(CH₃)₃ (Ziegler–Natta)`, R`polymerisation of ethene and propene`], [R`Pd (Wacker process)`, R`ethene → ethanal`], [R`Fe³⁺`, R`reaction of I⁻ with S₂O₈²⁻`]] } },
       R`Example of changing oxidation state: Fe³⁺ catalyses 2I⁻ + S₂O₈²⁻ → I₂ + 2SO₄²⁻ by 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂, then 2Fe²⁺ + S₂O₈²⁻ → 2Fe³⁺ + 2SO₄²⁻. Two negative ions repel, so the direct reaction is slow; the positive catalyst avoids this.`,
       { check: { q: R`Give two reasons why transition metals are good catalysts.`, ans: R`Variable oxidation states (forming intermediates) and a large surface for adsorption using d electrons.` } },
-      R`Transition metals are good catalysts for two reasons. They can use their variable oxidation states to take part in electron transfer: in the Contact process V₂O₅ oxidises SO₂ to SO₃ and becomes V₂O₄, which is then reoxidised by O₂. And their surfaces, with partly filled d orbitals, can adsorb reactant molecules and weaken their bonds, as when nickel catalyses the hydrogenation of oils. In homogeneous catalysis, Fe³⁺ catalyses the reaction between I⁻ and S₂O₈²⁻ by cycling between Fe³⁺ and Fe²⁺.`
+      R`Transition metals are good catalysts for two reasons. They can use their variable oxidation states to take part in electron transfer: in the Contact process V₂O₅ oxidises SO₂ to SO₃ and becomes V₂O₄, which is then reoxidised by O₂. And their surfaces, with partly filled d orbitals, can adsorb reactant molecules and weaken their bonds, as when nickel catalyses the hydrogenation of oils.`
     ] },
 
     { h: R`Complex formation, interstitial compounds and alloys`, t: [2], blocks: [
@@ -200,7 +200,6 @@ JEE.book('chemistry', 'd-f-block', {
       { ex: { q: R`What mass of K₂Cr₂O₇ (M = 294) is needed to oxidise 1 mol of FeSO₄ in acidic solution?`,
         steps: [R`Cr₂O₇²⁻ gains 6e⁻; each Fe²⁺ loses 1e⁻, so 1 mol dichromate oxidises 6 mol Fe²⁺.`, R`1/6 mol × 294 = 49 g.`], ans: R`49 g` } },
       { check: { q: R`What colour change is seen when a chromate solution is acidified?`, ans: R`Yellow (CrO₄²⁻) to orange (Cr₂O₇²⁻).` } },
-      R`The orange dichromate and yellow chromate ions are in equilibrium, which can be shifted by changing the pH: \(2\text{CrO}_4^{2-} + 2\text{H}^+ \rightleftharpoons \text{Cr}_2\text{O}_7^{2-} + \text{H}_2\text{O}\). Adding acid turns a yellow chromate solution orange; adding alkali turns orange dichromate yellow. Chromium is +6 in both, so this is not a redox change.`,
       { ex: { q: R`How many moles of Fe²⁺ are oxidised by one mole of K₂Cr₂O₇ in acid solution?`,
         steps: [R`Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O: each dichromate takes 6 electrons.`, R`Fe²⁺ → Fe³⁺ + e⁻: each Fe²⁺ gives 1.`],
         ans: R`6 mol: Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O` } }

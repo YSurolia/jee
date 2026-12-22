@@ -64,7 +64,7 @@ JEE.book('chemistry', 'hydrogen', {
     ] },
 
     { h: R`Occurrence and isotopes`, t: [0], blocks: [
-      R`Dihydrogen makes up only about 0.15% of the Earth's crust by mass, mostly combined in water, minerals, hydrocarbons and living matter. Hydrogen has three isotopes:`,
+      R`Hydrogen is the most abundant element in the universe (about 70% of its mass), but it makes up only about 0.15% of the Earth's crust by mass, almost all of it combined in water, minerals, hydrocarbons and living matter. Hydrogen has three isotopes:`,
       { table: { head: [R`Isotope`, R`Symbol`, R`Neutrons`, R`Abundance`, R`Stability`], rows: [[R`Protium`, R`¹H (H)`, R`0`, R`99.985%`, R`stable`], [R`Deuterium`, R`²H (D)`, R`1`, R`0.0156%`, R`stable`], [R`Tritium`, R`³H (T)`, R`2`, R`~1 in 10¹⁸`, R`radioactive (β⁻, t½ 12.33 y)`]] } },
       R`Isotopes have the same chemical properties but react at different rates (the <b>isotope effect</b>): bonds to D are stronger than to H, so reactions of deuterium compounds are slower. This is used to study reaction mechanisms.`,
       { ex: { q: R`How many neutrons are there in one molecule of T₂O? What fraction of a tritium sample remains after 24.66 years?`,
@@ -154,7 +154,7 @@ JEE.book('chemistry', 'hydrogen', {
     ] },
 
     { h: R`Interstitial (metallic) hydrides`, t: [2], blocks: [
-      R`Many d- and f-block metals absorb hydrogen into the gaps of their lattices, forming <b>interstitial hydrides</b>. They are often <b>non-stoichiometric</b> (LaH₂.₈₇, YbH₂.₅₅, TiH₁.₅–₁.₈) and keep their metallic properties. Metals of groups 7–9 do not form hydrides (the <b>hydride gap</b>), except chromium in group 6.`,
+      R`Many d- and f-block metals absorb hydrogen into the gaps of their lattices, forming <b>interstitial hydrides</b>. They are often <b>non-stoichiometric</b> (LaH₂.₈₇, YbH₂.₅₅, TiH₁.₅–₁.₈) and keep their metallic properties. Metals of groups 7–9 do not form hydrides (the <b>hydride gap</b>), and in group 6 only chromium forms one (CrH).`,
       R`Palladium and platinum absorb very large volumes of hydrogen (Pd up to 900 times its own volume), so they can be used to store, purify and transport hydrogen.`,
       { check: { q: R`Why are interstitial hydrides useful for hydrogen storage?`, ans: R`The metal absorbs a large volume of H₂ and releases it on heating.` } },
       R`Interstitial hydrides are often <b>non-stoichiometric</b>: their composition varies and does not match a simple whole-number ratio, as in LaH₂.₈₇, YbH₂.₅₅ and TiH₁.₅–₁.₈. Hydrogen atoms occupy some of the holes between the metal atoms, slightly expanding the lattice but keeping the metallic character. Palladium can take up about 900 times its own volume of hydrogen, and releases it on heating, which is how palladium membranes purify hydrogen.`,

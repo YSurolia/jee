@@ -133,7 +133,7 @@ JEE.book('chemistry', 'metallurgy', {
         [R`Zinc`, R`Zinc blende (sphalerite); calamine; zincite`, R`ZnS; ZnCO₃; ZnO`]] } },
       { ex: { q: R`Find the percentage of copper in copper pyrites, CuFeS₂ (Cu 63.5, Fe 55.85, S 32.07).`,
         steps: [R`M = 63.5 + 55.85 + 2 × 32.07 = 183.5 g/mol.`, R`% Cu = 63.5/183.5 × 100 = 34.6%.`], ans: R`≈ 34.6%` } },
-      { tip: R`Iron pyrites (FeS₂) is not used as an ore of iron: its iron content is low and roasting it releases a lot of SO₂. It is a mineral, not an ore of iron.` },
+      { tip: R`Iron pyrites (FeS₂) is not used as an ore of iron: it holds less iron (47%) than the oxide ores, and roasting it releases a lot of SO₂. It is a mineral, not an ore of iron.` },
       { check: { q: R`Why are all ores minerals, but not all minerals ores?`, ans: R`An ore is a mineral from which the metal can be extracted economically; many minerals have too little metal or are hard to process.` } },
       { ex: { q: R`Name the metal extracted from each ore and say what kind of ore it is: (a) haematite, (b) zinc blende, (c) calamine, (d) cryolite.`,
         steps: [R`(a) Fe₂O₃: oxide ore of iron. (b) ZnS: sulphide ore of zinc.`, R`(c) ZnCO₃: carbonate ore of zinc. (d) Na₃AlF₆: a fluoride of aluminium, used mainly as a solvent in aluminium extraction.`],
@@ -213,7 +213,7 @@ JEE.book('chemistry', 'metallurgy', {
     { h: R`Extraction of iron: the blast furnace`, t: [3], blocks: [
       R`Iron oxides (haematite, magnetite) are concentrated and calcined/roasted, then reduced in a <b>blast furnace</b> with coke and limestone, using a blast of hot air from the bottom.`,
       { fig: figBlast, cap: R`In the lower, hottest part carbon reduces FeO; higher up CO is the reducing agent.` },
-      R`At lower temperatures (500–800 K) the CO → CO₂ line lies below the iron oxide line, so CO is the reducing agent. Higher up the temperature (900–1500 K) lets carbon itself reduce FeO and CO₂ is converted back to CO. Limestone decomposes to CaO, which removes silica as calcium silicate slag. Slag is lighter and floats on the molten iron, protecting it from oxidation.`,
+      R`At lower temperatures (500–800 K) the CO → CO₂ line lies below the iron oxide line, so CO is the reducing agent. Lower down the furnace, where it is hotter (900–1500 K), carbon itself reduces FeO, and CO₂ is converted back to CO. Limestone decomposes to CaO, which removes silica as calcium silicate slag. Slag is lighter and floats on the molten iron, protecting it from oxidation.`,
       { table: { head: [R`Form of iron`, R`Carbon content`, R`Properties`], rows: [
         [R`Pig iron`, R`about 4%`, R`hard, brittle; from the blast furnace`],
         [R`Cast iron`, R`about 3%`, R`pig iron melted with scrap and coke; very hard and brittle`],
@@ -250,10 +250,10 @@ JEE.book('chemistry', 'metallurgy', {
     { h: R`Extraction of zinc from zinc oxide`, t: [3], blocks: [
       R`Zinc blende is roasted and calamine calcined to ZnO. The oxide is mixed with powdered coke and heated to about 1673 K in a fireclay retort: ZnO + C → Zn + CO.`,
       R`Zinc boils at 1180 K, so at this temperature it distils off as vapour and is condensed (and collected by rapid chilling). Because zinc leaves as a gas, the reaction is pulled forward. The crude zinc is refined by distillation or electrolysis.`,
-      { tip: R`On the Ellingham diagram, the C → CO line crosses the ZnO line at about 1260 K (with our simple numbers), so coke reduces ZnO only above roughly this temperature. Industrial retorts run hotter to make it fast.` },
+      { tip: R`On the Ellingham diagram, the C → CO line crosses the ZnO line at about 1250 K (with our simple numbers), so coke reduces ZnO only above roughly this temperature. Industrial retorts run hotter to make it fast.` },
       { check: { q: R`Why is zinc collected by distillation during its extraction?`, ans: R`At the reduction temperature (~1673 K) zinc (bp 1180 K) is a vapour, so it is condensed separately.` } },
       { ex: { q: R`Why is zinc collected by distillation in its extraction from ZnO with coke, and why is the reduction done at about 1673 K?`,
-        steps: [R`ZnO + C → Zn + CO is non-spontaneous at low temperature; ΔG becomes negative only above about 1200 K, when the C → CO Ellingham line falls below the Zn → ZnO line.`, R`At 1673 K zinc (b.p. 1180 K) is a vapour, which is condensed and collected, and this also pulls the equilibrium forward.`],
+        steps: [R`ZnO + C → Zn + CO is non-spontaneous at low temperature; ΔG becomes negative only above about 1250 K, when the C → CO Ellingham line falls below the Zn → ZnO line.`, R`At 1673 K zinc (b.p. 1180 K) is a vapour, which is condensed and collected, and this also pulls the equilibrium forward.`],
         ans: R`the reduction needs high T, at which Zn distils off and is condensed` } }
     ] },
 
@@ -267,7 +267,7 @@ JEE.book('chemistry', 'metallurgy', {
         steps: [R`ΔG° = −nFE° = −3 × 96485 × 1.5 J.`, R`= −434 kJ.`], ans: R`≈ −434 kJ (feasible)` } },
       { check: { q: R`A reduction has E° = −0.5 V. Is it spontaneous?`, ans: R`No. ΔG° = −nFE° is positive; an external voltage above 0.5 V is needed.` } },
       { ex: { q: R`At 500 °C, ΔG for ⅔Al₂O₃ → ⁴⁄₃Al + O₂ is +960 kJ mol⁻¹. Find the minimum voltage needed to electrolyse alumina.`,
-        steps: [R`Forming one O₂ from oxide ions releases 4 electrons (2O²⁻ → O₂ + 4e⁻), so n = 4.`, R`\(E = -\dfrac{\Delta G}{nF} = -\dfrac{960\,000}{4 \times 96\,500} = -2.48\) V.`],
+        steps: [R`Forming one O₂ from oxide ions releases 4 electrons (2O²⁻ → O₂ + 4e⁻), so n = 4.`, R`\(E = -\dfrac{\Delta G}{nF} = -\dfrac{960\,000}{4 \times 96\,500} = -2.49\) V.`],
         ans: R`at least about 2.5 V (in practice 4–6 V, to overcome the cell resistance and overpotentials)` } }
     ] },
 
@@ -302,7 +302,6 @@ JEE.book('chemistry', 'metallurgy', {
       R`The metal obtained by reduction still contains impurities. <b>Refining</b> gives a high-purity metal; the method depends on the metal and its impurities.`,
       { points: [R`<b>Distillation:</b> for metals with low boiling points, like zinc and mercury. The impure metal is evaporated and the pure metal collected as the distillate.`, R`<b>Liquation:</b> for low-melting metals like tin (also Pb, Bi). The impure metal is placed on a sloping hearth and heated just above its melting point: the metal melts and flows down, leaving higher-melting impurities behind.`, R`<b>Poling:</b> stirring molten copper (or tin) with green wood poles; the hydrocarbons released reduce any oxide back to the metal.`] },
       { check: { q: R`Which refining method suits mercury?`, ans: R`Distillation (it has a low boiling point).` } },
-      R`Distillation suits metals with low boiling points, such as zinc and mercury: the metal boils off and condenses, leaving non-volatile impurities behind. Liquation suits low-melting metals such as tin and lead: the impure metal is heated on a sloping hearth so that the metal melts and flows away, leaving the higher-melting impurities (dross) as a solid.`
     ] },
 
     { h: R`Refining: electrolytic refining`, t: [6], blocks: [
@@ -357,7 +356,7 @@ JEE.book('chemistry', 'metallurgy', {
         R`<b>Iron:</b> cast iron for stoves, pipes and railway sleepers; wrought iron for anchors, wires and bolts; steel (nickel steel for cables and automobiles, chrome steel for cutting tools).`
       ] },
       { check: { q: R`Name the metal used to galvanise iron.`, ans: R`Zinc.` } },
-      R`The uses follow from properties covered in this chapter and elsewhere. Aluminium is light, resists corrosion because of its thin protective oxide film, and conducts electricity well, so it is used in aircraft, cans, foil and overhead power cables. Copper's very high electrical conductivity makes it the standard for wiring. Zinc is more reactive than iron, so a zinc coating (galvanising) protects steel sacrificially even when scratched. Cast iron is hard and easily cast; wrought iron is malleable; steel, iron with 0.1–1.5% carbon, combines strength with toughness.`
+      R`The uses follow from properties covered in this chapter and elsewhere. Aluminium is light, resists corrosion because of its thin protective oxide film, and conducts electricity well, so it is used in aircraft, cans, foil and overhead power cables. Copper's very high electrical conductivity makes it the standard for wiring. Zinc is more reactive than iron, so a zinc coating (galvanising) protects steel sacrificially even when scratched. Cast iron is hard and easily cast; wrought iron is malleable; steel, iron with 0.2–1.5% carbon, combines strength with toughness.`
     ] }
   ],
   summary: [

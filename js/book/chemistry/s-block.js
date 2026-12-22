@@ -253,7 +253,7 @@ JEE.book('chemistry', 's-block', {
       { h3: R`Diagonal relationship with magnesium` },
       { fig: figDiag, cap: R`Each element of period 2 resembles the element diagonally below-right in period 3.` },
       R`Moving right increases charge density, and moving down decreases it, so Li⁺ and Mg²⁺ have similar polarising power (and similar ionic radii: 76 and 72 pm). Hence Li resembles Mg:`,
-      { points: [R`Both are harder and lighter than other members of their groups.`, R`Both form nitrides (Li₃N, Mg₃N₂) and only normal oxides (Li₂O, MgO) on burning.`, R`Their carbonates decompose to oxides and CO₂; their nitrates give NO₂.`, R`LiCl and MgCl₂ are deliquescent and form hydrates; both are soluble in ethanol.`, R`Neither forms a solid bicarbonate.`] },
+      { points: [R`Both are light metals, harder than the heavier members of their groups.`, R`Both form nitrides (Li₃N, Mg₃N₂) and only normal oxides (Li₂O, MgO) on burning.`, R`Their carbonates decompose to oxides and CO₂; their nitrates give NO₂.`, R`LiCl and MgCl₂ are deliquescent and form hydrates; both are soluble in ethanol.`, R`Neither forms a solid bicarbonate.`] },
       { check: { q: R`Name two reasons for lithium's anomalous behaviour.`, ans: R`Very small size (high charge density/polarising power) and high ionisation enthalpy; no d orbitals.` } }
     ] },
 
