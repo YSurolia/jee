@@ -655,7 +655,7 @@ JEE.physics = {
           ans: R`0.2 N` },
         { topic: R`Force between two parallel currents (the ampere)`, level: 'Main', q: R`Two long wires 5 cm apart carry 5 A and 10 A in opposite directions. Find the force per metre. How is the ampere defined?`,
           steps: [R`\(\dfrac FL = \dfrac{\mu_0I_1I_2}{2\pi d} = \dfrac{2\times10^{-7}\times50}{0.05}\).`, R`Opposite currents repel.`],
-          ans: R`\(2\times10^{-4}\) N/m, repulsive. 1 A is the current that gives \(2\times10^{-7}\) N/m between wires 1 m apart.` },
+          ans: R`\(2\times10^{-4}\) N/m, repulsive. Until 2019, 1 A was defined as the current that gives \(2\times10^{-7}\) N/m between long wires 1 m apart; it is now defined by fixing the value of e.` },
         { topic: R`Torque on a current loop`, level: 'Main', q: R`A 50-turn coil of area 0.01 m² carries 2 A in a 0.5 T field, with its plane parallel to the field. Find the torque.`,
           steps: [R`The plane is parallel to \(B\), so the normal is at \(90^\circ\) to \(B\).`, R`\(\tau = NIAB\sin90^\circ = 50\times2\times0.01\times0.5\).`],
           ans: R`0.5 N m (the maximum)` },

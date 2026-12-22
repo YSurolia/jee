@@ -514,7 +514,7 @@ JEE.maths = {
         { topic: R`Scalar (dot) & vector (cross) products`, level: 'Main', q: R`For \(\vec a = \hat i + 2\hat j + 3\hat k\) and \(\vec b = 3\hat i - \hat j + \hat k\), find \(\vec a\cdot\vec b\) and \(\vec a\times\vec b\).`,
           steps: [R`\(\vec a\cdot\vec b = 3 - 2 + 3 = 4\).`, R`\(\vec a\times\vec b = (2\cdot1 - 3\cdot(-1))\hat i - (1\cdot1 - 3\cdot3)\hat j + (1\cdot(-1) - 2\cdot3)\hat k\).`],
           ans: R`\(\vec a\cdot\vec b = 4\); \(\vec a\times\vec b = 5\hat i + 8\hat j - 7\hat k\)` },
-        { topic: R`Scalar (dot) & vector (cross) products`, level: 'Main', q: R`Find the area of the parallelogram with adjacent sides \(\vec a\) and \(\vec b\) from Example 1.`,
+        { topic: R`Scalar (dot) & vector (cross) products`, level: 'Main', q: R`Find the area of the parallelogram with adjacent sides \(\vec a = \hat i + 2\hat j + 3\hat k\) and \(\vec b = 3\hat i - \hat j + \hat k\).`,
           steps: [R`Area \(= |\vec a\times\vec b| = \sqrt{25 + 64 + 49}\).`],
           ans: R`\(\sqrt{138}\) square units` },
         { topic: R`Scalar triple product`, level: 'Main', q: R`Are \(\hat i + 2\hat j + 3\hat k\), \(2\hat i + 3\hat j + 4\hat k\) and \(3\hat i + 4\hat j + 5\hat k\) coplanar?`,

@@ -41,7 +41,7 @@ JEE.lesson('physics', 'magnetism', {
       body: [
         R`Each wire sits in the other's magnetic field, so they push or pull each other: \(\dfrac FL = \dfrac{\mu_0I_1I_2}{2\pi d}\).`,
         R`<b>Currents in the same direction attract; currents in opposite directions repel.</b> (This is the opposite of electric charges!)`,
-        R`This defines the <b>ampere</b>: 1 A is the current that, flowing in two long parallel wires 1 m apart, makes each feel \(2\times10^{-7}\) N per metre.`
+        R`Until 2019 this defined the <b>ampere</b> (now defined by fixing the value of e): 1 A is the current that, flowing in two long parallel wires 1 m apart, makes each feel \(2\times10^{-7}\) N per metre.`
       ] },
 
     { h: R`Torque on a current loop and the galvanometer`,

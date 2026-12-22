@@ -805,7 +805,7 @@ JEE.chemistry = {
           steps: [R`The order matters: Gly-Ala and Ala-Gly.`, R`Heat breaks the H-bonds that hold the secondary and tertiary structure. The peptide bonds survive.`],
           ans: R`2 dipeptides. Denaturation destroys the 2° and 3° structure, but the primary structure stays intact.` },
         { topic: R`Vitamins: classification & functions`, level: 'Main', q: R`Why must vitamins B and C be eaten regularly, while A and D need not be? Name the deficiency diseases of A, D and K.`,
-          steps: [R`B and C are water-soluble, so the body excretes them and cannot store them.`, R`A, D, E and K are fat-soluble and are stored in the liver and fatty tissue.`],
+          steps: [R`B and C are water-soluble, so the body excretes them and cannot store them (vitamin B₁₂, which the liver stores, is the exception).`, R`A, D, E and K are fat-soluble and are stored in the liver and fatty tissue.`],
           ans: R`A: night blindness. D: rickets. K: poor blood clotting.` },
         { topic: R`Nucleic acids: chemical constitution of DNA & RNA`, level: 'Main', q: R`30% of the bases in a DNA sample are adenine. Find the percentage of guanine.`,
           steps: [R`Chargaff's rule: A = T and G = C.`, R`A + T = 60%, so G + C = 40%.`],
