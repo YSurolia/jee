@@ -328,7 +328,7 @@ JEE.book('chemistry', 'coordination-compounds', {
     ] },
 
     { h: R`Colour and magnetic properties of complexes`, t: [5], blocks: [
-      R`CFT explains colour: when white light falls on a complex, an electron is excited from t<sub>2g</sub> to e<sub>g</sub> by absorbing light of energy Δ₀. The complex shows the <b>complementary colour</b>. [Ti(H₂O)₆]³⁺ (d¹) absorbs green-yellow light (λ<sub>max</sub> ≈ 498 nm) and appears <b>purple</b>.`,
+      R`CFT explains colour: when white light falls on a complex, an electron is excited from t<sub>2g</sub> to e<sub>g</sub> by absorbing light of energy Δ₀. The complex shows the <b>complementary colour</b>. [Ti(H₂O)₆]³⁺ (d¹) absorbs blue-green light (λ<sub>max</sub> ≈ 498 nm) and appears <b>purple</b>.`,
       { ex: { q: R`[Ti(H₂O)₆]³⁺ absorbs most strongly at 498 nm. Find Δ₀ in kJ/mol.`,
         steps: [R`E per photon = hc/λ = (6.626 × 10⁻³⁴ × 2.998 × 10⁸)/(498 × 10⁻⁹) = 3.99 × 10⁻¹⁹ J.`, R`× N<sub>A</sub>: 3.99 × 10⁻¹⁹ × 6.022 × 10²³ = 2.40 × 10⁵ J/mol.`], ans: R`≈ 240 kJ/mol` } },
       R`Changing ligands changes Δ₀ and hence the colour: [Ni(H₂O)₆]²⁺ is green, [Ni(NH₃)₆]²⁺ blue-violet, [Ni(en)₃]²⁺ violet (absorbing at shorter wavelengths as Δ₀ rises). Anhydrous CuSO₄ is white (no ligand field from water), CuSO₄·5H₂O is blue. Complexes of d⁰ and d¹⁰ ions are colourless (no d–d transitions).`,
@@ -340,7 +340,6 @@ JEE.book('chemistry', 'coordination-compounds', {
         R`For [Ti(H₂O)₆]³⁺ (d¹), λ = 498 nm: \(\Delta_o = \dfrac{6.022 \times 10^{23} \times 6.626 \times 10^{-34} \times 3.0 \times 10^8}{498 \times 10^{-9}} \approx 2.4 \times 10^5\) J mol⁻¹ = 240 kJ mol⁻¹.`,
         R`The complex appears in the <b>complementary</b> colour of the light it absorbs: absorbing blue-green light (about 500 nm) makes [Ti(H₂O)₆]³⁺ look violet.`
       ] },
-      R`A complex is colourless when no d–d transition is possible. That happens for d⁰ ions such as Sc³⁺ and Ti⁴⁺ (no electron to promote) and for d¹⁰ ions such as Zn²⁺ and Cu⁺ (no vacancy in \(e_g\)). Anhydrous CuSO₄ is white because without water ligands there is no suitable crystal field, but CuSO₄·5H₂O is blue.`
     ] },
 
     { h: R`Stability of complexes and the chelate effect`, t: [1], blocks: [

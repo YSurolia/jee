@@ -68,10 +68,10 @@ JEE.book('chemistry', 'haloalkanes', {
       { table: { head: [R`Bond`, R`Bond length / pm`, R`Bond enthalpy / kJ mol⁻¹`, R`Dipole moment of CH₃X / D`], rows: [
         [R`C–F`, R`139`, R`452`, R`1.847`], [R`C–Cl`, R`178`, R`351`, R`1.860`], [R`C–Br`, R`193`, R`293`, R`1.830`], [R`C–I`, R`214`, R`234`, R`1.636`]] } },
       R`So the reactivity of R–X in substitution is <b>R–I > R–Br > R–Cl > R–F</b> (the weakest bond breaks most easily). CH₃Cl has a slightly higher dipole moment than CH₃F: the C–F bond is more polar, but much shorter, and dipole moment = charge × distance.`,
-      R`Polarity and reactivity point in opposite directions. The C–F bond is the most polar, but it is also the strongest (about 485 kJ/mol), so fluoroalkanes hardly react; the C–I bond is the least polar but the weakest (about 240 kJ/mol), so iodoalkanes react fastest. In substitution, bond strength (how easily X⁻ leaves) matters more than polarity.`,
+      R`Polarity and reactivity point in opposite directions. The C–F bond is the most polar, but it is also the strongest (about 452 kJ/mol), so fluoroalkanes hardly react; the C–I bond is the least polar but the weakest (about 234 kJ/mol), so iodoalkanes react fastest. In substitution, bond strength (how easily X⁻ leaves) matters more than polarity.`,
       { check: { q: R`Why is CH₃I more reactive than CH₃Cl towards nucleophiles?`, ans: R`The C–I bond is longer and weaker, and I⁻ is a better leaving group.` } },
       { derive: R`Why the reactivity order is R–I > R–Br > R–Cl > R–F`, steps: [
-        R`Down the group, the halogen atom gets larger, so its orbital overlap with carbon gets poorer and the C–X bond gets longer and weaker. Bond enthalpies (kJ mol⁻¹) are roughly C–F 485, C–Cl 338, C–Br 285, C–I 213.`,
+        R`Down the group, the halogen atom gets larger, so its orbital overlap with carbon gets poorer and the C–X bond gets longer and weaker. Bond enthalpies (kJ mol⁻¹) are roughly C–F 452, C–Cl 351, C–Br 293, C–I 234.`,
         R`In both SN1 and SN2 the C–X bond must break in the slow step, so the weakest bond breaks fastest.`,
         R`The leaving group also matters: I⁻ is the conjugate base of the strongest acid (HI), so it is the weakest base and the most stable as a free ion. It is also the most polarisable, so it is the best leaving group.`,
         R`Polarity points the other way (C–F is the most polar), but bond strength and leaving-group ability dominate. That is why fluoroalkanes are almost inert in substitution while iodoalkanes react fastest.`
@@ -81,7 +81,7 @@ JEE.book('chemistry', 'haloalkanes', {
 
     { h: R`Preparation from alcohols and hydrocarbons`, t: [0], blocks: [
       { h3: R`From alcohols` },
-      { points: [R`<b>HX:</b> R–OH + HCl (with anhydrous ZnCl₂, Groove's process) → R–Cl + H₂O. Reactivity of alcohols 3° > 2° > 1°; 3° alcohols react with conc. HCl even without ZnCl₂. HBr and HI react directly (NaBr + H₂SO₄).`, R`<b>Phosphorus halides:</b> 3R–OH + PCl₃ → 3R–Cl + H₃PO₃; R–OH + PCl₅ → R–Cl + POCl₃ + HCl; red P + Br₂ or I₂ (PBr₃, PI₃ formed in situ).`, R`<b>Thionyl chloride</b> (best method): R–OH + SOCl₂ → R–Cl + SO₂↑ + HCl↑. Both by-products are gases, so the product is easily pure.`] },
+      { points: [R`<b>HX:</b> R–OH + HCl (with anhydrous ZnCl₂, Groves' process) → R–Cl + H₂O. Reactivity of alcohols 3° > 2° > 1°; 3° alcohols react with conc. HCl even without ZnCl₂. HBr and HI react directly (NaBr + H₂SO₄).`, R`<b>Phosphorus halides:</b> 3R–OH + PCl₃ → 3R–Cl + H₃PO₃; R–OH + PCl₅ → R–Cl + POCl₃ + HCl; red P + Br₂ or I₂ (PBr₃, PI₃ formed in situ).`, R`<b>Thionyl chloride</b> (best method): R–OH + SOCl₂ → R–Cl + SO₂↑ + HCl↑. Both by-products are gases, so the product is easily pure.`] },
       { h3: R`From hydrocarbons` },
       { points: [R`Free-radical halogenation of alkanes (gives mixtures): CH₃CH₂CH₂CH₃ + Cl₂ (hν) → 1-chlorobutane + 2-chlorobutane.`, R`Addition of HX to alkenes (Markovnikov; peroxide effect with HBr) and of X₂ (vicinal dihalides).`] },
       { ex: { q: R`Give the main product of propene with HBr (a) in the dark, without peroxide (b) in the presence of benzoyl peroxide.`,
@@ -234,7 +234,6 @@ JEE.book('chemistry', 'haloalkanes', {
         R`As a base it removes even the weakly acidic H of water, alcohols, amines or terminal alkynes, giving the alkane R–H. This is why the reagent must be made and used in perfectly dry ether.`,
         R`As a nucleophile it attacks the δ+ carbon of a C=O group, forming a new C–C bond. Hydrolysis then gives the alcohol.`
       ] },
-      R`The class of alcohol formed depends on the carbonyl compound: methanal gives a primary alcohol, any other aldehyde a secondary alcohol, and a ketone a tertiary alcohol. With CO₂ (dry ice), followed by acid, a Grignard reagent gives a carboxylic acid with one more carbon atom: RMgX + CO₂ → RCOOMgX → RCOOH.`
     ] },
 
     { h: R`Wurtz, Fittig and Wurtz–Fittig reactions`, t: [0], blocks: [
@@ -248,9 +247,6 @@ JEE.book('chemistry', 'haloalkanes', {
         steps: [R`The Wurtz reaction joins any two alkyl groups: CH₃ + CH₃, CH₃ + C₂H₅ and C₂H₅ + C₂H₅.`], ans: R`Ethane, propane and butane: a mixture, so the Wurtz reaction is used only for symmetrical alkanes (even number of carbons)` } },
       { check: { q: R`Which reaction converts bromobenzene and bromoethane into ethylbenzene?`, ans: R`The Wurtz–Fittig reaction (Na, dry ether).` } },
       R`<b>Limitation of the Wurtz reaction.</b> With two different alkyl halides, R–X and R′–X, three alkanes form (R–R, R–R′ and R′–R′), and they are hard to separate because their boiling points are close. So the Wurtz reaction is used only to make symmetrical alkanes with an even number of carbon atoms. Methane cannot be made by it, since the product always has at least two carbon atoms.`,
-      { ex: { q: R`Which alkanes form when a mixture of CH₃Br and C₂H₅Br is treated with sodium in dry ether?`,
-        steps: [R`Possible couplings: CH₃–CH₃, CH₃–C₂H₅, C₂H₅–C₂H₅.`],
-        ans: R`ethane, propane and butane` } }
     ] },
 
     { h: R`Nucleophilic substitution in haloarenes`, t: [2], blocks: [

@@ -100,9 +100,6 @@ JEE.book('chemistry', 'goc', {
         R`A trivalent nitrogen brings one extra bonding position: each N allows one more H in the saturated formula, so add N to the saturated count: \(\dfrac{(2C + 2 + N) - (H + X)}{2}\).`,
         R`Oxygen (divalent) can be inserted into any chain without changing the H count, so it is ignored. Rearranging: \[\text{DoU} = C - \frac{H + X}{2} + \frac{N}{2} + 1.\]`
       ], open: true },
-      { ex: { q: R`Find the degree of unsaturation of (a) C₆H₆, (b) C₅H₅N (pyridine), (c) C₂H₃Cl.`,
-        steps: [R`(a) 6 − 3 + 0 + 1 = 4: one ring and three π bonds.`, R`(b) 5 − 2.5 + 0.5 + 1 = 4: one ring and three π bonds.`, R`(c) 2 − 2 + 1 = 1: one C=C.`],
-        ans: R`(a) 4; (b) 4; (c) 1` } }
     ] },
 
     { h: R`Homologous series`, t: [1], blocks: [
@@ -172,11 +169,10 @@ JEE.book('chemistry', 'goc', {
     { h: R`Diastereomers and meso compounds`, t: [2], blocks: [
       R`Stereoisomers that are not mirror images of each other are <b>diastereomers</b>. They have different physical and chemical properties. With n different chiral centres, the maximum number of stereoisomers is 2ⁿ.`,
       R`A <b>meso compound</b> contains chiral centres but also has an internal plane of symmetry, so it is superimposable on its mirror image and optically inactive (internal compensation). Tartaric acid has two chiral centres but only three stereoisomers: (+), (−) and meso.`,
-      { mol: [['OC(=O)[C@@H](O)[C@H](O)C(=O)O', 'meso-tartaric acid'], ['OC(=O)[C@@H](O)[C@@H](O)C(=O)O', '(+)/(−)-tartaric acid (one enantiomer)']], w: 200, h: 130, cap: R`The meso form has a plane of symmetry between C-2 and C-3; the other two forms are a pair of enantiomers.` },
+      { mol: [['OC(=O)[C@@H](O)[C@@H](O)C(=O)O', 'meso-tartaric acid (2R,3S)'], ['OC(=O)[C@H](O)[C@@H](O)C(=O)O', '(+)-tartaric acid (2R,3R)']], w: 200, h: 130, cap: R`The meso form has a plane of symmetry between C-2 and C-3; the other two forms are a pair of enantiomers.` },
       { ex: { q: R`How many stereoisomers does CH₃CH(OH)CH(Cl)CH₃ have?`,
         steps: [R`Two different chiral centres (C-2 with OH, C-3 with Cl); the ends differ, so no meso form.`, R`2² = 4 (two pairs of enantiomers).`], ans: R`4` } },
       { check: { q: R`Why is meso-tartaric acid optically inactive?`, ans: R`It has an internal plane of symmetry: the rotation by one half cancels that of the other.` } },
-      R`<b>Counting stereoisomers.</b> A molecule with n different chiral centres can have at most \(2^n\) stereoisomers. If the molecule has a symmetrical structure, some of these are meso forms (with an internal mirror plane) and the count is smaller. Tartaric acid has two chiral centres but only three stereoisomers: the (+) and (−) enantiomers and the optically inactive meso form.`
     ] },
 
     { h: R`Covalent bond fission`, t: [3], blocks: [
@@ -200,7 +196,7 @@ JEE.book('chemistry', 'goc', {
     { h: R`Stability of carbocations, carbanions and free radicals`, t: [4], blocks: [
       R`Any effect that spreads (delocalises) the charge or the odd electron stabilises the intermediate:`,
       { points: [
-        R`<b>Carbocations:</b> 3° > 2° > 1° > CH₃⁺, because alkyl groups donate electrons (+I) and by <b>hyperconjugation</b>. Resonance stabilises more: benzyl C₆H₅CH₂⁺ and allyl CH₂=CH–CH₂⁺ are about as stable as 2° cations; (C₆H₅)₃C⁺ is very stable.`,
+        R`<b>Carbocations:</b> 3° > 2° > 1° > CH₃⁺, because alkyl groups donate electrons (+I) and by <b>hyperconjugation</b>. Resonance also stabilises: allyl CH₂=CH–CH₂⁺ is about as stable as a 2° cation, benzyl C₆H₅CH₂⁺ is close to a 3° one, and (C₆H₅)₃C⁺ is very stable.`,
         R`<b>Free radicals:</b> the same order: benzyl, allyl > 3° > 2° > 1° > CH₃•.`,
         R`<b>Carbanions:</b> the reverse order: CH₃⁻ > 1° > 2° > 3° (alkyl groups push more electron density onto an already negative carbon). Electron-withdrawing groups and resonance stabilise carbanions (CH₂=CH–CH₂⁻, ⁻CH₂–C(=O)–R).`
       ] },

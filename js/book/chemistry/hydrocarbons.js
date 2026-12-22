@@ -225,9 +225,6 @@ JEE.book('chemistry', 'hydrocarbons', {
         R`Zinc is needed to destroy the H₂O₂ that would otherwise oxidise any aldehydes formed to acids.`,
         R`<b>Working backwards:</b> join the two carbonyl carbons of the products with a double bond (removing both oxygens) to rebuild the alkene. This is how the position of a double bond is located.`
       ], open: true },
-      { ex: { q: R`An alkene C₅H₁₀ gives propanone and ethanal on ozonolysis. Identify it.`,
-        steps: [R`Propanone: (CH₃)₂C=O; ethanal: CH₃CH=O.`, R`Join the carbonyl carbons: (CH₃)₂C=CHCH₃.`],
-        ans: R`2-methylbut-2-ene` } }
     ] },
 
     { h: R`Polymerisation of alkenes`, t: [1], blocks: [
@@ -307,7 +304,6 @@ JEE.book('chemistry', 'hydrocarbons', {
         R`Benzene has 6 π electrons (n = 1): aromatic. The cyclopentadienyl anion (6 π, n = 1) and tropylium cation (6 π) are also aromatic, which is why cyclopentadiene is unusually acidic.`,
         R`Cyclobutadiene (4 π) and planar cyclooctatetraene (8 π) have 4n electrons and would be antiaromatic; cyclooctatetraene avoids this by puckering into a tub shape.`
       ] },
-      R`The extra stability of benzene can be measured. Hydrogenating cyclohexene releases 120 kJ mol⁻¹. A hypothetical "cyclohexatriene" with three isolated double bonds would release about 3 × 120 = 360 kJ mol⁻¹, but benzene releases only 208 kJ mol⁻¹. The difference, about 150 kJ mol⁻¹, is the <b>resonance (delocalisation) energy</b>. Losing it is so costly that benzene undergoes substitution, which keeps the ring intact, rather than addition.`
     ] },
 
     { h: R`Mechanism of electrophilic substitution`, t: [3], blocks: [
@@ -315,7 +311,7 @@ JEE.book('chemistry', 'hydrocarbons', {
       { fig: figEAS, cap: R`The general mechanism of electrophilic substitution in benzene.` },
       { mol: [['C1=CC=CC=C1', 'benzene'], ['O=[N+]([O-])C1C=CC=C[CH+]1', 'arenium ion (σ-complex)'], ['O=[N+]([O-])C1=CC=CC=C1', 'nitrobenzene']], w: 150, h: 120, cap: R`Nitration: NO₂⁺ adds to form the arenium ion; loss of H⁺ restores the aromatic ring.` },
       { check: { q: R`Which step of electrophilic substitution is rate-determining?`, ans: R`Formation of the arenium ion (σ-complex), which breaks the aromaticity.` } },
-      R`The mechanism has two steps. First, the electrophile attacks the π electron cloud, forming a carbocation called the <b>arenium ion</b> (σ-complex), in which one ring carbon has become sp³ and the aromaticity is lost; this slow step decides the rate. Then a base removes H⁺ from that sp³ carbon, restoring the aromatic sextet. The intermediate is stabilised by resonance, with the positive charge spread over the ortho and para positions relative to the point of attack.`
+      R`Once the electrophile has been made, the substitution itself has two steps. First, the electrophile attacks the π electron cloud, forming a carbocation called the <b>arenium ion</b> (σ-complex), in which one ring carbon has become sp³ and the aromaticity is lost; this slow step decides the rate. Then a base removes H⁺ from that sp³ carbon, restoring the aromatic sextet. The intermediate is stabilised by resonance, with the positive charge spread over the ortho and para positions relative to the point of attack.`
     ] },
 
     { h: R`Halogenation, nitration and sulphonation`, t: [3], blocks: [
@@ -335,7 +331,6 @@ JEE.book('chemistry', 'hydrocarbons', {
       { mol: [['CC(=O)C1=CC=CC=C1', 'acetophenone (acylation)'], ['CC(C)C1=CC=CC=C1', 'isopropylbenzene from 1-chloropropane (rearranged)']], w: 170, h: 120, cap: R`Acylation gives a ketone; alkylation with a primary halide can give a rearranged product.` },
       { points: [R`Alkylation has drawbacks: the product (alkylbenzene) is more reactive than benzene, so <b>polyalkylation</b> occurs; and the carbocation can <b>rearrange</b> (n-propyl chloride gives isopropylbenzene).`, R`Acylation avoids both: the acyl group deactivates the ring, and acylium ions do not rearrange. The ketone can then be reduced (Clemmensen) to the straight-chain alkylbenzene.`, R`Friedel–Crafts reactions fail with strongly deactivated rings (nitrobenzene) and with rings bearing –NH₂ (which reacts with AlCl₃).`] },
       { check: { q: R`Why is nitrobenzene used as a solvent for Friedel–Crafts reactions?`, ans: R`Its strongly deactivated ring does not itself undergo Friedel–Crafts substitution.` } },
-      R`<b>Limitations of Friedel–Crafts alkylation.</b> The alkyl group activates the ring, so the product reacts faster than benzene and polyalkylation occurs. The carbocation may rearrange: propyl chloride gives mainly isopropylbenzene. And strongly deactivated rings (nitrobenzene) do not react at all. Acylation avoids the first two problems: the acyl group deactivates the ring, and the acylium ion does not rearrange. The ketone can then be reduced (Clemmensen) to give the straight-chain alkylbenzene.`,
       { ex: { q: R`Suggest how to make n-propylbenzene from benzene.`,
         steps: [R`Direct alkylation with 1-chloropropane gives mainly isopropylbenzene by rearrangement.`, R`Instead: acylate with propanoyl chloride/AlCl₃ to give C₆H₅COCH₂CH₃, then reduce with Zn(Hg)/HCl.`],
         ans: R`Friedel–Crafts acylation, then Clemmensen reduction` } }
